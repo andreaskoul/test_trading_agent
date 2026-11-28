@@ -526,7 +526,13 @@ def coverage():
         p = os.path.join(CACHE, rel)
         if sha(p) != h:
             raise SystemExit(f"{rel}: sha256 differs from the manifest")
+        if not rel.endswith(".parquet"):
+            out["series"][rel] = {"kind": "json", "bytes": os.path.getsize(p)}
+            continue
         D = pd.read_parquet(p, columns=None)
+        if not isinstance(D.index, pd.DatetimeIndex):                # e.g. the frozen SEC events table
+            out["series"][rel] = {"kind": "table", "rows": int(len(D))}
+            continue
         row = {"first": str(D.index.min().date()), "last": str(D.index.max().date()), "days": int(len(D))}
         for k in ("rv_ok", "range_ok"):
             if k in D:
