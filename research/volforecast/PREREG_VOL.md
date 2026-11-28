@@ -220,6 +220,127 @@ which the lower side still catches (reasoning).
 **Effect on the claims.** The change uses development data, so the out-of-sample read tests the amended
 specification. The out-of-sample data have not been read by anything.
 
+## Amendment 2 (2026-11-28, before the lock; owner: "add measures on analysing the noise, and predicting noise")
+
+A measurement family (`noise.py`, contract tests `test_noise.py`), computed in the same single read for every class
+and horizon. It is not counted in N and changes neither a model nor the primary test.
+
+**A. Measurement noise of the variance proxy (analysis)**
+* **A1 Sampling error.** Var(RV − IV) ≈ 2·IQ/n (Barndorff-Nielsen–Shephard), with IQ estimated by realised
+  quarticity; for squared daily returns, 2σ⁴. Reported per asset:
+  * the share of the target's variance that is measurement noise;
+  * the implied ceiling 1 − share on the Mincer–Zarnowitz R²;
+  * the R² that S0 and C1 reach, and the share of the explainable variation they capture.
+* **A2 Microstructure noise.**
+  * The two-frequency estimator ω² = (RV_fast − RV_slow)/(2(n_fast − n_slow)), from E[RV_n] = IV + 2nω² under
+    i.i.d. noise. Intervals: 5 vs 30 minutes for ETFs and crypto; 15 vs 30 minutes for stocks, on residual returns.
+  * The noise share of the fast RV, by year.
+  * A signature plot (mean RV by sampling interval).
+  * The first-order autocorrelation of intraday returns.
+  * For stocks, the rank correlation of noise with dollar volume.
+
+**B. Predicting noise**
+* **B1 Measurement noise.**
+  * A pooled HAR on log(2·RQ/n), retrained each January; out-of-sample R² against no change.
+  * The HAR − HARQ loss gap by quintile of today's RQ/RV². HARQ's attenuation is a bet that this noise is
+    predictable.
+* **B2 Forecast noise.** The size of C1's log error, log(y/ŷ), is predicted from information at the origin only:
+  * the dispersion of the component forecasts;
+  * the asset's mean squared error over its last 63 rows whose targets closed strictly before the origin;
+  * today's RQ/RV²;
+  * the forecast level.
+
+  It is fitted by pooled OLS on log|e|, retrained each January. Reported:
+  * the rank correlation with |e|, with a 90% moving-block bootstrap interval over dates;
+  * 80% and 95% interval coverage and the Gneiting–Raftery interval score, against constant-width intervals
+    (Newey–West t on the daily gain);
+  * mean |e| by predicted quintile;
+  * for stocks at H = 22, the stop-hit rate by predicted quintile.
+
+**Development check (open; ETFs H = 5, crypto H = 7, the code paths only).** Every measure runs. The 6 contract tests
+pass: the noise estimator recovers a planted noise variance within 8% and is about 0 with none, and a past-error
+feature that admits unclosed targets is caught.
+
+No number from the development check enters a choice. All the parameters above were set before it ran.
+
+## Amendment 3 (2026-11-28, before the lock; adversarial in-project review, owner: "agree, agree, fix, check")
+
+A separate AI session read the plan and code to find errors (an in-project reading, not an outside review). It ran
+nothing after 2021. It found four defects that would have biased or compromised the read. I re-ran the evidence for
+(1) and (2); (3) and (4) are visible in the code.
+
+**(1) Target and benchmark measure different things.**
+* Finding: 15-minute residual RV plus the squared overnight residual exceeds the close-to-close residual variance by
+  about 13% for stocks (per-stock ratio 0.55–1.63 on 2016–2021; re-run here). The fund's rule, its stops and S0 live
+  on close-to-close returns.
+* Consequences: a C1 gain against S0 on the RV target is partly a level correction. QLIKE's robustness (Patton 2011)
+  needs a proxy that is unbiased for the quantity forecast, so the claim in §2 does not hold for that pairing. And a
+  C1 calibrated on RV would set stops too wide, working against the stop-hit condition.
+* **Change:**
+  * The primary target is the close-to-close residual variance, y_H^r2 (`cc`); realised variance becomes secondary
+    (`rv`).
+  * S0–S2 already model daily returns.
+  * The RV-based models (S3–S8) keep their RV regressors and targets and are multiplied by the asset's
+    κ = Σ y^r2 / Σ y^rv over the same training window (targets closed before the origin; ≥ 100 rows).
+  * C2 and C3 are scored on `cc`.
+  * Every statistic is reported for both targets. For indices the two are identical; labelled.
+
+**(2) Report masks were missing for many member-years.**
+* Finding: the P8 events lack any report for 74 of 505 members in 2019, 50 in 2021, 41 in 2022 and 24 in 2025, and
+  fewer than four for 113, 88, 79 and 56 (re-counted here). The gap differs between development and out of sample
+  (rule 3).
+* **Change:** reports are the union of P8, every symbol's EDGAR 8-K item 2.02 history (`data.py edgar`, the fund's
+  typed-field rule, live API in UTC, CIKs from SEC's map and the P8 pairs) and the Protocol 11 screens.
+* **Coverage rule:**
+  * Distinct reports, with sessions within 10 of each other counted once, are counted per ticker-year.
+  * A member-year with fewer than round(4 × member share of the year) − 1 is a typed coverage defect. Its rows are
+    neither origins nor training rows, in development and out of sample alike.
+  * The counts by year are written to the manifest and reported.
+
+**(3) Index look-ahead.**
+* Finding: the cross-index market factor at an Asian or European origin on day t included the US session of t. The
+  combinations' weights could use a US score that closes after an earlier origin on the same date.
+* **Change:** the index market factor is lagged one union-calendar day. C2 and C3 use only scores dated strictly
+  before the origin, for every class.
+
+**(4) The read guard.**
+* Finding: panels were not hash-checked, the lock was a local untracked file, and the development results mixed code
+  versions.
+* **Change:**
+  * Panels load only if their sha256 matches the committed manifest.
+  * The development read refuses uncommitted code, runs all classes in one run and stamps its commit.
+  * The read refuses unless the study code is unchanged since that stamp, both test suites pass and no lock exists
+    in the working tree, HEAD or the remote.
+  * It commits and pushes `READ_VOL.lock` and the DATA_USE row **before** computing anything.
+  * It saves partial results after each class and writes `RESULT_VOL.md`.
+
+**Smaller items adopted:**
+* WLS weights: ŷ floored at the window's minimum target.
+* A failed GARCH fit is counted and never carried forward; carrying applies only across dropped days.
+* VIX lagged one session (its close is 16:15 ET).
+* The pooled stock models train only on member rows.
+* S0 reproduces the fund rule exactly: simple residual returns, and the 252-session std over the last 252 sessions
+  with masked days removed.
+* power(): the registered δ rule taken literally; out-of-sample days from the NYSE calendar.
+* Noise caches are built once from the full inputs (`noise.py build`); a day's measures use that day's intraday data
+  and the lagged beta only.
+
+**Tests added (21 + 6 pass).** Each new test failed when its code was mutated:
+* S6 trains only on targets closed before the origin;
+* S8's January cut;
+* GARCH states use no future return;
+* the combinations use scores strictly before the origin (mutation: inclusive scoring, caught);
+* the index market factor is lagged (mutation: no lag, caught);
+* S6 at side = "right" (caught);
+* κ equals a brute-force window ratio;
+* a failed fit is not carried;
+* the read guard refuses uncommitted code and a committed lock even after the file is deleted;
+* a changed panel is refused.
+
+**Effect on the claims.** The primary is now stated on the close-to-close target. Every development result before
+this amendment (`DEV_VOL.json` at 29b3ba5, `DEV_VOL_pre_amendment1.json`) is superseded and is kept only as a record.
+The out-of-sample data remain unread.
+
 ## 9. Not claimed
 
 * Not a test of the fund with new stops or sizes. The stop-hit calibration is descriptive; trading changes are a

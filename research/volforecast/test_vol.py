@@ -181,6 +181,168 @@ def test_stop_hits_matches_loop():
     assert abs(got["m"] - hit / tot) < 1e-12, (got["m"], hit / tot)
 
 
+# ===================================================================================== Amendment 3 contracts
+def _pooled_panel(n_assets=6, n=900, seed=7, H=5):
+    """A small synthetic panel with the columns S6, S8 and the combinations read."""
+    rng = np.random.default_rng(seed)
+    rows = []
+    cal = pd.bdate_range("2016-01-04", periods=n)
+    for a in range(n_assets):
+        rv = pd.Series(np.exp(rng.standard_normal(n) * 0.3) * 1e-4 * (1 + a / 5), index=cal)
+        D = pd.DataFrame({"rv": rv, "r2": rv * rng.chisquare(1, n), "ret": rng.standard_normal(n) * 0.01})
+        D["open"] = D["high"] = D["low"] = D["close"] = 100.0
+        D["high"] = 101.0
+        X = pd.concat([F.common_features(D), F.targets(D, horizons=(H,))], axis=1)
+        X["mkt_ew5"], X["mkt_lr"] = X["ew5"], X["lr"]
+        for c in ("mkt_rv_d", "mkt_rv_w", "mkt_rv_m"):
+            X[c] = X["rv_d"]
+        X["asset"] = f"A{a}"
+        rows.append(X)
+    P = pd.concat(rows)
+    P.index.name = "date"
+    return P.reset_index().set_index(["asset", "date"]).sort_index()
+
+
+def test_s6_uses_only_targets_closed_before_origin():
+    import models as M
+    H = 5
+    P = _pooled_panel(H=H)
+    d0 = P.index.get_level_values("date").unique()[700]
+    base = M.s6_pooled(P, H, "2030-01-01")
+    P2 = P.copy()
+    late = pd.to_datetime(P2[f"end{H}"]) >= d0                                     # targets not closed before d0
+    P2.loc[late, f"y{H}"] = P2.loc[late, f"y{H}"] * 50
+    alt = M.s6_pooled(P2, H, "2030-01-01")
+    at = P.index.get_level_values("date") <= d0
+    assert np.allclose(base[at].values, alt[at].values, equal_nan=True)
+    assert not np.allclose(base[~at].values, alt[~at].values, equal_nan=True)     # the perturbation is visible later
+
+
+def test_s8_trains_before_january():
+    import models as M
+    H = 5
+    P = _pooled_panel(H=H, n=1300)
+    Y = 2019
+    base = M.s8_trees(P, H, "2030-01-01", "crypto")
+    P2 = P.copy()
+    late = pd.to_datetime(P2[f"end{H}"]) >= pd.Timestamp(f"{Y}-01-01")
+    P2.loc[late, f"y{H}"] = P2.loc[late, f"y{H}"] * 50
+    alt = M.s8_trees(P2, H, "2030-01-01", "crypto")
+    yr = P.index.get_level_values("date").year == Y
+    assert np.allclose(base[yr].values, alt[yr].values, equal_nan=True)
+
+
+def test_garch_state_uses_no_future_return():
+    import models as M
+    rng = np.random.default_rng(8)
+    r = pd.Series(rng.standard_t(6, 900) * 0.01, index=pd.bdate_range("2016-01-04", periods=900))
+    _, s1, _, _ = M._garch_asset(("x", r))
+    q = 700
+    r2 = r.copy()
+    r2.iloc[q + 1:] *= 5
+    _, s1b, _, _ = M._garch_asset(("x", r2))
+    assert np.allclose(s1.iloc[:q + 1].values, s1b.iloc[:q + 1].values, equal_nan=True)
+
+
+def test_adaptive_weights_use_scores_strictly_before_origin():
+    import evaluate as EV
+    import models as M
+    H = 5
+    P = _pooled_panel(H=H, n=400)
+    comps = M.COMBO["crypto"]
+    rng = np.random.default_rng(9)
+    Fm = pd.DataFrame({m: P["rv_w"].values * H * np.exp(rng.standard_normal(len(P)) * 0.2) for m in comps},
+                      index=P.index)
+    Fm["C1"] = Fm[comps].mean(1)
+    Y = P[f"y{H}"].astype(float)
+    end = pd.to_datetime(P[f"end{H}"])
+    d0 = P.index.get_level_values("date").unique()[300]
+    _, c3, _ = EV.adaptive(Fm, Y, end, "crypto", H)
+    Y2 = Y.copy()
+    Y2[(end == d0).values] *= 30                                                    # scores dated exactly d0
+    _, c3b, _ = EV.adaptive(Fm, Y2, end, "crypto", H)
+    at = P.index.get_level_values("date") == d0
+    assert np.allclose(c3[at].values, c3b[at].values)                               # not used at d0 itself
+    nxt = P.index.get_level_values("date") > d0
+    assert not np.allclose(c3[nxt].values, c3b[nxt].values)                        # used from the next date on
+
+
+def test_index_market_factor_is_lagged():
+    idx = pd.MultiIndex.from_product([["^A", "^B"], pd.bdate_range("2020-01-01", periods=60)], names=["asset", "date"])
+    P = pd.DataFrame({"rv_d": np.random.default_rng(10).random(len(idx))}, index=idx).reset_index().set_index("date")
+    mk = F.index_market_factor(P)
+    d0 = mk.index[30]
+    P2 = P.copy()
+    P2.loc[P2.index == d0, "rv_d"] = 1e6                                           # a huge same-date value
+    mk2 = F.index_market_factor(P2)
+    assert mk.loc[d0].equals(mk2.loc[d0])                                           # never seen on its own date
+    assert not mk.loc[mk.index[31]].equals(mk2.loc[mk.index[31]])
+
+
+def test_kappa_matches_brute_force_window():
+    import models as M
+    rng = np.random.default_rng(11)
+    T, H = 1600, 5
+    g = pd.DataFrame({f"y{H}": rng.random(T) + 0.5, f"y{H}_r2": rng.random(T) + 0.2})
+    k = M.kappa(g, H)
+    p = 1400
+    lo, hi = p - H - M.WIN, p - H
+    want = g[f"y{H}_r2"].values[lo:hi].sum() / g[f"y{H}"].values[lo:hi].sum()
+    assert abs(k[p] - want) < 1e-12
+
+
+def test_failed_fit_is_not_carried_forward():
+    import models as M
+    idx = pd.bdate_range("2020-01-01", periods=10)
+    comp = pd.Series([1.0, 2.0, np.nan, 4.0], index=idx[[0, 2, 4, 6]])             # a failed fit on idx[4]
+    out = M._fill_dropped(comp, idx)
+    assert out[idx[1]] == 1.0 and out[idx[3]] == 2.0                                # dropped days carry the state
+    assert np.isnan(out[idx[4]])                                                    # a failed fit stays missing
+
+
+def test_read_guard_refuses_dirty_and_locked(tmp=None):
+    import shutil
+    import subprocess as sp
+    import tempfile
+    import evaluate as EV
+    d = tempfile.mkdtemp(prefix="volguard_")
+    try:
+        sp.run(["git", "init", "-q", d], check=True)
+        sp.run(["git", "-C", d, "config", "user.email", "t@t"], check=True)
+        sp.run(["git", "-C", d, "config", "user.name", "t"], check=True)
+        os.makedirs(os.path.join(d, "research", "volforecast"))
+        f = os.path.join(d, "research", "volforecast", "models.py")
+        open(f, "w").write("x = 1\n")
+        sp.run(["git", "-C", d, "add", "."], check=True)
+        sp.run(["git", "-C", d, "commit", "-qm", "c"], check=True)
+        assert EV.dirty(["research/volforecast/models.py"], cwd=d) == []
+        open(f, "a").write("y = 2\n")                                               # an uncommitted change
+        assert EV.dirty(["research/volforecast/models.py"], cwd=d) == ["research/volforecast/models.py"]
+        assert EV.lock_exists(cwd=d, refs=["HEAD"]) is None
+        lock = os.path.join(d, "research", "volforecast", "READ_VOL.lock")
+        open(lock, "w").write("{}")
+        sp.run(["git", "-C", d, "add", "."], check=True)
+        sp.run(["git", "-C", d, "commit", "-qm", "lock"], check=True)
+        os.remove(lock)                                                              # deleting the file is not enough
+        assert EV.lock_exists(cwd=d, refs=["HEAD"]) == "HEAD"
+    finally:
+        shutil.rmtree(d)
+
+
+def test_load_panel_refuses_changed_panel():
+    import evaluate as EV
+    orig = EV.DATA.load_manifest
+    EV.DATA.load_manifest = lambda: {"panels": {"crypto": "0" * 64}}
+    try:
+        try:
+            EV.load_panel("crypto")
+            raise AssertionError("a panel whose sha differs from the manifest was loaded")
+        except SystemExit:
+            pass
+    finally:
+        EV.DATA.load_manifest = orig
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted((k, v) for k, v in globals().items() if k.startswith("test_")):

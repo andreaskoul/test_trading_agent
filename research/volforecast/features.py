@@ -105,6 +105,7 @@ def common_features(df, mask=None, lags=(5, 22)):
         F.append(pd.DataFrame({"jump_d": j if mask is None else j.where(~mask)}, index=df.index))
     X = pd.concat(F, axis=1)
     X["ret"] = df["ret"] if mask is None else df["ret"].where(~mask)
+    X["ret_simple"] = df["ret_simple"] if "ret_simple" in df else np.expm1(df["ret"])   # S0's input (fund rule)
     X["dow"] = df.index.dayofweek
     X["gap_days"] = pd.Series(df.index, index=df.index).diff().dt.days      # weekend / holiday before day t
     return X
@@ -132,8 +133,10 @@ def load_daily(rel):
 
 
 def vix_series():
+    """Daily variance implied by VIX, in logs, LAGGED one session (Amendment 3, should-fix): the VIX close is 16:15 ET,
+    after the 16:00 stock close at which forecasts are made."""
     V = load_daily("index_VIX.parquet")["close"]
-    return np.log((V / 100) ** 2 / 252).rename("lvix")                       # daily variance implied by VIX, in logs
+    return np.log((V / 100) ** 2 / 252).shift(1).rename("lvix")
 
 
 # ===================================================================================== classes
@@ -166,6 +169,7 @@ def early_closes():
 
 
 EARLY = None
+STOCK_LOG = {}
 
 
 def intraday(D, step):
@@ -232,10 +236,16 @@ def build_index():
         X["asset"] = t
         out.append(X)
     P = pd.concat(out)
-    # S6 market factor for indices: the cross-index mean of the daily proxy on the union calendar, EWMA CoM 5
+    return P.join(index_market_factor(P), how="left")
+
+
+def index_market_factor(P):
+    """S6 market factor for indices: the cross-index mean of the daily proxy on the union calendar, EWMA CoM 5, and its
+    expanding mean. Amendment 3 (3): LAGGED one union-calendar day. On date t the cross-index mean contains the US
+    session of t, which closes after the Asian and European origins of t and lies inside their target windows."""
     m = P.groupby(level=0)["rv_d"].mean().sort_index()
     mk = pd.DataFrame({"mkt_ew5": m.ewm(com=5, min_periods=1).mean(), "mkt_lr": m.expanding(min_periods=20).mean()})
-    return P.join(mk, how="left")
+    return mk.shift(1)
 
 
 def beta_fund(r, rm):
@@ -246,23 +256,54 @@ def beta_fund(r, rm):
     return (2 / 3 * ols + 1 / 3).shift(1)
 
 
-def report_masks(tickers, index):
-    """Report sessions +-1 per ticker: P8 SEC events (to 2026-09-30) and the live Protocol 11 screens after it."""
+def reaction_session(acc_utc, cal):
+    """The session whose return carries a release accepted at acc_utc (live-API UTC): at or after 16:00 ET, or on a
+    non-session day, the next session; otherwise that day's session (before the open or during it)."""
+    sys.path.insert(0, ROOT)
+    from fund.edgar_time import et_from_api
+    et = et_from_api(acc_utc)
+    d = et.normalize()
+    if et.hour >= 16:
+        d = d + pd.Timedelta(days=1)
+    j = cal.searchsorted(d)
+    return cal[j] if j < len(cal) else None
+
+
+def report_masks(tickers, index, members=None):
+    """Report sessions +-1 per ticker from three sources (Amendment 3 (2)): P8 SEC events, every symbol's EDGAR 8-K
+    item 2.02 history (data.py edgar) and the live Protocol 11 screens. Returns the mask and, per (ticker, year), the
+    number of distinct reports (sessions within 10 of each other count once) and a coverage defect flag:
+    count < round(4 x share of the year's sessions as a member) - 1."""
+    cal = pd.DatetimeIndex(index)
+    sess = {t: set() for t in tickers}
     E = load_daily(P8_EVENTS)
     E = E[E["universe"] == "sp500"]
-    sess = {t: set() for t in tickers}
     for t, d in zip(E["ticker"], pd.to_datetime(E["t0"])):
         if t in sess:
             sess[t].add(d.normalize())
+    ed = os.path.join(DATA.CACHE, "edgar_202.json")
+    src = {"p8": True, "edgar": os.path.exists(ed), "p11": False}
+    if src["edgar"]:
+        load_daily_json = DATA.load_manifest()["daily"].get("edgar_202.json")
+        if load_daily_json != DATA.sha(ed):
+            raise SystemExit("edgar_202.json: sha256 differs from the manifest (rule 4)")
+        for t, accs in json.load(open(ed))["acceptance_utc"].items():
+            if t in sess and accs:
+                for a in accs:
+                    r = reaction_session(a, cal)
+                    if r is not None:
+                        sess[t].add(r)
     p11 = os.path.join(DATA.CACHE, "p11_report_sessions.json")
     if os.path.exists(p11):
+        src["p11"] = True
         for t, ds in json.load(open(p11)).items():
             if t in sess:
                 sess[t] |= {pd.Timestamp(x) for x in ds}
-    cal = pd.DatetimeIndex(index)
     pos = {d: i for i, d in enumerate(cal)}
     M = pd.DataFrame(False, index=cal, columns=list(tickers))
+    counts = {}
     for t, ds in sess.items():
+        idx = []
         for d in ds:
             i = pos.get(d)
             if i is None:                                                     # report on a non-session: next session
@@ -270,8 +311,26 @@ def report_masks(tickers, index):
                 if j >= len(cal):
                     continue
                 i = j
+            idx.append(i)
+        ev = []
+        for i in sorted(set(idx)):
             M.iloc[max(0, i - 1):i + 2, M.columns.get_loc(t)] = True
-    return M
+            if not ev or i - ev[-1] > 10:
+                ev.append(i)
+        counts[t] = pd.Series(1, index=cal[ev]).groupby(cal[ev].year).sum() if ev else pd.Series(dtype=int)
+    defect = {}
+    if members is not None:
+        years = cal.year
+        for t in tickers:
+            mem = members[t] if t in members else pd.Series(False, index=cal)
+            for y in np.unique(years):
+                inyr = years == y
+                share = float(mem[inyr].mean()) if inyr.any() else 0.0
+                exp_n = round(4 * share)
+                if exp_n >= 1:
+                    n = int(counts[t].get(y, 0)) if len(counts[t]) else 0
+                    defect[(t, int(y))] = n < exp_n - 1
+    return M, counts, defect, src
 
 
 def build_stock():
@@ -285,7 +344,17 @@ def build_stock():
     syms = [s for s in names if s in files and s not in DATA.ETFS]
     mem = pd.read_csv(os.path.join(ROOT, "data", "raw", "stocks", "sp500_membership.csv"), parse_dates=["date"])
     mem = mem.set_index("date")["tickers"].str.split(",").map(set)
-    masks = report_masks(syms, S.index)
+    inm = mem.reindex(S.index, method="ffill")
+    members = {s: pd.Series([isinstance(v, set) and s in v for v in inm], index=S.index) for s in syms}
+    masks, counts, defect, src = report_masks(syms, S.index, members)
+    years = S.index.year
+    cover = {}
+    for (t, y), bad in defect.items():
+        c = cover.setdefault(y, {"member_years": 0, "defects": 0})
+        c["member_years"] += 1
+        c["defects"] += int(bad)
+    STOCK_LOG["report_coverage_by_year"] = dict(sorted(cover.items()))
+    STOCK_LOG["report_sources"] = src
     out = []
     for sym in syms:
         D = load_daily(f"alpaca/{sym}.parquet").copy().reindex(S.index)
@@ -305,6 +374,7 @@ def build_stock():
         D["rq"] = pd.Series(n / 3 * np.nansum(E5 ** 4, 1), index=D.index).where(ok)
         e = D["ret"] - b * rm
         D["ret_total"] = D["ret"]
+        D["ret_simple"] = np.expm1(D["ret"]) - b * np.expm1(rm)                # the fund's residual (simple returns)
         D["ret"] = e
         D["r2"] = e ** 2
         mk = masks[sym] if sym in masks else pd.Series(False, index=D.index)
@@ -314,9 +384,10 @@ def build_stock():
         X["masked"] = mk
         X["ldvol"] = np.log((D["close"] * D["volume"]).rolling(20, min_periods=10).median())
         X["lprice"] = np.log(D["close"])
-        # point-in-time S&P 500 membership at t (forecast origins only for members)
-        inm = mem.reindex(D.index, method="ffill")
-        X["member"] = [isinstance(v, set) and sym in v for v in inm]
+        # point-in-time S&P 500 membership at t; member-years with a report-coverage defect are dropped (Amendment 3)
+        bad_y = {y for (t, y), bad in defect.items() if t == sym and bad}
+        X["member"] = members[sym].values & ~np.isin(years, list(bad_y))
+        X["report_defect_year"] = np.isin(years, list(bad_y))
         X["asset"] = sym
         X = X[D["close"].notna()]
         out.append(X)
@@ -340,6 +411,9 @@ def build(classes=CLASSES):
         out = os.path.join(DATA.CACHE, f"panel_{cls}.parquet")
         P.to_parquet(out)
         m.setdefault("panels", {})[cls] = DATA.sha(out)
+        if cls == "stock":
+            m["stock_build"] = {k: (v if not isinstance(v, dict) else {str(a): b for a, b in v.items()})
+                                for k, v in STOCK_LOG.items()}
         print(f"{cls}: {P.index.get_level_values(0).nunique()} assets, {len(P):,} asset-days", flush=True)
     DATA.save_manifest(m)
 

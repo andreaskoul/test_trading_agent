@@ -334,6 +334,60 @@ def alpaca(symbols=None):
         raise SystemExit(f"{len(failed)} symbols failed (rerun resumes): {failed[:5]}")
 
 
+# ===================================================================================== EDGAR earnings releases
+def edgar():
+    """Amendment 3 (2): every symbol's 8-K / 8-K/A filings with item 2.02 since 2015-06, from SEC's live submissions
+    API (typed `items` field; acceptanceDateTime in true UTC, fund/edgar_time.py), the fund's own rule
+    (fund/p11.py edgar_202). CIKs: SEC's current ticker map, then the P8 events' (ticker, cik) pairs for renamed or
+    delisted symbols. Needs SEC_USER_AGENT (run through the redacting wrapper). Frozen to .cache with its sha256."""
+    sys.path.insert(0, ROOT)
+    from fund.p11 import _sec_get
+    ua = os.environ.get("SEC_USER_AGENT", "").strip()
+    if not ua:
+        raise SystemExit("SEC_USER_AGENT is needed")
+    names, al = stock_symbols()
+    cur = {v["ticker"]: int(v["cik_str"]) for v in _sec_get("https://www.sec.gov/files/company_tickers.json", ua).values()}
+    E = pd.read_parquet(os.path.join(DAILY, "p8_events_sealed.parquet"))
+    p8 = E.dropna(subset=["cik"]).drop_duplicates("ticker").set_index("ticker")["cik"].astype(int).to_dict()
+    lo_s = "2015-06-01"
+
+    def pick(blk):
+        return [blk["acceptanceDateTime"][i][:19] for i, f in enumerate(blk["form"])
+                if f in ("8-K", "8-K/A") and "2.02" in str(blk["items"][i]).split(",")
+                and blk["acceptanceDateTime"][i][:10] >= lo_s]
+    by_cik, status, acc = {}, {}, {}
+    for t in names:
+        c = cur.get(t.replace(".", "-")) or p8.get(t) or (p8.get(al[t]) if t in al else None)
+        if c is None:
+            status[t] = "no_cik"
+            continue
+        if c not in by_cik:
+            try:
+                time.sleep(0.12)                                     # SEC fair access: < 10 requests per second
+                sub = _sec_get(f"https://data.sec.gov/submissions/CIK{c:010d}.json", ua)["filings"]
+                a = pick(sub["recent"])
+                if min(sub["recent"]["filingDate"] or ["9999"]) > lo_s:
+                    for f in sub.get("files") or []:
+                        if f.get("filingTo", "") >= lo_s:
+                            time.sleep(0.12)
+                            a += pick(_sec_get(f"https://data.sec.gov/submissions/{f['name']}", ua))
+                by_cik[c] = sorted(set(a))
+            except Exception as exc:                                 # noqa: BLE001 (typed: counted, never guessed)
+                by_cik[c] = None
+                status[t] = f"error: {type(exc).__name__}"
+                continue
+        acc[t] = by_cik[c]
+        status.setdefault(t, "ok" if by_cik[c] is not None else "error")
+    f = os.path.join(CACHE, "edgar_202.json")
+    json.dump({"acceptance_utc": acc, "status": status, "since": lo_s}, open(f, "w"), indent=0, sort_keys=True)
+    m = load_manifest()
+    m["daily"][os.path.relpath(f, CACHE)] = sha(f)
+    save_manifest(m)
+    n_ok = sum(1 for v in status.values() if v == "ok")
+    print(f"{len(names)} symbols: {n_ok} ok, {sum(1 for v in status.values() if v == 'no_cik')} without CIK, "
+          f"{sum(1 for v in status.values() if v.startswith('error'))} errors; {sum(len(v or []) for v in acc.values())} filings")
+
+
 # ===================================================================================== report sessions after P8
 def p11_sessions():
     """Report sessions after the P8 SEC events end (2026-09-30), from the live Protocol 11 screens on fund-data
@@ -372,9 +426,10 @@ def rehash():
             if f.endswith(".parquet"):
                 p = os.path.join(dp, f)
                 m["daily"][os.path.relpath(p, CACHE)] = sha(p)
-    f = os.path.join(CACHE, "p11_report_sessions.json")
-    if os.path.exists(f):
-        m["daily"][os.path.relpath(f, CACHE)] = sha(f)
+    for name in ("p11_report_sessions.json", "edgar_202.json"):
+        f = os.path.join(CACHE, name)
+        if os.path.exists(f):
+            m["daily"][os.path.relpath(f, CACHE)] = sha(f)
     save_manifest(m)
     print(f"{len(m['files'])} raw files, {len(m['daily'])} daily files hashed")
 
@@ -405,4 +460,4 @@ if __name__ == "__main__":
         alpaca(sys.argv[2].split(","))
     else:
         {"crypto": crypto, "indices": indices, "alpaca": alpaca, "coverage": coverage, "p11": p11_sessions,
-         "rehash": rehash}[sys.argv[1]]()
+         "rehash": rehash, "edgar": edgar}[sys.argv[1]]()

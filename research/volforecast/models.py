@@ -88,6 +88,27 @@ def _finish(fc_avg, yv, H, n, sy):
     return H * out
 
 
+def kappa(g, H):
+    """Amendment 3 (1): the asset's ratio of close-to-close to realised variance over the same training window as the
+    regressions (rows p-H-WIN .. p-H-1, targets closed before the origin), sum(y_r2) / sum(y_rv). It maps the
+    realised-variance models onto the close-to-close variance the stops face. NaN with fewer than 100 rows."""
+    a = g[f"y{H}"].values.astype(float)
+    b = g[f"y{H}_r2"].values.astype(float)
+    ok = np.isfinite(a) & np.isfinite(b) & (a > 0)
+    sa = _lagged_window_sums(np.where(ok, a, 0.0), H)
+    sb = _lagged_window_sums(np.where(ok, b, 0.0), H)
+    n = _lagged_window_sums(ok.astype(float), H)
+    return np.where((n >= 100) & (sa > 0), sb / np.where(sa > 0, sa, 1), np.nan)
+
+
+def _fill_dropped(s_comp, index):
+    """Carry a forecast only across days absent from the compressed series (masked or missing returns), never over a
+    failed fit inside it (should-fix: a failed GARCH window stays missing, and is counted)."""
+    full = s_comp.reindex(index)
+    absent = ~index.isin(s_comp.index)
+    return full.where(~absent, full.ffill())
+
+
 # ===================================================================================== S0, S1 (benchmarks)
 def _compressed(g, mask_col="masked"):
     """Daily returns with masked (report) days dropped, as the fund's sigma_entry does."""
@@ -99,11 +120,17 @@ def _compressed(g, mask_col="masked"):
 
 
 def s0_fund(g, H):
-    rc = _compressed(g)
-    ew = rc.ewm(span=60, min_periods=60).std()
-    sd = rc.rolling(252, min_periods=120).std()
+    """The fund's rule exactly as fund/p11.py sigma_entry: simple residual returns; EWMA (span 60) over the normal
+    days; the 252-session std over the last 252 sessions with masked days removed (Amendment 3, should-fix)."""
+    r = g["ret_simple"] if "ret_simple" in g else g["ret"]
+    keep = r.notna()
+    if "masked" in g:
+        keep &= ~g["masked"].fillna(False).astype(bool)
+    rm = r.where(keep)
+    ew = rm[keep].ewm(span=60, min_periods=60).std().reindex(g.index)
+    sd = rm.rolling(252, min_periods=120).std()
     sig = np.maximum(ew, 0.75 * sd)
-    return (H * sig ** 2).reindex(g.index).ffill()
+    return _fill_dropped((H * sig ** 2)[keep], g.index)
 
 
 def s1_ewma(g, H, lam=0.94):
@@ -117,7 +144,7 @@ def s1_ewma(g, H, lam=0.94):
         v[i] = lam * v[i - 1] + (1 - lam) * r2[i]
     s = pd.Series(v, index=rc.index)
     s.iloc[:30] = np.nan
-    return (H * s).reindex(g.index).ffill()
+    return _fill_dropped(H * s, g.index)
 
 
 # ===================================================================================== S2 GJR-GARCH(1,1)-t
@@ -131,6 +158,7 @@ def _garch_asset(args):
     s1 = np.full(T, np.nan)
     par = np.full((T, 4), np.nan)
     prev = None
+    nf = 0
     p = MINROWS - 1
     while p < T:
         lo = max(0, p + 1 - WIN)
@@ -145,6 +173,7 @@ def _garch_asset(args):
                 mu, om, al, ga, be = (float(prm[k]) for k in ("mu", "omega", "alpha[1]", "gamma[1]", "beta[1]"))
                 sig2 = float(res.conditional_volatility[-1]) ** 2
             except Exception:                                                     # noqa: BLE001
+                nf += 1
                 p += GARCH_REFIT
                 prev = None
                 continue
@@ -158,7 +187,7 @@ def _garch_asset(args):
             par[q] = (om, al, ga, be)
         p += GARCH_REFIT
     return key, pd.Series(s1 / 1e4, index=r.index), pd.DataFrame(par, index=r.index,
-                                                                 columns=["om", "al", "ga", "be"])
+                                                                 columns=["om", "al", "ga", "be"]), nf
 
 
 def garch_states(P, workers=10):
@@ -170,10 +199,17 @@ def garch_states(P, workers=10):
         if len(rc) >= MINROWS:
             jobs.append((a, rc))
     out = {}
+    fails = 0
     with Pool(workers) as pool:
-        for a, s1, par in pool.imap_unordered(_garch_asset, jobs, chunksize=1):
+        for a, s1, par, nf in pool.imap_unordered(_garch_asset, jobs, chunksize=1):
             out[a] = (s1, par)
+            fails += nf
+    GARCH_LOG["failed_fits"] = fails
+    GARCH_LOG["assets"] = len(out)
     return out
+
+
+GARCH_LOG = {}
 
 
 def s2_garch(g, H, state):
@@ -186,7 +222,7 @@ def s2_garch(g, H, state):
     sbar = om / (1 - rho)
     geo = (1 - rho ** H) / (1 - rho)
     tot = np.where(rho < 0.9999, H * sbar + (s1 - sbar) * geo, H * s1)
-    return pd.Series(tot, index=s1.index).reindex(g.index).ffill()
+    return _fill_dropped(pd.Series(tot, index=s1.index), g.index)
 
 
 # ===================================================================================== S3-S5, S7 (per-asset HAR)
@@ -223,6 +259,8 @@ def har_family(g, H, model):
     yhat = np.einsum("tk,tk->t", X, b0)
     level = (g["rv_w"] if model == "S3" else g["pk_w"] + g["on2_w"]).values.astype(float)
     yhat = np.where(np.isfinite(yhat) & (yhat > 0), yhat, level)
+    floor, _ = _window_range(yv, H)                                                # should-fix: floor at the window
+    yhat = np.where(np.isfinite(floor), np.maximum(yhat, floor), yhat)             # minimum target (no huge weight)
     w = 1.0 / yhat ** 2
     beta, n, sy, _ = rolling_ls(X, yv, H, w=w)
     _, n, sy, _ = rolling_ls(X, yv, H)                                              # unweighted counts and mean
@@ -243,6 +281,8 @@ def s6_pooled(P, H, until):
     y = yl - lr.values
     elig = (P["n_hist"].values >= 252) & np.isfinite(X).all(1)
     train = elig & np.isfinite(y)
+    if "member" in P:                                                              # should-fix: index members only
+        train &= P["member"].fillna(False).astype(bool).values
     end = pd.to_datetime(P[f"end{H}"]).values
     k = X.shape[1]
     D = pd.DataFrame({"end": end[train]})
@@ -297,6 +337,8 @@ def s8_trees(P, H, until, cls):
     for Y in years:
         cut = np.datetime64(f"{Y}-01-01")
         tr = (end < cut) & np.isfinite(yl) & (yl > 0)
+        if "member" in P:                                                          # should-fix: index members only
+            tr &= P["member"].fillna(False).astype(bool).values
         if tr.sum() < 5 * MINROWS:
             continue
         m = HistGradientBoostingRegressor(loss="gamma", random_state=SEED)
@@ -311,12 +353,19 @@ def s8_trees(P, H, until, cls):
 
 
 # ===================================================================================== all models for one class / H
+RV_BASED = ("S3", "S4", "S5", "S6", "S7", "S8")    # fitted on realised variance, mapped by kappa (Amendment 3)
+
+
 def forecasts(P, cls, H, until, garch=None):
-    """DataFrame (asset, date) x models of y_H forecasts for origins <= until."""
+    """DataFrame (asset, date) x models of close-to-close y_H forecasts for origins <= until. S0-S2 model daily returns
+    directly; the realised-variance models are multiplied by the asset's kappa (close-to-close / realised)."""
     ms = CLASS_MODELS[cls]
     cols = {m: [] for m in ms if m not in ("S6", "S8")}
+    kap = []
     for a, g in P.groupby(level="asset", sort=False):
         g = g.droplevel("asset")
+        mi = pd.MultiIndex.from_product([[a], g.index], names=["asset", "date"])
+        kap.append(pd.Series(kappa(g, H), index=mi))
         for m in cols:
             if m == "S0":
                 s = s0_fund(g, H)
@@ -333,6 +382,10 @@ def forecasts(P, cls, H, until, garch=None):
         F["S6"] = s6_pooled(P, H, until)
     if "S8" in ms:
         F["S8"] = s8_trees(P, H, until, cls)
+    K = pd.concat(kap).reindex(P.index)
+    for m in ms:
+        if m in RV_BASED:
+            F[m] = F[m] * K
     F = F[ms]
     F = F[F.index.get_level_values("date") <= pd.Timestamp(until)]
     F["C1"] = F[COMBO[cls]].mean(axis=1, skipna=False)
