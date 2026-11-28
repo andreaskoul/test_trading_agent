@@ -259,13 +259,15 @@ def s6_pooled(P, H, until):
     cmn, cmx = np.minimum.accumulate(mn), np.maximum.accumulate(mx)
     dates = P.index.get_level_values("date").values
     out = np.full(len(P), np.nan)
-    origins = np.unique(dates[elig & (dates <= np.datetime64(until))])
-    for d in origins:
+    sel = np.where(elig & (dates <= np.datetime64(until)))[0]
+    by_date = pd.Series(sel).groupby(dates[sel]).indices                         # date -> positions in sel
+    for d, ix in by_date.items():
+        d = np.datetime64(d)
         j = np.searchsorted(ends, d, side="left") - 1                              # targets closed strictly before d
         if j < 0 or ccnt[j] < MINROWS:
             continue
         b = np.linalg.solve(cXtX[j] + 1e-12 * np.eye(k), cXty[j])
-        rows = np.where((dates == d) & elig)[0]
+        rows = sel[ix]
         fc = lr.values[rows] + X[rows] @ b
         mean = csy[j] / ccnt[j]
         fc = np.where((fc < cmn[j]) | (fc <= 0) | ~np.isfinite(fc), mean, fc)           # Amendment 1: one-sided

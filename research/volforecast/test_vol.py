@@ -123,6 +123,64 @@ def test_early_close_truncation():
     F.EARLY = None
 
 
+def test_rolling_ls_matches_brute_force():
+    """The cumulative-sum rolling regression equals lstsq on rows p-H-WIN .. p-H-1, weighted or not."""
+    import models as M
+    rng = np.random.default_rng(3)
+    T, H = 1800, 5
+    X = np.column_stack([np.ones(T), rng.random((T, 3))])
+    y = X @ [0.1, 1, 2, -1] + rng.standard_normal(T) * 0.1
+    y[rng.random(T) < 0.05] = np.nan
+    w = rng.random(T) + 0.5
+    for ww in (None, w):
+        beta, n, _, _ = M.rolling_ls(X, y, H, w=ww)
+        for p in (M.MINROWS + H + 50, 1200, T - 1):
+            lo, hi = max(0, p - H - M.WIN), p - H
+            ok = np.isfinite(y[lo:hi])
+            sw = np.sqrt(np.ones(hi - lo) if ww is None else ww[lo:hi])[ok]
+            b = np.linalg.lstsq(X[lo:hi][ok] * sw[:, None], y[lo:hi][ok] * sw, rcond=None)[0]
+            assert np.allclose(beta[p], b, atol=1e-8), (p, beta[p], b)
+            assert n[p] == ok.sum()
+
+
+def test_rolling_ls_fault_window_off_by_one():
+    """Planted fault: a window that includes row p-H (target not yet closed) must give different coefficients."""
+    import models as M
+    rng = np.random.default_rng(4)
+    T, H = 1500, 5
+    X = np.column_stack([np.ones(T), rng.random((T, 2))])
+    y = X @ [0.0, 1, 1] + rng.standard_normal(T)
+    beta, _, _, _ = M.rolling_ls(X, y, H)
+    p = 1200
+    lo, hi = p - H - M.WIN + 1, p - H + 1                                          # shifted by one: leaks row p-H
+    b_bad = np.linalg.lstsq(X[lo:hi], y[lo:hi], rcond=None)[0]
+    assert not np.allclose(beta[p], b_bad, atol=1e-10)
+
+
+def test_stop_hits_matches_loop():
+    import evaluate as EV
+    rng = np.random.default_rng(5)
+    idx = pd.MultiIndex.from_product([["A", "B"], IDX[:200]], names=["asset", "date"])
+    ret = pd.Series(rng.standard_normal(400) * 0.02, index=idx)
+    ret.iloc[50] = np.nan
+    P = pd.DataFrame({"ret": ret})
+    F = pd.DataFrame({"m": rng.random(400) * 0.01 + 0.002}, index=idx)
+    H = 10
+    rows = idx[(np.arange(400) % 200) < 180]
+    got, _ = EV.stop_hits(P, F, H, ["m"], rows)
+    hit = tot = 0
+    for a in ("A", "B"):
+        r = ret.loc[a].values
+        for p in range(180):
+            if p + H >= 200 or np.isnan(r[p + 1:p + H + 1]).any():
+                continue
+            path = np.cumsum(r[p + 1:p + H + 1])
+            W = math.sqrt(F.loc[(a, IDX[p]), "m"])
+            hit += (path.min() <= -2 * W) + (path.max() >= 2 * W)
+            tot += 2
+    assert abs(got["m"] - hit / tot) < 1e-12, (got["m"], hit / tot)
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted((k, v) for k, v in globals().items() if k.startswith("test_")):

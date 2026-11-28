@@ -35,8 +35,7 @@ LAGS_BY_CLASS = {"crypto": (7, 30), "etf": (5, 22), "index": (5, 22), "stock": (
 COM = (1, 5, 25, 125)                          # S6 EWMA centres of mass (Bollerslev, Hood, Huss, Pedersen 2018)
 VALID_SHARE = 0.8
 LN2 = math.log(2)
-P8 = os.environ.get("P8_CACHE", os.path.join(ROOT, ".claude", "worktrees", "bridge-cse_019vq28qyY43Z526tPMKCbmw",
-                                             ".cache", "p8"))
+P8_EVENTS = "p8_events_sealed.parquet"         # frozen copy of the P8 SEC events in daily/ (sha256 in the manifest)
 CLASSES = ("crypto", "etf", "index", "stock")
 
 
@@ -249,7 +248,7 @@ def beta_fund(r, rm):
 
 def report_masks(tickers, index):
     """Report sessions +-1 per ticker: P8 SEC events (to 2026-09-30) and the live Protocol 11 screens after it."""
-    E = pd.read_parquet(os.path.join(P8, "events_sealed.parquet"))
+    E = load_daily(P8_EVENTS)
     E = E[E["universe"] == "sp500"]
     sess = {t: set() for t in tickers}
     for t, d in zip(E["ticker"], pd.to_datetime(E["t0"])):
@@ -281,10 +280,11 @@ def build_stock():
     expected = RS.notna().sum(axis=1)
     rm = S["ret"]
     names, al = DATA.stock_symbols()
-    files = {f[:-8] for f in os.listdir(os.path.join(DATA.DAILY, "alpaca")) if f.endswith(".parquet")}
+    man = DATA.load_manifest()["daily"]                                       # only files frozen in the manifest
+    files = {k[len("daily/alpaca/"):-8] for k in man if k.startswith("daily/alpaca/") and k.endswith(".parquet")}
     syms = [s for s in names if s in files and s not in DATA.ETFS]
     mem = pd.read_csv(os.path.join(ROOT, "data", "raw", "stocks", "sp500_membership.csv"), parse_dates=["date"])
-    mem = mem.set_index("date")["tickers"].str.split(",")
+    mem = mem.set_index("date")["tickers"].str.split(",").map(set)
     masks = report_masks(syms, S.index)
     out = []
     for sym in syms:
@@ -316,7 +316,7 @@ def build_stock():
         X["lprice"] = np.log(D["close"])
         # point-in-time S&P 500 membership at t (forecast origins only for members)
         inm = mem.reindex(D.index, method="ffill")
-        X["member"] = [isinstance(v, list) and sym in v for v in inm]
+        X["member"] = [isinstance(v, set) and sym in v for v in inm]
         X["asset"] = sym
         X = X[D["close"].notna()]
         out.append(X)

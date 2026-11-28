@@ -134,22 +134,33 @@ def forward_sum(ret, H):
 
 def stop_hits(P, F, H, models, rows):
     """Random-direction positions, barrier -2W at closes, W = sqrt(forecast): share of windows that hit, both sides."""
+    from numpy.lib.stride_tricks import sliding_window_view as swv
     out = {m: [0, 0] for m in models}
-    for a, g in P.loc[rows].groupby(level="asset", sort=False):
+    Fr = F.loc[rows, models]
+    for a, g in Fr.groupby(level="asset", sort=False):
         r = P.loc[a, "ret"].astype(float)
-        c = np.r_[0.0, np.nancumsum(r.values)]
-        isn = np.r_[0, np.cumsum(np.isnan(r.values))]
-        idx = {d: i for i, d in enumerate(r.index)}
-        for d in g.index.get_level_values("date"):
-            p = idx[d]
-            if p + H >= len(r) or isn[p + H + 1] - isn[p + 1] > 0:
-                continue
-            path = c[p + 2:p + H + 2] - c[p + 1]
-            lo, hi = path.min(), path.max()
-            for m in models:
-                W = math.sqrt(F.loc[(a, d), m])
-                out[m][0] += (lo <= -2 * W) + (hi >= 2 * W)
-                out[m][1] += 2
+        rv = r.values
+        T = len(rv)
+        if T < H + 2:
+            continue
+        c = np.r_[0.0, np.nancumsum(rv)]                                         # c[q] = sum r[0..q-1]
+        isn = np.r_[0, np.cumsum(np.isnan(rv))]
+        pos = r.index.get_indexer(g.index.get_level_values("date"))
+        ok = (pos >= 0) & (pos + H < T)
+        pos_ok = pos[ok]
+        ok_idx = np.where(ok)[0]
+        clean = isn[pos_ok + H + 1] - isn[pos_ok + 1] == 0                          # no missing/masked day in t+1..t+H
+        pos_ok, ok_idx = pos_ok[clean], ok_idx[clean]
+        if not len(pos_ok):
+            continue
+        win = swv(c[2:], H)                                                          # win[p] = c[p+2 .. p+H+1]
+        base = c[pos_ok + 1]
+        lo = win[pos_ok].min(1) - base
+        hi = win[pos_ok].max(1) - base
+        for m in models:
+            W = np.sqrt(g[m].values[ok_idx])
+            out[m][0] += int((lo <= -2 * W).sum() + (hi >= 2 * W).sum())
+            out[m][1] += 2 * len(W)
     theory = 2 * stats.norm.cdf(-(2 + 0.5826 / math.sqrt(H)))
     return {m: (v[0] / v[1] if v[1] else None) for m, v in out.items()}, theory
 
