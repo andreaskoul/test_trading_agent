@@ -343,6 +343,15 @@ def test_load_panel_refuses_changed_panel():
         EV.DATA.load_manifest = orig
 
 
+def test_cik_acceptance_rule():
+    assert DATA.cik_accepted({"wikidata"}, {"Electronic Arts"}, ["ELECTRONIC ARTS INC."])
+    assert DATA.cik_accepted({"wikipedia", "wikidata"}, set(), ["SOMETHING ELSE"])        # two sources agree
+    assert not DATA.cik_accepted({"wikipedia"}, set(), ["HOLOGIC INC"])                  # one source, no name
+    # planted fault: a wrong company sharing only generic words must be rejected
+    assert not DATA.cik_accepted({"wikidata"}, {"First American Financial Corp"}, ["FIRST FINANCIAL BANCORP"])
+    assert DATA.cik_accepted({"wikidata"}, {"Hologic"}, ["HOLOGIC INC"])
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted((k, v) for k, v in globals().items() if k.startswith("test_")):

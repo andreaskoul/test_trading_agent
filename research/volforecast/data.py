@@ -335,11 +335,61 @@ def alpaca(symbols=None):
 
 
 # ===================================================================================== EDGAR earnings releases
+def _norm_name(s):
+    import re
+    s = re.sub(r"[^a-z0-9 ]", " ", str(s).lower())
+    stop = {"inc", "corp", "corporation", "co", "company", "plc", "ltd", "the", "group", "holdings", "holding", "lp",
+            "llc", "n", "v", "nv", "sa", "ag", "class", "a", "b", "com", "new", "de", "trust", "communities", "and",
+            "of", "financial", "international", "american", "energy", "systems", "technologies", "technology",
+            "services", "industries", "global", "resources", "capital", "bancorp", "health", "healthcare",
+            "pharmaceuticals", "partners", "properties", "brands", "national", "first", "united", "general"}
+    return {w for w in s.split() if len(w) >= 3 and w not in stop}
+
+
+def cik_accepted(sources, names, entity_names):
+    """A second-pass CIK is used only if two independent sources give it, or EDGAR's entity name (current or former)
+    shares a distinctive word with a source's company name. Generic words never count."""
+    if len(set(sources)) >= 2:
+        return True
+    ent = set().union(*[_norm_name(n) for n in entity_names]) if entity_names else set()
+    return any(_norm_name(n) & ent for n in names)
+
+
+def cik_candidates():
+    """Amendment 3 (2), second pass: CIKs for symbols SEC's current map no longer lists (taken private, acquired or
+    renamed by 2026). Sources, each frozen: the membership snapshot's CIK column (data/raw/stocks/sp500_current.csv),
+    past revisions of Wikipedia's 'List of S&P 500 companies' (CIK column) and Wikidata (CIK P5531 by exchange
+    ticker). Returns {ticker: {"cik", "sources", "names"}}; validation happens against EDGAR's own entity name."""
+    cand = {}
+    cur = pd.read_csv(os.path.join(ROOT, "data", "raw", "stocks", "sp500_current.csv"))
+    for t, c, n in zip(cur["Symbol"], cur["CIK"], cur["Security"]):
+        cand.setdefault(t, {}).setdefault(int(c), {"sources": set(), "names": set()})
+        cand[t][int(c)]["sources"].add("sp500_current")
+        cand[t][int(c)]["names"].add(n)
+    wp = os.path.join(CACHE, "wikidata", "wikipedia_sp500_cik_v2.json")       # CIK read by its header column
+    if os.path.exists(wp):
+        for t, cs in json.load(open(wp))["by_ticker"].items():
+            for c, ns in cs.items():
+                e = cand.setdefault(t, {}).setdefault(int(c), {"sources": set(), "names": set()})
+                e["sources"].add("wikipedia")
+                e["names"] |= set(ns)
+    wd = os.path.join(CACHE, "wikidata", "candidates.json")
+    if os.path.exists(wd):
+        for t, xs in json.load(open(wd)).items():
+            for x in xs:
+                e = cand.setdefault(t, {}).setdefault(int(x["cik"]), {"sources": set(), "names": set()})
+                e["sources"].add("wikidata")
+                e["names"].add(x["label"])
+    return cand
+
+
 def edgar():
     """Amendment 3 (2): every symbol's 8-K / 8-K/A filings with item 2.02 since 2015-06, from SEC's live submissions
     API (typed `items` field; acceptanceDateTime in true UTC, fund/edgar_time.py), the fund's own rule
-    (fund/p11.py edgar_202). CIKs: SEC's current ticker map, then the P8 events' (ticker, cik) pairs for renamed or
-    delisted symbols. Needs SEC_USER_AGENT (run through the redacting wrapper). Frozen to .cache with its sha256."""
+    (fund/p11.py edgar_202). CIKs: SEC's current ticker map, then the P8 events' (ticker, cik) pairs, then the
+    second-pass candidates (cik_candidates), each accepted only if two sources agree or EDGAR's entity name matches a
+    source's company name (typed check; no price is read). Needs SEC_USER_AGENT (run through the redacting
+    wrapper). Frozen to .cache with its sha256."""
     sys.path.insert(0, ROOT)
     from fund.p11 import _sec_get
     ua = os.environ.get("SEC_USER_AGENT", "").strip()
@@ -349,22 +399,53 @@ def edgar():
     cur = {v["ticker"]: int(v["cik_str"]) for v in _sec_get("https://www.sec.gov/files/company_tickers.json", ua).values()}
     E = pd.read_parquet(os.path.join(DAILY, "p8_events_sealed.parquet"))
     p8 = E.dropna(subset=["cik"]).drop_duplicates("ticker").set_index("ticker")["cik"].astype(int).to_dict()
+    cand = cik_candidates()
+    second = {}
+    for t in names:
+        if cur.get(t.replace(".", "-")) or p8.get(t) or (t in al and p8.get(al[t])):
+            continue
+        opts = cand.get(t, {})
+        if opts:                                             # every candidate, most-supported first
+            second[t] = sorted(opts.items(), key=lambda kv: -len(kv[1]["sources"]))
     lo_s = "2015-06-01"
 
     def pick(blk):
         return [blk["acceptanceDateTime"][i][:19] for i, f in enumerate(blk["form"])
                 if f in ("8-K", "8-K/A") and "2.02" in str(blk["items"][i]).split(",")
                 and blk["acceptanceDateTime"][i][:10] >= lo_s]
-    by_cik, status, acc = {}, {}, {}
+    by_cik, status, acc, cik_src = {}, {}, {}, {}
     for t in names:
         c = cur.get(t.replace(".", "-")) or p8.get(t) or (p8.get(al[t]) if t in al else None)
+        src = "sec_map_or_p8"
+        full = None
+        if c is None and t in second:
+            tried = []
+            for cc, info in second[t]:                               # first candidate that passes the check
+                try:
+                    time.sleep(0.12)
+                    fj = _sec_get(f"https://data.sec.gov/submissions/CIK{cc:010d}.json", ua)
+                except Exception:                                    # noqa: BLE001 (no such entity)
+                    tried.append(f"{cc}: not found")
+                    continue
+                ent_names = [fj.get("name", "")] + [x["name"] for x in fj.get("formerNames") or []]
+                if cik_accepted(info["sources"], info["names"], ent_names):
+                    c, full = cc, fj
+                    src = f"second_pass:{'+'.join(sorted(info['sources']))} | EDGAR name: {fj.get('name')}"
+                    break
+                tried.append(f"{cc}: {fj.get('name')}")
+            if c is None:
+                status[t] = f"cik_unverified ({'; '.join(tried)[:200]})"
+                continue
         if c is None:
             status[t] = "no_cik"
             continue
+        cik_src[t] = src
         if c not in by_cik:
             try:
-                time.sleep(0.12)                                     # SEC fair access: < 10 requests per second
-                sub = _sec_get(f"https://data.sec.gov/submissions/CIK{c:010d}.json", ua)["filings"]
+                if full is None:
+                    time.sleep(0.12)                                 # SEC fair access: < 10 requests per second
+                    full = _sec_get(f"https://data.sec.gov/submissions/CIK{c:010d}.json", ua)
+                sub = full["filings"]
                 a = pick(sub["recent"])
                 if min(sub["recent"]["filingDate"] or ["9999"]) > lo_s:
                     for f in sub.get("files") or []:
@@ -379,7 +460,8 @@ def edgar():
         acc[t] = by_cik[c]
         status.setdefault(t, "ok" if by_cik[c] is not None else "error")
     f = os.path.join(CACHE, "edgar_202.json")
-    json.dump({"acceptance_utc": acc, "status": status, "since": lo_s}, open(f, "w"), indent=0, sort_keys=True)
+    json.dump({"acceptance_utc": acc, "status": status, "cik_source": cik_src, "since": lo_s}, open(f, "w"), indent=0,
+              sort_keys=True)
     m = load_manifest()
     m["daily"][os.path.relpath(f, CACHE)] = sha(f)
     save_manifest(m)
@@ -426,7 +508,8 @@ def rehash():
             if f.endswith(".parquet"):
                 p = os.path.join(dp, f)
                 m["daily"][os.path.relpath(p, CACHE)] = sha(p)
-    for name in ("p11_report_sessions.json", "edgar_202.json"):
+    for name in ("p11_report_sessions.json", "edgar_202.json", "wikidata/candidates.json",
+                 "wikidata/wikipedia_sp500_cik_v2.json"):
         f = os.path.join(CACHE, name)
         if os.path.exists(f):
             m["daily"][os.path.relpath(f, CACHE)] = sha(f)
