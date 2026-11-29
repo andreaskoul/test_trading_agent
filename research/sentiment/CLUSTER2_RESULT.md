@@ -27,7 +27,7 @@ Both candidates pass. The rule adopts the one with the higher mean task ARI: **L
 | **LK = Leiden, 15-NN graph** | **0.410** | **0.574** | 0.42 |
 | Oracle k-means with the true k (reference) | 0.373 | 0.539 | 0 |
 
-* **LK beats k-means given the true k** on mean ARI (0.410 vs 0.373), in 10 of 12 tasks.
+* **LK beats k-means given the true k** on mean ARI (0.410 vs 0.373), in 11 of 12 tasks.
 * **LK under-counts on the tasks with more topics.** On StackExchange 2 (k = 32) it finds about 13 clusters. Its
   k-error is therefore no better than HDBSCAN's, although its partitions agree far better with the labels.
 * **This confirms the tweet-set measurement** (`BENCH_CLUSTER_RESULT.md`) on unseen data, with a larger margin.
