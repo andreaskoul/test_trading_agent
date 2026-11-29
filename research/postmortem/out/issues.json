@@ -1,0 +1,1097 @@
+{
+ "n_closed": 69,
+ "n_losers": 45,
+ "loss_usd": -8512.846658662002,
+ "win_usd": 3087.6642639904003,
+ "issues": [
+  {
+   "code": "S1",
+   "layer": "SIGNAL",
+   "issue": "market disagreed before entry",
+   "ex_ante": true,
+   "rule": "side x residual move from the signal close to the entry close <= -0.5 sigma sqrt(k)",
+   "losers": 20,
+   "winners": 11,
+   "share_losers": 0.4444444444444444,
+   "share_winners": 0.4583333333333333,
+   "usd_losers_with_issue": -5743.172467961499,
+   "usd_attributed": null,
+   "mean_flag": -118.54549512128708,
+   "mean_clear": -46.05979068188684,
+   "diff": -72.48570443940024,
+   "p_perm": 0.2891855407229639,
+   "n_flag": 31
+  },
+  {
+   "code": "S2",
+   "layer": "SIGNAL",
+   "issue": "chased: move already made",
+   "ex_ante": true,
+   "rule": "side x residual move from the signal close to the entry close >= +1.5 sigma sqrt(k)",
+   "losers": 4,
+   "winners": 3,
+   "share_losers": 0.08888888888888889,
+   "share_winners": 0.125,
+   "usd_losers_with_issue": -584.1298153686,
+   "usd_attributed": null,
+   "mean_flag": -43.16338745558572,
+   "mean_clear": -82.62965616907258,
+   "diff": 39.466268713486855,
+   "p_perm": 0.7772111394430279,
+   "n_flag": 7
+  },
+  {
+   "code": "S3",
+   "layer": "SIGNAL",
+   "issue": "soft or unclassified thesis",
+   "ex_ante": true,
+   "rule": "desk event type not earnings / guidance / capital return",
+   "losers": 18,
+   "winners": 16,
+   "share_losers": 0.4,
+   "share_winners": 0.6666666666666666,
+   "usd_losers_with_issue": -1571.5239621327003,
+   "usd_attributed": null,
+   "mean_flag": 26.47842683008824,
+   "mean_clear": -180.72711162556,
+   "diff": 207.20553845564825,
+   "p_perm": 0.000199990000499975,
+   "n_flag": 34
+  },
+  {
+   "code": "S4",
+   "layer": "SIGNAL",
+   "issue": "read-through from another firm",
+   "ex_ante": true,
+   "rule": "desk cross_firm label",
+   "losers": 1,
+   "winners": 0,
+   "share_losers": 0.022222222222222223,
+   "share_winners": 0.0,
+   "usd_losers_with_issue": -70.0635882481,
+   "usd_attributed": null,
+   "mean_flag": -70.0635882481,
+   "mean_clear": -78.75174715328677,
+   "diff": 8.688158905186768,
+   "p_perm": 1.0,
+   "n_flag": 1
+  },
+  {
+   "code": "S5",
+   "layer": "SIGNAL",
+   "issue": "thesis intact, price failed",
+   "ex_ante": false,
+   "rule": "no kill condition flagged while held, yet the residual ended <= -1 sigma sqrt(sessions)",
+   "losers": 8,
+   "winners": 0,
+   "share_losers": 0.17777777777777778,
+   "share_winners": 0.0,
+   "usd_losers_with_issue": -2108.4769769590002,
+   "usd_attributed": null
+  },
+  {
+   "code": "Z1",
+   "layer": "SIZING",
+   "issue": "added on recycled or other-firm news",
+   "ex_ante": true,
+   "rule": "an increase whose quoted news repeats the entry thesis (>= 2 shared numbers or word overlap >= 0.25) or does not name the company",
+   "losers": 5,
+   "winners": 3,
+   "share_losers": 0.1111111111111111,
+   "share_winners": 0.125,
+   "usd_losers_with_issue": -3339.8904076032,
+   "usd_attributed": -800.2118134827209,
+   "mean_flag": -313.5108705646375,
+   "mean_clear": -47.82123655990984,
+   "diff": -265.6896340047277,
+   "p_perm": 0.014699265036748163,
+   "n_flag": 8
+  },
+  {
+   "code": "Z2",
+   "layer": "SIZING",
+   "issue": "added into a loss",
+   "ex_ante": true,
+   "rule": "an increase while the lot's R < 0",
+   "losers": 6,
+   "winners": 2,
+   "share_losers": 0.13333333333333333,
+   "share_winners": 0.08333333333333333,
+   "usd_losers_with_issue": -3414.3539194194,
+   "usd_attributed": -369.37686419666886,
+   "mean_flag": -395.31963943282494,
+   "mean_clear": -37.09221769195082,
+   "diff": -358.2274217408741,
+   "p_perm": 0.0028998550072496373,
+   "n_flag": 8
+  },
+  {
+   "code": "E1",
+   "layer": "EXIT",
+   "issue": "kill came late",
+   "ex_ante": false,
+   "rule": "news exit or reduction after R had already reached -1 W",
+   "losers": 1,
+   "winners": 0,
+   "share_losers": 0.022222222222222223,
+   "share_winners": 0.0,
+   "usd_losers_with_issue": -1104.6108633345,
+   "usd_attributed": -180.64733878651901
+  },
+  {
+   "code": "E2",
+   "layer": "EXIT",
+   "issue": "gave back a gain",
+   "ex_ante": false,
+   "rule": "MFE >= 0.75 W, closed at a net loss",
+   "losers": 1,
+   "winners": 0,
+   "share_losers": 0.022222222222222223,
+   "share_winners": 0.0,
+   "usd_losers_with_issue": -151.342368673,
+   "usd_attributed": null
+  },
+  {
+   "code": "E3",
+   "layer": "EXIT",
+   "issue": "cut before a reversal",
+   "ex_ante": false,
+   "rule": "losing exit, then >= +1 sigma sqrt(5) in the lot's favour in 5 sessions",
+   "losers": 11,
+   "winners": 0,
+   "share_losers": 0.24444444444444444,
+   "share_winners": 0.0,
+   "usd_losers_with_issue": -2135.9224519183,
+   "usd_attributed": null
+  },
+  {
+   "code": "E4",
+   "layer": "EXIT",
+   "issue": "dead money",
+   "ex_ante": false,
+   "rule": ">= 10 sessions, |residual| < 0.5 sigma sqrt(sessions)",
+   "losers": 4,
+   "winners": 3,
+   "share_losers": 0.08888888888888889,
+   "share_winners": 0.125,
+   "usd_losers_with_issue": -303.5538377815,
+   "usd_attributed": null
+  },
+  {
+   "code": "K1",
+   "layer": "RISK",
+   "issue": "single-session gap",
+   "ex_ante": false,
+   "rule": "worst session <= -3 sigma and >= 40% of the trade's gross loss",
+   "losers": 3,
+   "winners": 0,
+   "share_losers": 0.06666666666666667,
+   "share_winners": 0.0,
+   "usd_losers_with_issue": -731.6852721625,
+   "usd_attributed": -677.3205455898623
+  },
+  {
+   "code": "K2",
+   "layer": "RISK",
+   "issue": "crowded theme",
+   "ex_ante": true,
+   "rule": ">= 3 lots on the same side in the same sector entered in the same cohort",
+   "losers": 23,
+   "winners": 7,
+   "share_losers": 0.5111111111111111,
+   "share_winners": 0.2916666666666667,
+   "usd_losers_with_issue": -4043.3908326898,
+   "usd_attributed": null,
+   "mean_flag": -107.34817856319333,
+   "mean_clear": -56.53171891732821,
+   "diff": -50.816459645865116,
+   "p_perm": 0.4614269286535673,
+   "n_flag": 30
+  },
+  {
+   "code": "K3",
+   "layer": "RISK",
+   "issue": "market-shock sessions",
+   "ex_ante": false,
+   "rule": ">= 50% of the residual loss on sessions with |SPY| >= 1.5%",
+   "losers": 7,
+   "winners": 0,
+   "share_losers": 0.15555555555555556,
+   "share_winners": 0.0,
+   "usd_losers_with_issue": -951.0429624168,
+   "usd_attributed": null
+  }
+ ],
+ "layers": [
+  {
+   "layer": "SIGNAL",
+   "losers_touched": 36,
+   "usd_losers_touched": -7826.138870084001
+  },
+  {
+   "layer": "SIZING",
+   "losers_touched": 9,
+   "usd_losers_touched": -5050.1575404987
+  },
+  {
+   "layer": "EXIT",
+   "losers_touched": 15,
+   "usd_losers_touched": -3448.6619055777005
+  },
+  {
+   "layer": "RISK",
+   "losers_touched": 30,
+   "usd_losers_touched": -5125.999845134201
+  }
+ ],
+ "trades": [
+  {
+   "id": "2026-10-21|SMCI",
+   "net": -1122.544974287,
+   "era": "pre-7B",
+   "exit": "capacity",
+   "issues": [
+    "S1",
+    "Z1",
+    "Z2"
+   ]
+  },
+  {
+   "id": "2026-10-21|ROL",
+   "net": -1104.6108633345,
+   "era": "pre-7B",
+   "exit": "news_exit",
+   "issues": [
+    "S1",
+    "Z1",
+    "E1"
+   ]
+  },
+  {
+   "id": "2026-10-07|MRVL",
+   "net": -588.1828841205,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S1",
+    "Z2",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-07|NKE",
+   "net": -581.5418122369,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S1",
+    "Z1",
+    "Z2",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-07|HPE",
+   "net": -567.7743301659,
+   "era": "pre-7B",
+   "exit": "capacity",
+   "issues": [
+    "S5",
+    "Z2",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-07|AMD",
+   "net": -511.4096009188,
+   "era": "pre-7B",
+   "exit": "flip_close",
+   "issues": [
+    "S1",
+    "S5",
+    "Z2",
+    "E3",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-11-11|TTWO",
+   "net": -368.8773488756,
+   "era": "7B",
+   "exit": "horizon",
+   "issues": [
+    "S1",
+    "S5",
+    "Z1",
+    "E3",
+    "K3"
+   ]
+  },
+  {
+   "id": "2026-10-28|GOOGL",
+   "net": -278.6599926169,
+   "era": "7B",
+   "exit": "capacity",
+   "issues": [
+    "S2"
+   ]
+  },
+  {
+   "id": "2026-10-21|BA",
+   "net": -277.6369106635,
+   "era": "pre-7B",
+   "exit": "stop",
+   "issues": [
+    "S1",
+    "S3",
+    "E3",
+    "K1",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-21|CMG",
+   "net": -261.2109173728,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S3",
+    "K1"
+   ]
+  },
+  {
+   "id": "2026-10-28|AVGO",
+   "net": -236.4261189646,
+   "era": "7B",
+   "exit": "capacity",
+   "issues": [
+    "S1",
+    "S5",
+    "E3",
+    "K2",
+    "K3"
+   ]
+  },
+  {
+   "id": "2026-10-14|KHC",
+   "net": -192.8374441262,
+   "era": "pre-7B",
+   "exit": "capacity",
+   "issues": [
+    "S1",
+    "S3",
+    "E3",
+    "K1"
+   ]
+  },
+  {
+   "id": "2026-10-21|LRCX",
+   "net": -182.6900181259,
+   "era": "pre-7B",
+   "exit": "capacity",
+   "issues": [
+    "S2",
+    "E3",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-14|DAL",
+   "net": -162.3154088692,
+   "era": "pre-7B",
+   "exit": "capacity",
+   "issues": [
+    "S1",
+    "Z1"
+   ]
+  },
+  {
+   "id": "2026-10-28|MSFT",
+   "net": -151.342368673,
+   "era": "7B",
+   "exit": "capacity",
+   "issues": [
+    "E2",
+    "E4",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-28|BRO",
+   "net": -148.2396113075,
+   "era": "7B",
+   "exit": "horizon",
+   "issues": [
+    "S1",
+    "S5"
+   ]
+  },
+  {
+   "id": "2026-10-28|MRNA",
+   "net": -147.1018093351,
+   "era": "7B",
+   "exit": "horizon",
+   "issues": [
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-28|BA",
+   "net": -143.7514752794,
+   "era": "7B",
+   "exit": "flip_close",
+   "issues": [
+    "S1",
+    "K3"
+   ]
+  },
+  {
+   "id": "2026-11-18|LLY",
+   "net": -113.9448229971,
+   "era": "7B",
+   "exit": "horizon",
+   "issues": [
+    "S5",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-21|AVGO",
+   "net": -104.4017407559,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S3",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-14|TSLA",
+   "net": -100.4771060824,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S3",
+    "S5"
+   ]
+  },
+  {
+   "id": "2026-11-04|EL",
+   "net": -95.4252474566,
+   "era": "7B",
+   "exit": "capacity",
+   "issues": [
+    "E3",
+    "E4"
+   ]
+  },
+  {
+   "id": "2026-10-07|NVDA",
+   "net": -91.1018458963,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S1",
+    "S3",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-28|CDNS",
+   "net": -86.0561925068,
+   "era": "7B",
+   "exit": "horizon",
+   "issues": [
+    "K2",
+    "K3"
+   ]
+  },
+  {
+   "id": "2026-10-21|MMM",
+   "net": -79.2803606598,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S3",
+    "E3",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-07|META",
+   "net": -74.7550561046,
+   "era": "pre-7B",
+   "exit": "capacity",
+   "issues": [
+    "S3",
+    "E3"
+   ]
+  },
+  {
+   "id": "2026-11-04|LLY",
+   "net": -70.0635882481,
+   "era": "7B",
+   "exit": "flip_close",
+   "issues": [
+    "S4",
+    "K3"
+   ]
+  },
+  {
+   "id": "2026-10-21|AMD",
+   "net": -69.6699159483,
+   "era": "pre-7B",
+   "exit": "news_exit",
+   "issues": [
+    "S2",
+    "S3",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-28|LH",
+   "net": -63.4744573452,
+   "era": "7B",
+   "exit": "horizon",
+   "issues": [
+    "E3"
+   ]
+  },
+  {
+   "id": "2026-10-07|BRK.B",
+   "net": -61.3280376471,
+   "era": "pre-7B",
+   "exit": "capacity",
+   "issues": [
+    "S1",
+    "S3",
+    "S5"
+   ]
+  },
+  {
+   "id": "2026-10-21|WMT",
+   "net": -53.1098886775,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S2",
+    "S3",
+    "E3"
+   ]
+  },
+  {
+   "id": "2026-11-04|FOXA",
+   "net": -48.3241121959,
+   "era": "7B",
+   "exit": "horizon",
+   "issues": []
+  },
+  {
+   "id": "2026-11-04|META",
+   "net": -47.337661374,
+   "era": "7B",
+   "exit": "capacity",
+   "issues": [
+    "S1",
+    "E4"
+   ]
+  },
+  {
+   "id": "2026-10-14|MSFT",
+   "net": -42.9003176903,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S3",
+    "Z2",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-07|AVGO",
+   "net": -40.959323022,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S1",
+    "S3",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-07|LULU",
+   "net": -38.3514500014,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S3",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-11-04|IDXX",
+   "net": -34.8769951524,
+   "era": "7B",
+   "exit": "capacity",
+   "issues": [
+    "K3"
+   ]
+  },
+  {
+   "id": "2026-10-21|MSFT",
+   "net": -30.7530677432,
+   "era": "pre-7B",
+   "exit": "news_exit",
+   "issues": [
+    "S3",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-14|STT",
+   "net": -30.6837345408,
+   "era": "pre-7B",
+   "exit": "capacity",
+   "issues": [
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-14|JPM",
+   "net": -29.4228713722,
+   "era": "pre-7B",
+   "exit": "capacity",
+   "issues": [
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-07|MCD",
+   "net": -26.8355074191,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S1",
+    "S3",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-21|META",
+   "net": -16.7958359515,
+   "era": "pre-7B",
+   "exit": "news_exit",
+   "issues": [
+    "S1"
+   ]
+  },
+  {
+   "id": "2026-10-14|BAC",
+   "net": -14.9238289324,
+   "era": "pre-7B",
+   "exit": "capacity",
+   "issues": [
+    "S3",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-11-18|INTC",
+   "net": -10.9912433899,
+   "era": "7B",
+   "exit": "capacity",
+   "issues": [
+    "S1",
+    "S3",
+    "K3"
+   ]
+  },
+  {
+   "id": "2026-11-04|ZBRA",
+   "net": -9.4485602779,
+   "era": "7B",
+   "exit": "capacity",
+   "issues": [
+    "S1",
+    "E4"
+   ]
+  },
+  {
+   "id": "2026-11-11|TTD",
+   "net": 5.9534499738,
+   "era": "7B",
+   "exit": "capacity",
+   "issues": []
+  },
+  {
+   "id": "2026-10-07|GOOGL",
+   "net": 10.4269082683,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S3"
+   ]
+  },
+  {
+   "id": "2026-10-21|XOM",
+   "net": 20.5255049009,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S3"
+   ]
+  },
+  {
+   "id": "2026-10-07|PEP",
+   "net": 37.9101845385,
+   "era": "pre-7B",
+   "exit": "news_exit",
+   "issues": [
+    "S1",
+    "S3"
+   ]
+  },
+  {
+   "id": "2026-11-11|BA",
+   "net": 39.035562665,
+   "era": "7B",
+   "exit": "news_exit",
+   "issues": []
+  },
+  {
+   "id": "2026-10-14|NVDA",
+   "net": 44.625766199,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S1",
+    "S3",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-21|NFLX",
+   "net": 53.0430811396,
+   "era": "pre-7B",
+   "exit": "capacity",
+   "issues": [
+    "S1",
+    "E4"
+   ]
+  },
+  {
+   "id": "2026-10-14|VEEV",
+   "net": 57.3987452661,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S2",
+    "S3"
+   ]
+  },
+  {
+   "id": "2026-11-18|TJX",
+   "net": 65.5793843914,
+   "era": "7B",
+   "exit": "horizon",
+   "issues": []
+  },
+  {
+   "id": "2026-11-11|WMT",
+   "net": 72.3042208254,
+   "era": "7B",
+   "exit": "news_exit",
+   "issues": []
+  },
+  {
+   "id": "2026-10-07|CEG",
+   "net": 78.6959923526,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S1",
+    "S3"
+   ]
+  },
+  {
+   "id": "2026-10-21|AAPL",
+   "net": 88.3647370496,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S1",
+    "S3",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-21|HAS",
+   "net": 93.2061062684,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S2",
+    "E4"
+   ]
+  },
+  {
+   "id": "2026-10-14|ON",
+   "net": 107.5286428593,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S3",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-07|LLY",
+   "net": 114.9983641639,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S1",
+    "S3"
+   ]
+  },
+  {
+   "id": "2026-10-14|CRM",
+   "net": 120.4155523118,
+   "era": "pre-7B",
+   "exit": "flip_close",
+   "issues": [
+    "S3",
+    "Z2",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-21|CSX",
+   "net": 131.381251645,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S2",
+    "Z1",
+    "Z2",
+    "E4",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-14|NFLX",
+   "net": 134.5780742132,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S1",
+    "S3"
+   ]
+  },
+  {
+   "id": "2026-10-14|SMCI",
+   "net": 140.2760826873,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S3"
+   ]
+  },
+  {
+   "id": "2026-10-28|CRL",
+   "net": 155.3707327261,
+   "era": "7B",
+   "exit": "news_exit",
+   "issues": [
+    "Z1",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-10-14|ORCL",
+   "net": 159.7496435017,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S1",
+    "S3"
+   ]
+  },
+  {
+   "id": "2026-10-21|CRM",
+   "net": 175.2587930032,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S1",
+    "S3",
+    "K2"
+   ]
+  },
+  {
+   "id": "2026-11-18|TTWO",
+   "net": 545.051458715,
+   "era": "7B",
+   "exit": "horizon",
+   "issues": [
+    "S1",
+    "S3",
+    "Z1"
+   ]
+  },
+  {
+   "id": "2026-10-21|TSLA",
+   "net": 635.9860243253,
+   "era": "pre-7B",
+   "exit": "horizon",
+   "issues": [
+    "S1",
+    "S3"
+   ]
+  }
+ ],
+ "segments": [
+  {
+   "era": "7B",
+   "seg": "1",
+   "sessions": 38,
+   "mean_bp": 10.113059980833867,
+   "t": 0.23254798530433854,
+   "usd": 296.6005613760994
+  },
+  {
+   "era": "7B",
+   "seg": "2-3",
+   "sessions": 75,
+   "mean_bp": 3.785247309068788,
+   "t": 0.10629125478069884,
+   "usd": 2.1231951712664383
+  },
+  {
+   "era": "7B",
+   "seg": "4-5",
+   "sessions": 58,
+   "mean_bp": 29.424138353214705,
+   "t": 0.7276704685592321,
+   "usd": 538.6564844924117
+  },
+  {
+   "era": "7B",
+   "seg": "6-15",
+   "sessions": 125,
+   "mean_bp": -21.00125914052293,
+   "t": -1.0632112890492218,
+   "usd": -1059.9807150926295
+  },
+  {
+   "era": "7B",
+   "seg": "16+",
+   "sessions": 25,
+   "mean_bp": -13.298821648352765,
+   "t": -0.3240414135599417,
+   "usd": -524.315802803264
+  },
+  {
+   "era": "pre-7B",
+   "seg": "1",
+   "sessions": 46,
+   "mean_bp": 23.73335923974481,
+   "t": 0.8514828961015827,
+   "usd": 270.8021259131732
+  },
+  {
+   "era": "pre-7B",
+   "seg": "2-3",
+   "sessions": 86,
+   "mean_bp": -14.02017535973825,
+   "t": -0.5946425462692981,
+   "usd": 510.5422752001181
+  },
+  {
+   "era": "pre-7B",
+   "seg": "4-5",
+   "sessions": 54,
+   "mean_bp": -102.91432244124792,
+   "t": -2.5830664487707393,
+   "usd": -2152.4211115244734
+  },
+  {
+   "era": "pre-7B",
+   "seg": "6-15",
+   "sessions": 71,
+   "mean_bp": -58.22316306387062,
+   "t": -1.6099078339636455,
+   "usd": -2698.689966447834
+  },
+  {
+   "era": "pre-7B",
+   "seg": "16+",
+   "sessions": 5,
+   "mean_bp": -8.665123904786205,
+   "t": -0.12268429102154658,
+   "usd": -11.289001113332631
+  }
+ ],
+ "verdicts": [
+  {
+   "verdict": "hold",
+   "n": 380,
+   "next_bp": -30.837944319615975,
+   "t": -2.3928856680781205
+  },
+  {
+   "verdict": "increase",
+   "n": 87,
+   "next_bp": -6.8191741631139795,
+   "t": -0.18873656814471362
+  },
+  {
+   "verdict": "no check",
+   "n": 16,
+   "next_bp": 29.031460610931937,
+   "t": 0.8848073686744716
+  },
+  {
+   "verdict": "reduce",
+   "n": 16,
+   "next_bp": -3.7643391913198734,
+   "t": -0.050643469115635054
+  }
+ ],
+ "increases": {
+  "by_label": [
+   {
+    "label": "irrelevant",
+    "n": 3,
+    "added_usd": 148.29424342354991,
+    "mean_bp": 185.95972419673265
+   },
+   {
+    "label": "novel",
+    "n": 10,
+    "added_usd": -91.27585390252946,
+    "mean_bp": -74.15161194456228
+   },
+   {
+    "label": "other_firm",
+    "n": 3,
+    "added_usd": -47.017174469425214,
+    "mean_bp": -84.03573761448932
+   },
+   {
+    "label": "recycled",
+    "n": 12,
+    "added_usd": -919.0448311517453,
+    "mean_bp": -275.6153365909731
+   }
+  ],
+  "recall": [
+   10,
+   18
+  ],
+  "false_alarms": [
+   2,
+   10
+  ]
+ }
+}
