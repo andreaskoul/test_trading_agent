@@ -70,6 +70,17 @@ def test_job_status_takes_each_jobs_latest_log_and_slot():
         shutil.rmtree(d)
 
 
+def test_postmortem_job_scheduled_and_saves_loudly():
+    """The weekly post-mortem snapshot (research/postmortem, research only): scheduled, keyed, serialised with the other
+    research-data pushes, and its push loop fails loudly after its retries (CLAUDE.md rule 10)."""
+    assert R.SCHEDULE["postmortem"] == {"days": "5", "at": "03:00", "late": 600}
+    assert R.NEEDS["postmortem"] == ["OPENROUTER_API_KEY"] and R.GROUP["postmortem"] == "r5"
+    assert "|| true" not in R.PM_COMMIT
+    assert 'if [ -z "$pushed" ]' in R.PM_COMMIT and "exit 1" in R.PM_COMMIT
+    assert 'git commit -q -m "postmortem snapshot' in R.PM_COMMIT
+    assert R.JOBS["postmortem"] is R.job_postmortem
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

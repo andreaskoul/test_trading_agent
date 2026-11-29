@@ -64,6 +64,9 @@ SCHEDULE = {
     "spx":       {"days": "4",       "at": "03:45", "late": 600},
     # the running week of those books, marked after each US close (display only: page.json; records never change)
     "spxmark":   {"days": "01234",   "at": "21:45", "late": 300},
+    # Trade post-mortem (research/postmortem/PREREG.md; never traded): Saturday after Friday's reconcile, a snapshot of
+    # what the registered management rules would have done on the forward lots; records on `research-data`
+    "postmortem": {"days": "5",      "at": "03:00", "late": 600},
 }
 # weekday(): Mon=0 ... Sun=6
 NEEDS = {
@@ -78,9 +81,11 @@ NEEDS = {
     "qshadow": ["OPENROUTER_API_KEY", "HF_TOKEN"],
     "spx": ["ALPACA_API_KEY", "ALPACA_SECRET_KEY"],                      # 30-minute bars for the beta records
     "spxmark": [],
+    "postmortem": ["OPENROUTER_API_KEY"],                                # novelty labels of new news increases
 }
 GROUP = {"archive": "archive", "weekly": "weekly", "execute": "execute", "filltest": "filltest",
-         "lifecycle": "execute", "prices": "prices", "r5": "r5", "qshadow": "r5", "spx": "r5", "spxmark": "r5"}   # research-data pushes in turn
+         "lifecycle": "execute", "prices": "prices", "r5": "r5", "qshadow": "r5", "spx": "r5", "spxmark": "r5",
+         "postmortem": "r5"}   # research-data pushes in turn
 # minutes, as the workflows; trade and review wait for the last minute before the close
 TIMEOUT = {"archive": 350, "weekly": 340, "execute": 330, "filltest": 330, "lifecycle": 330, "prices": 20, "r5": 240, "spx": 240, "spxmark": 60}
 PAGES_AFTER = {"weekly", "execute", "filltest", "lifecycle"}         # the prices job deploys only when it refreshed                               # fund_pages.yml's workflow_run list
@@ -575,6 +580,24 @@ def job_filltest(j, a):
           'echo "The pre-close send test needs attention."; cat fund_state/live/execution/problems.txt 2>/dev/null || true')
 
 
+PM_COMMIT = QS_COMMIT.replace('git commit -q -m "qshadow research books', 'git commit -q -m "postmortem snapshot')
+
+
+def job_postmortem(j, a):
+    j.step("Restore research records", R5_RESTORE)
+    j.step("Fetch the fund records", "git fetch -q origin +refs/heads/fund-data:refs/remotes/origin/fund-data")
+    j.step("Trade post-mortem: ledger, issues, rules, novelty labels, forward snapshot (research only; never traded)",
+           "python research/postmortem/run.py --weekly")
+    j.step("Commit to research-data", PM_COMMIT, when="always")
+    issue(j, "Fund research: post-mortem snapshot problem",
+          'echo "The weekly post-mortem snapshot needs attention (research only; the fund is not affected)."')
+
+
+JOBS = {"archive": job_archive, "weekly": job_weekly, "execute": job_execute, "filltest": job_filltest,
+        "lifecycle": job_lifecycle, "prices": job_prices, "r5": job_r5, "qshadow": job_qshadow, "spx": job_spx,
+        "spxmark": job_spxmark, "postmortem": job_postmortem}
+
+
 def run(args):
     name = args.job
     if name in ("trade", "reconcile"):              # scheduled names for the execution modes
@@ -612,9 +635,7 @@ def run(args):
     started = time.time()
     awake = subprocess.Popen(["caffeinate", "-i", "-w", str(os.getpid())])    # no idle sleep while the job runs
     drift(j)
-    res = {"archive": job_archive, "weekly": job_weekly, "execute": job_execute,
-           "filltest": job_filltest, "lifecycle": job_lifecycle, "prices": job_prices, "r5": job_r5,
-     "qshadow": job_qshadow, "spx": job_spx, "spxmark": job_spxmark}[name](j, args)
+    res = JOBS[name](j, args)
     if name in PAGES_AFTER and res != "skip" and not args.no_pages:
         j.step("GitHub Pages: rebuild the dashboard (fund_pages.yml)",
                f"gh workflow run fund_pages.yml -R {GH_REPO} --ref main", when="always", allow_fail=True)
@@ -887,7 +908,7 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     t = sub.add_parser("tick"); t.add_argument("--init", action="store_true"); t.set_defaults(f=tick)
     r = sub.add_parser("run")
-    r.add_argument("job", choices=["archive", "weekly", "trade", "reconcile", "execute", "filltest", "lifecycle", "prices", "r5", "qshadow", "spx", "spxmark"])
+    r.add_argument("job", choices=["archive", "weekly", "trade", "reconcile", "execute", "filltest", "lifecycle", "prices", "r5", "qshadow", "spx", "spxmark", "postmortem"])
     r.add_argument("--test", nargs=3, metavar=("SIDE", "SYMBOL", "QTY"), help="filltest: e.g. buy SPY 1")
     r.add_argument("--mode", choices=["plan", "trade", "reconcile"], help="execute: plan|trade|reconcile")
     r.add_argument("--asof", help="as-of Wednesday YYYY-MM-DD (weekly, execute)")
