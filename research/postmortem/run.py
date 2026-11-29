@@ -51,6 +51,9 @@ def weekly(state_args, out=OUT, records=REC):
     lab = {**_load(os.path.join(out, "novelty.json")), **_load(os.path.join(records, "novelty.json"))}
     json.dump(lab, open(os.path.join(out, "novelty.json"), "w"), indent=1, sort_keys=True)
     if built and _load(os.path.join(out, "novelty_validation.json")).get("passed") is True:
+        kept = os.path.join(records, "novelty_log.jsonl")          # append-only: continue the research-data log
+        if os.path.exists(kept):
+            shutil.copyfile(kept, os.path.join(out, "novelty_log.jsonl"))
         bad += step(os.path.join(HERE, "novelty.py"), "--only-new", "--out", out, check=False) != 0
         shutil.copyfile(os.path.join(out, "novelty.json"), os.path.join(records, "novelty.json"))
         if os.path.exists(os.path.join(out, "novelty_log.jsonl")):

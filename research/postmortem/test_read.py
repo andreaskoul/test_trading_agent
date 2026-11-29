@@ -46,13 +46,21 @@ def test_cohorts_needed():
     assert read.cohorts_needed(8, -0.5, 2.0) is None
 
 
-def run_main(today, root, n_cohorts=12):
-    real = read.forward_deltas
-    read.forward_deltas = lambda base, start: ({h: frame([1.0] * n_cohorts) for h in read.HYPOTHESES}, n_cohorts)
+def good_info(**kw):
+    return {"sessions": 63, "last_session": "2027-03-05", "snapshot": {"file": "2027-03-06.json", "batch_sha256": "h"},
+            "revisions": [], "ledger_gap": 0.0, "coverage": {"expected": 12, "read": 12, "input_defect": 0, "missing": 0},
+            "labels": {"llm": 3, "lexical": 0}, **kw}
+
+
+def run_main(today, root, n_cohorts=12, clock=None, **info):
+    real, rclock = read.forward_deltas, read.clock
+    read.forward_deltas = lambda base, start, snapshots=None: (
+        {h: frame([1.0] * n_cohorts) for h in read.HYPOTHESES}, n_cohorts, good_info(**info))
+    read.clock = lambda: clock or today
     try:
         return read.main(["--state", FIX, "--today", today, "--root", root])
     finally:
-        read.forward_deltas = real
+        read.forward_deltas, read.clock = real, rclock
 
 
 def written(root):
@@ -82,6 +90,52 @@ def test_read_writes_once():
     assert run_main("2027-03-06", root) == 0
     assert {"READ_SPENT.json", "REPORT_forward_read.md", "out"} <= set(written(root))
     assert run_main("2027-03-13", root) != 0
+
+
+def test_today_cannot_move_past_the_clock():
+    root = tempfile.mkdtemp()
+    assert run_main("2027-05-01", root, clock="2027-03-01") != 0 and written(root) == []
+
+
+def test_read_refuses_on_integrity_problems():
+    for bad in ({"snapshot": None}, {"revisions": [{"id": "x", "day": "d", "field": "e"}]}, {"ledger_gap": 5.0},
+                {"coverage": {"expected": 12, "read": 11, "input_defect": 0, "missing": 1}},
+                {"last_session": "2027-02-19"}):
+        root = tempfile.mkdtemp()
+        assert run_main("2027-03-06", root, **bad) != 0 and written(root) == [], bad
+
+
+def test_pct_per_year_uses_forward_sessions():
+    root = tempfile.mkdtemp()
+    assert run_main("2027-03-06", root) == 0
+    v = json.load(open(os.path.join(root, "out", "forward_read.json")))["verdicts"]["cap5"]
+    assert abs(v["delta_pct_yr"] - 12 / 1e5 * 252 / 63 * 100) < 1e-9
+
+
+def test_read_uses_the_weekly_labels():
+    """The weekly LLM labels live with the snapshots (research-data); the read must use them for forward increases."""
+    snaps = tempfile.mkdtemp()
+    json.dump({"2026-11-18|TTWO|2026-11-20": "recycled"}, open(os.path.join(snaps, "novelty.json"), "w"))
+    D, n, info = read.forward_deltas(FIX, "2026-11-11", snaps)
+    d = D["no_recycled_inc"].set_index("id")["delta"]
+    assert abs(d["2026-11-18|TTWO"]) > 1 and info["labels"]["llm"] == 2 and info["labels"]["lexical"] == 0
+    D2, _, _ = read.forward_deltas(FIX, "2026-11-11", tempfile.mkdtemp())
+    assert abs(D2["no_recycled_inc"].set_index("id")["delta"]["2026-11-18|TTWO"]) < 1e-9   # repo label: novel
+
+
+def test_read_reports_revisions_against_snapshots():
+    import forward
+    import shutil
+    base = tempfile.mkdtemp() + "/live"
+    shutil.copytree(FIX, base)
+    snaps = tempfile.mkdtemp()
+    forward.snapshot(base, snaps, "2026-11-29", start="2026-11-11")
+    rp = os.path.join(base, "lifecycle", "returns.csv")
+    R = pd.read_csv(rp)
+    R.loc[R.index[(R["ticker"] == "TTWO") & (R["date"] == "2026-11-13")][0], "ret"] += 1e-4
+    R.to_csv(rp, index=False)
+    _, _, info = read.forward_deltas(base, "2026-11-11", snaps)
+    assert info["revisions"] and info["ledger_gap"] > 0 and info["snapshot"]["file"] == "2026-11-29.json"
 
 
 if __name__ == "__main__":

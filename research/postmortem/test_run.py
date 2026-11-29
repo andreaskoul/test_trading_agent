@@ -64,8 +64,19 @@ def test_weekly_skips_labels_when_validation_did_not_pass():
     assert "novelty.py" not in calls and "forward.py" in calls
 
 
+def test_weekly_keeps_the_label_log_append_only():
+    out, rec = setup()
+    open(os.path.join(out, "novelty_log.jsonl"), "w").write('{"validation": 1}\n')
+    open(os.path.join(rec, "novelty_log.jsonl"), "w").write('{"validation": 1}\n{"week": 1}\n')
+    calls = []
+    run.step = fake(calls)
+    run.weekly([], out=out, records=rec)
+    assert '{"week": 1}' in open(os.path.join(rec, "novelty_log.jsonl")).read()
+
+
 if __name__ == "__main__":
+    test_weekly_keeps_the_label_log_append_only()
     test_weekly_skips_labels_when_validation_did_not_pass()
     test_weekly_labels_then_snapshots_and_keeps_labels()
     test_weekly_snapshots_even_when_labelling_fails_then_exits_nonzero()
-    print("3 weekly-mode contract tests pass")
+    print("4 weekly-mode contract tests pass")

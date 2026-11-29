@@ -111,6 +111,56 @@ def test_snapshot_never_overwrites_a_different_record():
     assert "snapshot_exists" in kinds(s) and open(glob.glob(os.path.join(out, "*.json"))[0]).read() == first
 
 
+def test_snapshot_reports_lifecycle_down():
+    """The real failure: the lifecycle job stops, so returns.csv and the book's rows go stale together."""
+    base, out = copy()
+    sp, rp = os.path.join(base, "lifecycle", "state.json"), os.path.join(base, "lifecycle", "returns.csv")
+    S = json.load(open(sp))
+    S["rows"] = [r for r in S["rows"] if r["date"] <= "2026-11-20"]
+    json.dump(S, open(sp, "w"))
+    R = pd.read_csv(rp)
+    R[R["date"] <= "2026-11-20"].to_csv(rp, index=False)
+    s = forward.snapshot(base, out, "2026-11-29", start=START)
+    miss = sorted(x["day"] for x in s["defects"] if x["kind"] == "missing_session")
+    assert miss == ["2026-11-23", "2026-11-24", "2026-11-25", "2026-11-27"], s["defects"]     # 11-26 is a holiday
+
+
+def test_revision_is_flagged_against_first_seen_every_week():
+    base, out = copy()
+    forward.snapshot(base, out, "2026-11-29", start=START)
+    rp = os.path.join(base, "lifecycle", "returns.csv")
+    R = pd.read_csv(rp)
+    R.loc[R.index[(R["ticker"] == "TTWO") & (R["date"] == "2026-11-13")][0], "ret"] += 1e-4
+    R.to_csv(rp, index=False)
+    forward.snapshot(base, out, "2026-12-06", start=START)
+    s = forward.snapshot(base, out, "2026-12-13", start=START)        # still differs from the first-seen value
+    assert any(x["kind"] == "revised_record" and x["day"] == "2026-11-13" and x["field"] == "e" for x in s["defects"])
+
+
+def test_revised_verdict_is_flagged():
+    base, out = copy()
+    forward.snapshot(base, out, "2026-11-29", start=START)
+    np_ = os.path.join(base, "lifecycle", "news", "2026-11-13.json")
+    N = json.load(open(np_))
+    N["lots"]["2026-11-11|TTWO"]["verdict"] = "exit"
+    json.dump(N, open(np_, "w"))
+    s = forward.snapshot(base, out, "2026-12-06", start=START)
+    assert any(x["kind"] == "revised_record" and x["field"] == "verdict" for x in s["defects"]), s["defects"]
+
+
+def test_revised_lot_input_is_flagged():
+    base, out = copy()
+    forward.snapshot(base, out, "2026-11-29", start=START)
+    sc = os.path.join(base, "2026-11-18", "screen.json")
+    X = json.load(open(sc))
+    for r in X["rows"]:
+        if r["ticker"] == "TTWO":
+            r["GICS Sector"] = "Energy"
+    json.dump(X, open(sc, "w"))
+    s = forward.snapshot(base, out, "2026-12-06", start=START)
+    assert any(x["kind"] == "revised_input" and x["field"] == "sector" for x in s["defects"]), s["defects"]
+
+
 if __name__ == "__main__":
     n = 0
     for k, f in list(globals().items()):
