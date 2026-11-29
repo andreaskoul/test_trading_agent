@@ -1,0 +1,50 @@
+{
+ "coverage_2020_07_to_2024_12": {
+  "A0": 1.0,
+  "A1": 1.0,
+  "B0": 0.9581522981934598,
+  "B1": 0.9581522981934598
+ },
+ "files": {
+  "raw/cryptocompare.csv": "d17b24d672c6e343ce43e267c2ab5c37438edbb88004d8548e626ba28bd2339c",
+  "raw/yahoo_btc_title.csv": "1a44a24fcec107b2601ed226ca6053ed9e9ca8cba101418e24ba7e5c3457ff49"
+ },
+ "panel_crypto_from_vol": "12750c721e5f5fe62334f614e16132f8359c6b33c330925345eb04af780821f3",
+ "panel_text": "2db61ef00fffd3e8fd444f9aeb3fe92a5d852969ebd05041e3bac06c8e142e77",
+ "score_meta": {
+  "A": {
+   "FL": {
+    "classes": [
+     "bearish",
+     "bullish",
+     "neutral"
+    ],
+    "train_rows": 9543
+   },
+   "device": "mps",
+   "first": "2019-10-29 00:05:57+00:00",
+   "headline_days": 228075,
+   "last": "2025-02-01 23:46:54+00:00",
+   "unique_titles": 227258
+  },
+  "B": {
+   "FL": {
+    "classes": [
+     "bearish",
+     "bullish",
+     "neutral"
+    ],
+    "train_rows": 9543
+   },
+   "device": "mps",
+   "first": "2011-06-22 10:56:00+00:00",
+   "headline_days": 29662,
+   "last": "2025-06-03 22:31:49+00:00",
+   "unique_titles": 29254
+  }
+ },
+ "scores": {
+  "scores_A.parquet": "c84caa5f9bbaa3dfc36a4c446bda7ef702d1a5e35fc2cdc5187e1b6e2b9e8563",
+  "scores_B.parquet": "4aa7e518c54163b40bbc71da99210e8bc713250421f5d671ba7cfc3ed2515caf"
+ }
+}
