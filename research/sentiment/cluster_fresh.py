@@ -73,6 +73,8 @@ def decide(task_vals):
         cond = {"ari_wilcoxon_p": p, "ari_median_diff": float(np.median(d)), "ari_pass": p <= ALPHA and np.median(d) > 0,
                 "v_mean_diff": dv, "v_pass": dv > -0.01, "kerr_median": kc, "kerr_median_H30": kh,
                 "k_pass": c == "NN" or kc <= kh, "ari_mean": float(np.mean(C["ARI"]))}
+        for b in ("ari_pass", "v_pass", "k_pass"):          # numpy bools broke json.dump in the 2026-11-29 read
+            cond[b] = bool(cond[b])
         cond["passes"] = bool(cond["ari_pass"] and cond["v_pass"] and cond["k_pass"])
         out[c] = cond
     win = [c for c in out if out[c]["passes"]]

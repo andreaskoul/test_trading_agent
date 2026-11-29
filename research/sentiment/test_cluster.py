@@ -133,6 +133,8 @@ def test_decision_rule_fixtures():
     big = up + 0.05
     d = CF.decide(_tv(base, up, big))                               # both pass: the higher mean ARI is adopted
     assert d["NN"]["passes"] and d["LK"]["passes"] and d["adopted"] == "LK"
+    import json
+    json.dumps(d)                                                   # the decision must serialise (2026-11-29 crash)
 
 
 def test_subsample_is_label_free_and_fixed():
