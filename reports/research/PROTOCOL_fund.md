@@ -1393,3 +1393,53 @@ Nothing trades on it: the live W, weights, stops, targets, hedges and orders are
 * Dry runs on live data (2026-11-14): the screens of as-of 2026-11-04 and 2026-11-11 (status ok; 497 of 498 priced,
   424 and 447 with a date, 496 with history) and the nightly stage on the 16 entries of 11-05 and 11-12 (16 records,
   3 no-date defects, 4 report windows); rows inspected against EDGAR and the calendar (WMT, CRM, NVDA, AAPL, BA).
+
+## Protocol 12 (owner, 2026-11-29; from the reconcile of session 2026-11-30): the risk halt ends by the trend re-entry
+
+**Decision.** The halt now has an exit, as the pre-registered century study recommends.
+* **The study** (`research/halt/PREREG.md`, read once on 2026-11-29, `research/halt/REPORT.md`) tested re-entry rules
+  for the 1.3×/0.7× core with the fund's halt, on 1927–2026:
+  * "never resume", the fund's rule until now, made 3.4 %/yr against 12.2 %/yr with no halt;
+  * the trend re-entry was **supported**: Sharpe +0.04 (not significant), maximum drawdown −46% instead of −75%, about
+    1 %/yr less growth;
+  * over 2000–2026, no halt did better: 9.2 %/yr against 6.4 %/yr.
+* **The owner's choice.** Keep the halt, and end it by the study's rule.
+
+**The halt itself is unchanged.** It reads account equity at the session close (#198): 10% drawdown from peak, or −5%
+over 5 sessions. The account goes flat at the next session's close.
+
+**The re-entry** (`fund/halt_rules.py`, called by `fund/execute.py reconcile` after each close):
+* **Flatten session.** The first session whose 16:00 New York close comes after the HALT record's `at` time; the
+  account went flat at that close.
+* **The rule.** At the reconcile after session t, the halt ends if both of these hold:
+  * at least 5 sessions have closed flat after the flatten session;
+  * SPY's adjusted close at t is above the mean of its last 200 closes (`core.trend_state`, the core's own signal).
+* **What a resume does.** It appends a record to `execution/halt_history.json` (the halt, the flatten session, the
+  flat count, the trend) and removes `HALT`. The reconcile's commit mirrors the file's absence to `fund-data`. The
+  next session's lifecycle trade then invests again (core + book / 3, Protocol 9). A resume is written to
+  `problems.txt`, so it opens an issue and reaches the owner.
+* **After a resume.** The drawdown peak and the 5-session loss are measured only over the sessions after the resume
+  decision, so the old peak cannot re-trip the halt at once.
+* **Anything missing keeps the halt.** That covers no close for t, fewer than 200 closes, a failed calendar or price
+  request, or an unreadable HALT; each case is reported loudly.
+* **Manual resume.** Removing the file by hand (`runner.py run execute --resume`) works as before.
+
+**Deviations from the study, stated.**
+* **Signal.** SPY's adjusted close, not the CRSP total-return index (the core's own mapping, Protocol 9).
+* **Timing.** Decided after the close of t; the account is re-invested at the close of t+1, one session later than
+  the study, because the fund trades in the last minute before the close.
+* **NAV basis.** The halt reads the whole account (core + book / 3); the study could only test a halt on the core.
+
+**The current halt** (written 2026-11-24 01:11 UTC; flatten session 2026-11-24) is covered from the reconcile of
+2026-11-30. Its fifth flat session closes on 2026-12-02 (11-26 was a holiday). It ends at the first such close with SPY
+above its 200-session mean.
+
+**Checks.**
+* `fund/tests/test_halt_reentry.py`, 13 tests. Real fixtures: the HALT record, the NYSE sessions around it, and SPY's
+  adjusted closes. The re-entry trend equals `core.trend_state` on the same closes.
+* The reconcile wiring is tested through `halt_resume` with injected calendar and price fetches: resume and record;
+  missing trend; below the mean; too soon; before the protocol date.
+* The full fund suite passes.
+
+**Could this change a decision? Yes, by design.** It is why this is a protocol. It changes only when a halted account
+invests again; it changes nothing while the account is not halted.

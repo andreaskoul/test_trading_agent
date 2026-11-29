@@ -368,7 +368,8 @@ if look:                                            # the verdict uses exactly t
             if t_k >= CH_LOOKS[look]:
                 promote.append(f"{k} (t {t_k:.2f})")
 if halted:
-    verdict = "HALTED: a risk stop fired (see fund_state/live/HALT). Review, then resume by hand."
+    verdict = ("HALTED: a risk stop fired (see fund_state/live/HALT). It ends by the trend re-entry (Protocol 12: "
+               "5 flat sessions and SPY above its 200-session mean) or a resume by hand.")
 elif look and min(Z_l, dq_l, xs_l) <= -2:
     verdict = f"STOP (look at {look} weeks): the fund is significantly worse than cash, than the quant book after reversal, or its scores predict the wrong way."
 elif look and Z_l >= LOOKS[look] and A_l >= LOOKS[look] and ops_ok:

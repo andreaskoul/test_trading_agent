@@ -840,7 +840,7 @@ def build_report(secrets):
     except (ValueError, KeyError):
         pass
     if show("HALT"):
-        L.append("⚠ RISK HALT active: flat until resumed by hand")
+        L.append("⚠ RISK HALT active: flat until the trend re-entry (5 flat sessions, SPY above its 200-day mean) or a resume by hand")
     L.append("Jobs (24 h): " + ("; ".join(job_outcomes(now)) or "none scheduled"))
     try:
         n = len(json.loads(subprocess.run(["gh", "issue", "list", "-R", GH_REPO, "--state", "open", "--json", "number"],
