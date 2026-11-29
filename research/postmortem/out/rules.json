@@ -1,0 +1,708 @@
+{
+ "sessions": 35,
+ "note": "all lots, closed and open (open marked to the last close); in-sample",
+ "rules": {
+  "skip_disagreed": {
+   "issue": "S1",
+   "what": "do not enter when the market moved against the thesis before entry",
+   "delta_usd": 3462.467485797841,
+   "exposure_cut": 0.4015101474960866,
+   "null_usd": 1938.4797316901465,
+   "vs_null_usd": 1523.9877541076946,
+   "delta_pct_yr": 24.929765897744456,
+   "t_cohort": 1.545220630929087,
+   "cohorts": 8,
+   "changed": 34,
+   "losers_helped": 21,
+   "winners_hurt": 13,
+   "losers_hurt": 0,
+   "by_era": {
+    "pre-7B": {
+     "delta_usd": 3254.8897880058576,
+     "exposure_cut": 0.6507571889120993,
+     "null_usd": 2655.776320791047,
+     "vs_null_usd": 599.1134672148105,
+     "delta_pct_yr": 23.435206473642175,
+     "t_cohort": 2.027309769615624,
+     "cohorts": 3,
+     "changed": 23,
+     "losers_helped": 13,
+     "winners_hurt": 10,
+     "losers_hurt": 0
+    },
+    "7B": {
+     "delta_usd": 207.57769779198372,
+     "exposure_cut": 0.22094511583635845,
+     "null_usd": 165.0275033100361,
+     "vs_null_usd": 42.550194481947614,
+     "delta_pct_yr": 1.4945594241022828,
+     "t_cohort": 0.23327719089075644,
+     "cohorts": 5,
+     "changed": 11,
+     "losers_helped": 8,
+     "winners_hurt": 3,
+     "losers_hurt": 0
+    }
+   }
+  },
+  "skip_chased": {
+   "issue": "S2",
+   "what": "do not enter when the move is already made",
+   "delta_usd": 835.0091960216035,
+   "exposure_cut": 0.1813714456550931,
+   "null_usd": 875.6562530294846,
+   "vs_null_usd": -40.64705700788102,
+   "delta_pct_yr": 6.012066211355545,
+   "t_cohort": 1.5558954897643804,
+   "cohorts": 8,
+   "changed": 11,
+   "losers_helped": 8,
+   "winners_hurt": 3,
+   "losers_hurt": 0,
+   "by_era": {
+    "pre-7B": {
+     "delta_usd": 23.483719572175325,
+     "exposure_cut": 0.1606027471604774,
+     "null_usd": 655.4287531972237,
+     "vs_null_usd": -631.9450336250484,
+     "delta_pct_yr": 0.16908278091966236,
+     "t_cohort": 0.19516210148525046,
+     "cohorts": 3,
+     "changed": 6,
+     "losers_helped": 3,
+     "winners_hurt": 3,
+     "losers_hurt": 0
+    },
+    "7B": {
+     "delta_usd": 811.5254764494282,
+     "exposure_cut": 0.1964171636700659,
+     "null_usd": 146.70717659908397,
+     "vs_null_usd": 664.8182998503443,
+     "delta_pct_yr": 5.842983430435884,
+     "t_cohort": 1.6327923869039649,
+     "cohorts": 5,
+     "changed": 5,
+     "losers_helped": 5,
+     "winners_hurt": 0,
+     "losers_hurt": 0
+    }
+   }
+  },
+  "skip_crowded": {
+   "issue": "K2",
+   "what": "at most two lots a side per sector per cohort (largest desk weights)",
+   "delta_usd": 1619.1380688885492,
+   "exposure_cut": 0.07730113995348875,
+   "null_usd": 373.2077357717138,
+   "vs_null_usd": 1245.9303331168353,
+   "delta_pct_yr": 11.657794095997554,
+   "t_cohort": 1.4025227528701434,
+   "cohorts": 8,
+   "changed": 15,
+   "losers_helped": 12,
+   "winners_hurt": 3,
+   "losers_hurt": 0,
+   "by_era": {
+    "pre-7B": {
+     "delta_usd": 1554.2740400107282,
+     "exposure_cut": 0.15446540588633062,
+     "null_usd": 630.381921742713,
+     "vs_null_usd": 923.8921182680152,
+     "delta_pct_yr": 11.190773088077242,
+     "t_cohort": 1.5552959198756156,
+     "cohorts": 3,
+     "changed": 12,
+     "losers_helped": 10,
+     "winners_hurt": 2,
+     "losers_hurt": 0
+    },
+    "7B": {
+     "delta_usd": 64.86402887782096,
+     "exposure_cut": 0.021400102805738785,
+     "null_usd": 15.984085112000534,
+     "vs_null_usd": 48.87994376582042,
+     "delta_pct_yr": 0.4670210079203109,
+     "t_cohort": 0.39143916457179473,
+     "cohorts": 5,
+     "changed": 3,
+     "losers_helped": 2,
+     "winners_hurt": 1,
+     "losers_hurt": 0
+    }
+   }
+  },
+  "skip_hard": {
+   "issue": "S3",
+   "what": "diagnostic: no earnings / guidance / capital-return entries",
+   "delta_usd": 6358.750980718305,
+   "exposure_cut": 0.8178323476007274,
+   "null_usd": 3948.4716379678366,
+   "vs_null_usd": 2410.2793427504685,
+   "delta_pct_yr": 45.7830070611718,
+   "t_cohort": 2.280967988316688,
+   "cohorts": 8,
+   "changed": 53,
+   "losers_helped": 38,
+   "winners_hurt": 15,
+   "losers_hurt": 0,
+   "by_era": {
+    "pre-7B": {
+     "delta_usd": 4620.3418948701865,
+     "exposure_cut": 0.6597150808947765,
+     "null_usd": 2692.3339767296147,
+     "vs_null_usd": 1928.0079181405717,
+     "delta_pct_yr": 33.26646164306534,
+     "t_cohort": 2.3353573278921314,
+     "cohorts": 3,
+     "changed": 14,
+     "losers_helped": 11,
+     "winners_hurt": 3,
+     "losers_hurt": 0
+    },
+    "7B": {
+     "delta_usd": 1738.4090858481193,
+     "exposure_cut": 0.9323791406399144,
+     "null_usd": 696.4091563450698,
+     "vs_null_usd": 1041.9999295030493,
+     "delta_pct_yr": 12.516545418106459,
+     "t_cohort": 1.259287440150055,
+     "cohorts": 5,
+     "changed": 39,
+     "losers_helped": 27,
+     "winners_hurt": 12,
+     "losers_hurt": 0
+    }
+   }
+  },
+  "skip_soft": {
+   "issue": "S3",
+   "what": "diagnostic: no soft entries (live since 2026-11-05)",
+   "delta_usd": -1232.09309088997,
+   "exposure_cut": 0.1821676523992729,
+   "null_usd": 879.5003168606298,
+   "vs_null_usd": -2111.5934077506,
+   "delta_pct_yr": -8.871070254407783,
+   "t_cohort": -1.8507082973871014,
+   "cohorts": 8,
+   "changed": 36,
+   "losers_helped": 19,
+   "winners_hurt": 17,
+   "losers_hurt": 0,
+   "by_era": {
+    "pre-7B": {
+     "delta_usd": -366.2062968979349,
+     "exposure_cut": 0.3402849191052236,
+     "null_usd": 1388.721701242734,
+     "vs_null_usd": -1754.927998140669,
+     "delta_pct_yr": -2.6366853376651314,
+     "t_cohort": -0.8092986180541716,
+     "cohorts": 3,
+     "changed": 32,
+     "losers_helped": 17,
+     "winners_hurt": 15,
+     "losers_hurt": 0
+    },
+    "7B": {
+     "delta_usd": -865.886793992035,
+     "exposure_cut": 0.06762085936008555,
+     "null_usd": 50.50712051104614,
+     "vs_null_usd": -916.3939145030811,
+     "delta_pct_yr": -6.234384916742652,
+     "t_cohort": -1.5601902862814054,
+     "cohorts": 5,
+     "changed": 4,
+     "losers_helped": 2,
+     "winners_hurt": 2,
+     "losers_hurt": 0
+    }
+   }
+  },
+  "no_recycled_inc": {
+   "issue": "Z1",
+   "what": "no increase on news that repeats the thesis or names no company",
+   "delta_usd": 928.7355852081182,
+   "exposure_cut": 0.1093805169663834,
+   "null_usd": 528.0860683183381,
+   "vs_null_usd": 400.6495168897801,
+   "delta_pct_yr": 6.686896213498452,
+   "t_cohort": 2.032295999506732,
+   "cohorts": 8,
+   "changed": 17,
+   "losers_helped": 9,
+   "winners_hurt": 6,
+   "losers_hurt": 1,
+   "by_era": {
+    "pre-7B": {
+     "delta_usd": 605.1023304040411,
+     "exposure_cut": 0.14165976374232336,
+     "null_usd": 578.1213831608302,
+     "vs_null_usd": 26.98094724321095,
+     "delta_pct_yr": 4.356736778909097,
+     "t_cohort": 1.9271731420905518,
+     "cohorts": 3,
+     "changed": 11,
+     "losers_helped": 7,
+     "winners_hurt": 3,
+     "losers_hurt": 1
+    },
+    "7B": {
+     "delta_usd": 323.63325480407696,
+     "exposure_cut": 0.08599607403403331,
+     "null_usd": 64.23186744174306,
+     "vs_null_usd": 259.4013873623339,
+     "delta_pct_yr": 2.330159434589354,
+     "t_cohort": 1.0119048075628925,
+     "cohorts": 5,
+     "changed": 6,
+     "losers_helped": 2,
+     "winners_hurt": 3,
+     "losers_hurt": 0
+    }
+   }
+  },
+  "no_inc": {
+   "issue": "Z1/Z2",
+   "what": "no news increases at all",
+   "delta_usd": 1054.9522145826145,
+   "exposure_cut": 0.16355254797461782,
+   "null_usd": 789.6271147621919,
+   "vs_null_usd": 265.32509982042257,
+   "delta_pct_yr": 7.5956559449948235,
+   "t_cohort": 2.0536152528063876,
+   "cohorts": 8,
+   "changed": 28,
+   "losers_helped": 14,
+   "winners_hurt": 10,
+   "losers_hurt": 1,
+   "by_era": {
+    "pre-7B": {
+     "delta_usd": 679.1903116081598,
+     "exposure_cut": 0.16386236653025932,
+     "null_usd": 668.7314413343009,
+     "vs_null_usd": 10.458870273858906,
+     "delta_pct_yr": 4.890170243578751,
+     "t_cohort": 2.123757577183593,
+     "cohorts": 3,
+     "changed": 15,
+     "losers_helped": 8,
+     "winners_hurt": 5,
+     "losers_hurt": 1
+    },
+    "7B": {
+     "delta_usd": 375.76190297445476,
+     "exposure_cut": 0.16332810239247408,
+     "null_usd": 121.99241814496122,
+     "vs_null_usd": 253.76948482949354,
+     "delta_pct_yr": 2.7054857014160745,
+     "t_cohort": 0.9708934840789747,
+     "cohorts": 5,
+     "changed": 13,
+     "losers_helped": 6,
+     "winners_hurt": 5,
+     "losers_hurt": 0
+    }
+   }
+  },
+  "cut3_1sd": {
+   "issue": "S5",
+   "what": "close at session 3 if the residual is <= -1 sigma sqrt(3)",
+   "delta_usd": 112.70223193029366,
+   "exposure_cut": 0.007448056719317919,
+   "null_usd": 35.959008958838616,
+   "vs_null_usd": 76.74322297145505,
+   "delta_pct_yr": 0.8114560698981144,
+   "t_cohort": 0.865371291990959,
+   "cohorts": 8,
+   "changed": 4,
+   "losers_helped": 3,
+   "winners_hurt": 0,
+   "losers_hurt": 1,
+   "by_era": {
+    "pre-7B": {
+     "delta_usd": -1.1682749744626513,
+     "exposure_cut": 0.010916201993880437,
+     "null_usd": 44.54962812901883,
+     "vs_null_usd": -45.717903103481476,
+     "delta_pct_yr": -0.00841157981613109,
+     "t_cohort": -0.01621210064748201,
+     "cohorts": 3,
+     "changed": 3,
+     "losers_helped": 2,
+     "winners_hurt": 0,
+     "losers_hurt": 1
+    },
+    "7B": {
+     "delta_usd": 113.87050690475631,
+     "exposure_cut": 0.004935586530126157,
+     "null_usd": 3.686469915183025,
+     "vs_null_usd": 110.18403698957329,
+     "delta_pct_yr": 0.8198676497142454,
+     "t_cohort": 1.0000000000014613,
+     "cohorts": 5,
+     "changed": 1,
+     "losers_helped": 1,
+     "winners_hurt": 0,
+     "losers_hurt": 0
+    }
+   }
+  },
+  "cut5_1sd": {
+   "issue": "S5",
+   "what": "close at session 5 if the residual is <= -1 sigma sqrt(5)",
+   "delta_usd": 496.8360513193855,
+   "exposure_cut": 0.13680619463044408,
+   "null_usd": 660.4964709225885,
+   "vs_null_usd": -163.66041960320302,
+   "delta_pct_yr": 3.5772195694995754,
+   "t_cohort": 1.2665510286900825,
+   "cohorts": 8,
+   "changed": 6,
+   "losers_helped": 4,
+   "winners_hurt": 0,
+   "losers_hurt": 2,
+   "by_era": {
+    "pre-7B": {
+     "delta_usd": 393.4650966150766,
+     "exposure_cut": 0.14044788196806435,
+     "null_usd": 573.1756261649592,
+     "vs_null_usd": -179.7105295498826,
+     "delta_pct_yr": 2.8329486956285512,
+     "t_cohort": 1.0000000000000104,
+     "cohorts": 3,
+     "changed": 4,
+     "losers_helped": 3,
+     "winners_hurt": 0,
+     "losers_hurt": 1
+    },
+    "7B": {
+     "delta_usd": 103.37095470430889,
+     "exposure_cut": 0.13416800327749334,
+     "null_usd": 100.21226548124449,
+     "vs_null_usd": 3.1586892230643997,
+     "delta_pct_yr": 0.744270873871024,
+     "t_cohort": 0.9999999999999128,
+     "cohorts": 5,
+     "changed": 2,
+     "losers_helped": 1,
+     "winners_hurt": 0,
+     "losers_hurt": 1
+    }
+   }
+  },
+  "cap3": {
+   "issue": "seg",
+   "what": "close every lot at its 3rd session",
+   "delta_usd": 5908.040112489058,
+   "exposure_cut": 0.6630733511990583,
+   "null_usd": 3201.2995435831785,
+   "vs_null_usd": 2706.740568905879,
+   "delta_pct_yr": 42.53788880992121,
+   "t_cohort": 1.8504182789200285,
+   "cohorts": 8,
+   "changed": 61,
+   "losers_helped": 31,
+   "winners_hurt": 17,
+   "losers_hurt": 6,
+   "by_era": {
+    "pre-7B": {
+     "delta_usd": 4862.400079085592,
+     "exposure_cut": 0.5829755766088713,
+     "null_usd": 2379.1557870388383,
+     "vs_null_usd": 2483.2442920467533,
+     "delta_pct_yr": 35.009280569416255,
+     "t_cohort": 1.8549173105248837,
+     "cohorts": 3,
+     "changed": 32,
+     "losers_helped": 18,
+     "winners_hurt": 10,
+     "losers_hurt": 2
+    },
+    "7B": {
+     "delta_usd": 1045.6400334034656,
+     "exposure_cut": 0.7210995453018447,
+     "null_usd": 538.600987619492,
+     "vs_null_usd": 507.0390457839736,
+     "delta_pct_yr": 7.528608240504954,
+     "t_cohort": 1.2051349842722292,
+     "cohorts": 5,
+     "changed": 29,
+     "losers_helped": 13,
+     "winners_hurt": 7,
+     "losers_hurt": 4
+    }
+   }
+  },
+  "cap5": {
+   "issue": "seg",
+   "what": "close every lot at its 5th session",
+   "delta_usd": 4294.275485456996,
+   "exposure_cut": 0.48165796803558925,
+   "null_usd": 2325.43116149549,
+   "vs_null_usd": 1968.8443239615058,
+   "delta_pct_yr": 30.91878349529037,
+   "t_cohort": 1.7695280926632377,
+   "cohorts": 8,
+   "changed": 26,
+   "losers_helped": 12,
+   "winners_hurt": 8,
+   "losers_hurt": 2,
+   "by_era": {
+    "pre-7B": {
+     "delta_usd": 2709.978967561118,
+     "exposure_cut": 0.3797994770684898,
+     "null_usd": 1549.982812381289,
+     "vs_null_usd": 1159.9961551798292,
+     "delta_pct_yr": 19.51184856644005,
+     "t_cohort": 1.26221999684036,
+     "cohorts": 3,
+     "changed": 11,
+     "losers_helped": 5,
+     "winners_hurt": 4,
+     "losers_hurt": 1
+    },
+    "7B": {
+     "delta_usd": 1584.2965178958773,
+     "exposure_cut": 0.5554485395978352,
+     "null_usd": 414.873555181582,
+     "vs_null_usd": 1169.4229627142954,
+     "delta_pct_yr": 11.406934928850315,
+     "t_cohort": 1.1828372783033962,
+     "cohorts": 5,
+     "changed": 15,
+     "losers_helped": 7,
+     "winners_hurt": 4,
+     "losers_hurt": 1
+    }
+   }
+  },
+  "cap3_unless_news": {
+   "issue": "seg",
+   "what": "from session 3, hold only while each day's check finds new hard news in the lot's direction",
+   "delta_usd": 6075.674921826278,
+   "exposure_cut": 0.6433590035109225,
+   "null_usd": 3106.1192258371216,
+   "vs_null_usd": 2969.555695989156,
+   "delta_pct_yr": 43.7448594371492,
+   "t_cohort": 1.9908802364313862,
+   "cohorts": 8,
+   "changed": 60,
+   "losers_helped": 32,
+   "winners_hurt": 16,
+   "losers_hurt": 5,
+   "by_era": {
+    "pre-7B": {
+     "delta_usd": 4732.828890089048,
+     "exposure_cut": 0.5795739824918305,
+     "null_usd": 2365.273692053331,
+     "vs_null_usd": 2367.5551980357172,
+     "delta_pct_yr": 34.07636800864115,
+     "t_cohort": 1.8079888694129689,
+     "cohorts": 3,
+     "changed": 32,
+     "losers_helped": 18,
+     "winners_hurt": 10,
+     "losers_hurt": 2
+    },
+    "7B": {
+     "delta_usd": 1342.8460317372292,
+     "exposure_cut": 0.6895675533669081,
+     "null_usd": 515.0492296015921,
+     "vs_null_usd": 827.7968021356371,
+     "delta_pct_yr": 9.66849142850805,
+     "t_cohort": 1.9806517442879172,
+     "cohorts": 5,
+     "changed": 28,
+     "losers_helped": 14,
+     "winners_hurt": 6,
+     "losers_hurt": 3
+    }
+   }
+  },
+  "stop_1W": {
+   "issue": "E1",
+   "what": "stop at -1 W instead of -2 W",
+   "delta_usd": 225.22658879314147,
+   "exposure_cut": 0.07077981048821047,
+   "null_usd": 341.72294000515376,
+   "vs_null_usd": -116.49635121201229,
+   "delta_pct_yr": 1.6216314393106186,
+   "t_cohort": 1.1108830490900872,
+   "cohorts": 8,
+   "changed": 7,
+   "losers_helped": 4,
+   "winners_hurt": 0,
+   "losers_hurt": 3,
+   "by_era": {
+    "pre-7B": {
+     "delta_usd": 268.8205643302622,
+     "exposure_cut": 0.16549656685900693,
+     "null_usd": 675.4007038648806,
+     "vs_null_usd": -406.5801395346184,
+     "delta_pct_yr": 1.9355080631778876,
+     "t_cohort": 1.718142829519064,
+     "cohorts": 3,
+     "changed": 6,
+     "losers_helped": 4,
+     "winners_hurt": 0,
+     "losers_hurt": 2
+    },
+    "7B": {
+     "delta_usd": -43.59397553712073,
+     "exposure_cut": 0.00216301160611565,
+     "null_usd": 1.615588575636469,
+     "vs_null_usd": -45.20956411275719,
+     "delta_pct_yr": -0.3138766238672692,
+     "t_cohort": -1.0000000000002065,
+     "cohorts": 5,
+     "changed": 1,
+     "losers_helped": 0,
+     "winners_hurt": 0,
+     "losers_hurt": 1
+    }
+   }
+  },
+  "trail_1W": {
+   "issue": "E2",
+   "what": "after +1 W, close on a 1 W give-back",
+   "delta_usd": -7.248894178515513,
+   "exposure_cut": 0.00328551066324434,
+   "null_usd": 15.862353339433541,
+   "vs_null_usd": -23.111247517949053,
+   "delta_pct_yr": -0.0521920380853117,
+   "t_cohort": -1.0000000000340048,
+   "cohorts": 8,
+   "changed": 1,
+   "losers_helped": 0,
+   "winners_hurt": 1,
+   "losers_hurt": 0,
+   "by_era": {
+    "pre-7B": {
+     "delta_usd": -4.844302736728423e-11,
+     "exposure_cut": 0.0,
+     "null_usd": 0.0,
+     "vs_null_usd": -4.844302736728423e-11,
+     "delta_pct_yr": -3.4878979704444647e-13,
+     "t_cohort": -0.7300375321673306,
+     "cohorts": 3,
+     "changed": 0,
+     "losers_helped": 0,
+     "winners_hurt": 0,
+     "losers_hurt": 0
+    },
+    "7B": {
+     "delta_usd": -7.24889417846707,
+     "exposure_cut": 0.00566567266459328,
+     "null_usd": 4.231783132523482,
+     "vs_null_usd": -11.480677310990552,
+     "delta_pct_yr": -0.0521920380849629,
+     "t_cohort": -1.0000000000288392,
+     "cohorts": 5,
+     "changed": 1,
+     "losers_helped": 0,
+     "winners_hurt": 1,
+     "losers_hurt": 0
+    }
+   }
+  }
+ },
+ "manager": {
+  "bar": {
+   "t": 1.5,
+   "cohorts": 3,
+   "changed": 6
+  },
+  "log": [
+   {
+    "cohort": "2026-10-07",
+    "evidence_trades": 0,
+    "rules_on": [],
+    "lots": 14,
+    "delta_usd": -5.1175064186281816e-11
+   },
+   {
+    "cohort": "2026-10-14",
+    "evidence_trades": 8,
+    "rules_on": [],
+    "lots": 14,
+    "delta_usd": -2.2033930235920707e-11
+   },
+   {
+    "cohort": "2026-10-21",
+    "evidence_trades": 18,
+    "rules_on": [],
+    "lots": 18,
+    "delta_usd": 2.4765967054918292e-11
+   },
+   {
+    "cohort": "2026-10-28",
+    "evidence_trades": 36,
+    "rules_on": [
+     "skip_crowded"
+    ],
+    "lots": 13,
+    "delta_usd": -69.31454021930683
+   },
+   {
+    "cohort": "2026-11-04",
+    "evidence_trades": 45,
+    "rules_on": [
+     "skip_crowded"
+    ],
+    "lots": 10,
+    "delta_usd": 1.5162271438384778e-10
+   },
+   {
+    "cohort": "2026-11-11",
+    "evidence_trades": 52,
+    "rules_on": [
+     "skip_disagreed",
+     "no_recycled_inc",
+     "no_inc",
+     "cap3",
+     "cap3_unless_news"
+    ],
+    "lots": 6,
+    "delta_usd": 338.9625112839549
+   },
+   {
+    "cohort": "2026-11-18",
+    "evidence_trades": 57,
+    "rules_on": [
+     "skip_disagreed",
+     "no_recycled_inc",
+     "no_inc",
+     "cap3",
+     "cap3_unless_news"
+    ],
+    "lots": 9,
+    "delta_usd": -471.65713039635034
+   },
+   {
+    "cohort": "2026-11-25",
+    "evidence_trades": 66,
+    "rules_on": [
+     "skip_disagreed",
+     "no_recycled_inc",
+     "no_inc",
+     "cap3",
+     "cap3_unless_news"
+    ],
+    "lots": 5,
+    "delta_usd": 0.0
+   }
+  ],
+  "oos": {
+   "delta_usd": -202.0091593315993,
+   "exposure_cut": 0.07664456291579169,
+   "null_usd": 370.0378002475281,
+   "vs_null_usd": -572.0469595791274,
+   "delta_pct_yr": -1.4544659471875152,
+   "t_cohort": -0.32547808567217257,
+   "cohorts": 8,
+   "changed": 14,
+   "losers_helped": 6,
+   "winners_hurt": 5,
+   "losers_hurt": 1
+  }
+ }
+}

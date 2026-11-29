@@ -4,6 +4,18 @@ Operational changes during the protocol window that cannot change a decision
 (crashes, retries, logging) are recorded here. Anything that could change a
 decision restarts the clock under a new protocol number (PROTOCOL_fund.md).
 
+- 2026-11-29: **Weekly post-mortem snapshot job** (`runner.py`: `postmortem`, Saturday 03:00 UTC, research-data lock group).
+  * The job restores the research records, fetches `fund-data`, and runs `research/postmortem/run.py --weekly`, which
+    does three things:
+    * rebuilds the lifecycle ledger;
+    * labels new news increases (an LLM through `guards.guarded_llm`);
+    * writes the forward snapshot of the registered management rules (`research/postmortem/PREREG.md`).
+  * Records are committed to `research-data` with the loud push loop (`PM_COMMIT`). Any failure opens an issue. The
+    job dispatch moved into a module-level `JOBS` table.
+  * Contract test: `fund/tests/test_runner_status.py::test_postmortem_job_scheduled_and_saves_loudly`, plus the
+    post-mortem tests in `research/postmortem/`.
+  * Could this change a decision? **No.** Nothing in the trading path imports `research/postmortem`, and the job
+    writes only `research-data`. `runner.py` changed: reinstall after merge.
 - 2026-11-20: **Second close source restored** (execution audit EXE-01, PR #184). `close_alpaca` was empty on all 258 priced fills since 2026-10-01: the reconcile asked Alpaca for daily bars up to day + 1, which Alpaca reads as the whole next day, still in the future at 01:10 UTC, and answered 403 "subscription does not permit querying recent SIP data". The function treated the refusal as "no bars", silently. The request now ends on the session itself (`execute.sip_close_query`), and a non-200 answer is printed. Observed: end 2026-11-20 gives 403; end 2026-11-19 gives the 2026-11-19 bar. Recorded rows are not back-filled (rule 4). Contract test `fund/tests/test_sip_close_query.py`; the old window fails it. Could this change a decision? No: `close_alpaca` is compared only; slippage still uses the yfinance close.
 - 2026-11-19: **Determinism check to half a cent** (issues #169, #170). The reconciles of 2026-11-18 and 2026-11-19 failed "rebuild from the logged inputs does not reproduce the NAV". `checks.json` (`rebuild_diff`, from #149) shows the same events in both runs and a NAV difference of 1.5e-11 dollars on 2026-11-18: float summation order, not a different book. The live and control checks now use `lifecycle_rules.navs_match`: same dates, NAVs within 0.005, which is the tolerance the "recorded days never change" check already uses. Contract test `fund/tests/test_rebuild_tolerance.py` covers the real values, plus a 1-cent and a missing-day failure. Could this change a decision? No: it only decides whether the job reports a failure; no weight, order or record changes.
 - 2026-11-14: **Protocol 11, shadow only from session 2026-11-16** (PROTOCOL_fund.md; research/eventrisk/PLAN.md "The assembly"). Beside every live entry, `fund/p11.py` records an earnings-inclusive width W11 = √((H − n_E)·σ_d² + n_E·c*·σ_d²) and the size scalar √(H·σ_d²/W11²), frozen at first write. Adoption is decided on 2026-11-28.
