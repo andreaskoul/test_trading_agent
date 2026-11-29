@@ -65,8 +65,9 @@ GROSS_ALERT = 1.95
 
 def account_target(lots, nav, hedge, halted):
     """The account's target weights for a session: each lot's notional over the model NAV, plus the SPY hedge.
-    A risk halt (fund_state/live/HALT, written by execute.py reconcile) makes the target flat until it is removed
-    by hand; before 2026-11-06 lifecycle.trade() did not read the file."""
+    A risk halt (fund_state/live/HALT, written by execute.py reconcile) makes the target flat until the reconcile
+    removes it by the trend re-entry (Protocol 12, fund/halt_rules.py) or it is removed by hand; before 2026-11-06
+    lifecycle.trade() did not read the file."""
     if halted:
         return {}
     target = {L["ticker"]: L["n"] / nav for L in lots}

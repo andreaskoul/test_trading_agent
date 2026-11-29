@@ -36,6 +36,7 @@ import pandas as pd
 import broker
 from broker import ET, api
 from common import MODE, P7_START, STATE, week_dir
+import halt_rules as HR
 
 def sip_close_query(syms, day):
     """Daily-bar request for the session `day` only, ending at 16:00 New York time of that session, given in UTC.
@@ -99,6 +100,50 @@ def halt_series(hist, session, eq_session):
     if eq_session is not None and session is not None and (not out or out[-1][0] < session):
         out.append((session, float(eq_session)))
     return out
+
+
+def halt_resume(session, halt_path, hist_path, sessions_fn, spy_fn):
+    """Protocol 12 at the reconcile after `session`'s close: end the halt by the trend re-entry (fund/halt_rules.py).
+    sessions_fn(start, end) -> NYSE session dates 'YYYY-MM-DD'; spy_fn(day) -> SPY's adjusted closes to `day`.
+    Returns (resume record or None, notes for problems.txt). A resume appends to the history and removes the HALT file,
+    so the next session's lifecycle trade invests again; a missing trend keeps the halt, loudly."""
+    if session is None or not os.path.exists(halt_path) or pd.Timestamp(session) < HR.P12:
+        return None, []
+    try:
+        halt = json.loads(open(halt_path).read())
+        sessions = sessions_fn((pd.Timestamp(halt["at"]) - pd.Timedelta(days=7)).date(), session)
+        trend = HR.spy_trend(spy_fn(session), session)
+    except Exception as exc:                                   # never resume on a failed check
+        return None, [f"re-entry check (Protocol 12) failed at the {session} close ({exc!r}); the halt stays"]
+    if trend is None:
+        return None, [f"re-entry check (Protocol 12): SPY's 200-session trend at the {session} close is unavailable; "
+                      "the halt stays"]
+    rec = HR.reentry(halt, sessions, str(session), trend)
+    n = HR.flat_sessions(HR.flatten_session(halt["at"], sessions), sessions, session)
+    print(f"re-entry check (Protocol 12) at the {session} close: {n} flat sessions (need {HR.FLAT_MIN}); SPY "
+          f"{trend['spy']} vs its 200-session mean {trend['ma']}: {'resume' if rec else 'halt stays'}")
+    if not rec:
+        return None, []
+    HR.append_history(hist_path, rec)
+    os.remove(halt_path)
+    return rec, [f"RESUMED (Protocol 12): {n} flat sessions and SPY {trend['spy']} above its 200-session mean "
+                 f"{trend['ma']} at the {session} close; the halt is lifted and the next session's trade invests again"]
+
+
+def trading_sessions(start, end):
+    s_, cal = api("GET", f"/v2/calendar?start={start}&end={pd.Timestamp(end).date()}")
+    if s_ != 200:
+        raise RuntimeError(f"calendar HTTP {s_}")
+    return [c["date"] for c in cal]
+
+
+def spy_closes(day):
+    s_, r = api("GET", HR.spy_bars_query(day), base=broker.DATA)
+    if s_ != 200:
+        raise RuntimeError(f"SPY bars HTTP {s_}: {str(r)[:120]}")
+    bars = ((r or {}).get("bars") or {}).get("SPY") or []
+    return pd.Series([float(b["c"]) for b in bars],
+                     index=[str(pd.Timestamp(b["t"]).tz_convert("America/New_York").date()) for b in bars])
 
 
 mode = sys.argv[1]
@@ -276,6 +321,11 @@ if mode == "reconcile":
         elif os.path.exists(hold_p) and (eq_s is not None or (hist and session is not None and hist[-1][0] >= session)):
             os.remove(hold_p)                                       # valued again at the close (or served by the broker)
         H = halt_series(hist, session, eq_s)
+        # Protocol 12: the halt ends by the trend re-entry; afterwards the halts read only the sessions after it
+        hist_p = os.path.join(EXEC, "halt_history.json")
+        resumed, notes = halt_resume(session, HALT, hist_p, trading_sessions, spy_closes)
+        problems.extend(notes)
+        H = HR.halt_window(H, HR.load_history(hist_p))
         if len(H) > 1:
             e = np.array([x for _, x in H])
             dd = 1 - e[-1] / e.max()
@@ -285,7 +335,8 @@ if mode == "reconcile":
                 open(HALT, "w").write(json.dumps({"at": datetime.utcnow().isoformat(timespec="seconds"),
                                                   "drawdown": dd, "week": wk, "session": str(H[-1][0]),
                                                   "source": src}) + "\n")
-                problems.append(f"HALT: drawdown {dd:.1%}, week {wk:+.1%}. The next execution goes flat until resumed.")
+                problems.append(f"HALT: drawdown {dd:.1%}, week {wk:+.1%}. The next execution goes flat until the trend "
+                                "re-entry (Protocol 12: 5 flat sessions and SPY above its 200-session mean) or a resume by hand.")
     print("reconcile:", done or "nothing to reconcile")
     if problems:
         open(os.path.join(EXEC, "problems.txt"), "w").write("\n".join(problems) + "\n")

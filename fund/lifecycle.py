@@ -1598,7 +1598,8 @@ def trade(plan_only):
     halt_p = os.path.join(STATE, MODE, "HALT")
     halt = open(halt_p).read().strip() if os.path.exists(halt_p) else None
     if halt and not plan_only:
-        print(f"lifecycle trade: risk HALT active ({halt}); the account goes flat until it is resumed by hand", flush=True)
+        print(f"lifecycle trade: risk HALT active ({halt}); the account stays flat until the trend re-entry "
+              "(Protocol 12) or a resume by hand", flush=True)
     target = ops_stats.account_target(lv["lots"], nav, lv["hedge"], bool(halt) and not plan_only)
     acct = broker.account()
     p9 = None
