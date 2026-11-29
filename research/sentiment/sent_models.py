@@ -78,8 +78,11 @@ def trees(P, H, until, zcols=()):
         te = (dates >= cut) & (dates < np.datetime64(f"{Y + 1}-01-01")) & (dates <= np.datetime64(until))
         if tr.sum() < 5 * MINROWS or not te.any():
             continue
-        mdl = HistGradientBoostingRegressor(loss="gamma", random_state=SEED).fit(X[tr], yl[tr])
-        fc = mdl.predict(X[te])
+        # a column with fewer than two distinct training values carries no information that year (e.g. DVOL before
+        # 2021) and breaks the histogram binning; it is left out of that year's fit only
+        keep = [j for j in range(X.shape[1]) if np.unique(X[tr, j][np.isfinite(X[tr, j])]).size >= 2]
+        mdl = HistGradientBoostingRegressor(loss="gamma", random_state=SEED).fit(X[tr][:, keep], yl[tr])
+        fc = mdl.predict(X[te][:, keep])
         fc = np.where((fc <= 0) | (fc < yl[tr].min()), yl[tr].mean(), fc)
         out[te] = H * fc
     return pd.Series(out, index=P.index)
