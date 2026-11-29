@@ -99,6 +99,7 @@ Verdict key:
 | Matryoshka truncation vs PCA | PCA is enough | PCA to 64 dims keeps 98–100%; native truncation 78–87% | Same | `BENCH_RESULT.md` |
 | t-SNE vs UMAP before clustering | Closed: UMAP better | t-SNE −0.025 V (FinLang); fragile; cannot place new points | Topic set | `BENCH_TSNE_RESULT.md` |
 | e-means (arXiv 2611.09501) and EM Gaussian mixture | Measured: no gain at this size | e-means = single random-start k-means, 7× faster | Topic set | `BENCH_TSNE_RESULT.md` |
+| e-means at scale on our 227k CryptoCompare headline embeddings | Claim holds at 2 of 3 k | Test MSE vs converged random-start Lloyd: k 64 +0.09% (worse), k 512 tie, k 4,096 −0.54% (all seeds). k-means++ Lloyd is best at every k, but 26× slower at 4,096. Beats sklearn mini-batch at every k | 227k headline embeddings (no labels, no market data) | `EMEANS_RESULT.md` |
 | Spectral eigengap k estimate + k-means / Ward; Leiden CPM (arXiv 2511.19350) | Closed | k̂ 6–11 for a true 20; CPM over-splits to 80–128 clusters | Topic set | `BENCH_CLUSTER_RESULT.md` |
 | **Leiden on a 15-nearest-neighbour cosine graph vs HDBSCAN** | **Adopted for the research geometry pipeline** | ARI better in 12/12 unseen tasks (Wilcoxon p 0.00024); mean ARI 0.410 vs 0.225; above k-means given the true k (0.373) | MTEB 20NG subsets 0/3/6/9, Reddit 0–3, StackExchange 0–3 | `CLUSTER2_RESULT.md` |
 
