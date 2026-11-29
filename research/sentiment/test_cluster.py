@@ -111,6 +111,38 @@ def test_cpm_quality_matches_leidenalg():
     assert len(set(lab)) == 5                                      # five orthogonal blocks are found exactly
 
 
+def _tv(h, nn, lk, kh=None, kl=None, v=0.0):
+    z = [0.5] * 12
+    return {"H30": {"ARI": list(h), "V": z, "kerr": kh or [0.5] * 12},
+            "NN": {"ARI": list(nn), "V": [x + v for x in z], "kerr": kh or [0.5] * 12},
+            "LK": {"ARI": list(lk), "V": z, "kerr": kl or [0.2] * 12}}
+
+
+def test_decision_rule_fixtures():
+    import cluster_fresh as CF
+    base = np.linspace(0.1, 0.3, 12)
+    up = base + np.linspace(0.01, 0.12, 12)                        # 12 of 12 better: exact p = 1/4096
+    d = CF.decide(_tv(base, up, base))
+    assert d["NN"]["passes"] and not d["LK"]["passes"] and d["adopted"] == "NN"
+    mixed = base + np.array([0.05] * 9 + [-0.06] * 3)              # 9 of 12 better by a little, 3 worse: p > 0.025
+    assert not CF.decide(_tv(base, mixed, base))["NN"]["passes"]
+    d = CF.decide(_tv(base, up, up, kl=[0.9] * 12))                  # LK better on ARI but worse k-error
+    assert not d["LK"]["passes"] and d["adopted"] == "NN"
+    d = CF.decide(_tv(base, up, base, v=-0.02))                     # NN better on ARI but fails the V guard
+    assert not d["NN"]["passes"] and d["adopted"] == "H30 (incumbent stays)"
+    big = up + 0.05
+    d = CF.decide(_tv(base, up, big))                               # both pass: the higher mean ARI is adopted
+    assert d["NN"]["passes"] and d["LK"]["passes"] and d["adopted"] == "LK"
+
+
+def test_subsample_is_label_free_and_fixed():
+    import cluster_fresh as CF
+    a, b = CF.subsample(10909, 3), CF.subsample(10909, 3)
+    assert (a == b).all() and len(a) == CF.CAP and len(set(a)) == CF.CAP
+    assert (CF.subsample(4303, 1) == np.arange(4303)).all()
+    assert not (CF.subsample(10909, 3) == CF.subsample(10909, 4)).all()
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):
