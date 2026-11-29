@@ -141,9 +141,12 @@ def f_gdelt(m):
                     {"query": q, "mode": mode, "format": "json", "startdatetime": f"{y}0101000000",
                      "enddatetime": e}))
                 b = None
-                for k in range(6):                                     # a plain-text 200 is GDELT's rate limit
-                    time.sleep(10 + 20 * k)                            # one request per 10 s or slower
-                    b = get(url, tries=8, pause=10, raw=True)
+                for k in range(6):                                     # a plain-text reply / 429 is GDELT's rate limit
+                    time.sleep(int(os.environ.get("GDELT_PACE", "10")) * (1 + k))
+                    try:
+                        b = get(url, tries=3, pause=30, raw=True)
+                    except RuntimeError:
+                        b = None
                     if b and b.strip().startswith(b"{"):
                         break
                 if not b or not b.strip().startswith(b"{"):
