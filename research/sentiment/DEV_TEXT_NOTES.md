@@ -21,3 +21,12 @@ Inspection of `scores_A.parquet` against its headlines (rule 11). No target was 
 * **Throughput** (Apple MPS):
   * CryptoBERT 348/s and FinBERT-tone 348/s on archive A;
   * FinLang probe 442/s on archive A and 318/s on archive B.
+
+## Development pass (DEV_TEXT.json; implementation checks only)
+
+* All code paths run on both archives, both timings and all horizons; 1,764 recorded numbers, none non-finite.
+* The matmul "divide by zero / overflow / invalid" RuntimeWarnings are spurious (Apple Accelerate BLAS): on the 14,594
+  text rows every input is finite (largest |x| 6.0), and X'X from BLAS equals a BLAS-free einsum exactly (max relative
+  difference 0.0).
+* The base coefficients have the usual HAR shape (development, archive A, H = 1: daily 0.54, weekly 0.23, monthly 0.09).
+* No change follows.
