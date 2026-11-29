@@ -11,7 +11,7 @@ Exposure cut = share of $-sessions the rule removes; null = what removing that s
 | skip_crowded | K2 | +1,619 | +11.7 | +1.40 (8) | 8% | +1,246 | 15 | 12 | 3 | 0 | +1,554 | +65 |
 | skip_hard | S3 | +6,359 | +45.8 | +2.28 (8) | 82% | +2,410 | 53 | 38 | 15 | 0 | +4,620 | +1,738 |
 | skip_soft | S3 | -1,232 | -8.9 | -1.85 (8) | 18% | -2,112 | 36 | 19 | 17 | 0 | -366 | -866 |
-| no_recycled_inc | Z1 | +826 | +5.9 | +1.20 (8) | 7% | +489 | 12 | 6 | 4 | 0 | +805 | +21 |
+| no_recycled_inc | Z1 | +929 | +6.7 | +2.03 (8) | 11% | +401 | 17 | 9 | 6 | 1 | +605 | +324 |
 | no_inc | Z1/Z2 | +1,055 | +7.6 | +2.05 (8) | 16% | +265 | 28 | 14 | 10 | 1 | +679 | +376 |
 | cut3_1sd | S5 | +113 | +0.8 | +0.87 (8) | 1% | +77 | 4 | 3 | 0 | 1 | -1 | +114 |
 | cut5_1sd | S5 | +497 | +3.6 | +1.27 (8) | 14% | -164 | 6 | 4 | 0 | 2 | +393 | +103 |
@@ -47,8 +47,8 @@ Bar: Δ > 0, t ≥ 1.5 over ≥ 3 cohorts, ≥ 6 lots changed, on trades closed 
 | 2026-10-21 | 18 | — | 18 | +0 |
 | 2026-10-28 | 36 | skip_crowded | 13 | -69 |
 | 2026-11-04 | 45 | skip_crowded | 10 | +0 |
-| 2026-11-11 | 52 | skip_disagreed, no_inc, cap3, cap3_unless_news | 6 | +339 |
-| 2026-11-18 | 57 | skip_disagreed, no_recycled_inc, no_inc, cap3, cap3_unless_news | 9 | -457 |
-| 2026-11-25 | 66 | skip_disagreed, no_inc, cap3, cap3_unless_news | 5 | +0 |
+| 2026-11-11 | 52 | skip_disagreed, no_recycled_inc, no_inc, cap3, cap3_unless_news | 6 | +339 |
+| 2026-11-18 | 57 | skip_disagreed, no_recycled_inc, no_inc, cap3, cap3_unless_news | 9 | -472 |
+| 2026-11-25 | 66 | skip_disagreed, no_recycled_inc, no_inc, cap3, cap3_unless_news | 5 | +0 |
 
-Out of sample: Δ -188 $ (-1.4 %/yr), t -0.31, 14 lots changed, 6 losers helped, 5 winners hurt.
+Out of sample: Δ -202 $ (-1.5 %/yr), t -0.33, 14 lots changed, 6 losers helped, 5 winners hurt.
