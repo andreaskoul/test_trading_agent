@@ -1,0 +1,254 @@
+{
+ "datasets": {
+  "_selftest": {
+   "added_utc": "2026-12-01T12:43:39+00:00",
+   "bytes": 6321891,
+   "licence": "none",
+   "manifest_sha256": "e4278c985a12bea40b57a5561d846ce479e35123f37a7ecb9b86913f86bab3e0",
+   "n_files": 31,
+   "revision": "bf8322eaf7b0dee6bf50ed0d0f91b6df78cb2e5f",
+   "shards": {
+    "shards/0000.tar": "829d5ce130b27da035397bcf3430341b8e23ddbdec62ec47f3b80631b8d88396"
+   },
+   "source": "synthetic",
+   "studies": ""
+  },
+  "capital": {
+   "added_utc": "2026-12-01T12:44:36+00:00",
+   "bytes": 558980,
+   "licence": "research use",
+   "manifest_sha256": "db0e5ff1176e4ffbe3e78b53f80979a918c3adfa4df5fd7130b114b1d9722d58",
+   "n_files": 4,
+   "revision": "1cf94dcd938c69bd7e4c539046baabaec5490bda",
+   "shards": {
+    "shards/0000.tar": "2e24bacd9754745e91a8fa09f6c6e457bc2c2536087d7691e772a6c4d513f627"
+   },
+   "source": "capital-core study inputs",
+   "studies": "capital core"
+  },
+  "e2verify": {
+   "added_utc": "2026-12-01T12:44:41+00:00",
+   "bytes": 1624573,
+   "licence": "research use",
+   "manifest_sha256": "439dc98d2da4474fcd76829fafa2d4a6eae1dabd67c3d0cea87836dbcf5bf218",
+   "n_files": 4,
+   "revision": "0906234c18c39fb28d9f79d6dbfee3f90d8ded0e",
+   "shards": {
+    "shards/0000.tar": "8f7be4577e9179ffdaad0330a42a3722809b3ae50e066c241d56240a04476615"
+   },
+   "source": "E2 verification inputs",
+   "studies": "family E"
+  },
+  "etf-coverage": {
+   "added_utc": "2026-12-01T12:45:05+00:00",
+   "bytes": 14424672,
+   "licence": "research use",
+   "manifest_sha256": "de745aff08b08f109a16d6cf25da4bc426f84e928d01faf1ddd8a3b29db18d35",
+   "n_files": 23,
+   "revision": "a3bd4f824c648ed808959ac71905b5a8e1bf5f38",
+   "shards": {
+    "shards/0000.tar": "cf9e071b3e3b4118931bf2a65e4c4e1871d153a8264f80454e834343eeb94cc1"
+   },
+   "source": "Yahoo ETF daily (coverage gate)",
+   "studies": "ETF studies"
+  },
+  "eventrisk": {
+   "added_utc": "2026-12-01T12:44:45+00:00",
+   "bytes": 1050628,
+   "licence": "research use",
+   "manifest_sha256": "6e498d8f10c525266be8956eb9ab21e2cb5c2291721f3798e1c8c479ed36917c",
+   "n_files": 12,
+   "revision": "305e7f63c5b4e6e923145f8a21d2172f390c870e",
+   "shards": {
+    "shards/0000.tar": "b77338fb715018781e946ad083ed1ddd61f6592e56286982fe246bac0a8e6438"
+   },
+   "source": "event-risk study inputs",
+   "studies": "event risk"
+  },
+  "exposure": {
+   "added_utc": "2026-12-01T12:44:31+00:00",
+   "bytes": 1211963,
+   "licence": "research use",
+   "manifest_sha256": "30ee25434bd7a14c62c2654df10a0dde966a67cb9d0471efc23b26bcd017c138",
+   "n_files": 1,
+   "revision": "b29219de8dd60a96cf5f23d3f9ea915664df6982",
+   "shards": {
+    "shards/0000.tar": "2bff9b494da313f72d35c841a0e5bc3c591d747d8c0da6f0c0f76250255912f7"
+   },
+   "source": "CRSP/Ken French/Yahoo exposure-study inputs",
+   "studies": "exposure, halt"
+  },
+  "p8": {
+   "added_utc": "2026-12-01T14:20:22+00:00",
+   "bytes": 8257410111,
+   "licence": "SEC public; Alpaca SIP: private",
+   "manifest_sha256": "a7f642837d7db12be65fb6f4bf05c5f8f83456454dfb3dd4517f5eb365b08dea",
+   "n_files": 56368,
+   "revision": "1d0257ab80af348c005a2e2ba20d25fc6e7d4524",
+   "shards": {
+    "shards/0000.tar": "c10fd271aba2738a3fa8374159d3cbbd320bdaac8e717c45d3c07bab668c027a",
+    "shards/0001.tar": "393fd64c32d5758500d82af092c3e1ae60cf41d2feef635b8bf0e25b194d6f0c",
+    "shards/0002.tar": "aeb3c60a2066b85201f15fe02212f22cfdba204d772d6c9d6f72d503b48f9a97",
+    "shards/0003.tar": "3173a58534de4ec40c4af65bed27547388112ff6794e1287eb2e40b624404007",
+    "shards/0004.tar": "6bcfce015795d4c6709cef409155a95d1f195641ff1e84a537fdda9648c15e83"
+   },
+   "source": "P8: SEC EDGAR filings/submissions, events, Alpaca closes, Finnhub, Gemini embeddings",
+   "studies": "P8 family H/E, hard news"
+  },
+  "quant_trials": {
+   "added_utc": "2026-12-01T12:47:11+00:00",
+   "bytes": 74989447,
+   "licence": "research use",
+   "manifest_sha256": "8ce28ece71bb23b0fa3d9b7d8dcc4de8de1a847d5c2b08c0be45e4f65b5dd215",
+   "n_files": 42,
+   "revision": "36656f4c028592b1c353e2e391eb9be2a0eb10d1",
+   "shards": {
+    "shards/0000.tar": "8464d604b8d66c3c5c2b18528fe20c351f36bc4b9f8b5931aa14b44db73bf7f5"
+   },
+   "source": "quant-trials panels",
+   "studies": "quant trials"
+  },
+  "regime": {
+   "added_utc": "2026-12-01T12:46:06+00:00",
+   "bytes": 50658341,
+   "licence": "research use",
+   "manifest_sha256": "9e0651e7afc6b85f141518ad06ac0dd7d1564318cf155f0727e7fdf159ca73e4",
+   "n_files": 47,
+   "revision": "f145c8200dd76f41fd71e08ac7bdb64b84920154",
+   "shards": {
+    "shards/0000.tar": "5d4b96c258377482883820b237a604e052a414d6bcfbd3fea8162b9b7891fa4d"
+   },
+   "source": "regime-study inputs (Ken French, international)",
+   "studies": "regime"
+  },
+  "riskfield": {
+   "added_utc": "2026-12-01T14:49:26+00:00",
+   "bytes": 1035447592,
+   "licence": "Alpaca SIP: private",
+   "manifest_sha256": "a9ec5a4872637ac48337bf09373514aae8e438dd1fc2cf1e729c6ee1505e1416",
+   "n_files": 77,
+   "revision": "45cf5372782e07f7dbbca1844217093416b7156d",
+   "shards": {
+    "shards/0000.tar": "c403c1b995ce0c947c72fdbeae4997e6a69db2c21d48bbd2a45f35b94e62eb9f"
+   },
+   "source": "risk-field panels (bars, insiders, FINRA)",
+   "studies": "risk field"
+  },
+  "sentiment": {
+   "added_utc": "2026-12-01T16:28:18+00:00",
+   "bytes": 1428443233,
+   "licence": "CryptoCompare CC-BY-NC; private",
+   "manifest_sha256": "8c7845af930e2dc6338ba54309fec2845cfc54c8bbc849a0ade6d3025a7ffd36",
+   "n_files": 15729,
+   "revision": "fd7f8d32a7d4d6894f8ee6591b72b643fdbb6944",
+   "shards": {
+    "shards/0000.tar": "d2944ff974830ae0bd948880faf0a3ba70413cddcecd11ae5be0f64645407aca"
+   },
+   "source": "proxies, GDELT, StockTwits, CryptoCompare/Yahoo headlines, scores, embeddings",
+   "studies": "sentiment, text, e-means"
+  },
+  "sharpe": {
+   "added_utc": "2026-12-01T12:44:50+00:00",
+   "bytes": 1498165,
+   "licence": "research use",
+   "manifest_sha256": "d4f8f1d224f839f5728d8d68123f2ef01788a60523b40f11a5161091832083e0",
+   "n_files": 6,
+   "revision": "3cf741d407c7d4a3b8c95ff677f86b24d0587ba5",
+   "shards": {
+    "shards/0000.tar": "48360d4ac9bb72f86734956ee71c5fb092b4bbf62684857d7c5956b61172e006"
+   },
+   "source": "adaptive-core inputs (Ken French daily)",
+   "studies": "adaptive core"
+  },
+  "tree-riskfield": {
+   "added_utc": "2026-12-01T12:45:54+00:00",
+   "bytes": 41803001,
+   "licence": "research use",
+   "manifest_sha256": "d4558620241ab316efe725d188bfbaec3c6bfe4c633371190cb17c79c21d6bb7",
+   "n_files": 1,
+   "revision": "6618c12d0f8ab41b212419c7a06bee15b3aa6196",
+   "shards": {},
+   "source": "tree-search subset used by risk field",
+   "studies": "risk field"
+  },
+  "trendspider": {
+   "added_utc": "2026-12-01T12:45:13+00:00",
+   "bytes": 16377792,
+   "licence": "Alpaca SIP: private",
+   "manifest_sha256": "119302355ba9cf369f733bcc8c68123eef1edd188e11714eba83652bffe6b32f",
+   "n_files": 4,
+   "revision": "e9bdca1475deb916c01ae93b7bc4b3cf56a3ee7d",
+   "shards": {
+    "shards/0000.tar": "e6d81dbc174f57cf37d3bd6187d7a96cad4ee85b8ffa10d88d9d8e193ac794fc"
+   },
+   "source": "SSO/SPY bars",
+   "studies": "TrendSpider critique"
+  },
+  "volforecast": {
+   "added_utc": "2026-12-01T16:17:27+00:00",
+   "bytes": 1324677968,
+   "licence": "Alpaca SIP: private",
+   "manifest_sha256": "52e921a70e2397ddb171f293d074bbb08adf5dd84a43ecc24b5d7a0114dfc008",
+   "n_files": 1825,
+   "revision": "6a033f0836631464cf9e4c66281a46083a2fbad7",
+   "shards": {
+    "shards/0000.tar": "b609265ed9842c7d09c297839c000e16bdd5788eecaef32896c4df6bdee3189d"
+   },
+   "source": "Binance, indices, Alpaca 5/15-min bars, EDGAR 2.02",
+   "studies": "volatility"
+  },
+  "xasset-checks": {
+   "added_utc": "2026-12-01T12:45:25+00:00",
+   "bytes": 21939953,
+   "licence": "research use",
+   "manifest_sha256": "a196cb7ecca5466ed01a76372f61fe2575c6ccc8683b5dcd24760c55809ae480",
+   "n_files": 24,
+   "revision": "07faf0bdd399f9322572978c8ce06bff28e20e78",
+   "shards": {
+    "shards/0000.tar": "ca78a1e61aca923405b79b2b6f876e20360d2c69880460ad8d7efc03f63565cd"
+   },
+   "source": "cross-asset check inputs",
+   "studies": "cross-asset"
+  },
+  "xasset-free": {
+   "added_utc": "2026-12-01T15:19:23+00:00",
+   "bytes": 361543695,
+   "licence": "research use",
+   "manifest_sha256": "fcc8e3b51b3e19688979f27f3a67662335ee59e3d718f786bbfc47cea1131433",
+   "n_files": 184,
+   "revision": "a6b826a35d53496e4cd583df383337aa881ac315",
+   "shards": {
+    "shards/0000.tar": "394f9b824e39174b53fe8061d612a17bfb4376df10149271e9a23c69ac30cd3d"
+   },
+   "source": "cross-asset free data",
+   "studies": "cross-asset"
+  },
+  "xasset-indep": {
+   "added_utc": "2026-12-01T12:46:29+00:00",
+   "bytes": 72208720,
+   "licence": "research use",
+   "manifest_sha256": "b025a1fc3fddf5d24ce46102d16032d6b10206157208e53ada504c3b1091dcad",
+   "n_files": 109,
+   "revision": "62e7d7dc402e0e043bb62ceea226c52540d7da65",
+   "shards": {
+    "shards/0000.tar": "9f6111e6a91af9dadbbda48b692107693a9c3547e759cac319d20cb9e6309b12"
+   },
+   "source": "cross-asset independence inputs",
+   "studies": "cross-asset"
+  },
+  "xasset-proxy": {
+   "added_utc": "2026-12-01T12:44:57+00:00",
+   "bytes": 10976524,
+   "licence": "research use",
+   "manifest_sha256": "e1ce5ea45b8fdf89c6a3f7085b11ad7864dec1f400b1ae0b27036fad86ce7461",
+   "n_files": 86,
+   "revision": "ddbfdd20a993938bc25c792e9ef63162deeb4ab7",
+   "shards": {
+    "shards/0000.tar": "9510c07ae4b90e0f1808a2db1ad5a0e529ee4cc795ccd39a087f77cd2bb322c8"
+   },
+   "source": "cross-asset proxy series",
+   "studies": "cross-asset"
+  }
+ },
+ "repo": "apollonas/fund-research-store"
+}

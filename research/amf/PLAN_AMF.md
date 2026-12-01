@@ -165,3 +165,34 @@ prediction is not.
 * The published NEUSS paper was not read (403). The AMF paper was read in part (§1).
 * This is a plan; no result exists.
 * In-project work only; not an outside review.
+
+## Amendment 1 (2026-12-01): owner decisions on §7, before any data were downloaded
+
+Owner: "keep a longer confirmatory window", "try to download the data, we are gonna use them for testing one way or
+the other", and on hedging vs prediction, "up to you, depending which will extract most value".
+
+1. **Confirmatory window: 2020-01-02 → 2026-11-27** (about 7 years), S&P 500 point in time. Development stays
+   2016–19.
+   * **Disclosed reuse.** 2020–25 was read by the risk-field beta and hedge reads (`riskfield/REPORT.md`; the
+     intraday-bar beta and its hedge test).
+   * **Why it is still a new question.** This study tests a different hedging instrument set: a per-ticker sparse
+     ETF basis, not a better SPY beta.
+   * **The reuse runs against us.** The incumbent H0 (SPY with the intraday-bar beta) was itself selected on that
+     window, so the comparison is conservative toward the candidate.
+   * **Reported separately:** 2026 (never read by the hedge family) and the forward record.
+   * For prediction, 2020–25 was read by stock-selection searches on prices. ETF-basis lead-lag is new data on a
+     reused window, so it is disclosed and read as a precision estimate.
+2. **Data download approved:** the ETF universe from the Nasdaq Trader directories (ETF = Y), Alpaca daily and
+   15-minute bars, and N-PORT holdings.
+3. **Hedging stays primary; prediction secondary.** Reasons:
+   * the variance test has high power: about 500 names a week over 7 years, and the beta read reached t 7.6;
+   * the programme's robust out-of-sample gains are all on the risk side;
+   * a cut in residual variance passes straight into the stock book's Sharpe at no cost to alpha.
+
+   Prediction has the larger upside if real, but our prior IC is ≤ 0.02 and cost binds. It is read on the same data
+   anyway.
+4. **Data-driven adjustments to §4:**
+   * **Bars.** The stock cache already holds 15-minute bars (`research/volforecast`), so S-dyn uses 15-minute
+     returns, not 30-minute.
+   * **S-paper window.** Alpaca history starts in 2016, so S-paper uses the AMF paper's own 3-year weekly window
+     (not NEUS's 5 years). It first estimates in 2019 and is a reference arm.
