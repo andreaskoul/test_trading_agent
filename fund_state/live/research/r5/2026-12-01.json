@@ -1,0 +1,1630 @@
+{
+ "records": {
+  "CPRT": {
+   "ticker": "CPRT",
+   "index": "SP500",
+   "sector": "Industrials",
+   "sub_industry": "Diversified Support Services",
+   "last_release": "2026-09-10 20:16:04+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/900075/000119312526387902/cprt-ex99_1.htm",
+   "release_doc": "type EX-99.1",
+   "status": "card_ungrounded",
+   "error": "card numbers not in the release: {'numbers': 19, 'found': 7, 'share': 0.3684210526315789, 'missing': ['1.8', '12.4', '15.5', '151.7', '16.0', '164.2', '182.9', '3.39', '3.8', '39.6']}",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "US service revenue trend",
+      "last_report": "Q4 US service revenue $817.8M, down 0.8% YoY; full-year $3.39B, down 1.8%.",
+      "guidance": null
+     },
+     {
+      "id": "D2",
+      "name": "International service revenue growth",
+      "last_report": "Q4 international service revenue $151.7M, up 15.5% YoY; full-year $581.2M, up 12.4%.",
+      "guidance": null
+     },
+     {
+      "id": "D3",
+      "name": "Vehicle sales profitability",
+      "last_report": "Q4 vehicle sales $182.9M, up 8.3%; cost of vehicle sales $164.2M, up 11.4%, so spread narrowed.",
+      "guidance": null
+     },
+     {
+      "id": "D4",
+      "name": "Facility and G&A cost inflation",
+      "last_report": "Q4 facility operations +7.7%, G&A +16.6%, facility D&A +14.0%; total operating expenses +10.0%.",
+      "guidance": null
+     },
+     {
+      "id": "D5",
+      "name": "Interest and other income",
+      "last_report": "Q4 net interest income $39.6M, down 20.5%; other expense $3.8M versus $16.0M income last year.",
+      "guidance": null
+     }
+    ],
+    "guidance": null,
+    "kill_conditions": [
+     "US service revenue falls faster than Q4's 0.8% year-over-year decline.",
+     "Gross profit declines more than Q4's 5.5% or gross margin contracts further.",
+     "International growth slows below Q4's 15.5% or G&A growth exceeds 16.6%."
+    ]
+   },
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 19,
+    "found": 7,
+    "share": 0.3684210526315789,
+    "missing": [
+     "1.8",
+     "12.4",
+     "15.5",
+     "151.7",
+     "16.0",
+     "164.2",
+     "182.9",
+     "3.39",
+     "3.8",
+     "39.6"
+    ]
+   },
+   "hour": "bmo",
+   "eps_estimate": 0.4057,
+   "revenue_estimate": 1215628860,
+   "fiscal": "2027Q1",
+   "report_date": "2026-12-01",
+   "cutoff": "2026-11-30 22:00:00+00:00",
+   "decided_at": "2026-12-01T02:31:25.596259+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "f907de675b1b5a4e1b72012cf7757d35baab532d3d18ff527c0e75c25e08a3bf"
+  },
+  "CRWD": {
+   "ticker": "CRWD",
+   "index": "SP500",
+   "sector": "Information Technology",
+   "sub_industry": "Systems Software",
+   "status": "already_reported",
+   "last_release": "2026-11-23 11:04:51+00:00",
+   "hour": "",
+   "eps_estimate": 0.3176,
+   "revenue_estimate": 1559060616,
+   "fiscal": "2027Q3",
+   "report_date": "2026-12-01",
+   "cutoff": "2026-11-30 22:00:00+00:00",
+   "decided_at": "2026-12-01T02:30:57.108040+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "aa8bf9cf96ff1b0b4f37adb6e4d7060c76f1a6e82598b9f589a33d18d720736b"
+  },
+  "HQY": {
+   "ticker": "HQY",
+   "index": "SP400",
+   "sector": "Health Care",
+   "sub_industry": "Managed Health Care",
+   "last_release": "2026-08-27 12:02:52+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/1428336/000142833626000040/hqyearningsrelease-fy27q2.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "HSA asset and custodial revenue growth",
+      "last_report": "Total HSA Assets grew 14% to $37.9B; custodial revenue was $175.9M.",
+      "guidance": "FY27 revenue $1.411–$1.421B; no separate custodial outlook."
+     },
+     {
+      "id": "D2",
+      "name": "HSA account and sales momentum",
+      "last_report": "HSAs 10.7M, up 8%; new HSAs 202k, up 24%; investment HSAs 0.9M, up 20%.",
+      "guidance": null
+     },
+     {
+      "id": "D3",
+      "name": "Adjusted EBITDA margin and cost efficiency",
+      "last_report": "Adjusted EBITDA $167.0M, up 11%; margin 48% vs 46%; service costs fell to $73.2M.",
+      "guidance": "FY27 Adjusted EBITDA $628–$636M."
+     },
+     {
+      "id": "D4",
+      "name": "Total revenue growth and mix",
+      "last_report": "Revenue $350.7M, up 8%; service $124.4M, custodial $175.9M, interchange $50.4M.",
+      "guidance": "FY27 revenue $1.411–$1.421B."
+     },
+     {
+      "id": "D5",
+      "name": "Share repurchases and EPS leverage",
+      "last_report": "Repurchased 1.2M shares for $108.1M; $948.4M authorization remains.",
+      "guidance": "FY27 non-GAAP EPS $4.66–$4.73 on 84M diluted shares."
+     }
+    ],
+    "guidance": "FY27: revenue $1.411–$1.421B; net income $242–$248M; EPS $2.88–$2.96; non-GAAP net income $392–$398M; non-GAAP EPS $4.66–$4.73; Adjusted EBITDA $628–$636M; ~84M diluted shares.",
+    "kill_conditions": [
+     "FY27 revenue or Adjusted EBITDA guidance lowered",
+     "HSA asset growth falls below 14% or HSA accounts below 10.7M",
+     "Adjusted EBITDA margin drops below 48% or custodial revenue declines"
+    ]
+   },
+   "card_provider": "Relace",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 31,
+    "found": 30,
+    "share": 0.967741935483871,
+    "missing": [
+     "73.2"
+    ]
+   },
+   "peer_defects": {},
+   "news_raw": 44,
+   "news_used": 44,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "HealthEquity launches GLP-1 HRA account-based solution for employers",
+        "date": "2026-11-30",
+        "driver": "D2",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.8
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Appointed Noémie Heuland to Board of Directors",
+        "date": "2026-09-30",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Scheduled third quarter fiscal 2027 earnings release date",
+        "date": "2026-11-03",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Launched GLP-1 HRA account-based solution with one-card payment",
+        "date": "2026-11-30",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.85
+     },
+     "error": null,
+     "provider": "InferenceNet",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Launches GLP-1 HRA account-based solution with one-card payment",
+        "date": "2026-11-30",
+        "driver": "D4",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.8
+     },
+     "error": null,
+     "provider": "DigitalOcean",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "HUM",
+    "CNC",
+    "MOH",
+    "ELV"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "HUM",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Medicare/Medicaid insurer results do not reveal HSA demand, assets, or cost conditions for HealthEquity."
+       },
+       {
+        "peer": "CNC",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Medicaid/Marketplace membership and HBR trends are not relevant to HealthEquity's HSA custodial business."
+       },
+       {
+        "peer": "MOH",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Medicaid/Marketplace insurer results say nothing about HSA account growth or custodial revenue."
+       },
+       {
+        "peer": "ELV",
+        "channel": "contagion",
+        "direction": 0,
+        "size": 1,
+        "driver": "D2",
+        "why": "Lower employer group risk membership could affect HSA-eligible lives, but net impact on HSA accounts is unclear."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Together",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "HUM",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Medicare/Medicaid insurer results do not reveal HSA demand, pricing, or costs for HealthEquity."
+       },
+       {
+        "peer": "CNC",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Medicaid/Marketplace membership and HBR trends are not relevant to HealthEquity's HSA administration business."
+       },
+       {
+        "peer": "MOH",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Medicaid/Marketplace insurer results say nothing about HSA account growth, assets, or margins."
+       },
+       {
+        "peer": "ELV",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Health insurer membership, benefit ratio, and buyback do not imply HSA demand or cost conditions."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "InferenceNet",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "ELV",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Lower Employer Group risk membership suggests weaker commercial enrollment, a headwind for HSA account growth."
+       },
+       {
+        "peer": "MOH",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 1,
+        "driver": "D2",
+        "why": "Lower Marketplace membership may pressure individual HSA account growth, though Medicaid is not HSA-eligible."
+       },
+       {
+        "peer": "CNC",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Significant Marketplace membership decline (5.8M to 3.4M) signals weaker individual HSA-eligible demand."
+       },
+       {
+        "peer": "HUM",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Medicare Advantage and Medicaid focus; not HSA-eligible, no read-through to HSA accounts."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 0.0,
+   "score_peer": 0.0,
+   "score_combined": 0.0,
+   "overall_votes": [
+    "inline",
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "amc",
+   "eps_estimate": 1.165,
+   "revenue_estimate": 350815106,
+   "fiscal": "2027Q3",
+   "report_date": "2026-12-01",
+   "cutoff": "2026-11-30 22:00:00+00:00",
+   "decided_at": "2026-12-01T02:33:42.283231+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "8cd82fabfac11cfad9517c626d590db1fc95a57b981c189c12d9d7f704e813b9"
+  },
+  "MRVL": {
+   "ticker": "MRVL",
+   "index": "SP500",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductors",
+   "status": "already_reported",
+   "last_release": "2026-11-02 13:06:04+00:00",
+   "hour": "amc",
+   "eps_estimate": 1.1133,
+   "revenue_estimate": 3220033175,
+   "fiscal": "2027Q3",
+   "report_date": "2026-12-01",
+   "cutoff": "2026-11-30 22:00:00+00:00",
+   "decided_at": "2026-12-01T02:30:57.109392+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "ff2d4220d2953044d305c72f22d54d74566eb29d2e8614f1182c13ec401a3edf"
+  },
+  "NTAP": {
+   "ticker": "NTAP",
+   "index": "SP500",
+   "sector": "Information Technology",
+   "sub_industry": "Technology Hardware, Storage & Peripherals",
+   "last_release": "2026-09-02 20:05:16+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/1002047/000100204726000003/ntap-ex99_1.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Hybrid Cloud revenue",
+      "last_report": "Q1 FY27 Hybrid Cloud revenue $1.819B, up 30% YoY, driven by all-flash and AI/hybrid cloud demand.",
+      "guidance": "No segment guidance; Q2 total revenue $2.025-$2.175B, FY27 $7.975-$8.225B."
+     },
+     {
+      "id": "D2",
+      "name": "Public Cloud revenue",
+      "last_report": "Q1 FY27 Public Cloud revenue $206M, up 28% YoY, a record quarter.",
+      "guidance": "No segment guidance; total Q2 revenue $2.025-$2.175B, FY27 $7.975-$8.225B."
+     },
+     {
+      "id": "D3",
+      "name": "All-flash array revenue",
+      "last_report": "Q1 FY27 all-flash array net revenue $1.3B, up 47% YoY, a record.",
+      "guidance": "No product-specific guidance; total Q2 revenue $2.025-$2.175B, FY27 $7.975-$8.225B."
+     },
+     {
+      "id": "D4",
+      "name": "Billings and demand",
+      "last_report": "Q1 FY27 billings $2.057B, up 36% YoY, exceeding guidance and signaling strong demand.",
+      "guidance": "No billings guidance; Q2 revenue $2.025-$2.175B, FY27 $7.975-$8.225B."
+     },
+     {
+      "id": "D5",
+      "name": "Margins and EPS",
+      "last_report": "Q1 FY27 non-GAAP operating margin 31.9%; non-GAAP EPS $2.58, up 66% YoY.",
+      "guidance": "Q2 non-GAAP gross margin 67-68%, operating margin 30.9-31.9%, EPS $2.54-$2.64; FY27 EPS $9.73-$10.03."
+     }
+    ],
+    "guidance": "Q2 FY27: revenue $2.025-$2.175B; GAAP/non-GAAP gross margin 66.0-67.0%/67.0-68.0%; GAAP/non-GAAP operating margin 24.9-25.9%/30.9-31.9%; GAAP/non-GAAP EPS $1.97-$2.07/$2.54-$2.64. FY27: revenue $7.975-$8.225B; GAAP/non-GAAP EPS $7.35-$7.65/$9.73-$10.03.",
+    "kill_conditions": [
+     "Q2 revenue misses low end of $2.025B or FY27 revenue guidance is cut.",
+     "Public Cloud growth falls below 28% or Hybrid Cloud growth falls below 30%.",
+     "Non-GAAP operating margin drops below 30.9% or gross margin below 67%."
+    ]
+   },
+   "card_provider": "Wafer",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 31,
+    "found": 27,
+    "share": 0.8709677419354839,
+    "missing": [
+     "1.819",
+     "2.057",
+     "67",
+     "68"
+    ]
+   },
+   "peer_defects": {},
+   "news_raw": 419,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Nebul adopts NetApp Novus AI storage architecture",
+        "date": "2026-11-12",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Everpure Q3 earnings beat, 51% growth, raised guidance",
+        "date": "2026-11-18",
+        "driver": "D3",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Nutanix Q1 2027 earnings call summary",
+        "date": "2026-11-25",
+        "driver": "D1",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "above",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Venice",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Nebul adopts NetApp Novus AI storage architecture",
+        "date": "2026-11-12",
+        "driver": "D4",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.8
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Nebul adopts NetApp Novus for AI cloud storage",
+        "date": "2026-11-12",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    }
+   ],
+   "peers": [
+    "HPQ",
+    "DELL",
+    "HPE",
+    "SMCI",
+    "AAPL"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "HPQ",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "PC/print results unrelated to NetApp storage demand."
+       },
+       {
+        "peer": "DELL",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Record AI/storage demand; Dell storage up 24% signals strong industry storage spending."
+       },
+       {
+        "peer": "HPE",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Cloud & AI and storage up 33.8%; indicates strong shared enterprise storage demand."
+       },
+       {
+        "peer": "SMCI",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "Record AI datacenter demand supports hybrid-cloud/AI infrastructure spending, though less direct for storage."
+       },
+       {
+        "peer": "AAPL",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Consumer hardware/services; no read on enterprise storage or hybrid cloud."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Together",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "HPQ",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "PC and print results have no bearing on NetApp enterprise storage demand."
+       },
+       {
+        "peer": "DELL",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Record storage revenue up 24% and AI backlog signal strong storage/AI demand, supporting NetApp all-flash."
+       },
+       {
+        "peer": "HPE",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Storage revenue up 33.8% and AI infrastructure demand indicate healthy storage market, positive for NetApp all-flash."
+       },
+       {
+        "peer": "SMCI",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Record AI server revenue and accelerating AI infrastructure demand support NetApp hybrid cloud/all-flash demand."
+       },
+       {
+        "peer": "AAPL",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Consumer hardware results have no bearing on NetApp enterprise storage demand."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "AAPL",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Consumer iPhone/Services results reveal nothing about enterprise storage demand or NetApp's drivers."
+       },
+       {
+        "peer": "SMCI",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Record AI/datacenter demand and storage solutions signal strong shared AI infrastructure spending, supporting NetApp hybrid cloud and all-flash."
+       },
+       {
+        "peer": "HPE",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Storage revenue up 33.8% and Cloud & AI up 68.6% indicate a healthy storage market, consistent with NetApp's all-flash momentum."
+       },
+       {
+        "peer": "DELL",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Record storage revenue up 24% and surging AI server demand point to robust shared storage/AI infrastructure demand for NetApp."
+       },
+       {
+        "peer": "HPQ",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "PC and printer results are unrelated to NetApp's enterprise storage and hybrid cloud drivers."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Parasail",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 2.1213203435596424,
+   "score_peer": 3.0,
+   "score_combined": 3.6213203435596424,
+   "overall_votes": [
+    "above",
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "amc",
+   "eps_estimate": 2.6603,
+   "revenue_estimate": 2147955004,
+   "fiscal": "2027Q2",
+   "report_date": "2026-12-01",
+   "cutoff": "2026-11-30 22:00:00+00:00",
+   "decided_at": "2026-12-01T02:33:22.910243+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "e51d575b93482da09bc0b50a0c81989e39384588a1c2d552d21b6cfd689b1646"
+  },
+  "OKTA": {
+   "ticker": "OKTA",
+   "index": "SP400",
+   "sector": "Information Technology",
+   "sub_industry": "Application Software",
+   "last_release": "2026-08-26 20:03:06+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000068/okta-7312026_ex991.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Total revenue growth",
+      "last_report": "Q2 total revenue $805M, up 11% y/y; subscription revenue $793M, up 12% y/y.",
+      "guidance": "Q3 total revenue $813-817M, ~10% y/y growth; FY27 $3.216-3.226B, 10-11% growth."
+     },
+     {
+      "id": "D2",
+      "name": "cRPO growth",
+      "last_report": "Q2 cRPO $2.585B, up 14% y/y; RPO $4.858B, up 17% y/y.",
+      "guidance": "Q3 cRPO $2.590-2.600B, up 11-12% y/y."
+     },
+     {
+      "id": "D3",
+      "name": "Non-GAAP operating margin",
+      "last_report": "Q2 non-GAAP operating income $226M, 28% margin; GAAP operating income $107M, 13% margin.",
+      "guidance": "Q3 non-GAAP operating income $196-200M, 24-25% margin; FY27 $830-840M, 26% margin."
+     },
+     {
+      "id": "D4",
+      "name": "Free cash flow",
+      "last_report": "Q2 operating cash flow $234M; free cash flow $227M, 28% margin.",
+      "guidance": "Q3 free cash flow $175-185M, 21-23% margin; FY27 $910-930M, 28-29% margin."
+     },
+     {
+      "id": "D5",
+      "name": "New products and services mix",
+      "last_report": "New products led by Okta Identity Governance contributed; professional services shift to partners creates ~1pt FY27 revenue headwind.",
+      "guidance": "FY27 revenue guidance includes ~1pt headwind from professional services shift; no separate Q3 guidance."
+     }
+    ],
+    "guidance": "Q3 FY27: total revenue $813-817M (+10% y/y); cRPO $2.590-2.600B (+11-12%); non-GAAP operating income $196-200M (24-25% margin); non-GAAP EPS $0.92-0.94; FCF $175-185M (21-23% margin). FY27: revenue $3.216-3.226B (+10-11%); non-GAAP operating income $830-840M (26% margin); non-GAAP EPS $3.90-3.94; FCF $910-930M (28-29% margin).",
+    "kill_conditions": [
+     "Q3 cRPO growth below 11% y/y or cRPO below $2.590B.",
+     "Q3 revenue below $813M or FY27 revenue guidance cut below $3.216B.",
+     "Q3 non-GAAP operating margin below 24% or free cash flow below $175M."
+    ]
+   },
+   "card_provider": "Relace",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 39,
+    "found": 39,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 521,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [],
+      "overall": "inline",
+      "confidence": 0.9
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Palo Alto Networks raised FY outlook and announced $4.5B AI deal",
+        "date": "2026-11-19",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Federal Java warning boosts identity security demand",
+        "date": "2026-11-19",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "CrowdStrike to acquire Zscaler for $44B",
+        "date": "2026-11-23",
+        "driver": "other",
+        "direction": 0,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Zscaler Q1 earnings and revenue beat estimates",
+        "date": "2026-11-23",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Cloudflare Q3 results; short interest rises",
+        "date": "2026-11-26",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Tech outages affect U.S. companies, boosting security demand",
+        "date": "2026-11-19",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Palo Alto Q1 revenue +39%, raised FY outlook, $4.5B AI deal",
+        "date": "2026-11-19",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Zscaler Q1 EPS and revenue beat estimates",
+        "date": "2026-11-23",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "CrowdStrike announced $43.9B acquisition of Zscaler",
+        "date": "2026-11-23",
+        "driver": "other",
+        "direction": -1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Federal Java warning cited as identity security demand driver",
+        "date": "2026-11-19",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Rumor AI lab cracked RSA encryption; no lab confirmed",
+        "date": "2026-11-30",
+        "driver": "other",
+        "direction": 0,
+        "size": 2,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "OpenInference",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "ADSK",
+    "WDAY",
+    "INTU",
+    "DLB",
+    "DBX"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "ADSK",
+        "channel": "contagion",
+        "direction": 0,
+        "size": 1,
+        "driver": "D2",
+        "why": "cRPO +10% below Okta's 11-12% guidance but revenue +17% strong; mixed signals."
+       },
+       {
+        "peer": "WDAY",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D2",
+        "why": "12-month backlog +12.3% and margin expansion support Okta's cRPO and margin outlook."
+       },
+       {
+        "peer": "INTU",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "Revenue +12% and margin expansion suggest healthy software demand, though less direct."
+       },
+       {
+        "peer": "DLB",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Media licensing results not relevant to Okta's identity SaaS."
+       },
+       {
+        "peer": "DBX",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Low SaaS revenue growth not directly relevant to Okta's enterprise identity."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Ionstream",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "ADSK",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "Strong enterprise software demand and raised outlook modestly support OKTA revenue growth."
+       },
+       {
+        "peer": "WDAY",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 1,
+        "driver": "D5",
+        "why": "Workday acquiring C1.ai agentic identity platform signals competitive entry into AI-agent identity."
+       },
+       {
+        "peer": "INTU",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "SMB financial software demand says little about enterprise identity demand."
+       },
+       {
+        "peer": "DLB",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Media licensing results are not relevant to OKTA's identity business."
+       },
+       {
+        "peer": "DBX",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Content storage growth and margin trends do not signal identity demand."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "OpenInference",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "DBX",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Content storage and ARPU trends unrelated to identity demand; no read-through."
+       },
+       {
+        "peer": "DLB",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Audio/video licensing results unrelated to identity SaaS demand."
+       },
+       {
+        "peer": "INTU",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "SMB/consumer financial software read-through limited; not a signal for enterprise identity."
+       },
+       {
+        "peer": "WDAY",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Strong subscription revenue, 12-month backlog +12.3%, raised guidance support enterprise SaaS demand and Okta's cRPO."
+       },
+       {
+        "peer": "ADSK",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Strong enterprise software demand, current RPO +10% and raised outlook support Okta's cRPO guidance."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "InferenceNet",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 0.6123724356957946,
+   "score_peer": 2.0,
+   "score_combined": 1.6123724356957947,
+   "overall_votes": [
+    "inline",
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "amc",
+   "eps_estimate": 0.9528,
+   "revenue_estimate": 833961873,
+   "fiscal": "2027Q3",
+   "report_date": "2026-12-01",
+   "cutoff": "2026-11-30 22:00:00+00:00",
+   "decided_at": "2026-12-01T02:34:56.389279+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "f9752b5b0ff14b4f8ed09596aa99db9505ee3793c60992d3d0fe14c782e3afc3"
+  },
+  "PVH": {
+   "ticker": "PVH",
+   "index": "SP400",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Apparel, Accessories & Luxury Goods",
+   "last_release": "2026-09-02 20:23:55+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/78239/000007823926000055/ex99120262q8k.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "DTC and e-commerce momentum",
+      "last_report": "Q2 DTC revenue flat; digital commerce +4% (+3% cc), stores -1%; growth in Americas/APAC DTC, EMEA digital offset by stores.",
+      "guidance": "No DTC-specific outlook; Q3 total revenue down low single digits, FY approximately flat."
+     },
+     {
+      "id": "D2",
+      "name": "EMEA consumer demand recovery",
+      "last_report": "Q2 EMEA revenue -6% reported and cc; soft demand from Middle East conflict; wholesale decline; DTC digital growth offset by store decline.",
+      "guidance": "No EMEA-specific outlook; Q3 total revenue down low single digits, FY approximately flat."
+     },
+     {
+      "id": "D3",
+      "name": "Calvin Klein wholesale shipment timing",
+      "last_report": "Q2 Calvin Klein revenue -7%, including ~4% decrease from Americas wholesale shipment timing shifted to H2.",
+      "guidance": "No CK-specific outlook; FY revenue approximately flat; Q3 total revenue down low single digits."
+     },
+     {
+      "id": "D4",
+      "name": "Tommy Hilfiger in-house transition",
+      "last_report": "Q2 Tommy Hilfiger revenue approximately flat, including ~3% increase from in-house transition of previously licensed women’s categories in Americas.",
+      "guidance": "No TH-specific outlook; planned license transitions complete by end 2026; FY revenue approximately flat."
+     },
+     {
+      "id": "D5",
+      "name": "Gross margin and cost discipline",
+      "last_report": "Q2 gross margin 63.0%, +530 bps incl ~510 bps tariff refunds; underlying +20 bps; non-GAAP op margin 11.1% vs ~9.5% guide.",
+      "guidance": "FY non-GAAP operating margin ~8.8%; Q3 includes stepped-up year-over-year marketing; Q3 revenue down low single digits."
+     }
+    ],
+    "guidance": "Q3 2026 revenue projected to decrease low single-digits; FY 2026 revenue approximately flat (slightly down cc), non-GAAP operating margin ~8.8%, non-GAAP EPS $11.80-$12.10; net interest ~$70M; tax rate 22%-23%; at least $300M buybacks.",
+    "kill_conditions": [
+     "DTC or e-commerce growth stalls in Americas/APAC while EMEA revenue decline worsens.",
+     "Calvin Klein H2 wholesale shipment benefit fails to materialize or is delayed.",
+     "Gross margin misses prior year excluding tariff refunds as EMEA promotions or marketing spend rise."
+    ]
+   },
+   "card_provider": "OpenInference",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 13,
+    "found": 13,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 100,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Tommy Hilfiger launches India e-commerce site in.tommy.com",
+        "date": "2026-09-21",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Calvin Klein designer Veronica Leoni exits",
+        "date": "2026-10-16",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Calvin Klein launches Jude Bellingham underwear campaign",
+        "date": "2026-11-02",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "PVH cuts 4% of workforce, targets $100M cost savings",
+        "date": "2026-11-12",
+        "driver": "D5",
+        "direction": 1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Tommy Hilfiger launches Tommy Jeans Winter 2026 campaign",
+        "date": "2026-11-16",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Global brands shift orders from Bangladesh to India",
+        "date": "2026-11-27",
+        "driver": "D5",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "failed",
+     "out": null,
+     "error": "_Cut('answer cut at max_tokens 24000')",
+     "provider": null,
+     "log": {
+      "attempts": [
+       {
+        "kind": "transport",
+        "error": "_Cut('answer cut at max_tokens 24000')"
+       }
+      ],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "PVH launches global workforce reduction of 4%, targeting $100M cost savings",
+        "date": "2026-11-12",
+        "driver": "D5",
+        "direction": 1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Tommy Hilfiger launches in.tommy.com e-commerce site in India",
+        "date": "2026-09-21",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Calvin Klein launches Icon Cotton Stretch underwear campaign with Jude Bellingham",
+        "date": "2026-11-02",
+        "driver": "D1",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Tommy Hilfiger launches Tommy Jeans Winter 2026 campaign with Romeo Beckham",
+        "date": "2026-11-16",
+        "driver": "D4",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Calvin Klein designers Seán McGirr and Veronica Leoni exit after criticism",
+        "date": "2026-10-16",
+        "driver": "other",
+        "direction": -1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Frits Dirk van Paasschen appointed to PVH Board of Directors",
+        "date": "2026-11-02",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "PVH schedules Q3 2026 earnings release and conference call",
+        "date": "2026-11-19",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Global brands shift hundreds of millions in orders from Bangladesh to India",
+        "date": "2026-11-27",
+        "driver": "other",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "US retail importer tariff refunds worth up to $166B back on table",
+        "date": "2026-11-12",
+        "driver": "D5",
+        "direction": 1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.55
+     },
+     "error": null,
+     "provider": "Ionstream",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "RL",
+    "TPR",
+    "COLM",
+    "VFC"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "RL",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "RL DTC comp +10% and AUR +9% signal strong premium apparel demand, positive for PVH DTC momentum."
+       },
+       {
+        "peer": "TPR",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Tapestry Europe +20% and global growth suggest improving international demand, positive for PVH EMEA recovery."
+       },
+       {
+        "peer": "COLM",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "COLM's improved U.S. DTC e-commerce and international momentum suggest better DTC trends, modestly positive for PVH."
+       },
+       {
+        "peer": "VFC",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "VFC sees H2 wholesale improvement and DTC growth, supporting PVH's CK shipment timing shift and DTC momentum."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Parasail",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "RL",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Strong global DTC comps, AUR and full-price demand suggest PVH's DTC momentum may beat its flat-to-low-single-digit setup."
+       },
+       {
+        "peer": "TPR",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Tapestry's Europe +20% and global demand strength suggest PVH's EMEA softness may ease versus last quarter's -6%."
+       },
+       {
+        "peer": "COLM",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D3",
+        "why": "Earlier Fall wholesale shipments and improved U.S. DTC suggest PVH's H2 wholesale timing tailwind may materialize."
+       },
+       {
+        "peer": "VFC",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D5",
+        "why": "VFC's gross margin expansion and DTC growth support industry margin/DTC trends, though revenue remains mixed."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "VFC",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D5",
+        "why": "Peer's gross margin expansion and cost discipline suggest industry cost tailwinds, modestly positive for PVH margins."
+       },
+       {
+        "peer": "COLM",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Peer saw delayed wholesale orders ship earlier and US DTC improve, positive for PVH wholesale timing."
+       },
+       {
+        "peer": "TPR",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Peer's strong Europe and global demand, margin expansion suggest improving consumer backdrop, positive for PVH EMEA."
+       },
+       {
+        "peer": "RL",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "Peer's 10% DTC comp and AUR growth signal strong premium apparel demand, positive for PVH DTC."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 2.539598131591632,
+   "score_peer": 3.1304951684997055,
+   "score_combined": 4.104845715841485,
+   "overall_votes": [
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "",
+   "eps_estimate": 2.6763,
+   "revenue_estimate": 2282062134,
+   "fiscal": "2027Q3",
+   "report_date": "2026-12-01",
+   "cutoff": "2026-11-30 22:00:00+00:00",
+   "decided_at": "2026-12-01T02:35:18.168137+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "588db04984a2fb1b22c71a61d9be298864d4833f43c2a6bcbd8dd0989b2af60b"
+  }
+ },
+ "report_date": "2026-12-01",
+ "cutoff": "2026-11-30 22:00:00+00:00",
+ "version": "r5-v2",
+ "batch_sha256": "b6ac248870c2e14eb778a1e6ad444430991c892092719293059c8f240435d118",
+ "runs": [
+  {
+   "at": "2026-12-01T02:35:18.194966+00:00",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "quality": {
+    "counts": {
+     "card_ungrounded": 1,
+     "already_reported": 2,
+     "ok": 4
+    },
+    "attempted": 5,
+    "bad": 1,
+    "bad_share": 0.2,
+    "threshold": 0.25
+   }
+  }
+ ]
+}
