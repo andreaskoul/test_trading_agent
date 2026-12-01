@@ -66,6 +66,7 @@ Verdict key:
 | FINRA short-volume ratio | Forward (record absent) | OOS t −1.88, book +2.1%/yr at 2 bp, Sharpe 0.49 | 2020–25 | — | `riskfield/REPORT.md`. **No forward record exists yet** (`RESULT_CAPITAL.md`) |
 | Earnings-announcement premium | Open | Failed development (−5%/yr) | Out-of-sample read unspent | — | `research/sharpe/` |
 | Trade post-mortem rules (novelty, lot age, crowding) | Forward | Read on or after 2027-03-06 | In-sample lots | — | `research/postmortem/` (PR #203) |
+| **Sparse ETF basis per stock, re-selected every 4 weeks (AMF / NEUSS adapted): hedging primary, one-week prediction secondary** | **Planned (draft)**: needs owner decisions on the confirmatory window and data | Papers: contemporaneous out-of-sample R² 0.31–0.33 vs FF5 0.20–0.21 (explanation, not forecast); one-week prediction R² 0.018 (2019 only) | None yet. Development 2016–19; proposed confirmatory 2026-01..11 (open question) | — | `research/amf/PLAN_AMF.md` |
 
 ### 2.2 Market exposure and risk
 
