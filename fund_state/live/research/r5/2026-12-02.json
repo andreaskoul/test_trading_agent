@@ -1,0 +1,1521 @@
+{
+ "records": {
+  "COO": {
+   "ticker": "COO",
+   "index": "SP500",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Supplies",
+   "last_release": "2026-09-09 20:34:31+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/711404/000162828026061155/cooperq32026pressrelease.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "CooperVision revenue and U.S. inventory",
+      "last_report": "CVI revenue flat at $717.0M; U.S. channel inventory reduction weighed on results and will continue to impact Q4.",
+      "guidance": "Q4 CVI revenue $692-$706M, organic growth -2% to 0%."
+     },
+     {
+      "id": "D2",
+      "name": "CooperSurgical fertility and office surgical",
+      "last_report": "CSI revenue $349.2M, +3% organic; fertility +5% organic, office and surgical +2% organic.",
+      "guidance": "Q4 CSI revenue $364-$374M, organic growth 4% to 6%."
+     },
+     {
+      "id": "D3",
+      "name": "Non-GAAP gross margin and costs",
+      "last_report": "Non-GAAP gross margin 67%, down 60 bps y/y on higher manufacturing costs and unfavorable foreign exchange.",
+      "guidance": null
+     },
+     {
+      "id": "D4",
+      "name": "Non-GAAP operating margin and expenses",
+      "last_report": "Non-GAAP operating margin 26%, up 30 bps y/y on expense management and productivity, partly offset by FX.",
+      "guidance": null
+     },
+     {
+      "id": "D5",
+      "name": "Free cash flow and share repurchases",
+      "last_report": "FCF $273.0M, up 66%; repurchased $339.1M; $1.5B remains under authorization.",
+      "guidance": "Reaffirms long-term FCF objective exceeding $2.2B for fiscal years 2026 through 2028."
+     }
+    ],
+    "guidance": "Q4 FY26 total revenue $1.057-$1.080B (organic 0-2%); CVI $692-$706M (organic -2-0%); CSI $364-$374M (organic 4-6%); non-GAAP diluted EPS $1.05-$1.09. FY26 revenue $4.229-$4.252B (organic 2-3%); non-GAAP EPS $4.51-$4.55.",
+    "kill_conditions": [
+     "CooperVision Q4 organic revenue falls below -2% or U.S. channel inventory reduction worsens.",
+     "CooperSurgical organic growth misses 4% or fertility growth decelerates.",
+     "Q4 non-GAAP EPS below $1.05 or FY26 non-GAAP EPS guidance cut."
+    ]
+   },
+   "card_provider": "Relace",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 23,
+    "found": 23,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 130,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Strategic review: retain CooperSurgical, no sale",
+        "date": "2026-09-14",
+        "driver": "D2",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Jana Partners demands CEO replacement and asset sales",
+        "date": "2026-09-18",
+        "driver": "other",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "CEO steps down after activist pressure; new board proposed",
+        "date": "2026-10-29",
+        "driver": "other",
+        "direction": 0,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Opened new Vision Centre in Southampton",
+        "date": "2026-09-26",
+        "driver": "D1",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Launched African Optometric Education Initiative",
+        "date": "2026-11-16",
+        "driver": "D1",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Activist JANA Partners demands CEO search and asset sales",
+        "date": "2026-09-18",
+        "driver": "other",
+        "direction": 0,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "CooperVision opens The Vision Centre in Southampton",
+        "date": "2026-09-26",
+        "driver": "D1",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Bausch + Lomb Q3 profit beat and raised full-year guidance",
+        "date": "2026-10-28",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Cooper Companies CEO steps down after activist pressure",
+        "date": "2026-10-29",
+        "driver": "other",
+        "direction": 0,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "African Optometric Education Initiative launched by CooperVision",
+        "date": "2026-11-16",
+        "driver": "D1",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Jana Partners activist campaign demands CEO search and asset sales",
+        "date": "2026-09-18",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Strategic review completed; retains CooperSurgical and expands buybacks",
+        "date": "2026-09-24",
+        "driver": "D2",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Opened new Vision Centre in Southampton",
+        "date": "2026-09-26",
+        "driver": "D1",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "CooperVision consumer insights report on multifocal contact lenses",
+        "date": "2026-10-01",
+        "driver": "D1",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "CEO steps down after activist pressure; proposed new board",
+        "date": "2026-10-29",
+        "driver": "other",
+        "direction": 0,
+        "size": 3,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    }
+   ],
+   "peers": [
+    "XRAY",
+    "LNTH",
+    "HAE",
+    "NVST",
+    "WST"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "XRAY",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Dental market conditions not relevant to Cooper's vision or surgical drivers."
+       },
+       {
+        "peer": "LNTH",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Radiopharma results do not inform Cooper's contact lens or surgical businesses."
+       },
+       {
+        "peer": "HAE",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Blood management/apheresis not relevant to Cooper's vision or fertility/surgical drivers."
+       },
+       {
+        "peer": "NVST",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Dental market conditions not relevant to Cooper's vision or surgical drivers."
+       },
+       {
+        "peer": "WST",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Injectable packaging results do not inform Cooper's contact lens or surgical businesses."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Fireworks",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "XRAY",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Dental end-market weakness not relevant to contact lenses or surgical."
+       },
+       {
+        "peer": "LNTH",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Radiopharma results unrelated to Cooper's vision or surgical drivers."
+       },
+       {
+        "peer": "HAE",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Blood management strength not a read-through for contact lenses or fertility."
+       },
+       {
+        "peer": "NVST",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Dental products and guidance have no bearing on Cooper's businesses."
+       },
+       {
+        "peer": "WST",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Pharma packaging demand does not inform Cooper's vision or surgical results."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Parasail",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "WST",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Pharma injectable demand not relevant to CooperVision or CooperSurgical."
+       },
+       {
+        "peer": "NVST",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Dental market trends do not read through to contact lens or fertility."
+       },
+       {
+        "peer": "HAE",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Blood management/apheresis not relevant to Cooper's vision or surgical segments."
+       },
+       {
+        "peer": "LNTH",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Radiopharmaceutical results unrelated to contact lenses or fertility."
+       },
+       {
+        "peer": "XRAY",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Dental weakness not indicative of contact lens or fertility demand."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 0.0,
+   "score_peer": 0.0,
+   "score_combined": 0.0,
+   "overall_votes": [
+    "inline",
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "amc",
+   "eps_estimate": 1.0797,
+   "revenue_estimate": 1078919996,
+   "fiscal": "2026Q4",
+   "report_date": "2026-12-02",
+   "cutoff": "2026-12-01 22:00:00+00:00",
+   "decided_at": "2026-12-02T02:34:43.521983+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "9281df48d3f69fb7f874f141ee179d4740e62de96a6ae2b413e916920acc5e0c"
+  },
+  "CRM": {
+   "ticker": "CRM",
+   "index": "SP500",
+   "sector": "Information Technology",
+   "sub_industry": "Application Software",
+   "last_release": "2026-08-26 20:03:53+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000187/crm-q2fy27xexhibit991.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "cRPO growth",
+      "last_report": "Q2 cRPO $33.5B, up 14% Y/Y and in CC; total RPO $66.3B, up 11% Y/Y.",
+      "guidance": "Q3 cRPO growth approximately 14% Y/Y and in CC; excludes any Contentful and Fin contribution."
+     },
+     {
+      "id": "D2",
+      "name": "Revenue growth and Informatica",
+      "last_report": "Q2 revenue $11.3B, up 11% Y/Y and CC, including $456M Informatica; subscription and support $10.8B, up 12%.",
+      "guidance": "Q3 revenue $11.42-$11.5B, up 11%-12%, including slightly above 4pts Informatica; FY27 $46.1-$46.4B."
+     },
+     {
+      "id": "D3",
+      "name": "Agentforce and Data 360 ARR",
+      "last_report": "Agentforce plus Data 360 ARR nearly $3.9B, up over 210% Y/Y; Agentforce ARR over $1.5B, up over 240%; 3.2B AWUs in Q2.",
+      "guidance": null
+     },
+     {
+      "id": "D4",
+      "name": "Non-GAAP operating margin",
+      "last_report": "Q2 GAAP operating margin 20.5%, non-GAAP 34.1%; non-GAAP EPS $5.90, up 103% Y/Y.",
+      "guidance": "FY27 non-GAAP operating margin maintained at 34.3%; GAAP operating margin updated to 20.1%."
+     },
+     {
+      "id": "D5",
+      "name": "Operating and free cash flow",
+      "last_report": "Q2 operating cash flow $1.3B, up 71% Y/Y; free cash flow $1.1B, up 81% Y/Y.",
+      "guidance": "FY27 operating cash flow and free cash flow growth approximately 4%-5% Y/Y; capex about 1.5% of revenue."
+     }
+    ],
+    "guidance": "Q3 FY27 revenue $11.42-$11.5B, up 11%-12% Y/Y, cRPO growth approximately 14%; FY27 revenue $46.1-$46.4B, non-GAAP operating margin 34.3%, non-GAAP EPS $16.67-$16.71, operating and free cash flow growth approximately 4%-5%.",
+    "kill_conditions": [
+     "Q3 cRPO growth reported below approximately 14% Y/Y, or forward cRPO guidance cut on slowing bookings.",
+     "Q3 revenue below $11.42B, or organic growth under 11% excluding Informatica and pending acquisitions.",
+     "Contentful or Fin deal delayed past Q3 or abandoned, or FY27 non-GAAP operating margin guidance cut below 34.3%."
+    ]
+   },
+   "card_provider": "Wafer",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 30,
+    "found": 30,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 825,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Salesforce made five acquisitions since August, adding estimated $1.1B ARR",
+        "date": "2026-11-30",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Benioff disclosed 30.95M Agentforce conversations/actions, up from 24M",
+        "date": "2026-12-01",
+        "driver": "D3",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Salesforce launched Missionforce Foundry for government/regulated AI development",
+        "date": "2026-12-01",
+        "driver": "D3",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Salesforce expanded Nvidia collaboration",
+        "date": "2026-12-01",
+        "driver": "D3",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Anthropic CEO said will replace third-party dependencies, threatening SaaS",
+        "date": "2026-12-01",
+        "driver": "other",
+        "direction": -1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "above",
+      "confidence": 0.55
+     },
+     "error": null,
+     "provider": "InferenceNet",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Five acquisitions since August add estimated $1.1B ARR",
+        "date": "2026-11-30",
+        "driver": "D2",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Launched Missionforce Foundry for government AI, expanded Nvidia collaboration",
+        "date": "2026-12-01",
+        "driver": "D3",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Benioff reports 30.95M Agentforce conversations/actions, up from 24M",
+        "date": "2026-12-01",
+        "driver": "D3",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Anthropic CEO says will replace third-party dependencies, pressuring software",
+        "date": "2026-12-01",
+        "driver": "other",
+        "direction": -1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Five acquisitions since August add estimated $1.1B ARR, Wells Fargo worries",
+        "date": "2026-11-30",
+        "driver": "D2",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Benioff reports 30.95M Agentforce conversations/actions for Cyber Week, up from 24M",
+        "date": "2026-12-01",
+        "driver": "D3",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Salesforce launches Missionforce Foundry for government AI, expands Nvidia collaboration",
+        "date": "2026-12-01",
+        "driver": "D3",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Anthropic CEO says will replace third-party dependencies, pressuring software vendors like Salesforce",
+        "date": "2026-12-01",
+        "driver": "D3",
+        "direction": -1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "DigitalOcean",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "OKTA",
+    "ADSK",
+    "WDAY",
+    "INTU",
+    "DLB"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "OKTA",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "Okta cRPO +15% and RPO +17% signal resilient enterprise software backlog, supportive for CRM cRPO."
+       },
+       {
+        "peer": "ADSK",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Autodesk 14% CC revenue growth and raised outlook indicate healthy enterprise software demand, supportive for CRM revenue."
+       },
+       {
+        "peer": "WDAY",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Workday AI ACV tripled and backlog +12% signal strong enterprise AI/backlog demand, supportive for CRM Agentforce/cRPO."
+       },
+       {
+        "peer": "INTU",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D2",
+        "why": "Intuit's 12% revenue and 20% online ecosystem growth suggest resilient software demand, mildly supportive for CRM revenue."
+       },
+       {
+        "peer": "DLB",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Dolby's audio licensing and cinema results are unrelated to CRM enterprise software demand."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Together",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "OKTA",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Okta cRPO +15% and RPO +17% indicate healthy enterprise software backlog, supportive of CRM's ~14% cRPO guide."
+       },
+       {
+        "peer": "ADSK",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D2",
+        "why": "Autodesk revenue +17% and raised outlook signal resilient enterprise software demand, modestly positive for CRM revenue."
+       },
+       {
+        "peer": "WDAY",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Workday AI ACV $150M, >3x YoY, signals strong enterprise AI agent adoption, positive for Agentforce/Data 360 ARR."
+       },
+       {
+        "peer": "INTU",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Intuit's SMB/consumer finance results do not reveal conditions for CRM's enterprise software demand."
+       },
+       {
+        "peer": "DLB",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Dolby's media licensing results are unrelated to Salesforce's enterprise software drivers."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Parasail",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "DLB",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Audio licensing results not relevant to CRM's enterprise software demand, AI, margins, or backlog."
+       },
+       {
+        "peer": "INTU",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D2",
+        "why": "Solid SMB/software demand and AI monetization modestly support CRM's revenue growth trajectory."
+       },
+       {
+        "peer": "WDAY",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Strong AI new ACV and enterprise subscription backlog signal healthy AI demand for Agentforce."
+       },
+       {
+        "peer": "ADSK",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D2",
+        "why": "Strong enterprise software revenue and raised outlook modestly support CRM's revenue growth expectations."
+       },
+       {
+        "peer": "OKTA",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "cRPO +15% and RPO +17% indicate healthy enterprise subscription backlog, supportive for CRM cRPO."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Together",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 2.4596747752497685,
+   "score_peer": 2.6832815729997477,
+   "score_combined": 3.801315561749642,
+   "overall_votes": [
+    "above",
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "amc",
+   "eps_estimate": 3.4723,
+   "revenue_estimate": 11579922195,
+   "fiscal": "2027Q3",
+   "report_date": "2026-12-02",
+   "cutoff": "2026-12-01 22:00:00+00:00",
+   "decided_at": "2026-12-02T02:32:59.042189+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "6d8676416485c69e455c63a6588173603feb746707be2cedcf498630c32848d9"
+  },
+  "DCI": {
+   "ticker": "DCI",
+   "index": "SP400",
+   "sector": "Industrials",
+   "sub_industry": "Industrial Machinery & Supplies & Components",
+   "last_release": "2026-08-25 21:35:47+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/29644/000002964426000071/a991pr20260731.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Mobile Solutions segment sales",
+      "last_report": "Q4 sales +7.9%; Aftermarket +9.4%, On-Road +8.7%, Off-Road flat. FY26 total +5.6%.",
+      "guidance": "FY27 Mobile sales +2-6%; Off-Road mid-single, On-Road high-single, Aftermarket mid-single."
+     },
+     {
+      "id": "D2",
+      "name": "Aerospace & Defense / Facet",
+      "last_report": "Q4 Industrial +7.7%; A&D +61% on Facet, organic A&D -2.8% on supply constraints. Facet added ~$30M sales.",
+      "guidance": "FY27 Industrial +mid-teens; A&D >50%, organic A&D mid-teens; Facet dilution ~$0.12 EPS."
+     },
+     {
+      "id": "D3",
+      "name": "Industrial Filtration Solutions demand",
+      "last_report": "Q4 IFS sales -2.0% on weaker dust collection new equipment, partly offset by Power Generation and replacement parts.",
+      "guidance": "FY27 IFS sales +mid-single digits with strength across all businesses, including dust collection and Power Generation."
+     },
+     {
+      "id": "D4",
+      "name": "Life Sciences segment growth",
+      "last_report": "Q4 sales +9.7% on double-digit Disk Drive and solid Food & Beverage new equipment and replacement parts.",
+      "guidance": "FY27 Life Sciences sales +7-11% on continued Food & Beverage and Disk Drive volume growth."
+     },
+     {
+      "id": "D5",
+      "name": "Gross and operating margin",
+      "last_report": "Q4 gross margin 36.3%, up 180 bps; operating margin 16.7%, adjusted 17.5%. Power Generation inefficiencies and input costs were headwinds.",
+      "guidance": "FY27 operating margin 16.6-17.2% vs 15.4% GAAP/16.0% adjusted; gross margin expansion offset by Facet expenses/amortization."
+     }
+    ],
+    "guidance": "FY27 sales +5.5-9.5% (Facet ~2%, pricing 2%, FX 1%); EPS $4.22-$4.38 incl ~$0.12 Facet dilution; operating margin 16.6-17.2%; interest expense $55-60M; tax 23.5-25.5%; capex $70-90M; FCF conversion 95-105%; buyback ~1%.",
+    "kill_conditions": [
+     "Mobile segment sales growth below 2% or Aftermarket/On-Road sales decline year over year.",
+     "Aerospace & Defense organic sales miss mid-teens growth or Facet dilution exceeds $0.12 EPS.",
+     "Operating margin falls below 16.6% or gross margin contracts on Power Generation inefficiencies/input costs."
+    ]
+   },
+   "card_provider": "Relace",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 33,
+    "found": 32,
+    "share": 0.9696969696969697,
+    "missing": [
+     "61"
+    ]
+   },
+   "peer_defects": {},
+   "news_raw": 70,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "failed",
+     "out": null,
+     "error": "_Cut('answer cut at max_tokens 24000')",
+     "provider": null,
+     "log": {
+      "attempts": [
+       {
+        "kind": "transport",
+        "error": "_Cut('answer cut at max_tokens 24000')"
+       }
+      ],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Enters note purchase agreement for up to $1.5B senior unsecured notes",
+        "date": "2026-10-30",
+        "driver": "other",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Introduces Alpha-Pore technology platform for sterile filtration",
+        "date": "2026-11-02",
+        "driver": "D4 Life Sciences",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Deere Q4 earnings miss estimates, revenue beat",
+        "date": "2026-11-25",
+        "driver": "D1 Mobile Solutions",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Deere Q4 earnings miss; revenue beat, mixed read for Off-Road demand",
+        "date": "2026-11-25",
+        "driver": "D1",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Donaldson introduces Alpha-Pore sterile filtration technology platform",
+        "date": "2026-11-02",
+        "driver": "D4",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Donaldson enters note purchase agreement for up to $1.5B senior notes",
+        "date": "2026-10-30",
+        "driver": "other",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Together",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "PH",
+    "MIDD",
+    "ITT",
+    "GWW",
+    "TKR"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "PH",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D3",
+        "why": "Broad industrial demand and filtration aftermarket strength support DCI's IFS; aerospace also positive."
+       },
+       {
+        "peer": "MIDD",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Commercial foodservice demand not directly relevant to DCI's filtration drivers."
+       },
+       {
+        "peer": "ITT",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Aerospace/defense strength and flow project momentum support DCI's A&D and industrial demand."
+       },
+       {
+        "peer": "GWW",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D3",
+        "why": "Improving industrial demand and double-digit volume growth support DCI's IFS and replacement parts."
+       },
+       {
+        "peer": "TKR",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Industrial market momentum and mid-single organic growth support DCI's IFS demand."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Together",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "PH",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Strong industrial demand and filtration aftermarket growth support DCI's IFS mid-single growth."
+       },
+       {
+        "peer": "MIDD",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Commercial foodservice demand not directly relevant to DCI's filtration drivers."
+       },
+       {
+        "peer": "ITT",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Aerospace/industrial flow strength supports DCI's D3 and margin guidance."
+       },
+       {
+        "peer": "GWW",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Broad industrial demand and MRO growth support DCI's IFS and replacement parts."
+       },
+       {
+        "peer": "TKR",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D3",
+        "why": "Positive industrial momentum signals support DCI's mid-single IFS guidance."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Ionstream",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "TKR",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Timken sees positive industrial momentum and mid-single organic growth, supportive for DCI industrial filtration demand."
+       },
+       {
+        "peer": "GWW",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Grainger's improving industrial demand and price inflation support DCI industrial filtration and replacement parts."
+       },
+       {
+        "peer": "ITT",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "ITT's A&D strength and raised outlook support DCI A&D recovery from supply constraints."
+       },
+       {
+        "peer": "MIDD",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Middleby's commercial foodservice demand does not directly inform DCI's industrial filtration or life sciences food & beverage processing."
+       },
+       {
+        "peer": "PH",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D3",
+        "why": "Parker sees broad industrial demand and filtration aftermarket strength, supportive for DCI IFS."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Fireworks",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 0.75,
+   "score_peer": 4.024922359499621,
+   "score_combined": 2.7624611797498106,
+   "overall_votes": [
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "bmo",
+   "eps_estimate": 0.984,
+   "revenue_estimate": 1025972140,
+   "fiscal": "2027Q1",
+   "report_date": "2026-12-02",
+   "cutoff": "2026-12-01 22:00:00+00:00",
+   "decided_at": "2026-12-02T02:34:36.039196+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "0aaa6ff4f50699e3210b52efa4f6c93ac6a14ba07f69ae26eeb4734054a1212d"
+  },
+  "FIVE": {
+   "ticker": "FIVE",
+   "index": "SP400",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Specialty Stores",
+   "last_release": "2026-09-02 20:17:01+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000023/q22026fivebelowexhibit991.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Comparable sales growth",
+      "last_report": "Q2 comparable sales grew 14.1%; YTD 18.3%. Q3 outlook: +8% to +10%; FY outlook: +10% to +12%.",
+      "guidance": "Q3 +8% to +10%; FY +10% to +12%"
+     },
+     {
+      "id": "D2",
+      "name": "Net sales",
+      "last_report": "Q2 net sales rose 22.9% to $1.26B; YTD up 27.5% to $2.55B.",
+      "guidance": "Q3 $1.21B-$1.23B; FY $5.63B-$5.71B"
+     },
+     {
+      "id": "D3",
+      "name": "Net new stores",
+      "last_report": "Opened 52 net new stores in Q2; ended with 2,022 stores, up 8.8% YoY.",
+      "guidance": "Q3 approximately 40 net new; FY approximately 150 net new"
+     },
+     {
+      "id": "D4",
+      "name": "Earnings and EPS",
+      "last_report": "Q2 GAAP EPS $3.99, adjusted EPS $1.68; Q2 net income $221.4M, adjusted $93.4M.",
+      "guidance": "Q3 net income $56M-$63M; diluted EPS $1.01-$1.13. FY net income $672M-$698M; diluted EPS $12.10-$12.58"
+     },
+     {
+      "id": "D5",
+      "name": "Tariff and adjusted profitability",
+      "last_report": "Outlook includes current tariff rates; excludes future tariff refunds and share repurchases. Adjusted operating income $113.2M vs GAAP $275.4M.",
+      "guidance": "FY adjusted net income $546M-$572M; adjusted diluted EPS $9.83-$10.31; excludes tariff refunds and retention awards"
+     }
+    ],
+    "guidance": "Q3 2026: net sales $1.21B-$1.23B; net new stores ~40; comps +8% to +10%; net income $56M-$63M; diluted EPS $1.01-$1.13. FY2026: net sales $5.63B-$5.71B; comps +10% to +12%; net income $672M-$698M; adjusted net income $546M-$572M; diluted EPS $12.10-$12.58; adjusted diluted EPS $9.83-$10.31; net new stores ~150; capex $250M-$260M.",
+    "kill_conditions": [
+     "Q3 comparable sales fall below +8% or net sales below $1.21B",
+     "Q3 diluted EPS or net income below $1.01/$56M",
+     "Company cuts FY2026 comps, adjusted EPS, or net sales outlook"
+    ]
+   },
+   "card_provider": "Ionstream",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 36,
+    "found": 36,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 217,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Repeat customer visits hit three-year high",
+        "date": "2026-11-25",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "above",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Together",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Lower-income consumers spending more for holidays",
+        "date": "2026-11-16",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "October retail sales rose 0.2%",
+        "date": "2026-11-19",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Five Below repeat customer visits hit three-year high",
+        "date": "2026-11-25",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "above",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Fireworks",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Viral squishy dumplings drive store traffic and sales",
+        "date": "2026-11-12",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "October retail sales rise 0.2% despite inflationary pressures",
+        "date": "2026-11-19",
+        "driver": "other",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Repeat customer visits hit three-year high",
+        "date": "2026-11-25",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Tariff pressure could test value retailers' margins",
+        "date": "2026-11-27",
+        "driver": "D5",
+        "direction": -1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Lower-income consumers spending more early in holiday season",
+        "date": "2026-11-16",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Peer retailers post strong Q3 earnings and raise outlooks",
+        "date": "2026-11-24",
+        "driver": "other",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "above",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Together",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "DKS"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "DKS",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "Strong back-to-school and retail demand support Five Below comps; athletic footwear weakness not relevant."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Parasail",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "DKS",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "DKS back-to-school strength and raised outlook suggest resilient consumer demand, modestly supportive for FIVE comparable sales."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "InferenceNet",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "DKS",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "DKS is sporting goods, not a close peer; no read on Five Below's value retail demand."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Fireworks",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 2.834733547569204,
+   "score_peer": 0.7071067811865475,
+   "score_combined": 3.188286938162478,
+   "overall_votes": [
+    "above",
+    "above",
+    "above"
+   ],
+   "overall": "above",
+   "hour": "amc",
+   "eps_estimate": 1.2119,
+   "revenue_estimate": 1269337521,
+   "fiscal": "2027Q3",
+   "report_date": "2026-12-02",
+   "cutoff": "2026-12-01 22:00:00+00:00",
+   "decided_at": "2026-12-02T02:33:04.976582+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "381ade01db42f8b7e7362a860fe9898909731c9646a9e63d74b8353eea062ddf"
+  }
+ },
+ "report_date": "2026-12-02",
+ "cutoff": "2026-12-01 22:00:00+00:00",
+ "version": "r5-v2",
+ "batch_sha256": "20166efb346bd242bc6ba7aa59240c1f4b491c746f44b01f8ead5d072e8e621e",
+ "runs": [
+  {
+   "at": "2026-12-02T02:34:43.549910+00:00",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "quality": {
+    "counts": {
+     "ok": 4
+    },
+    "attempted": 4,
+    "bad": 0,
+    "bad_share": 0.0,
+    "threshold": 0.25
+   }
+  }
+ ]
+}
