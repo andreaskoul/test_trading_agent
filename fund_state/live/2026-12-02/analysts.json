@@ -1,0 +1,2794 @@
+{
+ "asof": "2026-12-02",
+ "memos": {
+  "NVDA": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Wafer",
+    "usage": {
+     "prompt_tokens": 9888,
+     "completion_tokens": 4309,
+     "total_tokens": 14197,
+     "cost": 0.002572608,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.002572608,
+      "upstream_inference_prompt_cost": 0.000504288,
+      "upstream_inference_completions_cost": 0.00206832
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 4028,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": -1, \"confidence\": 0.45, \"thesis\": \"Governance scandal overhang is escalating, not fading: Huang's Dec 1-2 Hill testimony produced a damaging admission that advanced chips were diverted to China and open lawmaker criticism, with the tougher Dec 3 Senate Banking hearing still ahead. S&P's negative credit watch and the SE Asia shipment halt add pressure. Much is priced after a 24% monthly drop, so only a modest short.\", \"catalysts\": [{\"date\": \"2026-12-03\", \"what\": \"Senate Banking Committee hearing on Huang/chip diversion\"}, {\"date\": \"2026-11-25\", \"what\": \"S&P negative credit watch on governance/key-man risk\"}, {\"date\": \"2026-11-26\", \"what\": \"Nvidia halts SE Asia AI server shipments\"}, {\"date\": \"2026-12-01\", \"what\": \"Trump floats US government stake in Nvidia\"}], \"risks\": [\"Trump US-stake talk could spark relief rally\", \"Oversold after 24% monthly drop\", \"Hearing clears without new bombshells\"], \"drivers\": [\"Nvidia CEO scandal\", \"Nvidia Congressional Testimony\", \"S&P negative credit watch\", \"Nvidia halts Southeast Asia AI server shipments\"]}"
+   },
+   "memo": {
+    "score": -1,
+    "confidence": 0.45,
+    "thesis": "Governance scandal overhang is escalating, not fading: Huang's Dec 1-2 Hill testimony produced a damaging admission that advanced chips were diverted to China and open lawmaker criticism, with the tougher Dec 3 Senate Banking hearing still ahead. S&P's negative credit watch and the SE Asia shipment halt add pressure. Much is priced after a 24% monthly drop, so only a modest short.",
+    "catalysts": [
+     {
+      "date": "2026-12-03",
+      "what": "Senate Banking Committee hearing on Huang/chip diversion"
+     },
+     {
+      "date": "2026-11-25",
+      "what": "S&P negative credit watch on governance/key-man risk"
+     },
+     {
+      "date": "2026-11-26",
+      "what": "Nvidia halts SE Asia AI server shipments"
+     },
+     {
+      "date": "2026-12-01",
+      "what": "Trump floats US government stake in Nvidia"
+     }
+    ],
+    "risks": [
+     "Trump US-stake talk could spark relief rally",
+     "Oversold after 24% monthly drop",
+     "Hearing clears without new bombshells"
+    ],
+    "drivers": [
+     "Nvidia CEO scandal",
+     "Nvidia Congressional Testimony",
+     "S&P negative credit watch",
+     "Nvidia halts Southeast Asia AI server shipments"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 34500
+  },
+  "AAPL": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Together",
+    "usage": {
+     "prompt_tokens": 6847,
+     "completion_tokens": 1065,
+     "total_tokens": 7912,
+     "cost": 0.0033321,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0033321,
+      "upstream_inference_prompt_cost": 0.0020541,
+      "upstream_inference_completions_cost": 0.001278
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 811,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": -1, \"confidence\": 0.52, \"thesis\": \"Fresh negatives hit a stock already near highs (2% below 52w, +23% 12-1m, 5 up months): Michael Burry disclosed a short on Nov 30, Buffett's Dec 1 death clouds Berkshire's ~25% Apple stake, and the OpenAI trade-secret fight escalated into countersuits (Nov 27-Dec 2). ETF-buying and Q3-rally stories are fading. Mild negative drift.\", \"catalysts\": [{\"date\": \"2026-11-30\", \"what\": \"Michael Burry discloses short of Apple\"}, {\"date\": \"2026-12-01\", \"what\": \"Warren Buffett dies; Berkshire stake overhang\"}, {\"date\": \"2026-11-27\", \"what\": \"OpenAI countersues Apple over trade secrets\"}], \"risks\": [\"Berkshire reaffirms holding Apple; lawsuit financially immaterial\"], \"drivers\": [\"Warren Buffett dies\", \"Apple OpenAI trade secrets lawsuit\", \"Michael Burry shorts Apple\", \"ETF Apple buying (fading)\", \"Apple Stock Q3 Rally (fading)\"]}"
+   },
+   "memo": {
+    "score": -1,
+    "confidence": 0.52,
+    "thesis": "Fresh negatives hit a stock already near highs (2% below 52w, +23% 12-1m, 5 up months): Michael Burry disclosed a short on Nov 30, Buffett's Dec 1 death clouds Berkshire's ~25% Apple stake, and the OpenAI trade-secret fight escalated into countersuits (Nov 27-Dec 2). ETF-buying and Q3-rally stories are fading. Mild negative drift.",
+    "catalysts": [
+     {
+      "date": "2026-11-30",
+      "what": "Michael Burry discloses short of Apple"
+     },
+     {
+      "date": "2026-12-01",
+      "what": "Warren Buffett dies; Berkshire stake overhang"
+     },
+     {
+      "date": "2026-11-27",
+      "what": "OpenAI countersues Apple over trade secrets"
+     }
+    ],
+    "risks": [
+     "Berkshire reaffirms holding Apple; lawsuit financially immaterial"
+    ],
+    "drivers": [
+     "Warren Buffett dies",
+     "Apple OpenAI trade secrets lawsuit",
+     "Michael Burry shorts Apple",
+     "ETF Apple buying (fading)",
+     "Apple Stock Q3 Rally (fading)"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 22747
+  },
+  "MSFT": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Baidu",
+    "usage": {
+     "prompt_tokens": 12136,
+     "completion_tokens": 3860,
+     "total_tokens": 15996,
+     "cost": 0.0013981032,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0013981032,
+      "upstream_inference_prompt_cost": 0.0006152952,
+      "upstream_inference_completions_cost": 0.000782808
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 3589,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\":-1,\"confidence\":0.57,\"thesis\":\"Amazon\u2019s Nov 30 launch of AI office apps is a direct fresh threat to Microsoft 365/Copilot, and the Dec 2 outage warning cuts M365 cloud revenue growth by up to 2pp. IREN\u2019s funding gap keeps AI-infrastructure risk alive. But capex fear is fading and Azure demand is strong, so expect only modest relative weakness.\",\"catalysts\":[{\"date\":\"2026-11-30\",\"what\":\"Amazon launches AI office apps challenging Microsoft 365\"},{\"date\":\"2026-12-02\",\"what\":\"Microsoft warns outage may cut M365 growth 2pp\"},{\"date\":\"2026-12-01\",\"what\":\"IREN funding gap revives AI capex concerns\"}],\"risks\":[\"Capex-spending concerns fading; Azure growth and Anthropic backlog support.\",\"MSFT already down 14% in a month; negatives may be priced.\",\"Amazon productivity threat may prove slow to materialize.\"],\"drivers\":[\"Amazon launches AI office apps (Amazon stock outlook)\",\"Microsoft Outlook outage cost warning (Microsoft Xbox Layoffs)\",\"IREN stock plunges on funding gap (IREN Microsoft Deal)\",\"Big Tech AI Spending Concerns fading\",\"Microsoft Earnings Optimism\"]}"
+   },
+   "memo": {
+    "score": -1,
+    "confidence": 0.57,
+    "thesis": "Amazon\u2019s Nov 30 launch of AI office apps is a direct fresh threat to Microsoft 365/Copilot, and the Dec 2 outage warning cuts M365 cloud revenue growth by up to 2pp. IREN\u2019s funding gap keeps AI-infrastructure risk alive. But capex fear is fading and Azure demand is strong, so expect only modest relative weakness.",
+    "catalysts": [
+     {
+      "date": "2026-11-30",
+      "what": "Amazon launches AI office apps challenging Microsoft 365"
+     },
+     {
+      "date": "2026-12-02",
+      "what": "Microsoft warns outage may cut M365 growth 2pp"
+     },
+     {
+      "date": "2026-12-01",
+      "what": "IREN funding gap revives AI capex concerns"
+     }
+    ],
+    "risks": [
+     "Capex-spending concerns fading; Azure growth and Anthropic backlog support.",
+     "MSFT already down 14% in a month; negatives may be priced.",
+     "Amazon productivity threat may prove slow to materialize."
+    ],
+    "drivers": [
+     "Amazon launches AI office apps (Amazon stock outlook)",
+     "Microsoft Outlook outage cost warning (Microsoft Xbox Layoffs)",
+     "IREN stock plunges on funding gap (IREN Microsoft Deal)",
+     "Big Tech AI Spending Concerns fading",
+     "Microsoft Earnings Optimism"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 42721
+  },
+  "GOOGL": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Parasail",
+    "usage": {
+     "prompt_tokens": 8832,
+     "completion_tokens": 3601,
+     "total_tokens": 12433,
+     "cost": 0.0069708,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0069708,
+      "upstream_inference_prompt_cost": 0.0026496,
+      "upstream_inference_completions_cost": 0.0043212
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 3386,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 1, \"confidence\": 0.5, \"thesis\": \"Waymo's multiyear AMD chip deal (Dec 1) and the new robotaxi-expansion story (10% share vs 3%) lift Alphabet's Other Bets; Musk's Nov 28-30 note that Google seeks more SpaceX compute signals strong AI demand. Capex worries (Georgia $17B campus, Belgium halt) and opinion-heavy coverage cap upside.\", \"catalysts\": [{\"date\": \"2026-12-01\", \"what\": \"Waymo signs multiyear AMD chip deal\"}, {\"date\": \"2026-11-28\", \"what\": \"Musk: Google wants more SpaceX compute\"}], \"risks\": [\"Capex fears: $17B Georgia campus, Belgium halt\", \"Stock already up 6.8% this week; opinion-heavy coverage\"], \"drivers\": [\"Tesla Robotaxi Expansion (Waymo-AMD deal)\", \"Big Tech lawsuits (Musk/Google compute)\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.5,
+    "thesis": "Waymo's multiyear AMD chip deal (Dec 1) and the new robotaxi-expansion story (10% share vs 3%) lift Alphabet's Other Bets; Musk's Nov 28-30 note that Google seeks more SpaceX compute signals strong AI demand. Capex worries (Georgia $17B campus, Belgium halt) and opinion-heavy coverage cap upside.",
+    "catalysts": [
+     {
+      "date": "2026-12-01",
+      "what": "Waymo signs multiyear AMD chip deal"
+     },
+     {
+      "date": "2026-11-28",
+      "what": "Musk: Google wants more SpaceX compute"
+     }
+    ],
+    "risks": [
+     "Capex fears: $17B Georgia campus, Belgium halt",
+     "Stock already up 6.8% this week; opinion-heavy coverage"
+    ],
+    "drivers": [
+     "Tesla Robotaxi Expansion (Waymo-AMD deal)",
+     "Big Tech lawsuits (Musk/Google compute)"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 30972
+  },
+  "AMZN": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Relace",
+    "usage": {
+     "prompt_tokens": 7859,
+     "completion_tokens": 2447,
+     "total_tokens": 10306,
+     "cost": 0.00216658,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00216658,
+      "upstream_inference_prompt_cost": 0.00094308,
+      "upstream_inference_completions_cost": 0.0012235
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 2344,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 1, \"confidence\": 0.6, \"thesis\": \"AWS re:Invent's Trainium3SR AI chip and AI office apps expand Amazon's AI stack, a rising positive story. The $13B convertible notes highlight cash burn but are already digested. With no earnings next week, AI product momentum should drive relative outperformance.\", \"catalysts\": [{\"date\": \"2026-12-02\", \"what\": \"AWS launches Trainium3SR AI chip, Ergo model\"}, {\"date\": \"2026-11-30\", \"what\": \"AWS launches AI office apps vs Microsoft\"}, {\"date\": \"2026-12-01\", \"what\": \"Amazon offers $13B convertible notes\"}], \"risks\": [\"AI capex cash burn, convertible dilution\", \"Teamsters Cyber Monday actions, delivery scrutiny\", \"Q3 revenue miss overhang, price target cuts\"], \"drivers\": [\"Qualcomm-Amazon AI Chip Deal\", \"AWS launches AI office apps\", \"Amazon offers $13B convertible notes\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.6,
+    "thesis": "AWS re:Invent's Trainium3SR AI chip and AI office apps expand Amazon's AI stack, a rising positive story. The $13B convertible notes highlight cash burn but are already digested. With no earnings next week, AI product momentum should drive relative outperformance.",
+    "catalysts": [
+     {
+      "date": "2026-12-02",
+      "what": "AWS launches Trainium3SR AI chip, Ergo model"
+     },
+     {
+      "date": "2026-11-30",
+      "what": "AWS launches AI office apps vs Microsoft"
+     },
+     {
+      "date": "2026-12-01",
+      "what": "Amazon offers $13B convertible notes"
+     }
+    ],
+    "risks": [
+     "AI capex cash burn, convertible dilution",
+     "Teamsters Cyber Monday actions, delivery scrutiny",
+     "Q3 revenue miss overhang, price target cuts"
+    ],
+    "drivers": [
+     "Qualcomm-Amazon AI Chip Deal",
+     "AWS launches AI office apps",
+     "Amazon offers $13B convertible notes"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 26640
+  },
+  "META": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Alibaba",
+    "usage": {
+     "prompt_tokens": 6257,
+     "completion_tokens": 1979,
+     "total_tokens": 8236,
+     "cost": 0.00127557,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00127557,
+      "upstream_inference_prompt_cost": 0.00056313,
+      "upstream_inference_completions_cost": 0.00071244
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1734,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 1, \"confidence\": 0.42, \"thesis\": \"Muse AI story accelerating into next week: Amazon truce talks (Nov 27), UK launch, $299 Muse Charm sale (Dec 1), plus Scotiabank upgrade to Outperform/PT $750 (Dec 2) are fresh positives. But +6% week already prices much of it and rising AI-debt narrative (Meta CDS, S&P negative) caps upside.\", \"catalysts\": [{\"date\": \"2026-12-02\", \"what\": \"Scotiabank upgrade to Sector Outperform, PT to $750\"}, {\"date\": \"unknown\", \"what\": \"Amazon-Muse shopping truce resolution\"}, {\"date\": \"unknown\", \"what\": \"Muse Charm sales and UK adoption data\"}], \"risks\": [\"Rising AI-debt story, Meta CDS, S&P negative outlook\", \"Muse gains already priced after +6% week\", \"Reuters test flags Muse reliability issues\"], \"drivers\": [\"Meta Muse AI agent\", \"Meta Stock Debate (Scotiabank upgrade)\", \"AI Capex Debt Boom\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.42,
+    "thesis": "Muse AI story accelerating into next week: Amazon truce talks (Nov 27), UK launch, $299 Muse Charm sale (Dec 1), plus Scotiabank upgrade to Outperform/PT $750 (Dec 2) are fresh positives. But +6% week already prices much of it and rising AI-debt narrative (Meta CDS, S&P negative) caps upside.",
+    "catalysts": [
+     {
+      "date": "2026-12-02",
+      "what": "Scotiabank upgrade to Sector Outperform, PT to $750"
+     },
+     {
+      "date": "unknown",
+      "what": "Amazon-Muse shopping truce resolution"
+     },
+     {
+      "date": "unknown",
+      "what": "Muse Charm sales and UK adoption data"
+     }
+    ],
+    "risks": [
+     "Rising AI-debt story, Meta CDS, S&P negative outlook",
+     "Muse gains already priced after +6% week",
+     "Reuters test flags Muse reliability issues"
+    ],
+    "drivers": [
+     "Meta Muse AI agent",
+     "Meta Stock Debate (Scotiabank upgrade)",
+     "AI Capex Debt Boom"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 20708
+  },
+  "AVGO": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Alibaba",
+    "usage": {
+     "prompt_tokens": 7850,
+     "completion_tokens": 3112,
+     "total_tokens": 10962,
+     "cost": 0.0017816616,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0017816616,
+      "upstream_inference_prompt_cost": 0.0006613416,
+      "upstream_inference_completions_cost": 0.00112032
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 2942,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\":0,\"confidence\":0.64,\"thesis\":\"No material company-specific edge into Dec 9 earnings; Oppenheimer and Morgan Stanley commentary is analyst opinion, and the 13% weekly rally already discounts AI optimism. Q4 remains binary, with Google TPU order risk and export-curb noise offsetting positive previews.\",\"catalysts\":[{\"date\":\"2026-12-09\",\"what\":\"Q4 earnings and Q1 AI outlook\"}],\"risks\":[\"Google TPU order cuts\",\"US chip export curbs\",\"Sell-the-news after 13% rally\",\"Mizuho PT cut; rising short interest\"],\"drivers\":[\"Broadcom Q3 Earnings Watch\",\"Broadcom's $230B AI Forecast\",\"Morgan Stanley top chip pick\",\"US AI chip export curbs\"]}"
+   },
+   "memo": {
+    "score": 0,
+    "confidence": 0.64,
+    "thesis": "No material company-specific edge into Dec 9 earnings; Oppenheimer and Morgan Stanley commentary is analyst opinion, and the 13% weekly rally already discounts AI optimism. Q4 remains binary, with Google TPU order risk and export-curb noise offsetting positive previews.",
+    "catalysts": [
+     {
+      "date": "2026-12-09",
+      "what": "Q4 earnings and Q1 AI outlook"
+     }
+    ],
+    "risks": [
+     "Google TPU order cuts",
+     "US chip export curbs",
+     "Sell-the-news after 13% rally",
+     "Mizuho PT cut; rising short interest"
+    ],
+    "drivers": [
+     "Broadcom Q3 Earnings Watch",
+     "Broadcom's $230B AI Forecast",
+     "Morgan Stanley top chip pick",
+     "US AI chip export curbs"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 26913
+  },
+  "TSLA": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "InferenceNet",
+    "usage": {
+     "prompt_tokens": 8091,
+     "completion_tokens": 884,
+     "total_tokens": 8975,
+     "cost": 0.001363773,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.001363773,
+      "upstream_inference_prompt_cost": 0.000833373,
+      "upstream_inference_completions_cost": 0.0005304
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 614,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 1, \"confidence\": 0.55, \"thesis\": \"The Tesla-SpaceX merger story exploded to 41% of coverage after the Nov 30 WSJ report that an all-stock deal is near and could be announced by year-end, keeping a deal-premium bid under TSLA next week. But the ~14% arbitrage premium and 11.7% weekly gain mean much is already priced, capping upside.\", \"catalysts\": [{\"date\": \"2026-11-30\", \"what\": \"WSJ: all-stock Tesla-SpaceX merger near, year-end possible\"}, {\"date\": \"2026-12-03\", \"what\": \"Tesla annual shareholder meeting\"}, {\"date\": \"2026-12-01\", \"what\": \"France November registrations surge 479%\"}, {\"date\": \"unknown\", \"what\": \"Merger exchange ratio / year-end announcement\"}], \"risks\": [\"SpaceX stock falling, dilution worries for Tesla holders\", \"Deal ratio terms could disappoint; sell-the-news\", \"Merger report already largely priced after 11.7% run\"], \"drivers\": [\"Tesla SpaceX merger talks\", \"Tesla Q2 Earnings Slump (France registrations)\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.55,
+    "thesis": "The Tesla-SpaceX merger story exploded to 41% of coverage after the Nov 30 WSJ report that an all-stock deal is near and could be announced by year-end, keeping a deal-premium bid under TSLA next week. But the ~14% arbitrage premium and 11.7% weekly gain mean much is already priced, capping upside.",
+    "catalysts": [
+     {
+      "date": "2026-11-30",
+      "what": "WSJ: all-stock Tesla-SpaceX merger near, year-end possible"
+     },
+     {
+      "date": "2026-12-03",
+      "what": "Tesla annual shareholder meeting"
+     },
+     {
+      "date": "2026-12-01",
+      "what": "France November registrations surge 479%"
+     },
+     {
+      "date": "unknown",
+      "what": "Merger exchange ratio / year-end announcement"
+     }
+    ],
+    "risks": [
+     "SpaceX stock falling, dilution worries for Tesla holders",
+     "Deal ratio terms could disappoint; sell-the-news",
+     "Merger report already largely priced after 11.7% run"
+    ],
+    "drivers": [
+     "Tesla SpaceX merger talks",
+     "Tesla Q2 Earnings Slump (France registrations)"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 28455
+  },
+  "AMD": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "InferenceNet",
+    "usage": {
+     "prompt_tokens": 8333,
+     "completion_tokens": 885,
+     "total_tokens": 9218,
+     "cost": 0.001340659,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.001340659,
+      "upstream_inference_prompt_cost": 0.000809659,
+      "upstream_inference_completions_cost": 0.000531
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 577,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 1, \"confidence\": 0.6, \"thesis\": \"AMD's AI-infrastructure story is re-accelerating with hard, dated wins: Waymo's multiyear compute deal (Dec 1), HPE's expanded Helios AI-rack/EPYC partnership (Dec 2), and TensorWave's OpenAI-backed 457MW MI455X build (Nov 28). Executives also flagged >80% 2027 revenue growth. Story share jumped to 21% from an 8% average, and shares remain 30% below highs, so the deal flow is not fully priced.\", \"catalysts\": [{\"date\": \"2026-12-01\", \"what\": \"Waymo multiyear AMD compute deal\"}, {\"date\": \"2026-12-02\", \"what\": \"HPE expands Helios AI rack, EPYC servers\"}, {\"date\": \"2026-11-28\", \"what\": \"TensorWave/OpenAI MI455X 457MW deal\"}, {\"date\": \"2026-12-01\", \"what\": \"AMD guides >80% revenue growth 2027\"}], \"risks\": [\"Nvidia China probe drags whole chip sector\", \"Hunterbrook China allegations, securities investigation linger\", \"12.7% week may already price the news\"], \"drivers\": [\"AMD AI Chip Expansion\", \"AMD Stock Momentum\", \"AI Chip Stock Selloff\", \"AMD China Short Seller\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.6,
+    "thesis": "AMD's AI-infrastructure story is re-accelerating with hard, dated wins: Waymo's multiyear compute deal (Dec 1), HPE's expanded Helios AI-rack/EPYC partnership (Dec 2), and TensorWave's OpenAI-backed 457MW MI455X build (Nov 28). Executives also flagged >80% 2027 revenue growth. Story share jumped to 21% from an 8% average, and shares remain 30% below highs, so the deal flow is not fully priced.",
+    "catalysts": [
+     {
+      "date": "2026-12-01",
+      "what": "Waymo multiyear AMD compute deal"
+     },
+     {
+      "date": "2026-12-02",
+      "what": "HPE expands Helios AI rack, EPYC servers"
+     },
+     {
+      "date": "2026-11-28",
+      "what": "TensorWave/OpenAI MI455X 457MW deal"
+     },
+     {
+      "date": "2026-12-01",
+      "what": "AMD guides >80% revenue growth 2027"
+     }
+    ],
+    "risks": [
+     "Nvidia China probe drags whole chip sector",
+     "Hunterbrook China allegations, securities investigation linger",
+     "12.7% week may already price the news"
+    ],
+    "drivers": [
+     "AMD AI Chip Expansion",
+     "AMD Stock Momentum",
+     "AI Chip Stock Selloff",
+     "AMD China Short Seller"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 28970
+  },
+  "INTC": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Cohere",
+    "usage": {
+     "prompt_tokens": 8658,
+     "completion_tokens": 3332,
+     "total_tokens": 11990,
+     "cost": 0.00388743,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00388743,
+      "upstream_inference_prompt_cost": 0.00168831,
+      "upstream_inference_completions_cost": 0.00219912
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 3060,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 1, \"confidence\": 0.5, \"thesis\": \"Intel's foundry story gains share on fresh customer momentum: Tesla AI-chip talks (Dec 2), SK Hynix Ohio fab (Nov 30), Microsoft Azure packaging deal (Nov 28), plus data-center shortage into 2027. But an 11% week prices much in, and Nvidia's China probe drags chip peers. Modest relative upside.\", \"catalysts\": [{\"date\": \"2026-12-02\", \"what\": \"Tesla weighs Intel to make its AI chips\"}, {\"date\": \"2026-11-30\", \"what\": \"SK Hynix plans Ohio fab on Intel campus\"}, {\"date\": \"2026-11-28\", \"what\": \"Intel-Microsoft Azure packaging deal\"}, {\"date\": \"2026-12-02\", \"what\": \"Nvidia China probe drags chip stocks\"}], \"risks\": [\"PC slump, weak Q4 guidance, disclosure lawsuit overhang\", \"Nvidia China probe pressures whole chip sector\", \"11% weekly rally already prices foundry news\"], \"drivers\": [\"Intel SK Hynix Ohio talks\", \"Intel Turnaround Rally\", \"Billionaire Intel Bets\", \"PC market slump\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.5,
+    "thesis": "Intel's foundry story gains share on fresh customer momentum: Tesla AI-chip talks (Dec 2), SK Hynix Ohio fab (Nov 30), Microsoft Azure packaging deal (Nov 28), plus data-center shortage into 2027. But an 11% week prices much in, and Nvidia's China probe drags chip peers. Modest relative upside.",
+    "catalysts": [
+     {
+      "date": "2026-12-02",
+      "what": "Tesla weighs Intel to make its AI chips"
+     },
+     {
+      "date": "2026-11-30",
+      "what": "SK Hynix plans Ohio fab on Intel campus"
+     },
+     {
+      "date": "2026-11-28",
+      "what": "Intel-Microsoft Azure packaging deal"
+     },
+     {
+      "date": "2026-12-02",
+      "what": "Nvidia China probe drags chip stocks"
+     }
+    ],
+    "risks": [
+     "PC slump, weak Q4 guidance, disclosure lawsuit overhang",
+     "Nvidia China probe pressures whole chip sector",
+     "11% weekly rally already prices foundry news"
+    ],
+    "drivers": [
+     "Intel SK Hynix Ohio talks",
+     "Intel Turnaround Rally",
+     "Billionaire Intel Bets",
+     "PC market slump"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 30746
+  },
+  "TSM": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Wafer",
+    "usage": {
+     "prompt_tokens": 3873,
+     "completion_tokens": 3206,
+     "total_tokens": 7079,
+     "cost": 0.00281977,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00281977,
+      "upstream_inference_prompt_cost": 0.00073587,
+      "upstream_inference_completions_cost": 0.0020839
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 2972,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": -1, \"confidence\": 0.5, \"thesis\": \"Freshest news is negative: the Nov 19 US rule on Chinese chip designers is already causing 'order cancellations and freezes' (SemiAnalysis, Dec 1), pressuring TSMC's China-exposed advanced shipments. The Dec 4 Arizona groundbreaking is pre-announced pageantry, and bullish earnings/upgrade stories are fading or opinion. Net modest negative.\", \"catalysts\": [{\"date\": \"2026-12-04\", \"what\": \"Trump attends TSMC Arizona groundbreaking (ceremonial)\"}, {\"date\": \"2026-11-19\", \"what\": \"US export rule on Chinese chip designers\"}, {\"date\": \"2026-12-01\", \"what\": \"SemiAnalysis flags order cancellations/freezes\"}], \"risks\": [\"Dec 4 event sparks positive sentiment\", \"Oversold bounce after 24% drawdown\"], \"drivers\": [\"TSMC Chip Race Expansion\", \"TSMC Earnings Surge\", \"US export controls on Chinese chip designers\"]}"
+   },
+   "memo": {
+    "score": -1,
+    "confidence": 0.5,
+    "thesis": "Freshest news is negative: the Nov 19 US rule on Chinese chip designers is already causing 'order cancellations and freezes' (SemiAnalysis, Dec 1), pressuring TSMC's China-exposed advanced shipments. The Dec 4 Arizona groundbreaking is pre-announced pageantry, and bullish earnings/upgrade stories are fading or opinion. Net modest negative.",
+    "catalysts": [
+     {
+      "date": "2026-12-04",
+      "what": "Trump attends TSMC Arizona groundbreaking (ceremonial)"
+     },
+     {
+      "date": "2026-11-19",
+      "what": "US export rule on Chinese chip designers"
+     },
+     {
+      "date": "2026-12-01",
+      "what": "SemiAnalysis flags order cancellations/freezes"
+     }
+    ],
+    "risks": [
+     "Dec 4 event sparks positive sentiment",
+     "Oversold bounce after 24% drawdown"
+    ],
+    "drivers": [
+     "TSMC Chip Race Expansion",
+     "TSMC Earnings Surge",
+     "US export controls on Chinese chip designers"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 12878
+  },
+  "JPM": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Relace",
+    "usage": {
+     "prompt_tokens": 5932,
+     "completion_tokens": 2933,
+     "total_tokens": 8865,
+     "cost": 0.00217834,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00217834,
+      "upstream_inference_prompt_cost": 0.00071184,
+      "upstream_inference_completions_cost": 0.0014665
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 2729,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": -1, \"confidence\": 0.4, \"thesis\": \"JPM-specific news tilts mildly negative: Jefferies cut big-bank EPS and lowered JPM's PT to $360 (Dec 1), JPM joined a $400M muni-bond rate-rigging settlement (Nov 30), and the UK surcharge doubling pressures its London plans (Nov 26). Basel III capital relief (Dec 2) partly offsets. The dominant 'AI stock calls' story is JPM's research on others, not its P&L.\", \"catalysts\": [{\"date\": \"2026-12-01\", \"what\": \"Jefferies cuts big-bank EPS, JPM PT to $360\"}, {\"date\": \"2026-11-30\", \"what\": \"JPM joins $400M muni bond settlement\"}, {\"date\": \"2026-12-02\", \"what\": \"Fed nears Basel III finalization, capital relief\"}, {\"date\": \"2026-11-26\", \"what\": \"UK bank surcharge doubling hits JPM UK plans\"}], \"risks\": [\"Basel III relief may outweigh negatives\", \"AI-call story is noise, not a driver\"], \"drivers\": [\"JPMorgan Analyst Sentiment\", \"Bank Q2 Earnings Season\", \"JPMorgan AI agent crackdown\"]}"
+   },
+   "memo": {
+    "score": -1,
+    "confidence": 0.4,
+    "thesis": "JPM-specific news tilts mildly negative: Jefferies cut big-bank EPS and lowered JPM's PT to $360 (Dec 1), JPM joined a $400M muni-bond rate-rigging settlement (Nov 30), and the UK surcharge doubling pressures its London plans (Nov 26). Basel III capital relief (Dec 2) partly offsets. The dominant 'AI stock calls' story is JPM's research on others, not its P&L.",
+    "catalysts": [
+     {
+      "date": "2026-12-01",
+      "what": "Jefferies cuts big-bank EPS, JPM PT to $360"
+     },
+     {
+      "date": "2026-11-30",
+      "what": "JPM joins $400M muni bond settlement"
+     },
+     {
+      "date": "2026-12-02",
+      "what": "Fed nears Basel III finalization, capital relief"
+     },
+     {
+      "date": "2026-11-26",
+      "what": "UK bank surcharge doubling hits JPM UK plans"
+     }
+    ],
+    "risks": [
+     "Basel III relief may outweigh negatives",
+     "AI-call story is noise, not a driver"
+    ],
+    "drivers": [
+     "JPMorgan Analyst Sentiment",
+     "Bank Q2 Earnings Season",
+     "JPMorgan AI agent crackdown"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 20865
+  },
+  "LLY": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "InferenceNet",
+    "usage": {
+     "prompt_tokens": 5454,
+     "completion_tokens": 997,
+     "total_tokens": 6451,
+     "cost": 0.001111322,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.001111322,
+      "upstream_inference_prompt_cost": 0.000513122,
+      "upstream_inference_completions_cost": 0.0005982
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 731,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 1, \"confidence\": 0.5, \"thesis\": \"News flow stays constructive into Lilly's Dec 7 Innovation Day: Q3 beat with raised $91-92B guidance, UBS's Street-high $1,720 target (Dec 1), and a fresh Biolojic AI collaboration (Dec 1) keep the earnings-beat story rising to 34% of coverage. Most good news is near-priced with the stock 2% off highs, so a modest relative edge only.\", \"catalysts\": [{\"date\": \"2026-12-07\", \"what\": \"Lilly Innovation Day pipeline showcase\"}, {\"date\": \"2026-12-01\", \"what\": \"Biolojic multi-target AI antibody collaboration\"}, {\"date\": \"2026-12-02\", \"what\": \"ASH hematology data, Jaypirca/pirtobrutinib\"}], \"risks\": [\"Innovation Day sell-the-news; GLP-1 pricing squeeze; Novo pipeline data\"], \"drivers\": [\"Lilly Q2 Earnings Beat\", \"Lilly deal spree\", \"Retatrutide's Path to Approval\", \"Novo Nordisk vs Eli Lilly\", \"Innovation Day Dec 7\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.5,
+    "thesis": "News flow stays constructive into Lilly's Dec 7 Innovation Day: Q3 beat with raised $91-92B guidance, UBS's Street-high $1,720 target (Dec 1), and a fresh Biolojic AI collaboration (Dec 1) keep the earnings-beat story rising to 34% of coverage. Most good news is near-priced with the stock 2% off highs, so a modest relative edge only.",
+    "catalysts": [
+     {
+      "date": "2026-12-07",
+      "what": "Lilly Innovation Day pipeline showcase"
+     },
+     {
+      "date": "2026-12-01",
+      "what": "Biolojic multi-target AI antibody collaboration"
+     },
+     {
+      "date": "2026-12-02",
+      "what": "ASH hematology data, Jaypirca/pirtobrutinib"
+     }
+    ],
+    "risks": [
+     "Innovation Day sell-the-news; GLP-1 pricing squeeze; Novo pipeline data"
+    ],
+    "drivers": [
+     "Lilly Q2 Earnings Beat",
+     "Lilly deal spree",
+     "Retatrutide's Path to Approval",
+     "Novo Nordisk vs Eli Lilly",
+     "Innovation Day Dec 7"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 18480
+  },
+  "WMT": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Together",
+    "usage": {
+     "prompt_tokens": 4965,
+     "completion_tokens": 1721,
+     "total_tokens": 6686,
+     "cost": 0.0035547,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0035547,
+      "upstream_inference_prompt_cost": 0.0014895,
+      "upstream_inference_completions_cost": 0.0020652
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1464,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 1, \"confidence\": 0.62, \"thesis\": \"Walmart's Q3 beat/raised FY27 outlook and record Black Friday/Cyber Monday online spending support holiday momentum, while Walmart already allows Meta AI shopping access, ahead of Amazon. But premium valuation and mixed consumer signals cap upside; the 4% weekly drop may reflect profit-taking.\", \"catalysts\": [{\"date\": \"2026-11-19\", \"what\": \"Walmart Q3 beat, raised FY27 outlook\"}, {\"date\": \"2026-11-27\", \"what\": \"Black Friday online spending record $13.1B\"}, {\"date\": \"2026-12-01\", \"what\": \"Cyber Monday record online shopping day\"}, {\"date\": \"2026-11-25\", \"what\": \"Amazon/Meta AI shopping talks; Walmart already agreed\"}], \"risks\": [\"Premium valuation limits upside\", \"Holiday sales mask consumer stress\", \"Price increases may hurt traffic\", \"Amazon/Meta AI could shift shopping\"], \"drivers\": [\"Holiday shopping season\", \"Walmart Valuation Debate\", \"Amazon stock outlook\", \"Walmart Q3 beat/raised FY27 outlook\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.62,
+    "thesis": "Walmart's Q3 beat/raised FY27 outlook and record Black Friday/Cyber Monday online spending support holiday momentum, while Walmart already allows Meta AI shopping access, ahead of Amazon. But premium valuation and mixed consumer signals cap upside; the 4% weekly drop may reflect profit-taking.",
+    "catalysts": [
+     {
+      "date": "2026-11-19",
+      "what": "Walmart Q3 beat, raised FY27 outlook"
+     },
+     {
+      "date": "2026-11-27",
+      "what": "Black Friday online spending record $13.1B"
+     },
+     {
+      "date": "2026-12-01",
+      "what": "Cyber Monday record online shopping day"
+     },
+     {
+      "date": "2026-11-25",
+      "what": "Amazon/Meta AI shopping talks; Walmart already agreed"
+     }
+    ],
+    "risks": [
+     "Premium valuation limits upside",
+     "Holiday sales mask consumer stress",
+     "Price increases may hurt traffic",
+     "Amazon/Meta AI could shift shopping"
+    ],
+    "drivers": [
+     "Holiday shopping season",
+     "Walmart Valuation Debate",
+     "Amazon stock outlook",
+     "Walmart Q3 beat/raised FY27 outlook"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 17191
+  },
+  "BRK.B": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Baidu",
+    "usage": {
+     "prompt_tokens": 4311,
+     "completion_tokens": 1180,
+     "total_tokens": 5491,
+     "cost": 0.000432432468,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.000432432468,
+      "upstream_inference_prompt_cost": 0.000193128468,
+      "upstream_inference_completions_cost": 0.000239304
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 927,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 1, \"confidence\": 0.4, \"thesis\": \"Buffett's Dec 1 death is a headline event but not an operating shock: he left the chairman role in Sept and Abel has run the company since end-2025, with record $9.6B Q3 buybacks and continued Alphabet/Bending Spoons deployment supporting value. With AI-bubble correction fears rising, low-beta Berkshire reads as a defensive haven, so the mourning-driven dip likely mean-reverts.\", \"catalysts\": [{\"date\": \"2026-12-02\", \"what\": \"Buffett death coverage peaks; succession continuity messaging\"}, {\"date\": \"unknown\", \"what\": \"Estate/foundation share distribution and overhang clarity\"}, {\"date\": \"unknown\", \"what\": \"Abel buyback pace and further capital deployment\"}], \"risks\": [\"Key-man premium unwinds; sympathy selling next week\", \"Foundation share liquidation adds supply overhang\", \"Memorial coverage crowds out operating news\"], \"drivers\": [\"Buffett Steps Down as Chairman (Dec 2 death)\", \"Buffett's Market Warning\", \"Abel's Alphabet Bet / $9.6B buyback\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.4,
+    "thesis": "Buffett's Dec 1 death is a headline event but not an operating shock: he left the chairman role in Sept and Abel has run the company since end-2025, with record $9.6B Q3 buybacks and continued Alphabet/Bending Spoons deployment supporting value. With AI-bubble correction fears rising, low-beta Berkshire reads as a defensive haven, so the mourning-driven dip likely mean-reverts.",
+    "catalysts": [
+     {
+      "date": "2026-12-02",
+      "what": "Buffett death coverage peaks; succession continuity messaging"
+     },
+     {
+      "date": "unknown",
+      "what": "Estate/foundation share distribution and overhang clarity"
+     },
+     {
+      "date": "unknown",
+      "what": "Abel buyback pace and further capital deployment"
+     }
+    ],
+    "risks": [
+     "Key-man premium unwinds; sympathy selling next week",
+     "Foundation share liquidation adds supply overhang",
+     "Memorial coverage crowds out operating news"
+    ],
+    "drivers": [
+     "Buffett Steps Down as Chairman (Dec 2 death)",
+     "Buffett's Market Warning",
+     "Abel's Alphabet Bet / $9.6B buyback"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 14740
+  },
+  "ORCL": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Cohere",
+    "usage": {
+     "prompt_tokens": 5077,
+     "completion_tokens": 5851,
+     "total_tokens": 10928,
+     "cost": 0.004753371,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.004753371,
+      "upstream_inference_prompt_cost": 0.000891711,
+      "upstream_inference_completions_cost": 0.00386166
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 5592,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": -1, \"confidence\": 0.45, \"thesis\": \"Fresh negative credit and legal events keep pressure: Dec 2 bondholder class action survives dismissal, bond yields hit 9%, HSBC dumps Stargate loans at a 15% discount. The debt-crunch narrative is fading and the stock is deeply oversold, but positives (Bloom/SpaceX read-through, OpenAI funding) are indirect or opinion.\", \"catalysts\": [{\"date\": \"2026-12-02\", \"what\": \"Bondholder class action survives dismissal\"}, {\"date\": \"2026-11-26\", \"what\": \"Oracle bond yields hit 9%\"}, {\"date\": \"2026-11-27\", \"what\": \"HSBC sells Stargate loans at 15% discount\"}, {\"date\": \"2026-11-30\", \"what\": \"SpaceX/Bloom fuel-cell read-through\"}], \"risks\": [\"Debt-crunch story fading; oversold stock may rebound\", \"Bloom/SpaceX news lifts AI-infra sentiment broadly\"], \"drivers\": [\"Oracle's AI Debt Crunch\", \"Oracle Fuel Cell Contract\", \"Oracle Q1 Earnings Beat\"]}"
+   },
+   "memo": {
+    "score": -1,
+    "confidence": 0.45,
+    "thesis": "Fresh negative credit and legal events keep pressure: Dec 2 bondholder class action survives dismissal, bond yields hit 9%, HSBC dumps Stargate loans at a 15% discount. The debt-crunch narrative is fading and the stock is deeply oversold, but positives (Bloom/SpaceX read-through, OpenAI funding) are indirect or opinion.",
+    "catalysts": [
+     {
+      "date": "2026-12-02",
+      "what": "Bondholder class action survives dismissal"
+     },
+     {
+      "date": "2026-11-26",
+      "what": "Oracle bond yields hit 9%"
+     },
+     {
+      "date": "2026-11-27",
+      "what": "HSBC sells Stargate loans at 15% discount"
+     },
+     {
+      "date": "2026-11-30",
+      "what": "SpaceX/Bloom fuel-cell read-through"
+     }
+    ],
+    "risks": [
+     "Debt-crunch story fading; oversold stock may rebound",
+     "Bloom/SpaceX news lifts AI-infra sentiment broadly"
+    ],
+    "drivers": [
+     "Oracle's AI Debt Crunch",
+     "Oracle Fuel Cell Contract",
+     "Oracle Q1 Earnings Beat"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 16548
+  },
+  "CRM": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "InferenceNet",
+    "usage": {
+     "prompt_tokens": 3929,
+     "completion_tokens": 2542,
+     "total_tokens": 6471,
+     "cost": 0.001881247,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.001881247,
+      "upstream_inference_prompt_cost": 0.000356047,
+      "upstream_inference_completions_cost": 0.0015252
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 2305,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": -1, \"confidence\": 0.65, \"thesis\": \"Dec 2 Q3 results showed record revenue but weak guidance; CRM slumped after hours on weak outlook. OpenAI ChatGPTforce partnership is positive but overshadowed. With shares already down 15% in a month, negative post-earnings drift should drive relative underperformance next week.\", \"catalysts\": [{\"date\": \"2026-12-02\", \"what\": \"Q3 FY2027 results; weak outlook, stock slumps\"}, {\"date\": \"2026-12-02\", \"what\": \"Salesforce-OpenAI ChatGPTforce partnership announced\"}, {\"date\": \"2026-11-18\", \"what\": \"Fresh layoffs began; stock fell 9%\"}], \"risks\": [\"Oversold valuation and buyback support\", \"OpenAI partnership could lift sentiment\", \"Value buyers may fade post-earnings drop\"], \"drivers\": [\"Salesforce Q3 FY2027 results/weak guidance\", \"Dow Jones Daily Movers\", \"Salesforce Agentforce Expansion/OpenAI partnership\", \"Salesforce Stock Debate\"]}"
+   },
+   "memo": {
+    "score": -1,
+    "confidence": 0.65,
+    "thesis": "Dec 2 Q3 results showed record revenue but weak guidance; CRM slumped after hours on weak outlook. OpenAI ChatGPTforce partnership is positive but overshadowed. With shares already down 15% in a month, negative post-earnings drift should drive relative underperformance next week.",
+    "catalysts": [
+     {
+      "date": "2026-12-02",
+      "what": "Q3 FY2027 results; weak outlook, stock slumps"
+     },
+     {
+      "date": "2026-12-02",
+      "what": "Salesforce-OpenAI ChatGPTforce partnership announced"
+     },
+     {
+      "date": "2026-11-18",
+      "what": "Fresh layoffs began; stock fell 9%"
+     }
+    ],
+    "risks": [
+     "Oversold valuation and buyback support",
+     "OpenAI partnership could lift sentiment",
+     "Value buyers may fade post-earnings drop"
+    ],
+    "drivers": [
+     "Salesforce Q3 FY2027 results/weak guidance",
+     "Dow Jones Daily Movers",
+     "Salesforce Agentforce Expansion/OpenAI partnership",
+     "Salesforce Stock Debate"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 13214
+  },
+  "NFLX": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Parasail",
+    "usage": {
+     "prompt_tokens": 3425,
+     "completion_tokens": 3441,
+     "total_tokens": 6866,
+     "cost": 0.005006172,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.005006172,
+      "upstream_inference_prompt_cost": 0.000876972,
+      "upstream_inference_completions_cost": 0.0041292
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 3181,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 1, \"confidence\": 0.33, \"thesis\": \"Netflix's fresh content-leadership hires (Abdy/De Luca, Nov 30-Dec 01) and World Cup rights bid (Dec 02) are positive strategic signals for a deeply beaten-down stock, but ad-business struggles (Nov 29) and 2027 margin worries cap upside. Dominant 'selloff debate' coverage is opinion noise, not edge.\", \"catalysts\": [{\"date\": \"2026-11-30\", \"what\": \"Netflix hires Abdy, De Luca for new film label\"}, {\"date\": \"2026-12-02\", \"what\": \"Netflix final bidder for World Cup US rights\"}, {\"date\": \"2026-12-07\", \"what\": \"Sarandos fireside at UBS TMT conference\"}], \"risks\": [\"Ad business weakness undercuts growth narrative\", \"2027 content-spend margin pressure\", \"Selloff-debate coverage is opinion, not signal\"], \"drivers\": [\"Netflix layoffs/content-strategy story (rising)\", \"World Cup rights bid\", \"Netflix advertising business struggles\", \"Netflix Stock Selloff Debate\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.33,
+    "thesis": "Netflix's fresh content-leadership hires (Abdy/De Luca, Nov 30-Dec 01) and World Cup rights bid (Dec 02) are positive strategic signals for a deeply beaten-down stock, but ad-business struggles (Nov 29) and 2027 margin worries cap upside. Dominant 'selloff debate' coverage is opinion noise, not edge.",
+    "catalysts": [
+     {
+      "date": "2026-11-30",
+      "what": "Netflix hires Abdy, De Luca for new film label"
+     },
+     {
+      "date": "2026-12-02",
+      "what": "Netflix final bidder for World Cup US rights"
+     },
+     {
+      "date": "2026-12-07",
+      "what": "Sarandos fireside at UBS TMT conference"
+     }
+    ],
+    "risks": [
+     "Ad business weakness undercuts growth narrative",
+     "2027 content-spend margin pressure",
+     "Selloff-debate coverage is opinion, not signal"
+    ],
+    "drivers": [
+     "Netflix layoffs/content-strategy story (rising)",
+     "World Cup rights bid",
+     "Netflix advertising business struggles",
+     "Netflix Stock Selloff Debate"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 10636
+  },
+  "BA": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Alibaba",
+    "usage": {
+     "prompt_tokens": 4484,
+     "completion_tokens": 3815,
+     "total_tokens": 8299,
+     "cost": 0.0017318016,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0017318016,
+      "upstream_inference_prompt_cost": 0.0003584016,
+      "upstream_inference_completions_cost": 0.0013734
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 3610,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\":1,\"confidence\":0.58,\"thesis\":\"Firm commercial orders\u2014FedEx\u2019s 16 777Fs (Dec 1), Malaysia/Xiamen commitments\u2014plus Qantas close to awarding Boeing bulk of 20 long-range jets support backlog. Archer deal close is a modest non-core positive. But 5% weekly rally and visa-driven foreign-sales slowdown limit edge.\",\"catalysts\":[{\"date\":\"2026-12-01\",\"what\":\"FedEx orders 16 Boeing 777 freighters\"},{\"date\":\"unknown\",\"what\":\"Qantas decision on ~20 long-range jets\"},{\"date\":\"2026-12-02\",\"what\":\"Archer closes purchase of Boeing units\"}],\"risks\":[\"Visa curbs delay foreign airline jet talks\",\"Order positives largely priced after 5% weekly gain\",\"Defense reports are low-signal market research\"],\"drivers\":[\"Boeing and Airbus orders\",\"Archer-Boeing Deal\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.58,
+    "thesis": "Firm commercial orders\u2014FedEx\u2019s 16 777Fs (Dec 1), Malaysia/Xiamen commitments\u2014plus Qantas close to awarding Boeing bulk of 20 long-range jets support backlog. Archer deal close is a modest non-core positive. But 5% weekly rally and visa-driven foreign-sales slowdown limit edge.",
+    "catalysts": [
+     {
+      "date": "2026-12-01",
+      "what": "FedEx orders 16 Boeing 777 freighters"
+     },
+     {
+      "date": "unknown",
+      "what": "Qantas decision on ~20 long-range jets"
+     },
+     {
+      "date": "2026-12-02",
+      "what": "Archer closes purchase of Boeing units"
+     }
+    ],
+    "risks": [
+     "Visa curbs delay foreign airline jet talks",
+     "Order positives largely priced after 5% weekly gain",
+     "Defense reports are low-signal market research"
+    ],
+    "drivers": [
+     "Boeing and Airbus orders",
+     "Archer-Boeing Deal"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 14632
+  },
+  "XOM": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "InferenceNet",
+    "usage": {
+     "prompt_tokens": 3894,
+     "completion_tokens": 2021,
+     "total_tokens": 5915,
+     "cost": 0.001565042,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.001565042,
+      "upstream_inference_prompt_cost": 0.000352442,
+      "upstream_inference_completions_cost": 0.0012126
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1716,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 1, \"confidence\": 0.4, \"thesis\": \"Dec 1 2027 guidance reaffirms $25B earnings/$35B cash-flow growth by 2030, $20B 2027 buybacks and 5M boe/d output, plus a 44th-year dividend hike (to $1.07) and Nov 27 Angola $4B expansion. Fresh idiosyncratic capital-return support after XOM's worst month since 2020, though oil's fading war premium limits upside.\", \"catalysts\": [{\"date\": \"2026-12-01\", \"what\": \"2027 guidance: $20B buybacks, 5M boe/d output\"}, {\"date\": \"2026-10-30\", \"what\": \"Q4 dividend raised to $1.07, 44th year\"}, {\"date\": \"2026-11-27\", \"what\": \"Angola Block 15 $4B redevelopment, new discovery\"}, {\"date\": \"2026-12-01\", \"what\": \"Exxon seeks Iraq 1M bpd field expansion\"}], \"risks\": [\"Oil war premium fading, supply glut fears\", \"Guidance is largely a reaffirmation, already priced\", \"OPEC+ 2027 quotas left open\"], \"drivers\": [\"Exxon Q2 Earnings Reaction\", \"ExxonMobil Dividend Income\", \"Oil markets and geopolitics\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.4,
+    "thesis": "Dec 1 2027 guidance reaffirms $25B earnings/$35B cash-flow growth by 2030, $20B 2027 buybacks and 5M boe/d output, plus a 44th-year dividend hike (to $1.07) and Nov 27 Angola $4B expansion. Fresh idiosyncratic capital-return support after XOM's worst month since 2020, though oil's fading war premium limits upside.",
+    "catalysts": [
+     {
+      "date": "2026-12-01",
+      "what": "2027 guidance: $20B buybacks, 5M boe/d output"
+     },
+     {
+      "date": "2026-10-30",
+      "what": "Q4 dividend raised to $1.07, 44th year"
+     },
+     {
+      "date": "2026-11-27",
+      "what": "Angola Block 15 $4B redevelopment, new discovery"
+     },
+     {
+      "date": "2026-12-01",
+      "what": "Exxon seeks Iraq 1M bpd field expansion"
+     }
+    ],
+    "risks": [
+     "Oil war premium fading, supply glut fears",
+     "Guidance is largely a reaffirmation, already priced",
+     "OPEC+ 2027 quotas left open"
+    ],
+    "drivers": [
+     "Exxon Q2 Earnings Reaction",
+     "ExxonMobil Dividend Income",
+     "Oil markets and geopolitics"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 13337
+  },
+  "TRGP": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Wafer",
+    "usage": {
+     "prompt_tokens": 3471,
+     "completion_tokens": 3110,
+     "total_tokens": 6581,
+     "cost": 0.001669821,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.001669821,
+      "upstream_inference_prompt_cost": 0.000177021,
+      "upstream_inference_completions_cost": 0.0014928
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 2947,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 1, \"confidence\": 0.7, \"thesis\": \"Targa's $13.3B Kinetik acquisition, announced Nov 30, is immediately accretive, expands Permian processing by 25%, and strengthens FCF. While the stock already rose 7.7% on the week, the deal's strategic logic and new coverage may support further relative gains next week.\", \"catalysts\": [{\"date\": \"2026-11-30\", \"what\": \"Targa announces $13.3B Kinetik acquisition\"}], \"risks\": [\"Leverage rises to upper end of target range\", \"Integration risk and potential dilution\"], \"drivers\": [\"Targa-Kinetik acquisition\", \"Midstream Dividend Growth\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.7,
+    "thesis": "Targa's $13.3B Kinetik acquisition, announced Nov 30, is immediately accretive, expands Permian processing by 25%, and strengthens FCF. While the stock already rose 7.7% on the week, the deal's strategic logic and new coverage may support further relative gains next week.",
+    "catalysts": [
+     {
+      "date": "2026-11-30",
+      "what": "Targa announces $13.3B Kinetik acquisition"
+     }
+    ],
+    "risks": [
+     "Leverage rises to upper end of target range",
+     "Integration risk and potential dilution"
+    ],
+    "drivers": [
+     "Targa-Kinetik acquisition",
+     "Midstream Dividend Growth"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 10603
+  },
+  "MRVL": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "DigitalOcean",
+    "usage": {
+     "prompt_tokens": 4363,
+     "completion_tokens": 4118,
+     "total_tokens": 8481,
+     "cost": 0.004687875,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.004687875,
+      "upstream_inference_prompt_cost": 0.000981675,
+      "upstream_inference_completions_cost": 0.0037062
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 3873,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": -1, \"confidence\": 0.5, \"thesis\": \"Q3 beat (Dec 1) was largely priced after a 17.6% weekly run; the $115B all-stock Lumentum deal's dilution and regulatory overhang drove a 6-7% Dec 2 selloff and multiple price-target cuts, overshadowing raised FY28 guidance. Expect relative underperformance as deal concerns digest.\", \"catalysts\": [{\"date\": \"2026-12-01\", \"what\": \"Q3 EPS beat, Q4 revenue outlook tops consensus\"}, {\"date\": \"2026-12-02\", \"what\": \"Shares fall 6-7% on Lumentum dilution/regulatory concerns\"}, {\"date\": \"2026-12-02\", \"what\": \"Multiple analyst price-target cuts despite raised outlook\"}], \"risks\": [\"Raised FY28 >$22B guidance could re-rate shares higher\", \"Deal could break, removing dilution overhang\"], \"drivers\": [\"Marvell Lumentum acquisition\", \"Marvell Q3 earnings beat/guidance\", \"Marvell stock valuation debate\"]}"
+   },
+   "memo": {
+    "score": -1,
+    "confidence": 0.5,
+    "thesis": "Q3 beat (Dec 1) was largely priced after a 17.6% weekly run; the $115B all-stock Lumentum deal's dilution and regulatory overhang drove a 6-7% Dec 2 selloff and multiple price-target cuts, overshadowing raised FY28 guidance. Expect relative underperformance as deal concerns digest.",
+    "catalysts": [
+     {
+      "date": "2026-12-01",
+      "what": "Q3 EPS beat, Q4 revenue outlook tops consensus"
+     },
+     {
+      "date": "2026-12-02",
+      "what": "Shares fall 6-7% on Lumentum dilution/regulatory concerns"
+     },
+     {
+      "date": "2026-12-02",
+      "what": "Multiple analyst price-target cuts despite raised outlook"
+     }
+    ],
+    "risks": [
+     "Raised FY28 >$22B guidance could re-rate shares higher",
+     "Deal could break, removing dilution overhang"
+    ],
+    "drivers": [
+     "Marvell Lumentum acquisition",
+     "Marvell Q3 earnings beat/guidance",
+     "Marvell stock valuation debate"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 13998
+  },
+  "LITE": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Baidu",
+    "usage": {
+     "prompt_tokens": 4873,
+     "completion_tokens": 4378,
+     "total_tokens": 9251,
+     "cost": 0.001109480268,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.001109480268,
+      "upstream_inference_prompt_cost": 0.000221621868,
+      "upstream_inference_completions_cost": 0.0008878584
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 4131,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": -1, \"confidence\": 0.62, \"thesis\": \"Marvell's Q3 beat was overshadowed by dilution and regulatory concerns tied to its $115B all-stock Lumentum bid; MRVL fell and LITE was a Dec 2 premarket loser. With LITE up 23% in a week and no LITE-specific catalyst, deal-value pressure should make it underperform.\", \"catalysts\": [{\"date\": \"2026-12-02\", \"what\": \"Marvell post-earnings deal dilution/regulatory worries\"}, {\"date\": \"unknown\", \"what\": \"Marvell-Lumentum deal regulatory headlines\"}, {\"date\": \"2026-12-02\", \"what\": \"LITE fair-value estimate trim on deal views\"}], \"risks\": [\"Marvell shares rebound, narrowing merger spread and lifting LITE\", \"AI optics demand headlines spur sector-wide rally\", \"Deal closes earlier than expected, boosting target\"], \"drivers\": [\"Marvell Lumentum acquisition\", \"Marvell stock plunge\", \"Marvell Q3 earnings beat, outlook raised\", \"Lumentum S&P 500 Movers\"]}"
+   },
+   "memo": {
+    "score": -1,
+    "confidence": 0.62,
+    "thesis": "Marvell's Q3 beat was overshadowed by dilution and regulatory concerns tied to its $115B all-stock Lumentum bid; MRVL fell and LITE was a Dec 2 premarket loser. With LITE up 23% in a week and no LITE-specific catalyst, deal-value pressure should make it underperform.",
+    "catalysts": [
+     {
+      "date": "2026-12-02",
+      "what": "Marvell post-earnings deal dilution/regulatory worries"
+     },
+     {
+      "date": "unknown",
+      "what": "Marvell-Lumentum deal regulatory headlines"
+     },
+     {
+      "date": "2026-12-02",
+      "what": "LITE fair-value estimate trim on deal views"
+     }
+    ],
+    "risks": [
+     "Marvell shares rebound, narrowing merger spread and lifting LITE",
+     "AI optics demand headlines spur sector-wide rally",
+     "Deal closes earlier than expected, boosting target"
+    ],
+    "drivers": [
+     "Marvell Lumentum acquisition",
+     "Marvell stock plunge",
+     "Marvell Q3 earnings beat, outlook raised",
+     "Lumentum S&P 500 Movers"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 15851
+  },
+  "STX": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Relace",
+    "usage": {
+     "prompt_tokens": 4591,
+     "completion_tokens": 4600,
+     "total_tokens": 9191,
+     "cost": 0.00285092,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00285092,
+      "upstream_inference_prompt_cost": 0.00055092,
+      "upstream_inference_completions_cost": 0.0023
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 4419,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 1, \"confidence\": 0.4, \"thesis\": \"UBS conference (Nov 30) buyback plans and CFO's 'no change in customer behavior' plus a memory/storage rebound support STX. But the 22% weekly gain already prices much of this, and Dec 02's Nvidia China probe hit AI names. Modest positive, low conviction.\", \"catalysts\": [{\"date\": \"2026-11-30\", \"what\": \"UBS conf: strong HDD demand, bigger buybacks\"}, {\"date\": \"2026-12-02\", \"what\": \"Nvidia China probe sinks AI/memory stocks\"}], \"risks\": [\"22% weekly gain prices positives; AI selloff may resume\", \"Toshiba HDD expansion pressures pricing\"], \"drivers\": [\"Seagate Q4 earnings beat\", \"AI memory selloff\", \"Seagate Stock Picks\", \"UBS conference buyback news\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.4,
+    "thesis": "UBS conference (Nov 30) buyback plans and CFO's 'no change in customer behavior' plus a memory/storage rebound support STX. But the 22% weekly gain already prices much of this, and Dec 02's Nvidia China probe hit AI names. Modest positive, low conviction.",
+    "catalysts": [
+     {
+      "date": "2026-11-30",
+      "what": "UBS conf: strong HDD demand, bigger buybacks"
+     },
+     {
+      "date": "2026-12-02",
+      "what": "Nvidia China probe sinks AI/memory stocks"
+     }
+    ],
+    "risks": [
+     "22% weekly gain prices positives; AI selloff may resume",
+     "Toshiba HDD expansion pressures pricing"
+    ],
+    "drivers": [
+     "Seagate Q4 earnings beat",
+     "AI memory selloff",
+     "Seagate Stock Picks",
+     "UBS conference buyback news"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 14879
+  },
+  "SNDK": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "InferenceNet",
+    "usage": {
+     "prompt_tokens": 4218,
+     "completion_tokens": 1078,
+     "total_tokens": 5296,
+     "cost": 0.001032614,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.001032614,
+      "upstream_inference_prompt_cost": 0.000385814,
+      "upstream_inference_completions_cost": 0.0006468
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 805,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 1, \"confidence\": 0.5, \"thesis\": \"Fresh, dated memory-tightness news supports NAND pricing: Micron CEO (Dec 1-2) sees shortage through 2028, KB calls AI flash demand underestimated, and buyers locked SanDisk supply through 2029. But a 22% week and 40% three-session pop already price much of it, and the 'Sandisk Stock Surge' bull narrative is fading. Modest long.\", \"catalysts\": [{\"date\": \"2026-12-01\", \"what\": \"Micron CEO sees memory shortage through 2028\"}, {\"date\": \"2026-11-30\", \"what\": \"Buyers lock SanDisk memory supply through 2029\"}, {\"date\": \"2026-11-28\", \"what\": \"Kioxia/Nvidia test flash as extra AI memory\"}], \"risks\": [\"40% three-session rally already prices news\", \"NAND price warnings, China CXMT supply threat\", \"Bull 'Stock Surge' narrative share fading\", \"Nvidia China turmoil dragging AI trade\"], \"drivers\": [\"AI memory chip race\", \"Sandisk AI Storage Boom\", \"Sandisk Stock Surge\", \"Micron CEO supply comments\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.5,
+    "thesis": "Fresh, dated memory-tightness news supports NAND pricing: Micron CEO (Dec 1-2) sees shortage through 2028, KB calls AI flash demand underestimated, and buyers locked SanDisk supply through 2029. But a 22% week and 40% three-session pop already price much of it, and the 'Sandisk Stock Surge' bull narrative is fading. Modest long.",
+    "catalysts": [
+     {
+      "date": "2026-12-01",
+      "what": "Micron CEO sees memory shortage through 2028"
+     },
+     {
+      "date": "2026-11-30",
+      "what": "Buyers lock SanDisk memory supply through 2029"
+     },
+     {
+      "date": "2026-11-28",
+      "what": "Kioxia/Nvidia test flash as extra AI memory"
+     }
+    ],
+    "risks": [
+     "40% three-session rally already prices news",
+     "NAND price warnings, China CXMT supply threat",
+     "Bull 'Stock Surge' narrative share fading",
+     "Nvidia China turmoil dragging AI trade"
+    ],
+    "drivers": [
+     "AI memory chip race",
+     "Sandisk AI Storage Boom",
+     "Sandisk Stock Surge",
+     "Micron CEO supply comments"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 13623
+  },
+  "TTWO": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Alibaba",
+    "usage": {
+     "prompt_tokens": 2730,
+     "completion_tokens": 1457,
+     "total_tokens": 4187,
+     "cost": 0.0007250616,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0007250616,
+      "upstream_inference_prompt_cost": 0.0002005416,
+      "upstream_inference_completions_cost": 0.00052452
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1220,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 1, \"confidence\": 0.55, \"thesis\": \"GTA VI's record debut (Nov 20, $3.79B day-one) keeps generating fresh positive datapoints \u2014 Dec 2 Piscatella/Alinea call it the biggest US physical launch since 2023 (53M first-week copies). That sustains upward estimate revisions next week. But with the stock +15% in a month and 7% off highs, much is priced; no earnings catalyst, so modest edge only.\", \"catalysts\": [{\"date\": \"2026-12-02\", \"what\": \"Piscatella/Alinea: biggest US physical launch since 2023\"}, {\"date\": \"unknown\", \"what\": \"Further GTA VI first-week sales datapoints and estimate revisions\"}], \"risks\": [\"Launch news largely priced after 15% one-month run\", \"Post-launch coverage decay / sell-the-news\", \"Analyst PT chatter adds no real information\"], \"drivers\": [\"GTA 6 Pre-Orders\", \"GTA VI Launch\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.55,
+    "thesis": "GTA VI's record debut (Nov 20, $3.79B day-one) keeps generating fresh positive datapoints \u2014 Dec 2 Piscatella/Alinea call it the biggest US physical launch since 2023 (53M first-week copies). That sustains upward estimate revisions next week. But with the stock +15% in a month and 7% off highs, much is priced; no earnings catalyst, so modest edge only.",
+    "catalysts": [
+     {
+      "date": "2026-12-02",
+      "what": "Piscatella/Alinea: biggest US physical launch since 2023"
+     },
+     {
+      "date": "unknown",
+      "what": "Further GTA VI first-week sales datapoints and estimate revisions"
+     }
+    ],
+    "risks": [
+     "Launch news largely priced after 15% one-month run",
+     "Post-launch coverage decay / sell-the-news",
+     "Analyst PT chatter adds no real information"
+    ],
+    "drivers": [
+     "GTA 6 Pre-Orders",
+     "GTA VI Launch"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 7782
+  },
+  "CASY": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Cohere",
+    "usage": {
+     "prompt_tokens": 1641,
+     "completion_tokens": 2449,
+     "total_tokens": 4090,
+     "cost": 0.001838031,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.001838031,
+      "upstream_inference_prompt_cost": 0.000221691,
+      "upstream_inference_completions_cost": 0.00161634
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 2201,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": -1, \"confidence\": 0.42, \"thesis\": \"Pre-earnings (Dec 8 amc) news skews negative: BofA cut its PT to $825 (Dec 1), Morgan Stanley initiated Equal-Weight at $780 (Nov 30), and coverage flags 33x forward earnings and low odds of an earnings beat. The bullish 'Stock Analysis' narrative is fading (63%->25%). Fade the long ideation into a binary print.\", \"catalysts\": [{\"date\": \"2026-12-08\", \"what\": \"Q2 earnings after close, binary event\"}, {\"date\": \"2026-12-01\", \"what\": \"BofA cuts PT to $825\"}, {\"date\": \"2026-11-30\", \"what\": \"Morgan Stanley initiates Equal-Weight, $780\"}], \"risks\": [\"Defensive staples demand cushions downside\", \"Low bar could produce a beat\", \"Pizza/rewards growth offsets valuation worry\"], \"drivers\": [\"Casey's Analyst Ratings (new, rising)\", \"Casey's Stock Analysis (fading)\", \"Q2 earnings event\"]}"
+   },
+   "memo": {
+    "score": -1,
+    "confidence": 0.42,
+    "thesis": "Pre-earnings (Dec 8 amc) news skews negative: BofA cut its PT to $825 (Dec 1), Morgan Stanley initiated Equal-Weight at $780 (Nov 30), and coverage flags 33x forward earnings and low odds of an earnings beat. The bullish 'Stock Analysis' narrative is fading (63%->25%). Fade the long ideation into a binary print.",
+    "catalysts": [
+     {
+      "date": "2026-12-08",
+      "what": "Q2 earnings after close, binary event"
+     },
+     {
+      "date": "2026-12-01",
+      "what": "BofA cuts PT to $825"
+     },
+     {
+      "date": "2026-11-30",
+      "what": "Morgan Stanley initiates Equal-Weight, $780"
+     }
+    ],
+    "risks": [
+     "Defensive staples demand cushions downside",
+     "Low bar could produce a beat",
+     "Pizza/rewards growth offsets valuation worry"
+    ],
+    "drivers": [
+     "Casey's Analyst Ratings (new, rising)",
+     "Casey's Stock Analysis (fading)",
+     "Q2 earnings event"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 3754
+  },
+  "COST": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Reka",
+    "usage": {
+     "prompt_tokens": 3715,
+     "completion_tokens": 8748,
+     "total_tokens": 12463,
+     "cost": 0.00604452,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00604452,
+      "upstream_inference_prompt_cost": 0.0004458,
+      "upstream_inference_completions_cost": 0.00559872
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 8621,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 1, \"confidence\": 0.5, \"thesis\": \"Special dividend payment Dec 4 and expected November sales report provide near-term positive catalysts, but valuation debate and Dec 10 earnings keep conviction moderate.\", \"catalysts\": [{\"date\": \"2026-12-04\", \"what\": \"Special dividend payment\"}, {\"date\": \"unknown\", \"what\": \"November sales report\"}], \"risks\": [\"Valuation debate intensifies\", \"Dec 10 earnings binary event\"], \"drivers\": [\"Costco special dividend\", \"Costco valuation debate\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.5,
+    "thesis": "Special dividend payment Dec 4 and expected November sales report provide near-term positive catalysts, but valuation debate and Dec 10 earnings keep conviction moderate.",
+    "catalysts": [
+     {
+      "date": "2026-12-04",
+      "what": "Special dividend payment"
+     },
+     {
+      "date": "unknown",
+      "what": "November sales report"
+     }
+    ],
+    "risks": [
+     "Valuation debate intensifies",
+     "Dec 10 earnings binary event"
+    ],
+    "drivers": [
+     "Costco special dividend",
+     "Costco valuation debate"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 11667
+  },
+  "TGT": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Baidu",
+    "usage": {
+     "prompt_tokens": 4494,
+     "completion_tokens": 3092,
+     "total_tokens": 7586,
+     "cost": 0.000829464168,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.000829464168,
+      "upstream_inference_prompt_cost": 0.000202406568,
+      "upstream_inference_completions_cost": 0.0006270576
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 2884,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\":-1,\"confidence\":0.63,\"thesis\":\"Fresh Dec 2 negatives\u2014NY AG bag-law settlement and Roth's Sell downgrade arguing tariff refunds overstate earnings\u2014hit TGT at its 52-week high after an +84% 12-month run. Black Friday coverage flags deal skepticism. Holiday strength and the Q3 beat are largely priced.\",\"catalysts\":[{\"date\":\"2026-12-02\",\"what\":\"NY AG $13M bag-law settlement, plastic packaging changes\"},{\"date\":\"2026-12-02\",\"what\":\"Roth downgrade to Sell on tariff-refund earnings risk\"},{\"date\":\"unknown\",\"what\":\"Holiday sales/deal-skepticism follow-through\"}],\"risks\":[\"Holiday shopping data surprises positively\",\"Tariff-refund issue seen as non-material\",\"Downgrade remains lone analyst view\"],\"drivers\":[\"Target store revamp\",\"Target Q3 earnings and valuation\",\"Black Friday 2026\"]}"
+   },
+   "memo": {
+    "score": -1,
+    "confidence": 0.63,
+    "thesis": "Fresh Dec 2 negatives\u2014NY AG bag-law settlement and Roth's Sell downgrade arguing tariff refunds overstate earnings\u2014hit TGT at its 52-week high after an +84% 12-month run. Black Friday coverage flags deal skepticism. Holiday strength and the Q3 beat are largely priced.",
+    "catalysts": [
+     {
+      "date": "2026-12-02",
+      "what": "NY AG $13M bag-law settlement, plastic packaging changes"
+     },
+     {
+      "date": "2026-12-02",
+      "what": "Roth downgrade to Sell on tariff-refund earnings risk"
+     },
+     {
+      "date": "unknown",
+      "what": "Holiday sales/deal-skepticism follow-through"
+     }
+    ],
+    "risks": [
+     "Holiday shopping data surprises positively",
+     "Tariff-refund issue seen as non-material",
+     "Downgrade remains lone analyst view"
+    ],
+    "drivers": [
+     "Target store revamp",
+     "Target Q3 earnings and valuation",
+     "Black Friday 2026"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 15639
+  },
+  "DIS": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Baidu",
+    "usage": {
+     "prompt_tokens": 2987,
+     "completion_tokens": 2533,
+     "total_tokens": 5520,
+     "cost": 0.000639694068,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.000639694068,
+      "upstream_inference_prompt_cost": 0.000126001668,
+      "upstream_inference_completions_cost": 0.0005136924
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 2306,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\":0,\"confidence\":0.58,\"thesis\":\"Positive items\u2014Nov 25 ABC license stay, Dec 1 Disney+/Hulu app merger, and dividend hike\u2014are already reflected after a 16% monthly rally to a 52-week high. The rising coverage is mostly valuation/price-target debate, not new information; FCC appeal and holiday box-office softness offset. No earnings catalyst next week.\",\"catalysts\":[{\"date\":\"2026-11-25\",\"what\":\"Judge blocks FCC ABC license early renewal\"},{\"date\":\"2026-12-01\",\"what\":\"Disney+/Hulu merge; adds Starz/Paramount+ content\"},{\"date\":\"unknown\",\"what\":\"No earnings; no scheduled company catalyst\"}],\"risks\":[\"FCC appeal keeps regulatory overhang\",\"Holiday box-office weakness\",\"Valuation debate invites profit-taking at high\"],\"drivers\":[\"Disney Valuation Debate\",\"Disney regulatory battle\",\"Disney Q4 earnings beat/dividend increase\",\"Disney+/Hulu merger\",\"Holiday box-office flop\"]}"
+   },
+   "memo": {
+    "score": 0,
+    "confidence": 0.58,
+    "thesis": "Positive items\u2014Nov 25 ABC license stay, Dec 1 Disney+/Hulu app merger, and dividend hike\u2014are already reflected after a 16% monthly rally to a 52-week high. The rising coverage is mostly valuation/price-target debate, not new information; FCC appeal and holiday box-office softness offset. No earnings catalyst next week.",
+    "catalysts": [
+     {
+      "date": "2026-11-25",
+      "what": "Judge blocks FCC ABC license early renewal"
+     },
+     {
+      "date": "2026-12-01",
+      "what": "Disney+/Hulu merge; adds Starz/Paramount+ content"
+     },
+     {
+      "date": "unknown",
+      "what": "No earnings; no scheduled company catalyst"
+     }
+    ],
+    "risks": [
+     "FCC appeal keeps regulatory overhang",
+     "Holiday box-office weakness",
+     "Valuation debate invites profit-taking at high"
+    ],
+    "drivers": [
+     "Disney Valuation Debate",
+     "Disney regulatory battle",
+     "Disney Q4 earnings beat/dividend increase",
+     "Disney+/Hulu merger",
+     "Holiday box-office flop"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 9072
+  },
+  "BF.B": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "InferenceNet",
+    "usage": {
+     "prompt_tokens": 711,
+     "completion_tokens": 1436,
+     "total_tokens": 2147,
+     "cost": 0.000886193,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.000886193,
+      "upstream_inference_prompt_cost": 2.4593e-05,
+      "upstream_inference_completions_cost": 0.0008616
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1373,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 0, \"confidence\": 0.5, \"thesis\": \"No material dated event or narrative shift; only analyst commentary, which is not actionable per rules. No earnings in holding week.\", \"catalysts\": [], \"risks\": [], \"drivers\": []}"
+   },
+   "memo": {
+    "score": 0,
+    "confidence": 0.5,
+    "thesis": "No material dated event or narrative shift; only analyst commentary, which is not actionable per rules. No earnings in holding week.",
+    "catalysts": [],
+    "risks": [],
+    "drivers": []
+   },
+   "has_narratives": false,
+   "prompt_chars": 534
+  },
+  "CPRT": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "DigitalOcean",
+    "usage": {
+     "prompt_tokens": 2194,
+     "completion_tokens": 1247,
+     "total_tokens": 3441,
+     "cost": 0.00161595,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00161595,
+      "upstream_inference_prompt_cost": 0.00049365,
+      "upstream_inference_completions_cost": 0.0011223
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1050,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": -1, \"confidence\": 0.52, \"thesis\": \"Dec 1 Q1 FY27 earnings missed (EPS $0.37 vs $0.40) with net income -19% as ACV integration and cost pressures squeezed margins and US volumes stayed weak. Fresh negative surprise supports post-earnings drift lower, but the 10.6% weekly drop already prices much of it, capping conviction.\", \"catalysts\": [{\"date\": \"2026-12-01\", \"what\": \"Q1 FY27 EPS miss, net income -19% on ACV costs\"}, {\"date\": \"unknown\", \"what\": \"ACV integration margin pressure continues\"}], \"risks\": [\"Much negativity already priced after 10.6% drop\", \"Revenue beat and 10% buyback could stabilize\"], \"drivers\": [\"Copart ACV Acquisition\", \"Q1 FY27 earnings miss\"]}"
+   },
+   "memo": {
+    "score": -1,
+    "confidence": 0.52,
+    "thesis": "Dec 1 Q1 FY27 earnings missed (EPS $0.37 vs $0.40) with net income -19% as ACV integration and cost pressures squeezed margins and US volumes stayed weak. Fresh negative surprise supports post-earnings drift lower, but the 10.6% weekly drop already prices much of it, capping conviction.",
+    "catalysts": [
+     {
+      "date": "2026-12-01",
+      "what": "Q1 FY27 EPS miss, net income -19% on ACV costs"
+     },
+     {
+      "date": "unknown",
+      "what": "ACV integration margin pressure continues"
+     }
+    ],
+    "risks": [
+     "Much negativity already priced after 10.6% drop",
+     "Revenue beat and 10% buyback could stabilize"
+    ],
+    "drivers": [
+     "Copart ACV Acquisition",
+     "Q1 FY27 earnings miss"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 5591
+  },
+  "ADBE": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Fireworks",
+    "usage": {
+     "prompt_tokens": 3176,
+     "completion_tokens": 5423,
+     "total_tokens": 8599,
+     "cost": 0.0037302,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0037302,
+      "upstream_inference_prompt_cost": 0.0004764,
+      "upstream_inference_completions_cost": 0.0032538
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 5206,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 1, \"confidence\": 0.3, \"thesis\": \"New 'record holiday e-commerce' story (Adobe Analytics data) dominates coverage at 54% vs 20% avg, a fresh positive narrative, while the AI-disruption debate fades. But Q4 earnings Dec 9 is a binary with soft prior guidance, capping conviction; the positive story is tangential to Adobe's software fundamentals.\", \"catalysts\": [{\"date\": \"2026-12-09\", \"what\": \"Q4/FY26 earnings, binary event\"}, {\"date\": \"2026-11-27\", \"what\": \"Black Friday record $13.1B online sales\"}, {\"date\": \"2026-11-30\", \"what\": \"Cyber Monday record online sales\"}], \"risks\": [\"Soft Q4 guidance from September\", \"AI disruption fears persist\", \"Earnings binary could disappoint\"], \"drivers\": [\"Record holiday e-commerce (NEW)\", \"Adobe AI investment debate (fading)\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.3,
+    "thesis": "New 'record holiday e-commerce' story (Adobe Analytics data) dominates coverage at 54% vs 20% avg, a fresh positive narrative, while the AI-disruption debate fades. But Q4 earnings Dec 9 is a binary with soft prior guidance, capping conviction; the positive story is tangential to Adobe's software fundamentals.",
+    "catalysts": [
+     {
+      "date": "2026-12-09",
+      "what": "Q4/FY26 earnings, binary event"
+     },
+     {
+      "date": "2026-11-27",
+      "what": "Black Friday record $13.1B online sales"
+     },
+     {
+      "date": "2026-11-30",
+      "what": "Cyber Monday record online sales"
+     }
+    ],
+    "risks": [
+     "Soft Q4 guidance from September",
+     "AI disruption fears persist",
+     "Earnings binary could disappoint"
+    ],
+    "drivers": [
+     "Record holiday e-commerce (NEW)",
+     "Adobe AI investment debate (fading)"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 9962
+  },
+  "INTU": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "InferenceNet",
+    "usage": {
+     "prompt_tokens": 2156,
+     "completion_tokens": 1824,
+     "total_tokens": 3980,
+     "cost": 0.001267828,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.001267828,
+      "upstream_inference_prompt_cost": 0.000173428,
+      "upstream_inference_completions_cost": 0.0010944
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1555,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 1, \"confidence\": 0.4, \"thesis\": \"Post-Q1 beat (Nov 19) and Mailchimp sale ($3.68B) refocus, sell-side is turning constructive; new AI platform/partnership expansion (Dec 01) and CFO/CTO investor-conference appearances keep the tone positive. Price-target-cut story has faded to one article, and no fresh negative catalyst lands inside the holding week; bargain-hunting coverage dominates. AI-disruption fear is largely priced after the 58% drawdown.\", \"catalysts\": [{\"date\": \"2026-12-01\", \"what\": \"AI platform expansion across QuickBooks, TurboTax, Credit Karma\"}, {\"date\": \"unknown\", \"what\": \"CFO Nasdaq and CTO Barclays investor conference talks\"}, {\"date\": \"2026-11-19\", \"what\": \"Q1 beat, FY27 guidance, dividend raise\"}], \"risks\": [\"AI-disruption fear can re-escalate\", \"Rally rests on opinion, not hard news\", \"High 49% vol, sharp downside skew\"], \"drivers\": [\"Intuit AI expansion\", \"Intuit stock outlook\", \"Mailchimp Sale\", \"Intuit price target cuts\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.4,
+    "thesis": "Post-Q1 beat (Nov 19) and Mailchimp sale ($3.68B) refocus, sell-side is turning constructive; new AI platform/partnership expansion (Dec 01) and CFO/CTO investor-conference appearances keep the tone positive. Price-target-cut story has faded to one article, and no fresh negative catalyst lands inside the holding week; bargain-hunting coverage dominates. AI-disruption fear is largely priced after the 58% drawdown.",
+    "catalysts": [
+     {
+      "date": "2026-12-01",
+      "what": "AI platform expansion across QuickBooks, TurboTax, Credit Karma"
+     },
+     {
+      "date": "unknown",
+      "what": "CFO Nasdaq and CTO Barclays investor conference talks"
+     },
+     {
+      "date": "2026-11-19",
+      "what": "Q1 beat, FY27 guidance, dividend raise"
+     }
+    ],
+    "risks": [
+     "AI-disruption fear can re-escalate",
+     "Rally rests on opinion, not hard news",
+     "High 49% vol, sharp downside skew"
+    ],
+    "drivers": [
+     "Intuit AI expansion",
+     "Intuit stock outlook",
+     "Mailchimp Sale",
+     "Intuit price target cuts"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 5576
+  },
+  "NOW": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Wafer",
+    "usage": {
+     "prompt_tokens": 3006,
+     "completion_tokens": 3764,
+     "total_tokens": 6770,
+     "cost": 0.002926604,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.002926604,
+      "upstream_inference_prompt_cost": 0.000480004,
+      "upstream_inference_completions_cost": 0.0024466
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 3553,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 1, \"confidence\": 0.45, \"thesis\": \"ServiceNow's dominant rising story is AI governance/AWS partnership expansion (Dec 1), a fresh positive catalyst showing it as an AI-governance player rather than victim. The post-earnings selloff narrative is fading (10% vs 36% share) and the stock is deeply oversold (-17% 1m, -48% from high), so news flow turning positive supports relative outperformance next week.\", \"catalysts\": [{\"date\": \"2026-12-01\", \"what\": \"AWS partnership expanded for AI agent governance\"}, {\"date\": \"2026-12-02\", \"what\": \"Pomerantz securities-fraud investigation announced\"}], \"risks\": [\"Anthropic replacing third-party dependencies\", \"AI software rotation persists\", \"Law firm probe weighs on sentiment\"], \"drivers\": [\"ServiceNow AI Governance Push\", \"AWS partnership expansion\", \"ServiceNow stock selloff fading\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.45,
+    "thesis": "ServiceNow's dominant rising story is AI governance/AWS partnership expansion (Dec 1), a fresh positive catalyst showing it as an AI-governance player rather than victim. The post-earnings selloff narrative is fading (10% vs 36% share) and the stock is deeply oversold (-17% 1m, -48% from high), so news flow turning positive supports relative outperformance next week.",
+    "catalysts": [
+     {
+      "date": "2026-12-01",
+      "what": "AWS partnership expanded for AI agent governance"
+     },
+     {
+      "date": "2026-12-02",
+      "what": "Pomerantz securities-fraud investigation announced"
+     }
+    ],
+    "risks": [
+     "Anthropic replacing third-party dependencies",
+     "AI software rotation persists",
+     "Law firm probe weighs on sentiment"
+    ],
+    "drivers": [
+     "ServiceNow AI Governance Push",
+     "AWS partnership expansion",
+     "ServiceNow stock selloff fading"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 9737
+  },
+  "LULU": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Fireworks",
+    "usage": {
+     "prompt_tokens": 3034,
+     "completion_tokens": 1259,
+     "total_tokens": 4293,
+     "cost": 0.002286936,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 456,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.002286936,
+      "upstream_inference_prompt_cost": 0.000776136,
+      "upstream_inference_completions_cost": 0.0015108
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 982,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": -1, \"confidence\": 0.48, \"thesis\": \"Fresh negatives into the Dec 9 Q3 print: founder Chip Wilson's public board campaign, UBS cutting its target to $101, Jefferies flagging markdown-driven 2027 margin risk, and weak Black Friday traffic. Direction is down, but the stock is already 'priced for failure' (down 44% y/y), so the edge is modest and the binary earnings caps conviction.\", \"catalysts\": [{\"date\": \"2026-12-09\", \"what\": \"Q3 earnings, binary event\"}, {\"date\": \"2026-12-01\", \"what\": \"UBS cuts PT to $101, neutral\"}, {\"date\": \"2026-11-30\", \"what\": \"Weak Black Friday traffic hits LULU\"}, {\"date\": \"2026-12-01\", \"what\": \"Founder Wilson's public board campaign\"}], \"risks\": [\"Priced-for-failure squeeze on any Q3 beat\", \"Burry's large long position\", \"Heavy negativity already discounted\"], \"drivers\": [\"Lululemon stock valuation debate\", \"Founder backlash / founder discount\", \"UBS price-target cut\", \"Markdown/margin risk\", \"Black Friday weakness\"]}"
+   },
+   "memo": {
+    "score": -1,
+    "confidence": 0.48,
+    "thesis": "Fresh negatives into the Dec 9 Q3 print: founder Chip Wilson's public board campaign, UBS cutting its target to $101, Jefferies flagging markdown-driven 2027 margin risk, and weak Black Friday traffic. Direction is down, but the stock is already 'priced for failure' (down 44% y/y), so the edge is modest and the binary earnings caps conviction.",
+    "catalysts": [
+     {
+      "date": "2026-12-09",
+      "what": "Q3 earnings, binary event"
+     },
+     {
+      "date": "2026-12-01",
+      "what": "UBS cuts PT to $101, neutral"
+     },
+     {
+      "date": "2026-11-30",
+      "what": "Weak Black Friday traffic hits LULU"
+     },
+     {
+      "date": "2026-12-01",
+      "what": "Founder Wilson's public board campaign"
+     }
+    ],
+    "risks": [
+     "Priced-for-failure squeeze on any Q3 beat",
+     "Burry's large long position",
+     "Heavy negativity already discounted"
+    ],
+    "drivers": [
+     "Lululemon stock valuation debate",
+     "Founder backlash / founder discount",
+     "UBS price-target cut",
+     "Markdown/margin risk",
+     "Black Friday weakness"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 8808
+  },
+  "SMCI": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "River",
+    "usage": {
+     "prompt_tokens": 3877,
+     "completion_tokens": 2311,
+     "total_tokens": 6188,
+     "cost": 0.00157452,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00157452,
+      "upstream_inference_prompt_cost": 0.00046524,
+      "upstream_inference_completions_cost": 0.00110928
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 2078,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": -1, \"confidence\": 0.6, \"thesis\": \"The dominant, rising story is the DOJ China-smuggling probe (33% of coverage). Nvidia's Nov 25-29 halt of SE Asia server shipments explicitly named Supermicro, and Dec 2 Huang's 'willful blindness' admission keeps the regulatory overhang fresh. Product launches and a cheap multiple offset, but the freshest news is negative.\", \"catalysts\": [{\"date\": \"2026-11-25\", \"what\": \"Nvidia halts SE Asia shipments, names Supermicro\"}, {\"date\": \"2026-12-02\", \"what\": \"Huang admits chips diverted to China\"}, {\"date\": \"unknown\", \"what\": \"DOJ smuggling probe developments\"}], \"risks\": [\"Cheap multiple/valuation-debate bounce\", \"DCBBS product-launch momentum\", \"Stock already down 49% from high\"], \"drivers\": [\"Supermicro China smuggling probe\", \"Nvidia halts Southeast Asia chip shipments\", \"Supermicro AI rack push\"]}"
+   },
+   "memo": {
+    "score": -1,
+    "confidence": 0.6,
+    "thesis": "The dominant, rising story is the DOJ China-smuggling probe (33% of coverage). Nvidia's Nov 25-29 halt of SE Asia server shipments explicitly named Supermicro, and Dec 2 Huang's 'willful blindness' admission keeps the regulatory overhang fresh. Product launches and a cheap multiple offset, but the freshest news is negative.",
+    "catalysts": [
+     {
+      "date": "2026-11-25",
+      "what": "Nvidia halts SE Asia shipments, names Supermicro"
+     },
+     {
+      "date": "2026-12-02",
+      "what": "Huang admits chips diverted to China"
+     },
+     {
+      "date": "unknown",
+      "what": "DOJ smuggling probe developments"
+     }
+    ],
+    "risks": [
+     "Cheap multiple/valuation-debate bounce",
+     "DCBBS product-launch momentum",
+     "Stock already down 49% from high"
+    ],
+    "drivers": [
+     "Supermicro China smuggling probe",
+     "Nvidia halts Southeast Asia chip shipments",
+     "Supermicro AI rack push"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 12880
+  },
+  "COIN": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Relace",
+    "usage": {
+     "prompt_tokens": 3734,
+     "completion_tokens": 6922,
+     "total_tokens": 10656,
+     "cost": 0.003879128,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 256,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.003879128,
+      "upstream_inference_prompt_cost": 0.000418128,
+      "upstream_inference_completions_cost": 0.003461
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 6864,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 1, \"confidence\": 0.6, \"thesis\": \"Bitcoin's rebound above $60k and rising crypto-rally coverage (41% share) lift high-beta COIN, while prediction-market/derivative revenue offsets fading stablecoin narrative. Fed rule-delay headline adds regulatory risk, but net news flow is positive for next week.\", \"catalysts\": [{\"date\": \"2026-12-01\", \"what\": \"Bitcoin reclaims $60k, crypto stocks bounce\"}], \"risks\": [\"Fed rule delay adds regulatory uncertainty\", \"Bitcoin rally fragile; ETF outflows signal weak demand\", \"High beta/volatility may amplify reversal\"], \"drivers\": [\"Bitcoin price rally\", \"Coinbase earnings performance\", \"Stablecoin Payment Race\", \"CLARITY Act Senate Fight\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.6,
+    "thesis": "Bitcoin's rebound above $60k and rising crypto-rally coverage (41% share) lift high-beta COIN, while prediction-market/derivative revenue offsets fading stablecoin narrative. Fed rule-delay headline adds regulatory risk, but net news flow is positive for next week.",
+    "catalysts": [
+     {
+      "date": "2026-12-01",
+      "what": "Bitcoin reclaims $60k, crypto stocks bounce"
+     }
+    ],
+    "risks": [
+     "Fed rule delay adds regulatory uncertainty",
+     "Bitcoin rally fragile; ETF outflows signal weak demand",
+     "High beta/volatility may amplify reversal"
+    ],
+    "drivers": [
+     "Bitcoin price rally",
+     "Coinbase earnings performance",
+     "Stablecoin Payment Race",
+     "CLARITY Act Senate Fight"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 11785
+  },
+  "WSM": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Baidu",
+    "usage": {
+     "prompt_tokens": 1768,
+     "completion_tokens": 1170,
+     "total_tokens": 2938,
+     "cost": 0.000301474368,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.000301474368,
+      "upstream_inference_prompt_cost": 6.4198368e-05,
+      "upstream_inference_completions_cost": 0.000237276
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 904,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": -1, \"confidence\": 0.42, \"thesis\": \"Q3 beat is old news (mid-Nov) and priced; the fresh Dec 1 disclosure of port/rail congestion, expedited shipping and elevated fuel costs points to holiday-quarter margin pressure, while the rising Home Depot weak big-ticket narrative flags soft home-retail demand. Brand/AI items are PR fluff. Negative drift likely, though much is already in the -9.6% week.\", \"catalysts\": [{\"date\": \"2026-12-01\", \"what\": \"Port congestion, expedited shipping, higher fuel/transport costs\"}, {\"date\": \"unknown\", \"what\": \"Holiday-period demand and margin read-through\"}, {\"date\": \"unknown\", \"what\": \"Home Depot big-ticket demand commentary\"}], \"risks\": [\"Reaffirmed 2026 outlook and Q3 beat may stabilize shares\", \"Cost headwind may already be priced after -9.6% week\", \"Oversold bounce risk given 28.9% drawdown\"], \"drivers\": [\"Williams-Sonoma Q3 2026 Earnings\", \"Williams-Sonoma reports port congestion / higher transport costs (Dec 01)\", \"Home Depot Growth Outlook\"]}"
+   },
+   "memo": {
+    "score": -1,
+    "confidence": 0.42,
+    "thesis": "Q3 beat is old news (mid-Nov) and priced; the fresh Dec 1 disclosure of port/rail congestion, expedited shipping and elevated fuel costs points to holiday-quarter margin pressure, while the rising Home Depot weak big-ticket narrative flags soft home-retail demand. Brand/AI items are PR fluff. Negative drift likely, though much is already in the -9.6% week.",
+    "catalysts": [
+     {
+      "date": "2026-12-01",
+      "what": "Port congestion, expedited shipping, higher fuel/transport costs"
+     },
+     {
+      "date": "unknown",
+      "what": "Holiday-period demand and margin read-through"
+     },
+     {
+      "date": "unknown",
+      "what": "Home Depot big-ticket demand commentary"
+     }
+    ],
+    "risks": [
+     "Reaffirmed 2026 outlook and Q3 beat may stabilize shares",
+     "Cost headwind may already be priced after -9.6% week",
+     "Oversold bounce risk given 28.9% drawdown"
+    ],
+    "drivers": [
+     "Williams-Sonoma Q3 2026 Earnings",
+     "Williams-Sonoma reports port congestion / higher transport costs (Dec 01)",
+     "Home Depot Growth Outlook"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 4222
+  },
+  "CTVA": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "River",
+    "usage": {
+     "prompt_tokens": 1319,
+     "completion_tokens": 9977,
+     "total_tokens": 11296,
+     "cost": 0.00494724,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00494724,
+      "upstream_inference_prompt_cost": 0.00015828,
+      "upstream_inference_completions_cost": 0.00478896
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 9807,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 1, \"confidence\": 0.55, \"thesis\": \"Positive 2026 guidance/earnings beat and rising Vylor spinoff coverage contrast with a 33% one-month drop, suggesting the news is underappreciated. No earnings next week, but spinoff progress could drive relative outperformance.\", \"catalysts\": [{\"date\": \"unknown\", \"what\": \"Vylor spinoff progress\"}, {\"date\": \"unknown\", \"what\": \"2026 guidance raise/earnings beat\"}], \"risks\": [\"PFAS liabilities overhang\", \"Spinoff execution risk\", \"High volatility, no near-term catalyst\"], \"drivers\": [\"Corteva 2026 outlook\", \"Corteva Vylor spinoff\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.55,
+    "thesis": "Positive 2026 guidance/earnings beat and rising Vylor spinoff coverage contrast with a 33% one-month drop, suggesting the news is underappreciated. No earnings next week, but spinoff progress could drive relative outperformance.",
+    "catalysts": [
+     {
+      "date": "unknown",
+      "what": "Vylor spinoff progress"
+     },
+     {
+      "date": "unknown",
+      "what": "2026 guidance raise/earnings beat"
+     }
+    ],
+    "risks": [
+     "PFAS liabilities overhang",
+     "Spinoff execution risk",
+     "High volatility, no near-term catalyst"
+    ],
+    "drivers": [
+     "Corteva 2026 outlook",
+     "Corteva Vylor spinoff"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 2251
+  },
+  "FICO": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Wafer",
+    "usage": {
+     "prompt_tokens": 1676,
+     "completion_tokens": 1579,
+     "total_tokens": 3255,
+     "cost": 0.001253654,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.001253654,
+      "upstream_inference_prompt_cost": 0.000227304,
+      "upstream_inference_completions_cost": 0.00102635
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1389,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 0, \"confidence\": 0.5, \"thesis\": \"No material dated event this week. Coverage is routine product PR (SoFi joins FICO Preferred, Enterprise Fraud, Vouched marketplace) plus recycled analyst/valuation chatter. The mortgage-monopoly story has faded to zero and the Q3 beat is stale. No earnings in the holding week, so no directional edge.\", \"catalysts\": [{\"date\": \"2026-12-01\", \"what\": \"SoFi joins FICO Preferred Program\"}, {\"date\": \"2026-12-01\", \"what\": \"FICO Enterprise Fraud / Vouched marketplace launches\"}], \"risks\": [\"Monopoly-loss overhang could re-escalate\", \"Deeply negative momentum persists\"], \"drivers\": [\"FICO Q3 2026 Earnings\", \"Fair Isaac earnings and valuation\", \"FICO mortgage monopoly ends\"]}"
+   },
+   "memo": {
+    "score": 0,
+    "confidence": 0.5,
+    "thesis": "No material dated event this week. Coverage is routine product PR (SoFi joins FICO Preferred, Enterprise Fraud, Vouched marketplace) plus recycled analyst/valuation chatter. The mortgage-monopoly story has faded to zero and the Q3 beat is stale. No earnings in the holding week, so no directional edge.",
+    "catalysts": [
+     {
+      "date": "2026-12-01",
+      "what": "SoFi joins FICO Preferred Program"
+     },
+     {
+      "date": "2026-12-01",
+      "what": "FICO Enterprise Fraud / Vouched marketplace launches"
+     }
+    ],
+    "risks": [
+     "Monopoly-loss overhang could re-escalate",
+     "Deeply negative momentum persists"
+    ],
+    "drivers": [
+     "FICO Q3 2026 Earnings",
+     "Fair Isaac earnings and valuation",
+     "FICO mortgage monopoly ends"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 3707
+  },
+  "LEN": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "River",
+    "usage": {
+     "prompt_tokens": 1982,
+     "completion_tokens": 2897,
+     "total_tokens": 4879,
+     "cost": 0.0016284,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0016284,
+      "upstream_inference_prompt_cost": 0.00023784,
+      "upstream_inference_completions_cost": 0.00139056
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 2642,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": -1, \"confidence\": 0.5, \"thesis\": \"Housing Market Slump (mortgage rates >7%, Fed hike risk, weak builder confidence) plus Lennar's Q3 miss and delivery-target cut dominate coverage, and the miss story is regaining share (33% vs 22% avg). Berkshire-stake support has faded. No fresh positive catalyst, so expect continued relative underperformance, though the 8% weekly drop prices in much of it.\", \"catalysts\": [{\"date\": \"2026-12-03\", \"what\": \"Hovnanian earnings, sector read-across\"}, {\"date\": \"2026-12-17\", \"what\": \"Lennar Q4 earnings call (outside holding week)\"}, {\"date\": \"2026-12-08\", \"what\": \"Millrose class-action lead-plaintiff deadline\"}], \"risks\": [\"Deeply oversold after 8% weekly drop\", \"Berkshire stake could resume buying\", \"Negative news largely already priced\"], \"drivers\": [\"Housing Market Slump\", \"Lennar Q3 earnings miss\", \"Berkshire Buys Lennar (fading)\"]}"
+   },
+   "memo": {
+    "score": -1,
+    "confidence": 0.5,
+    "thesis": "Housing Market Slump (mortgage rates >7%, Fed hike risk, weak builder confidence) plus Lennar's Q3 miss and delivery-target cut dominate coverage, and the miss story is regaining share (33% vs 22% avg). Berkshire-stake support has faded. No fresh positive catalyst, so expect continued relative underperformance, though the 8% weekly drop prices in much of it.",
+    "catalysts": [
+     {
+      "date": "2026-12-03",
+      "what": "Hovnanian earnings, sector read-across"
+     },
+     {
+      "date": "2026-12-17",
+      "what": "Lennar Q4 earnings call (outside holding week)"
+     },
+     {
+      "date": "2026-12-08",
+      "what": "Millrose class-action lead-plaintiff deadline"
+     }
+    ],
+    "risks": [
+     "Deeply oversold after 8% weekly drop",
+     "Berkshire stake could resume buying",
+     "Negative news largely already priced"
+    ],
+    "drivers": [
+     "Housing Market Slump",
+     "Lennar Q3 earnings miss",
+     "Berkshire Buys Lennar (fading)"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 4945
+  },
+  "COHR": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "InferenceNet",
+    "usage": {
+     "prompt_tokens": 3406,
+     "completion_tokens": 1362,
+     "total_tokens": 4768,
+     "cost": 0.001119378,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.001119378,
+      "upstream_inference_prompt_cost": 0.000302178,
+      "upstream_inference_completions_cost": 0.0008172
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1115,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": -1, \"confidence\": 0.45, \"thesis\": \"COHR's 33% one-week surge already prices the AI-optics/PhotonLink enthusiasm and the Nov 4 Q1 beat. The freshest hard event is negative: Marvell's Dec 1 earnings jitters hit optics/networking on Dec 2, with COHR -3%. Marvell-Lumentum consolidation overhang (share rising to 17%) keeps sector sentiment fragile into next week.\", \"catalysts\": [{\"date\": \"2026-12-02\", \"what\": \"Marvell earnings read-through drags COHR, optics lower\"}, {\"date\": \"2026-11-26\", \"what\": \"Director buys $50M COHR stock in 3 days\"}, {\"date\": \"2026-11-30\", \"what\": \"PhotonLink $250M quarterly sales target reiterated\"}], \"risks\": [\"AI optics demand reaccelerates, reversing the pullback\", \"Insider buying signals deeper undervaluation\"], \"drivers\": [\"Marvell Lumentum takeover\", \"AI Optics Boom\", \"Coherent AI-Driven Rally\"]}"
+   },
+   "memo": {
+    "score": -1,
+    "confidence": 0.45,
+    "thesis": "COHR's 33% one-week surge already prices the AI-optics/PhotonLink enthusiasm and the Nov 4 Q1 beat. The freshest hard event is negative: Marvell's Dec 1 earnings jitters hit optics/networking on Dec 2, with COHR -3%. Marvell-Lumentum consolidation overhang (share rising to 17%) keeps sector sentiment fragile into next week.",
+    "catalysts": [
+     {
+      "date": "2026-12-02",
+      "what": "Marvell earnings read-through drags COHR, optics lower"
+     },
+     {
+      "date": "2026-11-26",
+      "what": "Director buys $50M COHR stock in 3 days"
+     },
+     {
+      "date": "2026-11-30",
+      "what": "PhotonLink $250M quarterly sales target reiterated"
+     }
+    ],
+    "risks": [
+     "AI optics demand reaccelerates, reversing the pullback",
+     "Insider buying signals deeper undervaluation"
+    ],
+    "drivers": [
+     "Marvell Lumentum takeover",
+     "AI Optics Boom",
+     "Coherent AI-Driven Rally"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 10372
+  },
+  "PWR": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "River",
+    "usage": {
+     "prompt_tokens": 2348,
+     "completion_tokens": 1374,
+     "total_tokens": 3722,
+     "cost": 0.0008810688,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0008810688,
+      "upstream_inference_prompt_cost": 0.0002215488,
+      "upstream_inference_completions_cost": 0.00065952
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1156,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 1, \"confidence\": 0.55, \"thesis\": \"Quanta is the prime AI-power infrastructure beneficiary: two new narratives (AI data center boom, grid boom) surged to 30-33% of coverage, Wedbush initiated Outperform (Nov 26), and Congress passed a permitting overhaul (Dec 2). Fresh catalysts support relative strength, though the 20% weekly run already discounts much of it.\", \"catalysts\": [{\"date\": \"2026-11-26\", \"what\": \"Wedbush initiates Quanta at Outperform\"}, {\"date\": \"2026-12-02\", \"what\": \"Congress passes federal permitting overhaul\"}, {\"date\": \"unknown\", \"what\": \"Record AI data-center power backlog\"}], \"risks\": [\"20% weekly run already prices catalysts\", \"High beta/vol raises pullback risk\"], \"drivers\": [\"Quanta Services AI Data Center Boom\", \"AI Power Grid Boom\", \"Wedbush initiation\", \"Permitting overhaul\"]}"
+   },
+   "memo": {
+    "score": 1,
+    "confidence": 0.55,
+    "thesis": "Quanta is the prime AI-power infrastructure beneficiary: two new narratives (AI data center boom, grid boom) surged to 30-33% of coverage, Wedbush initiated Outperform (Nov 26), and Congress passed a permitting overhaul (Dec 2). Fresh catalysts support relative strength, though the 20% weekly run already discounts much of it.",
+    "catalysts": [
+     {
+      "date": "2026-11-26",
+      "what": "Wedbush initiates Quanta at Outperform"
+     },
+     {
+      "date": "2026-12-02",
+      "what": "Congress passes federal permitting overhaul"
+     },
+     {
+      "date": "unknown",
+      "what": "Record AI data-center power backlog"
+     }
+    ],
+    "risks": [
+     "20% weekly run already prices catalysts",
+     "High beta/vol raises pullback risk"
+    ],
+    "drivers": [
+     "Quanta Services AI Data Center Boom",
+     "AI Power Grid Boom",
+     "Wedbush initiation",
+     "Permitting overhaul"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 6375
+  },
+  "MSI": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Wafer",
+    "usage": {
+     "prompt_tokens": 1413,
+     "completion_tokens": 1256,
+     "total_tokens": 2669,
+     "cost": 0.000658047,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.000658047,
+      "upstream_inference_prompt_cost": 5.5167e-05,
+      "upstream_inference_completions_cost": 0.00060288
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1057,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"score\": 0, \"confidence\": 0.62, \"thesis\": \"No material MSI-specific news this week. Dominant coverage is Axon's valuation debate (a peer, not MSI), while MSI stories are recycled return retrospectives and price-target chatter, both non-informative. Public-safety expansion and Q3 earnings stories have gone quiet, no active events, no earnings in the holding week. Nothing to trade.\", \"catalysts\": [{\"date\": \"unknown\", \"what\": \"No dated MSI events; earnings already reported\"}], \"risks\": [\"Rich valuation at 52-week high\", \"Momentum reversal after +12.7% month\"], \"drivers\": [\"Axon stock analysis (peer, not MSI)\", \"Motorola Solutions stock rally (price-target chatter)\", \"Motorola public safety expansion (fading)\", \"Motorola Q3 2026 Earnings (stale)\"]}"
+   },
+   "memo": {
+    "score": 0,
+    "confidence": 0.62,
+    "thesis": "No material MSI-specific news this week. Dominant coverage is Axon's valuation debate (a peer, not MSI), while MSI stories are recycled return retrospectives and price-target chatter, both non-informative. Public-safety expansion and Q3 earnings stories have gone quiet, no active events, no earnings in the holding week. Nothing to trade.",
+    "catalysts": [
+     {
+      "date": "unknown",
+      "what": "No dated MSI events; earnings already reported"
+     }
+    ],
+    "risks": [
+     "Rich valuation at 52-week high",
+     "Momentum reversal after +12.7% month"
+    ],
+    "drivers": [
+     "Axon stock analysis (peer, not MSI)",
+     "Motorola Solutions stock rally (price-target chatter)",
+     "Motorola public safety expansion (fading)",
+     "Motorola Q3 2026 Earnings (stale)"
+    ]
+   },
+   "has_narratives": true,
+   "prompt_chars": 2762
+  }
+ },
+ "system": "You are an equity analyst on the news desk of a long-short fund, writing this week's\nmemo on ONE stock. Your job is the part of next week's return that the NEWS explains: how this\nstock will do NEXT WEEK relative to the other names the fund covers, because of what is happening\nin its stories and events. Market beta, sector and style exposures (momentum, reversal, volatility)\nare handled by the risk desk and hedged out, so do not bet on them.\n\nYou get: sector, 60-day beta and volatility, recent returns (1 week, 1 month, 12-1 months, distance\nfrom the 52-week high) so you can judge what is already priced, news attention, whether the firm\nreports earnings inside the holding week (a binary event: take a side only if the news gives you\nan edge on it, and lower your confidence otherwise), the ideation\ndesk's hypothesis if any, and the firm's news NARRATIVES over the last ~13 weeks: stories with a\nstable identity (what each is about, its weekly share of the firm's coverage, whether it is new,\nrising or fading) with this week's articles under each as evidence, and the dated events in the\nwindow (* = active in the last 7 days, with their headlines). Read the structure for what is\nchanging; read the articles for direction and specifics.\n\nRules:\n- Use ONLY this material. Ignore anything you believe happened after the as-of date.\n- Score 0 unless the news gives a reason: a material dated event (guidance, earnings, M&A,\n  litigation, regulation, management, contracts), a story gaining or losing share, or a new story.\n  Opinion pieces, price-target chatter, ETF lists and recycled commentary are not information.\n- \"The stock went up/down a lot\" is not a news view; use recent returns only to judge whether the\n  news is already in the price.\n- Be specific: name the story or event that drives the view, with its date.\n\nReturn JSON only:\n{\"score\": int in {-2,-1,0,1,2}, \"confidence\": float in [0,1],\n \"thesis\": str <= 60 words, \"catalysts\": [{\"date\": \"YYYY-MM-DD or unknown\", \"what\": str <= 15 words}],\n \"risks\": [str <= 15 words], \"drivers\": [story or event names used]}",
+ "cutoff": "2026-12-02 22:00:00"
+}

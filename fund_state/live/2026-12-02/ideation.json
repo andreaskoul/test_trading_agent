@@ -1,0 +1,407 @@
+{
+ "asof": "2026-12-02",
+ "status": "ok",
+ "error": null,
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "provider": "Wafer",
+  "usage": {
+   "prompt_tokens": 41313,
+   "completion_tokens": 47226,
+   "total_tokens": 88539,
+   "cost": 0.024775443,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.024775443,
+    "upstream_inference_prompt_cost": 0.002106963,
+    "upstream_inference_completions_cost": 0.02266848
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 46308,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "raw": "{\"long_ideas\":[{\"ticker\":\"TRGP\",\"hypothesis\":\"Wells Fargo raises PT to $337; 7.7% weekly gain and high attention on Targa's energy infrastructure momentum.\"},{\"ticker\":\"MRVL\",\"hypothesis\":\"Wall Street underestimates Marvell AI surge; 17.6% weekly gain and massive news volume signal continued momentum.\"},{\"ticker\":\"LITE\",\"hypothesis\":\"Lumentum named in Marvell AI deal; 23% weekly surge and high news flow point to optical AI catalyst.\"},{\"ticker\":\"STX\",\"hypothesis\":\"Seagate benefits from AI storage demand; 22% weekly gain and heavy news on memory pricing support momentum.\"},{\"ticker\":\"SNDK\",\"hypothesis\":\"SanDisk rides AI memory upcycle; 22% weekly gain and intense news on NAND pricing suggest continued catalyst.\"},{\"ticker\":\"AVGO\",\"hypothesis\":\"Oppenheimer expects quarterly beat on AI demand; high news flow and 13% weekly gain signal earnings catalyst.\"},{\"ticker\":\"TTWO\",\"hypothesis\":\"GTA 6 marks biggest physical game launch since 2023; positive industry data could drive Take-Two next week.\"},{\"ticker\":\"CASY\",\"hypothesis\":\"Casey's reports next week; Stephens reiterates overweight with $750 target, setting up earnings catalyst.\"},{\"ticker\":\"COST\",\"hypothesis\":\"Costco's $13.3B special dividend and November sales report are near-term catalysts; high news flow.\"},{\"ticker\":\"TGT\",\"hypothesis\":\"Target at 52-week high with heavy news flow; holiday consumer strength and buy-side debate could drive next week.\"},{\"ticker\":\"DIS\",\"hypothesis\":\"Disney at 52-week high; streaming vs Netflix debate and dividend appeal could sustain momentum.\"},{\"ticker\":\"GOOGL\",\"hypothesis\":\"Alphabet AI enterprise debate; heavy news flow and 7% weekly gain suggest continued momentum.\"}],\"short_ideas\":[{\"ticker\":\"BF.B\",\"hypothesis\":\"RBC says Brown-Forman Q2 sales pressured by US headwinds; negative analyst catalyst and weak demand.\"},{\"ticker\":\"CPRT\",\"hypothesis\":\"Rising competition and Renaissance selling pressure; 10.6% weekly drop may continue on negative narrative.\"},{\"ticker\":\"CRM\",\"hypothesis\":\"Salesforce announces OpenAI partnership but stock sinks on weak guidance; negative earnings catalyst.\"},{\"ticker\":\"ORCL\",\"hypothesis\":\"Oracle down 13% in a month and 40% over 12-1; heavy news flow and negative momentum suggest further weakness.\"},{\"ticker\":\"NVDA\",\"hypothesis\":\"Nvidia's Huang faces Senate hearing; 24% monthly decline and regulatory risk could drive further downside.\"},{\"ticker\":\"MSFT\",\"hypothesis\":\"Microsoft down 14% in a month with high news flow; negative momentum and AI spending concerns persist.\"},{\"ticker\":\"ADBE\",\"hypothesis\":\"Adobe down 10% in a month with high news flow; negative momentum and AI disruption fears weigh.\"},{\"ticker\":\"INTU\",\"hypothesis\":\"Intuit down 22% in a month and 44% over 12-1; negative momentum and AI disruption concerns.\"},{\"ticker\":\"NOW\",\"hypothesis\":\"ServiceNow down 17% in a month and 35% over 12-1; negative momentum and AI disruption fears.\"},{\"ticker\":\"LULU\",\"hypothesis\":\"Lululemon reports Q3 next week amid founder backlash; 'priced for failure' setup risks further downside.\"},{\"ticker\":\"SMCI\",\"hypothesis\":\"Super Micro faces 'willful blindness' headlines; negative regulatory and legal overhang could pressure shares.\"},{\"ticker\":\"COIN\",\"hypothesis\":\"Coinbase down 29% in a month; Fed rule delay and regulatory headlines could drive further weakness.\"}],\"themes\":[\"AI memory and optical momentum: MRVL, LITE, STX, SNDK, AVGO.\",\"Software/cloud weakness: CRM, ORCL, MSFT, ADBE, INTU, NOW.\",\"Holiday retail and consumer catalysts: TGT, COST, CASY, TTWO.\",\"Power demand and data-center infrastructure: TRGP, VST, NRG, CEG, PWR, GEV.\",\"Biotech/healthcare regulatory catalysts: GILD, ABT, DXCM, IQV, LH.\"]}"
+ },
+ "llm": {
+  "long_ideas": [
+   {
+    "ticker": "TRGP",
+    "hypothesis": "Wells Fargo raises PT to $337; 7.7% weekly gain and high attention on Targa's energy infrastructure momentum."
+   },
+   {
+    "ticker": "MRVL",
+    "hypothesis": "Wall Street underestimates Marvell AI surge; 17.6% weekly gain and massive news volume signal continued momentum."
+   },
+   {
+    "ticker": "LITE",
+    "hypothesis": "Lumentum named in Marvell AI deal; 23% weekly surge and high news flow point to optical AI catalyst."
+   },
+   {
+    "ticker": "STX",
+    "hypothesis": "Seagate benefits from AI storage demand; 22% weekly gain and heavy news on memory pricing support momentum."
+   },
+   {
+    "ticker": "SNDK",
+    "hypothesis": "SanDisk rides AI memory upcycle; 22% weekly gain and intense news on NAND pricing suggest continued catalyst."
+   },
+   {
+    "ticker": "AVGO",
+    "hypothesis": "Oppenheimer expects quarterly beat on AI demand; high news flow and 13% weekly gain signal earnings catalyst."
+   },
+   {
+    "ticker": "TTWO",
+    "hypothesis": "GTA 6 marks biggest physical game launch since 2023; positive industry data could drive Take-Two next week."
+   },
+   {
+    "ticker": "CASY",
+    "hypothesis": "Casey's reports next week; Stephens reiterates overweight with $750 target, setting up earnings catalyst."
+   },
+   {
+    "ticker": "COST",
+    "hypothesis": "Costco's $13.3B special dividend and November sales report are near-term catalysts; high news flow."
+   },
+   {
+    "ticker": "TGT",
+    "hypothesis": "Target at 52-week high with heavy news flow; holiday consumer strength and buy-side debate could drive next week."
+   },
+   {
+    "ticker": "DIS",
+    "hypothesis": "Disney at 52-week high; streaming vs Netflix debate and dividend appeal could sustain momentum."
+   },
+   {
+    "ticker": "GOOGL",
+    "hypothesis": "Alphabet AI enterprise debate; heavy news flow and 7% weekly gain suggest continued momentum."
+   }
+  ],
+  "short_ideas": [
+   {
+    "ticker": "BF.B",
+    "hypothesis": "RBC says Brown-Forman Q2 sales pressured by US headwinds; negative analyst catalyst and weak demand."
+   },
+   {
+    "ticker": "CPRT",
+    "hypothesis": "Rising competition and Renaissance selling pressure; 10.6% weekly drop may continue on negative narrative."
+   },
+   {
+    "ticker": "CRM",
+    "hypothesis": "Salesforce announces OpenAI partnership but stock sinks on weak guidance; negative earnings catalyst."
+   },
+   {
+    "ticker": "ORCL",
+    "hypothesis": "Oracle down 13% in a month and 40% over 12-1; heavy news flow and negative momentum suggest further weakness."
+   },
+   {
+    "ticker": "NVDA",
+    "hypothesis": "Nvidia's Huang faces Senate hearing; 24% monthly decline and regulatory risk could drive further downside."
+   },
+   {
+    "ticker": "MSFT",
+    "hypothesis": "Microsoft down 14% in a month with high news flow; negative momentum and AI spending concerns persist."
+   },
+   {
+    "ticker": "ADBE",
+    "hypothesis": "Adobe down 10% in a month with high news flow; negative momentum and AI disruption fears weigh."
+   },
+   {
+    "ticker": "INTU",
+    "hypothesis": "Intuit down 22% in a month and 44% over 12-1; negative momentum and AI disruption concerns."
+   },
+   {
+    "ticker": "NOW",
+    "hypothesis": "ServiceNow down 17% in a month and 35% over 12-1; negative momentum and AI disruption fears."
+   },
+   {
+    "ticker": "LULU",
+    "hypothesis": "Lululemon reports Q3 next week amid founder backlash; 'priced for failure' setup risks further downside."
+   },
+   {
+    "ticker": "SMCI",
+    "hypothesis": "Super Micro faces 'willful blindness' headlines; negative regulatory and legal overhang could pressure shares."
+   },
+   {
+    "ticker": "COIN",
+    "hypothesis": "Coinbase down 29% in a month; Fed rule delay and regulatory headlines could drive further weakness."
+   }
+  ],
+  "themes": [
+   "AI memory and optical momentum: MRVL, LITE, STX, SNDK, AVGO.",
+   "Software/cloud weakness: CRM, ORCL, MSFT, ADBE, INTU, NOW.",
+   "Holiday retail and consumer catalysts: TGT, COST, CASY, TTWO.",
+   "Power demand and data-center infrastructure: TRGP, VST, NRG, CEG, PWR, GEV.",
+   "Biotech/healthcare regulatory catalysts: GILD, ABT, DXCM, IQV, LH."
+  ]
+ },
+ "core": [
+  "NVDA",
+  "AAPL",
+  "MSFT",
+  "GOOGL",
+  "AMZN",
+  "META",
+  "AVGO",
+  "TSLA",
+  "AMD",
+  "INTC",
+  "TSM",
+  "JPM",
+  "LLY",
+  "WMT",
+  "BRK.B",
+  "ORCL",
+  "CRM",
+  "NFLX",
+  "BA",
+  "XOM"
+ ],
+ "nominated": [
+  "TRGP",
+  "MRVL",
+  "LITE",
+  "STX",
+  "SNDK",
+  "AVGO",
+  "TTWO",
+  "CASY",
+  "COST",
+  "TGT",
+  "DIS",
+  "GOOGL",
+  "BF.B",
+  "CPRT",
+  "CRM",
+  "ORCL",
+  "NVDA",
+  "MSFT",
+  "ADBE",
+  "INTU",
+  "NOW",
+  "LULU",
+  "SMCI",
+  "COIN"
+ ],
+ "rule_based": [
+  "WSM",
+  "CTVA",
+  "NOW",
+  "NVDA",
+  "FICO",
+  "LEN",
+  "COHR",
+  "PWR",
+  "MSI",
+  "ANET",
+  "AES",
+  "TRGP",
+  "BRK.B",
+  "BF.B",
+  "TRGP",
+  "CPRT",
+  "TECH",
+  "VRTX"
+ ],
+ "coverage": [
+  "NVDA",
+  "AAPL",
+  "MSFT",
+  "GOOGL",
+  "AMZN",
+  "META",
+  "AVGO",
+  "TSLA",
+  "AMD",
+  "INTC",
+  "TSM",
+  "JPM",
+  "LLY",
+  "WMT",
+  "BRK.B",
+  "ORCL",
+  "CRM",
+  "NFLX",
+  "BA",
+  "XOM",
+  "TRGP",
+  "MRVL",
+  "LITE",
+  "STX",
+  "SNDK",
+  "TTWO",
+  "CASY",
+  "COST",
+  "TGT",
+  "DIS",
+  "BF.B",
+  "CPRT",
+  "ADBE",
+  "INTU",
+  "NOW",
+  "LULU",
+  "SMCI",
+  "COIN",
+  "WSM",
+  "CTVA",
+  "FICO",
+  "LEN",
+  "COHR",
+  "PWR",
+  "MSI"
+ ],
+ "why": {
+  "NVDA": [
+   "core",
+   "nominated",
+   "rule"
+  ],
+  "AAPL": [
+   "core"
+  ],
+  "MSFT": [
+   "core",
+   "nominated"
+  ],
+  "GOOGL": [
+   "core",
+   "nominated"
+  ],
+  "AMZN": [
+   "core"
+  ],
+  "META": [
+   "core"
+  ],
+  "AVGO": [
+   "core",
+   "nominated"
+  ],
+  "TSLA": [
+   "core"
+  ],
+  "AMD": [
+   "core"
+  ],
+  "INTC": [
+   "core"
+  ],
+  "TSM": [
+   "core"
+  ],
+  "JPM": [
+   "core"
+  ],
+  "LLY": [
+   "core"
+  ],
+  "WMT": [
+   "core"
+  ],
+  "BRK.B": [
+   "core",
+   "rule"
+  ],
+  "ORCL": [
+   "core",
+   "nominated"
+  ],
+  "CRM": [
+   "core",
+   "nominated"
+  ],
+  "NFLX": [
+   "core"
+  ],
+  "BA": [
+   "core"
+  ],
+  "XOM": [
+   "core"
+  ],
+  "TRGP": [
+   "nominated",
+   "rule"
+  ],
+  "MRVL": [
+   "nominated"
+  ],
+  "LITE": [
+   "nominated"
+  ],
+  "STX": [
+   "nominated"
+  ],
+  "SNDK": [
+   "nominated"
+  ],
+  "TTWO": [
+   "nominated"
+  ],
+  "CASY": [
+   "nominated"
+  ],
+  "COST": [
+   "nominated"
+  ],
+  "TGT": [
+   "nominated"
+  ],
+  "DIS": [
+   "nominated"
+  ],
+  "BF.B": [
+   "nominated",
+   "rule"
+  ],
+  "CPRT": [
+   "nominated",
+   "rule"
+  ],
+  "ADBE": [
+   "nominated"
+  ],
+  "INTU": [
+   "nominated"
+  ],
+  "NOW": [
+   "nominated",
+   "rule"
+  ],
+  "LULU": [
+   "nominated"
+  ],
+  "SMCI": [
+   "nominated"
+  ],
+  "COIN": [
+   "nominated"
+  ],
+  "WSM": [
+   "rule"
+  ],
+  "CTVA": [
+   "rule"
+  ],
+  "FICO": [
+   "rule"
+  ],
+  "LEN": [
+   "rule"
+  ],
+  "COHR": [
+   "rule"
+  ],
+  "PWR": [
+   "rule"
+  ],
+  "MSI": [
+   "rule"
+  ]
+ },
+ "prompt_chars": 116294
+}
