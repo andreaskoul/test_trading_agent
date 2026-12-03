@@ -1,14 +1,14 @@
-# Fund performance (live), 7 scored weeks
+# Fund performance (live), 8 scored weeks
 
 Formal read at 52 weeks, decision at 104 (PROTOCOL_fund.md). Anything earlier is not evidence.
 
 | book | weeks | mean net %/wk | cum % |
 |---|---:|---:|---:|
-| analyst | 7 | -0.968 | -6.64 |
-| c0_weekly | 5 | -0.475 | -2.37 |
+| analyst | 8 | -0.868 | -6.79 |
+| c0_weekly | 6 | -0.425 | -2.55 |
 | c10_lifecycle | 1 | -1.845 | -1.85 |
-| c1_thuopen | 7 | -0.770 | -5.32 |
-| c1_wedclose | 7 | -0.496 | -3.45 |
+| c1_thuopen | 8 | -0.702 | -5.53 |
+| c1_wedclose | 8 | -0.373 | -2.98 |
 | c2_selfconsistency | 6 | -1.482 | -8.70 |
 | c3_textonly | 6 | -0.557 | -3.36 |
 | c4_volscaled | 6 | -0.549 | -3.29 |
@@ -17,21 +17,28 @@ Formal read at 52 weeks, decision at 104 (PROTOCOL_fund.md). Anything earlier is
 | c8_informed | 5 | -1.087 | -5.37 |
 | c9_ranker | 5 | -1.022 | -5.04 |
 | core20 | 6 | -0.166 | -1.42 |
-| fund | 7 | -0.634 | -4.43 |
+| fund | 8 | -0.735 | -5.81 |
 | fx | 5 | 0.098 | 0.48 |
 | fx_quant | 5 | 0.069 | 0.32 |
 | fx_random | 5 | 0.380 | 1.91 |
-| quant | 7 | 0.042 | -0.26 |
-| random | 7 | -0.720 | -5.09 |
+| quant | 8 | -0.106 | -1.40 |
+| random | 8 | -0.680 | -5.48 |
 
 | test | weeks | mean diff %/wk | NW t |
 |---|---:|---:|---:|
-| fund − quant | 7 | -0.676 | -0.83 |
-| analyst − quant | 7 | -1.010 | -1.01 |
-| fund − analyst | 7 | 0.335 | 1.30 |
+| fund − quant | 8 | -0.629 | -0.86 |
+| analyst − quant | 8 | -0.762 | -0.79 |
+| fund − analyst | 8 | 0.133 | 0.49 |
 | fx − fx_quant | 5 | 0.029 | 0.17 |
 
-Cross-section: mean analyst-score slope -63.8 bp/point, NW t -1.88 (7 weeks)
+Cross-section: mean analyst-score slope -70.8 bp/point, NW t -2.61 (8 weeks)
 C8 vs analyst rank IC (monitor, Amendment 6): mean diff -0.015, NW t -0.28 (5 weeks)
-Ideation: nominated |excess ret| 5.66% vs rest 4.16%; signed (hypothesis direction) -1.32%/wk
-Red team (signed excess return in the analyst's direction): uphold n=174 -1.53%; weaken n=75 -0.08%. Weakening is right when weakened names do worse than upheld ones.
+Ideation: nominated |excess ret| 5.48% vs rest 3.97%; signed (hypothesis direction) -1.28%/wk
+Red team (signed excess return in the analyst's direction): uphold n=206 -1.40%; weaken n=84 -0.52%. Weakening is right when weakened names do worse than upheld ones.
+
+| book | weeks | alpha %/wk | NW t | beta mkt | rev1w | mom12_1 | lowvol |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| fund | 8 | -0.042 | -0.42 | -0.18 | -0.06 | 0.36 | 0.09 |
+| analyst | 8 | 0.371 | 1.21 | -0.38 | -0.22 | -0.12 | -0.47 |
+| quant | 8 | -0.816 | -1.47 | 0.74 | 0.41 | 0.59 | 0.38 |
+| random | 8 | 0.065 | 0.12 | 0.02 | -0.05 | 0.04 | -0.32 |
