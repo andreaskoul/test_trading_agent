@@ -1,0 +1,3529 @@
+{
+ "records": {
+  "BF.B": {
+   "ticker": "BF.B",
+   "index": "SP500",
+   "sector": "Consumer Staples",
+   "sub_industry": "Distillers & Vintners",
+   "last_release": "2026-09-02 12:03:11+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/14693/000001469326000048/fy27_q1xerevergreen.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Organic net sales",
+      "last_report": "Q1 net sales fell 1% reported and organic to $911M; US flat organic, Developed International -8% organic, Emerging +9% organic.",
+      "guidance": "FY27 organic net sales expected approximately flat."
+     },
+     {
+      "id": "D2",
+      "name": "Organic operating income/margin",
+      "last_report": "Q1 operating income fell 3% reported but rose 4% organic; operating margin fell 50 bps to 27.7% on higher SG&A.",
+      "guidance": "FY27 organic operating income expected to decline 3% to 5%."
+     },
+     {
+      "id": "D3",
+      "name": "RTD and New Mix",
+      "last_report": "RTD net sales rose 20% (+11% organic); New Mix rose 48% (+36% organic) on Mexico demand and US launch.",
+      "guidance": "No separate RTD guidance; innovation cited as fiscal 2027 growth driver."
+     },
+     {
+      "id": "D4",
+      "name": "Jack Daniel's whiskey",
+      "last_report": "Whiskey net sales flat; Blackberry international launch offset Honey and Gentleman Jack declines; Jack Daniel's Tennessee Whiskey flat.",
+      "guidance": "FY27 benefits from continued Jack Daniel's Tennessee Blackberry expansion."
+     },
+     {
+      "id": "D5",
+      "name": "Tequila portfolio",
+      "last_report": "Tequila net sales fell 12% (-13% organic); Herradura -17%, el Jimador -10% on lower US volumes and Mexico pricing.",
+      "guidance": null
+     }
+    ],
+    "guidance": "FY27: organic net sales approximately flat; organic operating income decline 3%-5%; effective tax rate 20%-22%; capital expenditures $60-$70 million. Operating environment remains challenging.",
+    "kill_conditions": [
+     "Q2 organic net sales decline or FY27 organic sales guidance cut below flat.",
+     "New Mix/RTD growth decelerates sharply or Jack Daniel's Blackberry fails to offset whiskey declines.",
+     "Tequila declines worsen or developed international weakness deepens, pushing organic operating income below guidance."
+    ]
+   },
+   "card_provider": "Wafer",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 14,
+    "found": 14,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 83,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Brown-Forman adds Switzerland to Coca-Cola HBC distribution tie-ups",
+        "date": "2026-09-09",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Brown-Forman prices $500M 5-year senior unsecured notes",
+        "date": "2026-09-17",
+        "driver": "other",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Brown-Forman adds Switzerland to Coca-Cola HBC distribution tie-ups",
+        "date": "2026-09-09",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Brown-Forman prices $500 million 5-year senior unsecured notes",
+        "date": "2026-09-17",
+        "driver": "other",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.8
+     },
+     "error": null,
+     "provider": "Ionstream",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Brown-Forman adds Switzerland to Coca-Cola HBC distribution tie-up",
+        "date": "2026-09-09",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Brown-Forman prices $500M 5-year senior unsecured notes",
+        "date": "2026-09-17",
+        "driver": "other",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    }
+   ],
+   "peers": [],
+   "peer_passes": [],
+   "score_own": 0.8660254037844387,
+   "score_peer": null,
+   "score_combined": 0.8660254037844387,
+   "overall_votes": [
+    "inline",
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "bmo",
+   "eps_estimate": 0.4712,
+   "revenue_estimate": 1061885932,
+   "fiscal": "2027Q2",
+   "report_date": "2026-12-03",
+   "cutoff": "2026-12-02 22:00:00+00:00",
+   "decided_at": "2026-12-03T02:34:53.931512+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "c4c861df01621a323a9dca21ed74cc830d18535647c43bbf6e0919e0f846e842"
+  },
+  "DG": {
+   "ticker": "DG",
+   "index": "SP500",
+   "sector": "Consumer Staples",
+   "sub_industry": "Consumer Staples Merchandise Retail",
+   "last_release": "2026-08-27 10:57:04+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/29534/000110465926101918/tm2623914d1_ex99.htm",
+   "release_doc": "type EX-99",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Same-store sales growth",
+      "last_report": "Q2 SSS +3.5%, traffic +2.0%, ticket +1.5%; positive in all four categories; sixth straight positive comp.",
+      "guidance": "FY26 SSS growth 2.5%-2.9%, raised from 2.2%-2.7%."
+     },
+     {
+      "id": "D2",
+      "name": "Gross margin and tariff refunds",
+      "last_report": "Q2 gross margin 32.6%, +127 bps; tariff refunds after reinvestments added ~81 bps; lower LIFO/distribution offset markdowns/transportation.",
+      "guidance": "No material H2 FY26 tariff-refund impact after reinvestments."
+     },
+     {
+      "id": "D3",
+      "name": "SG&A and operating margin",
+      "last_report": "Q2 SG&A 25.8%, flat; D&A higher offset lower rent; operating profit +29.2% to $769.2M; tariff refunds added ~66 bps operating margin.",
+      "guidance": null
+     },
+     {
+      "id": "D4",
+      "name": "EPS and share repurchases",
+      "last_report": "Q2 EPS $2.48, +33.3%, including ~$0.25 tariff-refund benefit; net interest expense -25.7%; tax rate 24.2%.",
+      "guidance": "FY26 EPS $7.80-$8.00; up to $700M share repurchases; tax rate ~24.5%."
+     },
+     {
+      "id": "D5",
+      "name": "Store growth and remodels",
+      "last_report": "Q2 opened 126 stores, remodeled 1,376 through Renovate/Elevate, relocated 5; 26-week capex $758M.",
+      "guidance": "FY26 ~4,730 projects: ~460 new stores, ~4,250 remodels, ~20 relocations; capex $1.4-$1.5B."
+     }
+    ],
+    "guidance": "FY26: net sales growth 4.0%-4.3%; same-store sales growth 2.5%-2.9%; diluted EPS $7.80-$8.00; tax rate ~24.5%; share repurchases up to $700M; capex $1.4-$1.5B; ~4,730 real estate projects.",
+    "kill_conditions": [
+     "Same-store sales growth falls below 2.5% or traffic turns negative in Q3.",
+     "Gross margin contracts year over year as tariff-refund benefit disappears and markdowns/transportation rise.",
+     "FY26 EPS guidance is cut or Q3 EPS implies missing $7.80-$8.00 range."
+    ]
+   },
+   "card_provider": "Cohere",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 34,
+    "found": 30,
+    "share": 0.8823529411764706,
+    "missing": [
+     "126",
+     "1376",
+     "4250",
+     "460"
+    ]
+   },
+   "peer_defects": {
+    "WMT": "no filing index"
+   },
+   "news_raw": 379,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Multistate/FTC lawsuit alleges deceptive pricing; more states join",
+        "date": "2026-11-24",
+        "driver": "D3",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Launches 24 days of one-day holiday deals",
+        "date": "2026-11-30",
+        "driver": "D1",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.65
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "FTC and 20 states sue Dollar General over deceptive pricing",
+        "date": "2026-11-24",
+        "driver": "other",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Dollar General launches 24 days of one-day deals for December",
+        "date": "2026-11-30",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Dollar Tree Q3 earnings beat, traffic +3.8%, raised FY26 outlook",
+        "date": "2026-11-24",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "above",
+      "confidence": 0.65
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "FTC and 20 states sue DG over deceptive pricing; more states join",
+        "date": "2026-11-24",
+        "driver": "D3",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Launches 24 days of holiday deals with 40+ one-day promotions",
+        "date": "2026-11-30",
+        "driver": "D1",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Together",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    }
+   ],
+   "peers": [
+    "DLTR",
+    "BJ",
+    "TGT"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "DLTR",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "DLTR comps +4.6% and traffic +3.8% suggest share gains from DG, pressuring DG traffic."
+       },
+       {
+        "peer": "BJ",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Strong ex-gas comps +4.1% and traffic indicate healthy consumer demand, positive for DG SSS."
+       },
+       {
+        "peer": "TGT",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "TGT's $0.50 tariff refund benefit in Q3 suggests DG could see upside to its no-material-H2-impact guidance."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "River",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "DLTR",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "DLTR comps +4.6% and traffic +3.8% suggest share gains from DG, pressuring DG SSS."
+       },
+       {
+        "peer": "BJ",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D2",
+        "why": "BJ's merchandise gross margin down 170 bps on promotions signals industry promotional pressure, risking DG gross margin."
+       },
+       {
+        "peer": "TGT",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "TGT's $0.50 tariff refund benefit suggests industry refunds continue, potentially lifting DG gross margin/EPS."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Fireworks",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "TGT",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "TGT's Q3 tariff refunds suggest DG may see similar H2 benefit, upside to gross margin/EPS."
+       },
+       {
+        "peer": "BJ",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "BJ's strong traffic and membership indicate resilient value demand, modestly positive for DG's same-store sales."
+       },
+       {
+        "peer": "DLTR",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "DLTR's stronger traffic and comps suggest share gains from DG, pressuring DG's same-store sales."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Modal",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": -1.7320508075688774,
+   "score_peer": 0.5,
+   "score_combined": -1.4820508075688774,
+   "overall_votes": [
+    "inline",
+    "above",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "bmo",
+   "eps_estimate": 1.4569,
+   "revenue_estimate": 11472686703,
+   "fiscal": "2027Q3",
+   "report_date": "2026-12-03",
+   "cutoff": "2026-12-02 22:00:00+00:00",
+   "decided_at": "2026-12-03T02:36:00.426768+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "2310a66c48e2ad9739264190953d389d538725fbbb984c893fcf3a284553ffc2"
+  },
+  "DOCU": {
+   "ticker": "DOCU",
+   "index": "SP400",
+   "sector": "Information Technology",
+   "sub_industry": "Application Software",
+   "last_release": "2026-09-03 20:09:53+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/1261333/000126133326000088/q227ex-991er.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Revenue growth",
+      "last_report": "Q2 revenue $875.7M, +9% YoY, including ~1.3% FX benefit.",
+      "guidance": "Q3 revenue $886-$890M, ~9% YoY; FY27 $3,499-$3,507M, ~9% YoY."
+     },
+     {
+      "id": "D2",
+      "name": "IAM ARR mix",
+      "last_report": "IAM 15.1% of total ARR as of Jul 31, up from 12.6% as of Apr 30.",
+      "guidance": "IAM ~18%-19% of total ARR exiting Q4 FY2027."
+     },
+     {
+      "id": "D3",
+      "name": "ARR growth",
+      "last_report": "Total ARR growth not disclosed; IAM ARR mix rose to 15.1% from 12.6%.",
+      "guidance": "FY27 ARR YoY growth 8.50%-9.00%, midpoint 8.75%."
+     },
+     {
+      "id": "D4",
+      "name": "Non-GAAP operating margin",
+      "last_report": "Q2 non-GAAP operating margin not stated in release highlights.",
+      "guidance": "Q3 31.3%-31.7%; FY27 31.0%-31.5%."
+     },
+     {
+      "id": "D5",
+      "name": "Non-GAAP gross margin",
+      "last_report": "Q2 non-GAAP gross margin 81.7% vs 82.0% last year.",
+      "guidance": "Q3 81.5%-81.9%; FY27 81.5%-82.0%."
+     }
+    ],
+    "guidance": "Q3 FY27 revenue $886-$890M (~9% YoY), non-GAAP gross margin 81.5%-81.9%, non-GAAP operating margin 31.3%-31.7%. FY27 revenue $3,499-$3,507M (~9% YoY), ARR growth 8.50%-9.00%, non-GAAP gross margin 81.5%-82.0%, non-GAAP operating margin 31.0%-31.5%. IAM ~18%-19% of total ARR exiting Q4.",
+    "kill_conditions": [
+     "Q3 revenue below $886M or FY27 revenue guidance cut below $3,499M.",
+     "IAM ARR mix below 18% exiting Q4 or IAM adoption stalls.",
+     "Non-GAAP operating margin below 31.0% or gross margin below 81.5%."
+    ]
+   },
+   "card_provider": "Relace",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 23,
+    "found": 23,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 186,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Docusign opens MCP Server to all AI agents effective Sept 30",
+        "date": "2026-09-04",
+        "driver": "D2",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Docusign acquires Suplari for AI-powered procurement contract management",
+        "date": "2026-11-03",
+        "driver": "D2",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Docusign named Leader in IDC MarketScape for CLM software",
+        "date": "2026-11-04",
+        "driver": "D2",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "GC AI and Docusign partner for legal intelligence",
+        "date": "2026-11-05",
+        "driver": "D2",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "SAP branded deal expands reach for Docusign agreement management tools",
+        "date": "2026-11-07",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Docusign releases ChatGPT Sales plugin for agreement data",
+        "date": "2026-11-19",
+        "driver": "D2",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "MCP Server opened to every AI agent, effective Sept 30",
+        "date": "2026-09-04",
+        "driver": "IAM ARR mix",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Acquired Suplari for AI-powered procurement contract management",
+        "date": "2026-11-03",
+        "driver": "IAM ARR mix",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Partnered with GC AI for legal intelligence agreements",
+        "date": "2026-11-05",
+        "driver": "IAM ARR mix",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "SAP to sell Docusign agreement management tools as SAP-branded",
+        "date": "2026-11-07",
+        "driver": "IAM ARR mix",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Released ChatGPT Sales plugin for pulling signed terms",
+        "date": "2026-11-19",
+        "driver": "IAM ARR mix",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "above",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Fireworks",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Docusign opens MCP Server to all AI agents, effective Sept 30",
+        "date": "2026-09-04",
+        "driver": "D2",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Docusign acquires Suplari for AI-powered procurement contract management",
+        "date": "2026-11-03",
+        "driver": "D2",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Docusign named Leader in IDC MarketScape for CLM software",
+        "date": "2026-11-04",
+        "driver": "D2",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "GC AI partners with Docusign for legal intelligence",
+        "date": "2026-11-05",
+        "driver": "D2",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Docusign agreement management tools to be sold as SAP-branded",
+        "date": "2026-11-07",
+        "driver": "D2",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Docusign releases ChatGPT Sales plugin for sales teams",
+        "date": "2026-11-19",
+        "driver": "D2",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "CRM",
+    "OKTA",
+    "ADSK",
+    "WDAY",
+    "INTU"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "CRM",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Strong enterprise software demand and AI adoption support Docusign revenue growth."
+       },
+       {
+        "peer": "OKTA",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Strong subscription backlog and margin indicate healthy enterprise SaaS demand for Docusign."
+       },
+       {
+        "peer": "ADSK",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "Raised outlook and strong software demand mildly positive for Docusign revenue."
+       },
+       {
+        "peer": "WDAY",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Strong subscription backlog and margin expansion support Docusign ARR and margin."
+       },
+       {
+        "peer": "INTU",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "Solid SMB software demand mildly positive for Docusign revenue growth."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "CRM",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "AI adoption accelerating, premium mix up, cRPO +14%; positive for Docusign's IAM ARR mix."
+       },
+       {
+        "peer": "OKTA",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "cRPO +15%, RPO +17%, margin expansion; signals healthy SaaS backlog, supportive for Docusign ARR growth."
+       },
+       {
+        "peer": "ADSK",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Revenue +17%, billings +12%, raised guidance; indicates broad enterprise software demand strength, positive for Docusign revenue growth."
+       },
+       {
+        "peer": "WDAY",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D4",
+        "why": "Non-GAAP op margin 31.4%, raised FY to 31.5%; supports Docusign's operating margin guidance."
+       },
+       {
+        "peer": "INTU",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Revenue +12%, Online Ecosystem +20%, margin expansion; SMB/pricing strength positive for Docusign revenue growth."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Parasail",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "INTU",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Intuit's SMB revenue +15% and total +12% suggest strong SMB software demand, supporting Docusign's revenue growth."
+       },
+       {
+        "peer": "WDAY",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D2",
+        "why": "Workday's AI ACV $150M and 31.4% margin support strong enterprise AI adoption, positive for Docusign's IAM ARR mix."
+       },
+       {
+        "peer": "ADSK",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Autodesk's 17% revenue growth and 39% margin signal robust software demand, supporting Docusign's revenue growth outlook."
+       },
+       {
+        "peer": "OKTA",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Okta's 15% cRPO growth and 12% revenue growth indicate strong enterprise software backlog, positive for Docusign's ARR growth."
+       },
+       {
+        "peer": "CRM",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D3",
+        "why": "Salesforce's 14% cRPO growth and 13% revenue growth signal strong enterprise software demand, supporting Docusign's ARR growth."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Ionstream",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 4.3465914396061125,
+   "score_peer": 4.08248290463863,
+   "score_combined": 6.387832891925427,
+   "overall_votes": [
+    "inline",
+    "above",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "amc",
+   "eps_estimate": 1.2009,
+   "revenue_estimate": 906546930,
+   "fiscal": "2027Q3",
+   "report_date": "2026-12-03",
+   "cutoff": "2026-12-02 22:00:00+00:00",
+   "decided_at": "2026-12-03T02:32:58.629971+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "ab3915d20123b049a5d5f5137ec14207eddcdfcd1493ebe9fcd0f5b6f1794f8f"
+  },
+  "GWRE": {
+   "ticker": "GWRE",
+   "index": "SP400",
+   "sector": "Information Technology",
+   "sub_industry": "Application Software",
+   "last_release": "2026-06-04 20:06:43+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/1528396/000152839626000026/gwreex991earningsrelease43.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "ARR growth",
+      "last_report": "Q3 ARR $1,147M, up 19% YoY; $1,041M at July 31, 2025.",
+      "guidance": "Q4 ending ARR $1,229–$1,237M; FY26 same."
+     },
+     {
+      "id": "D2",
+      "name": "Subscription and support revenue",
+      "last_report": "Q3 subscription and support revenue $244.7M, up 35% YoY.",
+      "guidance": "Q4 $259–$265M; FY26 $963–$969M."
+     },
+     {
+      "id": "D3",
+      "name": "Total revenue",
+      "last_report": "Q3 total revenue $372.5M, up 27% YoY.",
+      "guidance": "Q4 $396–$406M; FY26 $1,460–$1,470M."
+     },
+     {
+      "id": "D4",
+      "name": "Operating profitability",
+      "last_report": "Q3 GAAP op income $30.6M; non-GAAP op income $77.8M.",
+      "guidance": "Q4 GAAP $36–$46M; non-GAAP $86–$96M. FY26 GAAP $124–$134M; non-GAAP $314–$324M."
+     },
+     {
+      "id": "D5",
+      "name": "License revenue",
+      "last_report": "Q3 license revenue $56.0M, down 2% YoY.",
+      "guidance": null
+     }
+    ],
+    "guidance": "Q4 FY26: ARR $1,229–$1,237M; subscription/support revenue $259–$265M; total revenue $396–$406M; GAAP op income $36–$46M; non-GAAP op income $86–$96M. FY26: total revenue $1,460–$1,470M; non-GAAP op income $314–$324M; operating cash flow $365–$380M.",
+    "kill_conditions": [
+     "Q4 ending ARR below $1,229M or ARR growth decelerates below 19%.",
+     "Q4 total revenue below $396M or subscription/support revenue below $259M.",
+     "Q4 non-GAAP operating income below $86M or GAAP operating income below $36M."
+    ]
+   },
+   "card_provider": "Relace",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 31,
+    "found": 31,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 269,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Q4 FY26 earnings beat guidance; FY27 outlook disappointed",
+        "date": "2026-09-03",
+        "driver": "D1",
+        "direction": 0,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Investor Day: AI push, Hyperexponential deal, $90B opportunity",
+        "date": "2026-10-28",
+        "driver": "D1",
+        "direction": 1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "WSIB cuts employer registration time with Guidewire",
+        "date": "2026-11-09",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "GuideOne completes Guidewire Cloud migration",
+        "date": "2026-11-11",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Definity leverages Guidewire ProNavigator for AI assistance",
+        "date": "2026-11-12",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "above",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "failed",
+     "out": null,
+     "error": "_Cut('answer cut at max_tokens 24000')",
+     "provider": null,
+     "log": {
+      "attempts": [
+       {
+        "kind": "transport",
+        "error": "_Cut('answer cut at max_tokens 24000')"
+       }
+      ],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Q4 FY26 earnings: record ARR $1.242B, beat, FY27 guidance disappointed",
+        "date": "2026-09-03",
+        "driver": "D1",
+        "direction": 0,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Investor Day: AI push, Hyperexponential deal, $90B opportunity",
+        "date": "2026-10-28",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Definity integrates Guidewire ProNavigator for AI broker assistance",
+        "date": "2026-11-12",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "GuideOne Insurance completes Guidewire Cloud migration",
+        "date": "2026-11-11",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Ontario WSIB cuts employer registration time with Guidewire",
+        "date": "2026-11-09",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "above",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Reka",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "CRM",
+    "OKTA",
+    "ADSK",
+    "WDAY",
+    "INTU"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "CRM",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Strong enterprise software demand and cRPO growth; positive signal for GWRE's ARR growth."
+       },
+       {
+        "peer": "OKTA",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Accelerating cRPO and subscription revenue growth suggest healthy software demand; positive for GWRE's subscription revenue."
+       },
+       {
+        "peer": "ADSK",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D3",
+        "why": "Strong total revenue growth and raised guidance in different software vertical; positive but less direct for GWRE's total revenue."
+       },
+       {
+        "peer": "WDAY",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Solid subscription revenue growth and backlog, with margin expansion; positive for GWRE's subscription revenue and profitability."
+       },
+       {
+        "peer": "INTU",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D4",
+        "why": "Strong operating income growth and margin expansion; positive signal for GWRE's operating profitability."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Ionstream",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "CRM",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Strong cRPO and subscription growth, raised guidance indicate healthy enterprise software demand, supporting GWRE ARR."
+       },
+       {
+        "peer": "OKTA",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Solid subscription revenue growth and cRPO acceleration suggest stable SaaS demand for GWRE's subscription revenue."
+       },
+       {
+        "peer": "ADSK",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Strong revenue growth and raised outlook indicate resilient enterprise software demand, supporting GWRE total revenue."
+       },
+       {
+        "peer": "WDAY",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Solid subscription growth, backlog, and raised margin guidance suggest healthy SaaS demand and profitability for GWRE."
+       },
+       {
+        "peer": "INTU",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D4",
+        "why": "Strong operating income growth and margin expansion indicate disciplined software profitability, supporting GWRE operating profitability."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "INTU",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D4",
+        "why": "Strong software demand and margin expansion, but consumer/SMB focus limits read-through."
+       },
+       {
+        "peer": "WDAY",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Enterprise subscription backlog growth and raised guidance signal healthy demand for vertical SaaS."
+       },
+       {
+        "peer": "ADSK",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Strong revenue and billings growth, raised outlook indicate resilient enterprise software spending."
+       },
+       {
+        "peer": "OKTA",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Accelerating cRPO and subscription growth suggest durable enterprise software demand."
+       },
+       {
+        "peer": "CRM",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Broad enterprise software strength, AI adoption, raised guidance support subscription growth."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Reka",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 3.36804839632687,
+   "score_peer": 3.6742346141747673,
+   "score_combined": 5.205165703414254,
+   "overall_votes": [
+    "above",
+    "above"
+   ],
+   "overall": "above",
+   "hour": "amc",
+   "eps_estimate": 0.7576,
+   "revenue_estimate": 383911108,
+   "fiscal": "2027Q1",
+   "report_date": "2026-12-03",
+   "cutoff": "2026-12-02 22:00:00+00:00",
+   "decided_at": "2026-12-03T02:37:01.289971+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "fb64f76ce0c40cd8e5f3b0866827cdea6f07e2f6b3b078f3f01831ca61a73e77"
+  },
+  "HRL": {
+   "ticker": "HRL",
+   "index": "SP500",
+   "sector": "Consumer Staples",
+   "sub_industry": "Packaged Foods & Meats",
+   "last_release": "2026-08-26 21:42:37+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/48465/000004846526000053/hormelearningsreleaseq32026.htm",
+   "release_doc": "type EX-99",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Retail organic sales and profit",
+      "last_report": "Q3 volume -9%, organic net sales -3%, segment profit -4%; priority brands grew but commodity turkey and private label nuts declined.",
+      "guidance": "No segment guidance; FY organic net sales growth 1%-2%."
+     },
+     {
+      "id": "D2",
+      "name": "Foodservice organic growth and margin",
+      "last_report": "Q3 volume -1%, organic net sales +2%, segment profit +3%; 12th straight organic sales growth; premium proteins, pepperoni, Jennie-O led.",
+      "guidance": "No segment guidance; FY organic net sales growth 1%-2%."
+     },
+     {
+      "id": "D3",
+      "name": "International and Brazil divestiture",
+      "last_report": "Q3 volume -11%, organic net sales -4%, segment profit -254%, adjusted flat; SPAM export timing and Indonesia impairment hurt.",
+      "guidance": "Brazil sale closed early Q4; excluded from organic metrics starting Q4; FY net sales $12.1-$12.2B."
+     },
+     {
+      "id": "D4",
+      "name": "Adjusted operating margin and costs",
+      "last_report": "Q3 adjusted operating margin 9.0% vs 8.4%; SG&A adjusted 7.3% vs 8.1%; logistics higher; advertising $34M vs $41M.",
+      "guidance": "FY adjusted operating income $1.08-$1.12B, +6%-10%; adjusted EPS $1.45-$1.51, +6%-10%."
+     },
+     {
+      "id": "D5",
+      "name": "Commodity input costs and pricing",
+      "last_report": "Q3 net sales -2% organic; lower commodity-based pricing in portions; Foodservice had favorable pork input costs; turkey/nut declines.",
+      "guidance": "FY net sales $12.1-$12.2B; organic net sales growth 1%-2%."
+     }
+    ],
+    "guidance": "FY2026 net sales $12.1-$12.2B; organic net sales growth 1%-2%; operating income $0.83-$0.87B; adjusted operating income $1.08-$1.12B (6%-10% growth); diluted EPS $1.06-$1.12; adjusted diluted EPS $1.45-$1.51 (6%-10% growth).",
+    "kill_conditions": [
+     "Q4 organic net sales decline steeper than Q3's -2%, or FY organic growth below 1%.",
+     "Retail segment profit falls again or Foodservice organic net sales growth turns negative.",
+     "FY adjusted EPS guidance cut below $1.45 or adjusted operating margin below 9%."
+    ]
+   },
+   "card_provider": "Wafer",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 19,
+    "found": 19,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 233,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Planters winter seasonal nut mixes launch",
+        "date": "2026-11-12",
+        "driver": "D1",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Beef prices rose 0.9% in October",
+        "date": "2026-11-13",
+        "driver": "D5",
+        "direction": -1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Producer inflation heats up",
+        "date": "2026-11-15",
+        "driver": "D4",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Tyson Foods misses Q4 earnings estimates",
+        "date": "2026-11-16",
+        "driver": "other",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Hormel completes $1.055B Brakebush acquisition",
+        "date": "2026-11-16",
+        "driver": "D2",
+        "direction": 0,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "USDA projects lower beef, higher chicken output",
+        "date": "2026-11-16",
+        "driver": "D5",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Trump urges Congress to pass Farm Bill",
+        "date": "2026-11-19",
+        "driver": "D5",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Hormel raises quarterly dividend by 1%",
+        "date": "2026-11-24",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "below",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Hormel launches Planters winter seasonal nut mixes for 2026 season",
+        "date": "2026-11-12",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Producer inflation heats up, raising cost pressure for consumer staples",
+        "date": "2026-11-15",
+        "driver": "D4",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Tyson Foods misses Q4 earnings estimates, signaling protein sector pressure",
+        "date": "2026-11-16",
+        "driver": "D5",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "USDA projects lower beef and higher chicken output for year ahead",
+        "date": "2026-11-16",
+        "driver": "D5",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Hormel completes $1.055B Brakebush acquisition, expanding Foodservice chicken",
+        "date": "2026-11-16",
+        "driver": "D2",
+        "direction": 1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Trump urges Congress to pass Farm Bill in remaining session",
+        "date": "2026-11-19",
+        "driver": "D5",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Hormel raises quarterly dividend by 1%, marking 61st consecutive year",
+        "date": "2026-11-24",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Completed $1.055B Brakebush acquisition, funded partly by $700M loan, expanding Foodservice chicken.",
+        "date": "2026-11-16",
+        "driver": "D2",
+        "direction": 1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Launched Planters winter 2026 limited-time seasonal nut mixes for retail.",
+        "date": "2026-11-12",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Tyson Foods Q4 earnings missed estimates by 6.15%, revenue beat by 5.11%.",
+        "date": "2026-11-16",
+        "driver": "D5",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "USDA projected lower beef and higher chicken output for year ahead.",
+        "date": "2026-11-16",
+        "driver": "D5",
+        "direction": -1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Producer inflation heats up, raising input cost concerns for consumer staples.",
+        "date": "2026-11-15",
+        "driver": "D5",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "below",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "SJM",
+    "POST",
+    "TSN",
+    "KHC",
+    "MZTI"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "SJM",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Coffee, pet, and snack trends not relevant to Hormel's meat and peanut butter portfolio."
+       },
+       {
+        "peer": "POST",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D5",
+        "why": "Foodservice decline on lapping avian flu pricing signals protein/egg price normalization, pressuring HRL turkey/commodity sales."
+       },
+       {
+        "peer": "TSN",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 3,
+        "driver": "D5",
+        "why": "Tyson's protein earnings decline signals weak meat margins/pricing, a headwind for HRL's protein portfolio."
+       },
+       {
+        "peer": "KHC",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "KHC's improving share and less severe volume decline suggest HRL is losing retail share in overlapping meat categories."
+       },
+       {
+        "peer": "MZTI",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 1,
+        "driver": "D4",
+        "why": "Higher diesel/freight costs pressure food margins, consistent with HRL logistics headwind."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "SJM",
+        "channel": "contagion",
+        "direction": 0,
+        "size": 1,
+        "driver": "D4",
+        "why": "Strong profit and cost control but soft net pricing; mixed read for HRL margin and sales."
+       },
+       {
+        "peer": "POST",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D5",
+        "why": "Foodservice protein pricing normalizes after avian flu; pressures HRL turkey/commodity pricing."
+       },
+       {
+        "peer": "TSN",
+        "channel": "contagion",
+        "direction": 0,
+        "size": 2,
+        "driver": "D2",
+        "why": "Prepared Foods growth supports HRL foodservice demand, but overall protein margin pressure offsets."
+       },
+       {
+        "peer": "KHC",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "KHC's improving North America share and volume trends suggest competitive pressure on HRL retail."
+       },
+       {
+        "peer": "MZTI",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 1,
+        "driver": "D4",
+        "why": "Higher diesel and freight costs confirm logistics inflation, a headwind to HRL margins."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Fireworks",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "MZTI",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D4",
+        "why": "Higher diesel/freight and lower production volumes pressure margins, echoing HRL's logistics cost headwind."
+       },
+       {
+        "peer": "KHC",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "North America meats volume/mix and price declines signal continued weak retail demand/pricing for HRL."
+       },
+       {
+        "peer": "TSN",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D2",
+        "why": "Prepared Foods growth suggests stable demand for branded prepared proteins, supportive for HRL foodservice."
+       },
+       {
+        "peer": "POST",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D5",
+        "why": "Lapping avian influenza pricing in foodservice signals normalizing turkey/egg prices, a headwind for HRL's Jennie-O turkey."
+       },
+       {
+        "peer": "SJM",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D4",
+        "why": "Lower costs and tariff refunds drove margin expansion, suggesting easing cost pressure for HRL."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "River",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": -0.4082482904638631,
+   "score_peer": -2.041241452319315,
+   "score_combined": -1.4288690166235207,
+   "overall_votes": [
+    "below",
+    "inline",
+    "below"
+   ],
+   "overall": "below",
+   "hour": "bmo",
+   "eps_estimate": 0.376,
+   "revenue_estimate": 3159275960,
+   "fiscal": "2026Q4",
+   "report_date": "2026-12-03",
+   "cutoff": "2026-12-02 22:00:00+00:00",
+   "decided_at": "2026-12-03T02:35:09.112931+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "2be4f7ecababfd1d258cb487d8abd03f96ac0b4c0b7d52d98265f246446355e9"
+  },
+  "KR": {
+   "ticker": "KR",
+   "index": "SP500",
+   "sector": "Consumer Staples",
+   "sub_industry": "Food Retail",
+   "last_release": "2026-09-11 14:05:48+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926106941/tm2625060d2_ex99-1.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Identical sales without fuel",
+      "last_report": "2Q26 ID sales +0.2%, including 138 bps IRA headwind; total sales +2.0% to $34.6B; ex-fuel/Vitacost/FC exits +0.1%.",
+      "guidance": "FY26 ID sales without fuel 0.2%-0.8%, includes ~140 bps IRA headwind; lowered from 1.0%-2.0%."
+     },
+     {
+      "id": "D2",
+      "name": "FIFO gross margin rate",
+      "last_report": "2Q26 gross margin 22.4%, down 10 bps; FIFO gross margin ex fuel/rent/D&A rose 13 bps on eCommerce, media, pharmacy mix, sourcing, tariff refunds.",
+      "guidance": null
+     },
+     {
+      "id": "D3",
+      "name": "OG&A expense rate",
+      "last_report": "2Q26 OG&A rate ex fuel rose 33 bps on wage investments, healthcare costs, sales deleverage; partly offset by lower incentives, productivity.",
+      "guidance": null
+     },
+     {
+      "id": "D4",
+      "name": "eCommerce and media profit",
+      "last_report": "Adjusted eCommerce sales grew 20%; Kroger Precision Marketing profit grew 24%; eCommerce profitability improvement helped offset gross margin pressures.",
+      "guidance": null
+     },
+     {
+      "id": "D5",
+      "name": "Pharmacy and fuel performance",
+      "last_report": "CFO cited strong pharmacy and fuel performance; favorable pharmacy mix and higher fuel sales mix affected gross margin rate.",
+      "guidance": null
+     }
+    ],
+    "guidance": "FY26: ID sales without fuel 0.2%-0.8% (includes ~140 bps IRA headwind); FIFO operating profit $5.0-$5.2B; EPS $5.10-$5.30; free cash flow $2.7-$2.9B; CapEx $3.8-$4.0B; tax rate 23%.",
+    "kill_conditions": [
+     "Kroger reports negative identical sales without fuel or cuts FY26 identical sales guidance again.",
+     "Kroger reports FIFO gross margin rate decline or FY26 FIFO operating profit below $5.0B.",
+     "Kroger eCommerce sales growth decelerates sharply or media profit growth turns negative."
+    ]
+   },
+   "card_provider": "Wafer",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 20,
+    "found": 20,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 396,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Kroger cuts 3,000 US corporate jobs, offshores roles to India",
+        "date": "2026-11-22",
+        "driver": "D3",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Report: Kroger-brand baby food exceeded FDA lead guidance",
+        "date": "2026-11-20",
+        "driver": "D1",
+        "direction": -1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Campaign accuses Kroger of overcharging, selling personal info",
+        "date": "2026-11-22",
+        "driver": "D1",
+        "direction": -1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Walmart, Target, Kroger discount Thanksgiving meals, pressuring margins",
+        "date": "2026-11-24",
+        "driver": "D2",
+        "direction": -1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Fred Meyer closes another store, affecting workers",
+        "date": "2026-12-02",
+        "driver": "D1",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "below",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Kroger announces 3,000 US corporate job cuts and offshoring to India",
+        "date": "2026-11-22",
+        "driver": "OG&A expense rate",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Kroger-brand baby food reported to exceed FDA lead guidance",
+        "date": "2026-11-20",
+        "driver": "other",
+        "direction": -1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Kroger raises quarterly dividend by 11%",
+        "date": "2026-11-26",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Fred Meyer closes another store after six closures",
+        "date": "2026-12-02",
+        "driver": "Identical sales without fuel",
+        "direction": -1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Dentsu X retains Kroger media agency role after review",
+        "date": "2026-11-24",
+        "driver": "eCommerce and media profit",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Wonder reportedly explores Grubhub sale, contacts Kroger; later no sale",
+        "date": "2026-11-20",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Ionstream",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Kroger to cut 3,000 US corporate jobs, expand India operations",
+        "date": "2026-11-23",
+        "driver": "D3",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Fred Meyer closes another store, total 7 closures since 2025",
+        "date": "2026-12-02",
+        "driver": "D1",
+        "direction": -1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Report: Kroger-brand baby food exceeded FDA lead guidance",
+        "date": "2026-11-20",
+        "driver": "D1",
+        "direction": -1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Campaign accuses Kroger of overcharging shoppers, selling personal info",
+        "date": "2026-11-22",
+        "driver": "D1",
+        "direction": -1,
+        "size": 1,
+        "hard": false,
+        "new": false
+       },
+       {
+        "what": "Wonder explores Grubhub sale, contacts Kroger as potential buyer",
+        "date": "2026-11-20",
+        "driver": "D4",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Thanksgiving price wars: Walmart, Target, Kroger discount meals",
+        "date": "2026-11-24",
+        "driver": "D2",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Farm Bureau: Thanksgiving dinner cost up 6% this year",
+        "date": "2026-11-19",
+        "driver": "D1",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Kroger raises dividend 11%",
+        "date": "2026-11-26",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "below",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Fireworks",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "CART",
+    "SFM"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "CART",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D4",
+        "why": "Instacart's strong online grocery demand and 23% ad growth support Kroger's eCommerce and media momentum."
+       },
+       {
+        "peer": "SFM",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Sprouts' negative comps and weak consumer outlook signal grocery demand pressure, downside to Kroger's identical sales."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "CART",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D4",
+        "why": "Strong online grocery demand and 23% ad growth support Kroger eCommerce and retail media profit."
+       },
+       {
+        "peer": "SFM",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Negative comps and soft Q4 guide signal weaker grocery demand, pressuring Kroger identical sales."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "SFM",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Weak grocery consumer and negative comps signal softer industry demand, pressuring Kroger identical sales."
+       },
+       {
+        "peer": "CART",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D4",
+        "why": "Strong online grocery demand and retail media ad growth support Kroger eCommerce and media profit."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Together",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": -0.20412414523193154,
+   "score_peer": 0.0,
+   "score_combined": -0.20412414523193154,
+   "overall_votes": [
+    "below",
+    "inline",
+    "below"
+   ],
+   "overall": "below",
+   "hour": "bmo",
+   "eps_estimate": 1.1953,
+   "revenue_estimate": 35596188499,
+   "fiscal": "2027Q3",
+   "report_date": "2026-12-03",
+   "cutoff": "2026-12-02 22:00:00+00:00",
+   "decided_at": "2026-12-03T02:35:42.372973+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "984fa16449ef6aac2f985cc523649027803f3269c63d35858b662364b295f6b7"
+  },
+  "M": {
+   "ticker": "M",
+   "index": "SP400",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Broadline Retail",
+   "status": "already_reported",
+   "last_release": "2026-12-02 12:04:48+00:00",
+   "hour": "",
+   "eps_estimate": -0.1725,
+   "revenue_estimate": 4783341000,
+   "fiscal": "2027Q3",
+   "report_date": "2026-12-03",
+   "cutoff": "2026-12-02 22:00:00+00:00",
+   "decided_at": "2026-12-03T02:30:46.904119+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "2ef07abd4ed0d07e4fd9690c4060c4ca08bc542fb3268c5df28149501fad1927"
+  },
+  "PATH": {
+   "ticker": "PATH",
+   "index": "SP400",
+   "sector": "Information Technology",
+   "sub_industry": "Systems Software",
+   "last_release": "2026-09-03 20:23:47+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/1734722/000173472226000047/path-2026731xex991.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Revenue growth",
+      "last_report": "Q2 revenue $410M, up 13% y/y; exceeded guidance across key metrics.",
+      "guidance": "Q3 revenue $440–445M; FY2027 revenue $1.789–1.794B."
+     },
+     {
+      "id": "D2",
+      "name": "ARR and net new ARR",
+      "last_report": "ARR $1.938B, up 12% y/y; net new ARR $37M; DBNRR 109%.",
+      "guidance": "Q3 ARR $1.992–1.997B; FY2027 ARR $2.065–2.070B."
+     },
+     {
+      "id": "D3",
+      "name": "Non-GAAP operating income",
+      "last_report": "Non-GAAP operating income $89M; GAAP operating income $32M; non-GAAP gross margin 82%.",
+      "guidance": "Q3 non-GAAP operating income ~$100M; FY2027 ~$445M."
+     },
+     {
+      "id": "D4",
+      "name": "Dollar-based net retention",
+      "last_report": "Dollar-based net retention rate 109%, reflecting expansion net of contraction/attrition.",
+      "guidance": null
+     },
+     {
+      "id": "D5",
+      "name": "AI orchestration product adoption",
+      "last_report": "Launched Maestro Case and Maestro Flow; AI expands enterprise automation and orchestration opportunity.",
+      "guidance": null
+     }
+    ],
+    "guidance": "Q3 FY2027: revenue $440–445M, ARR $1.992–1.997B, non-GAAP operating income ~$100M. FY2027: revenue $1.789–1.794B, ARR $2.065–2.070B, non-GAAP operating income ~$445M.",
+    "kill_conditions": [
+     "Q3 revenue guidance cut or actual revenue below $440M.",
+     "ARR/net new ARR misses Q3 $1.992B floor or DBNRR falls below 109%.",
+     "Non-GAAP operating income guidance/actual below ~$100M."
+    ]
+   },
+   "card_provider": "Wafer",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 18,
+    "found": 18,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 241,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Founder publishes enterprise AI orchestration framework book",
+        "date": "2026-09-05",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "PLDT scales service delivery through UiPath Platform",
+        "date": "2026-09-11",
+        "driver": "D2",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "UiPath announces Geekwire AI Breakthrough Awards winners",
+        "date": "2026-09-24",
+        "driver": "D5",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "UiPath and Snowflake two-way integration available",
+        "date": "2026-09-30",
+        "driver": "D5",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "UiPath joins NCQA AI Learning Collaborative",
+        "date": "2026-10-01",
+        "driver": "D5",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Makora",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Founder publishes enterprise AI orchestration framework book",
+        "date": "2026-09-05",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "PLDT scales service delivery through UiPath Platform",
+        "date": "2026-09-11",
+        "driver": "D2",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "UiPath announces Geekwire AI Breakthrough Awards winners",
+        "date": "2026-09-24",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "UiPath and Snowflake two-way integration available on Snowflake Marketplace",
+        "date": "2026-09-30",
+        "driver": "D5",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "UiPath joins NCQA AI Learning Collaborative",
+        "date": "2026-10-01",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "UiPath named Leader in Everest Group APAP PEAK Matrix",
+        "date": "2026-11-05",
+        "driver": "D5",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "UiPath announces Q3 FY2027 earnings call date",
+        "date": "2026-11-05",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "UiPath joins Google Cloud Gemini for Healthcare as launch partner",
+        "date": "2026-11-10",
+        "driver": "D5",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "UiPath survey on slow decisions cost manufacturers",
+        "date": "2026-11-18",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "UiPath hosts FUSION conferences in Johannesburg and Cape Town",
+        "date": "2026-11-28",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "UiPath to participate at upcoming investor conferences",
+        "date": "2026-12-01",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.85
+     },
+     "error": null,
+     "provider": "DigitalOcean",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "PLDT scales service delivery through UiPath Platform",
+        "date": "2026-09-11",
+        "driver": "D2",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "UiPath announces Geekwire AI Breakthrough Awards winners",
+        "date": "2026-09-24",
+        "driver": "D5",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "UiPath and Snowflake two-way integration available",
+        "date": "2026-09-30",
+        "driver": "D5",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "UiPath joins NCQA AI Learning Collaborative",
+        "date": "2026-10-01",
+        "driver": "D5",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "UiPath named Leader in Everest Group APAP PEAK Matrix",
+        "date": "2026-11-05",
+        "driver": "D5",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "UiPath joins Google Cloud Gemini for Healthcare as launch partner",
+        "date": "2026-11-10",
+        "driver": "D5",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "UiPath survey on slow decisions costing manufacturers",
+        "date": "2026-11-18",
+        "driver": "D5",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "UiPath hosts FUSION conferences in South Africa",
+        "date": "2026-11-28",
+        "driver": "D5",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Founder publishes Enterprise AI Orchestration Framework book",
+        "date": "2026-09-05",
+        "driver": "D5",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "BaseTen",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "NTNX",
+    "CRWD",
+    "PANW",
+    "QLYS",
+    "NOW"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "NTNX",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D5",
+        "why": "AI orchestration acquisition and solid ARR growth suggest healthy demand for automation/orchestration."
+       },
+       {
+        "peer": "CRWD",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Cybersecurity demand and AI agent security not indicative of UiPath's automation/orchestration demand."
+       },
+       {
+        "peer": "PANW",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Strong cybersecurity and AI security results do not directly inform UiPath's automation demand."
+       },
+       {
+        "peer": "QLYS",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Modest cybersecurity growth and AI risk focus not relevant to UiPath's automation drivers."
+       },
+       {
+        "peer": "NOW",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 2,
+        "driver": "D5",
+        "why": "ServiceNow's accelerating AI orchestration momentum may take share from UiPath's automation platform."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "NTNX",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D5",
+        "why": "AI orchestration acquisition and 15% ARR growth signal strong demand for agentic automation."
+       },
+       {
+        "peer": "CRWD",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D5",
+        "why": "Record net new ARR and AI agent security traction indicate healthy enterprise AI adoption."
+       },
+       {
+        "peer": "PANW",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D5",
+        "why": "Strong AI security demand and AI model acquisition support enterprise AI orchestration opportunity."
+       },
+       {
+        "peer": "QLYS",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Security risk management results; no clear read on automation demand."
+       },
+       {
+        "peer": "NOW",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 3,
+        "driver": "D5",
+        "why": "ServiceNow's strong AI workflow momentum may take share from UiPath's Maestro orchestration."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Reka",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "NOW",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D5",
+        "why": "ServiceNow's AI adoption and AI ACV acceleration signal strong enterprise AI orchestration demand, supporting UiPath's AI orchestration product adoption."
+       },
+       {
+        "peer": "QLYS",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Qualys is security risk management; no read on UiPath's automation, ARR, or AI orchestration."
+       },
+       {
+        "peer": "PANW",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Palo Alto Networks is cybersecurity; no read on UiPath's automation, ARR, or AI orchestration."
+       },
+       {
+        "peer": "CRWD",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "CrowdStrike is cybersecurity; no read on UiPath's automation, ARR, or AI orchestration."
+       },
+       {
+        "peer": "NTNX",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Nutanix is hybrid cloud infrastructure; no read on UiPath's automation, ARR, or AI orchestration."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Ionstream",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 2.0207259421636903,
+   "score_peer": 1.3416407864998738,
+   "score_combined": 2.6915463354136273,
+   "overall_votes": [
+    "inline",
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "amc",
+   "eps_estimate": 0.1954,
+   "revenue_estimate": 451950780,
+   "fiscal": "2027Q3",
+   "report_date": "2026-12-03",
+   "cutoff": "2026-12-02 22:00:00+00:00",
+   "decided_at": "2026-12-03T02:34:06.103354+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "7b691de00e57ad2122541abe546cbd99b54373d8dc9975034f4f5925b8239f5f"
+  },
+  "SAIC": {
+   "ticker": "SAIC",
+   "index": "SP400",
+   "sector": "Industrials",
+   "sub_industry": "Diversified Support Services",
+   "last_release": "2026-08-31 10:55:28+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/1571123/000157112326000131/saic08312026ex991earningsr.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Revenue growth and contract ramps",
+      "last_report": "Q2 revenue $1.88B, +6%; organic +5.3%; SilverEdge added $20M; ramp on existing/new contracts offset completions.",
+      "guidance": "FY2027 revenue $7.2-7.3B; organic growth (2%)-(0%)."
+     },
+     {
+      "id": "D2",
+      "name": "Adjusted EBITDA margin",
+      "last_report": "Q2 adjusted EBITDA $193M, 10.3% margin, down 20bps y/y on higher SG&A; improved contract profitability offset.",
+      "guidance": "FY2027 adjusted EBITDA $750-755M; margin 10.3%-10.5%."
+     },
+     {
+      "id": "D3",
+      "name": "Bookings and backlog",
+      "last_report": "Q2 net bookings $1.2B; book-to-bill 0.6; TTM 0.8; backlog $22.1B, funded $3.8B. Post-quarter DHS $740M, COMET IDIQ excluded.",
+      "guidance": null
+     },
+     {
+      "id": "D4",
+      "name": "Free cash flow",
+      "last_report": "Q2 operating cash $146M, +20%; free cash flow $131M, -13% y/y; MARPA facility limit raised to $400M post-quarter.",
+      "guidance": "FY2027 free cash flow >$600M, reiterated."
+     },
+     {
+      "id": "D5",
+      "name": "Capital deployment and share count",
+      "last_report": "Q2 diluted shares 42.8M vs 46.8M; $90M buybacks, $16M dividends; adjusted diluted EPS $3.01, -17% y/y.",
+      "guidance": "FY2027 adjusted diluted EPS $10.65-$10.75."
+     }
+    ],
+    "guidance": "FY2027: revenue $7.2-7.3B; organic growth (2%)-(0%); adjusted EBITDA $750-755M; margin 10.3%-10.5%; adjusted diluted EPS $10.65-$10.75; free cash flow >$600M. Guidance raised for revenue, EBITDA, margin, EPS; FCF reiterated.",
+    "kill_conditions": [
+     "Q3 book-to-bill falls below 0.6 or net bookings/backlog decline sequentially.",
+     "FY2027 revenue, adjusted EBITDA margin, or adjusted EPS guidance is cut below current ranges.",
+     "Free cash flow guidance drops below >$600M or Q3 free cash flow turns negative."
+    ]
+   },
+   "card_provider": "Together",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 27,
+    "found": 27,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 71,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Wins $742M CBP recompete contract for traveler and cargo security systems",
+        "date": "2026-09-29",
+        "driver": "D3",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Completes acquisition of Information Security; terms undisclosed",
+        "date": "2026-10-05",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Prices upsized $500M senior notes offering",
+        "date": "2026-11-02",
+        "driver": "D5",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Hackers breach Air Force Cloud One platform; SAIC likely contractor",
+        "date": "2026-11-27",
+        "driver": "other",
+        "direction": -1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Fireworks",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "SAIC wins $742M CBP recompete contract for traveler and cargo security systems",
+        "date": "2026-09-29",
+        "driver": "D3",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "SAIC completes acquisition of Information Security; terms undisclosed",
+        "date": "2026-10-05",
+        "driver": "D5",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "SAIC appoints Kenneth B. Crews CFO effective Dec 7",
+        "date": "2026-10-13",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "SAIC launches practical quantum solutions for federal agencies",
+        "date": "2026-10-28",
+        "driver": "D1",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "SAIC prices upsized $500M senior notes offering",
+        "date": "2026-11-02",
+        "driver": "D5",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "SAIC appoints Jeffrey Little to lead Army and Navy business",
+        "date": "2026-11-19",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.65
+     },
+     "error": null,
+     "provider": "Venice",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "SAIC wins $742M CBP recompete contract for traveler and cargo security systems",
+        "date": "2026-09-29",
+        "driver": "D3",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "SAIC completes acquisition of Information Security; terms undisclosed",
+        "date": "2026-10-05",
+        "driver": "D5",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Kenneth B. Crews appointed CFO effective Dec 7",
+        "date": "2026-10-13",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "SAIC launches practical quantum solutions for federal civil and defense agencies",
+        "date": "2026-10-28",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "SAIC prices upsized $500M senior notes offering",
+        "date": "2026-11-02",
+        "driver": "D5",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Jeffrey Little appointed to lead Army and Navy business",
+        "date": "2026-11-19",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Fireworks",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "CPRT",
+    "RBA",
+    "LDOS",
+    "KBR",
+    "CACI"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "CPRT",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Vehicle auction results unrelated to SAIC's government IT services."
+       },
+       {
+        "peer": "RBA",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Vehicle/industrial auction results unrelated to SAIC's government IT services."
+       },
+       {
+        "peer": "LDOS",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Leidos revenue +4%, margin 13.9%, strong FCF and raised guidance signal healthy gov services demand, supporting SAIC revenue."
+       },
+       {
+        "peer": "KBR",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "KBR revenue +5%, adjusted EBITDA margin up to 13.2% signals improving gov services profitability, supporting SAIC margin."
+       },
+       {
+        "peer": "CACI",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 3,
+        "driver": "D3",
+        "why": "CACI's 2.0x book-to-bill and 61% new business suggest share gains, pressuring SAIC's weak bookings."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Fireworks",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "CPRT",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Vehicle auction results are unrelated to SAIC's government services demand, margins, bookings, or cash flow."
+       },
+       {
+        "peer": "RBA",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Vehicle auction and industrial marketplace results have no read-through to SAIC's federal IT services business."
+       },
+       {
+        "peer": "LDOS",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Leidos' 4% revenue growth and raised guidance signal resilient government-services demand, supporting SAIC's revenue outlook."
+       },
+       {
+        "peer": "KBR",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D2",
+        "why": "KBR's adjusted EBITDA margin expansion suggests supportive government-services cost/pricing conditions, a modest positive for SAIC margins."
+       },
+       {
+        "peer": "CACI",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 3,
+        "driver": "D3",
+        "why": "CACI's 2.0x book-to-bill and 61% new-business awards suggest share gains, worsening SAIC's weak bookings/backlog outlook."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Alibaba",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "CACI",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 2,
+        "driver": "D3",
+        "why": "CACI's 2.0x book-to-bill and 61% new business signal share gains, implying pressure on SAIC's weak bookings."
+       },
+       {
+        "peer": "KBR",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Diversified engineering/services; mixed results, little direct read-through to SAIC's federal IT drivers."
+       },
+       {
+        "peer": "LDOS",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D4",
+        "why": "Leidos' strong FCF and margin signal healthy government services cash generation, supporting SAIC's FCF/margin outlook."
+       },
+       {
+        "peer": "RBA",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Vehicle auction marketplace; unrelated to SAIC's government IT services."
+       },
+       {
+        "peer": "CPRT",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Vehicle auction and remarketing; unrelated to SAIC's government IT services."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 1.1338934190276817,
+   "score_peer": 0.0,
+   "score_combined": 1.1338934190276817,
+   "overall_votes": [
+    "inline",
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "bmo",
+   "eps_estimate": 2.3959,
+   "revenue_estimate": 1854039271,
+   "fiscal": "2027Q3",
+   "report_date": "2026-12-03",
+   "cutoff": "2026-12-02 22:00:00+00:00",
+   "decided_at": "2026-12-03T02:35:13.242147+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "593abd6893ef91fbe7d39ab1ce86130082120b44788f82c8725f89c7342084a3"
+  },
+  "ULTA": {
+   "ticker": "ULTA",
+   "index": "SP500",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Other Specialty Retail",
+   "last_release": "2026-08-27 20:07:37+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/1403568/000110465926102438/ulta-20260827xex99d1.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ledger_failed",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Comparable sales growth",
+      "last_report": "Q2 comparable sales increased 3.8%, contributing to net sales growth; FY comp guidance was raised.",
+      "guidance": "FY 2026 comparable sales growth of 3.2% to 3.7%."
+     },
+     {
+      "id": "D2",
+      "name": "Net sales growth",
+      "last_report": "Q2 net sales rose 8.9% to $3.0B on comps, Space NK acquisition, and new stores.",
+      "guidance": "FY 2026 net sales growth of 6.7% to 7.2%."
+     },
+     {
+      "id": "D3",
+      "name": "Gross margin",
+      "last_report": "Q2 gross margin was 39.1%, down from 39.2%, primarily due to Space NK business mix.",
+      "guidance": null
+     },
+     {
+      "id": "D4",
+      "name": "SG&A expense leverage",
+      "last_report": "Q2 SG&A rose 8.2% to $802.8M on Space NK, but SG&A rate fell to 26.4% from 26.6%.",
+      "guidance": null
+     },
+     {
+      "id": "D5",
+      "name": "Operating income and EPS",
+      "last_report": "Q2 operating income rose 10.1% to $379.6M; diluted EPS rose 13.3% to $6.55.",
+      "guidance": "FY 2026 operating income growth 8.3% to 9.3%; diluted EPS $28.70 to $29.00."
+     }
+    ],
+    "guidance": "Updated FY2026: net sales growth 6.7%-7.2%; comparable sales growth 3.2%-3.7%; operating income growth 8.3%-9.3%; diluted EPS $28.70-$29.00; capex $400-$450M; use remaining $1.0B repurchase authorization by end FY2026.",
+    "kill_conditions": [
+     "Q3 comparable sales growth below 3.2% or FY comp guidance lowered.",
+     "Gross margin contraction worse than Space NK mix, or SG&A deleverage.",
+     "FY EPS guidance cut below $28.70 or operating income growth below 8.3%."
+    ]
+   },
+   "card_provider": "Fireworks",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 24,
+    "found": 24,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 209,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "failed",
+     "out": null,
+     "error": "_Cut('answer cut at max_tokens 24000')",
+     "provider": null,
+     "log": {
+      "attempts": [
+       {
+        "kind": "transport",
+        "error": "_Cut('answer cut at max_tokens 24000')"
+       }
+      ],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Oura partnership: Oura Ring 5 sold through Ulta.com and ~1,000 stores",
+        "date": "2026-11-19",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "DHC expands Japanese skincare into 400 Ulta stores",
+        "date": "2026-11-20",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Bath & Body Works Q3 beat, raised FY2026 sales outlook",
+        "date": "2026-11-19",
+        "driver": "D1",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Target posts best sales gains in 5 years",
+        "date": "2026-11-18",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "above",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Fireworks",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "failed",
+     "out": null,
+     "error": "_Cut('answer cut at max_tokens 24000')",
+     "provider": null,
+     "log": {
+      "attempts": [
+       {
+        "kind": "transport",
+        "error": "_Cut('answer cut at max_tokens 24000')"
+       }
+      ],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    }
+   ],
+   "peers": [
+    "BBWI",
+    "TSCO"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "BBWI",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "BBWI wholesale at Ulta gaining momentum, positive for Ulta comps."
+       },
+       {
+        "peer": "TSCO",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "TSCO comps decelerated and margins pressured, signaling softer retail demand."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "BBWI",
+        "channel": "competitive",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "BBWI wholesale momentum at Ulta suggests Ulta gaining share of BBWI sales, modest positive for comps."
+       },
+       {
+        "peer": "TSCO",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Different retail category; no read on beauty demand or Ulta drivers."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "TSCO",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Rural lifestyle retailer; no direct read on beauty demand or Ulta's drivers."
+       },
+       {
+        "peer": "BBWI",
+        "channel": "competitive",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "BBWI says Ulta wholesale momentum continues, implying Ulta may gain sales/share in beauty."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Venice",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": null,
+   "score_peer": 0.7071067811865475,
+   "score_combined": null,
+   "overall_votes": [
+    "above"
+   ],
+   "overall": "above",
+   "hour": "amc",
+   "eps_estimate": 5.7928,
+   "revenue_estimate": 3063486829,
+   "fiscal": "2027Q3",
+   "report_date": "2026-12-03",
+   "cutoff": "2026-12-02 22:00:00+00:00",
+   "decided_at": "2026-12-03T02:37:33.547655+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "e44a0ebfe6b53a3d7eca33e40b94e9f2eefd923dc392499cebd5a040d916645f"
+  },
+  "VEEV": {
+   "ticker": "VEEV",
+   "index": "SP500",
+   "sector": "Health Care",
+   "sub_industry": "Health Care Technology",
+   "status": "already_reported",
+   "last_release": "2026-11-06 00:16:43+00:00",
+   "hour": "amc",
+   "eps_estimate": 2.3901,
+   "revenue_estimate": 953766259,
+   "fiscal": "2027Q3",
+   "report_date": "2026-12-03",
+   "cutoff": "2026-12-02 22:00:00+00:00",
+   "decided_at": "2026-12-03T02:34:06.104109+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "c8c79106862453d27a4931292633b3ed6864ea552896dcb4ac11af4870a340c6"
+  }
+ },
+ "report_date": "2026-12-03",
+ "cutoff": "2026-12-02 22:00:00+00:00",
+ "version": "r5-v2",
+ "batch_sha256": "e7240e9ce4811fec77076f14c6402a69f1462fb56734ca38df03d6f36b8a7965",
+ "runs": [
+  {
+   "at": "2026-12-03T02:37:33.606735+00:00",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "quality": {
+    "counts": {
+     "ok": 8,
+     "already_reported": 2,
+     "ledger_failed": 1
+    },
+    "attempted": 9,
+    "bad": 1,
+    "bad_share": 0.111,
+    "threshold": 0.25
+   }
+  }
+ ]
+}
