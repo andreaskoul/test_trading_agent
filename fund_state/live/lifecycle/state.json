@@ -649,18 +649,35 @@
 {
 "date": "2026-12-02",
 "nav": 96993.63664895513,
-"pnl_lots": 119.60916103979707,
-"pnl_hedge": 4.323266852750591,
-"cash_income": 11.366997755890239,
+"pnl_lots": 119.60916103979521,
+"pnl_hedge": 4.3232668527504545,
+"cash_income": 11.366997755890214,
 "cost": 1.5014189312058832,
-"r_gross": 0.0012795027291993047,
+"r_gross": 0.001279502729199284,
 "r_cost": 1.550094396452108e-05,
-"r_cash": 0.00011735511761355966,
+"r_cash": 0.0001173551176135594,
 "n_long": 10,
 "n_short": 8,
 "stock_gross": 0.8692207291606544,
 "hedge": -0.17333144389047056,
 "net_beta": 0.05883173147910645,
+"traded": true
+},
+{
+"date": "2026-12-03",
+"nav": 99842.16725855136,
+"pnl_lots": 2872.5797059382044,
+"pnl_hedge": -7.281291541478224,
+"cash_income": 11.01615489375864,
+"cost": 27.783959694255685,
+"r_gross": 0.029541096853260347,
+"r_cost": 0.000286451365823234,
+"r_cash": 0.00011357605791840689,
+"n_long": 10,
+"n_short": 10,
+"stock_gross": 0.9093327173446024,
+"hedge": 0.03876578295270231,
+"net_beta": 0.10556371966297899,
 "traded": true
 }
 ],
@@ -686,9 +703,9 @@
 "entry_close_ts": 1793302800,
 "driving_event": "Q3 2026 FFO beat, EPS beat, record bookings, raised 2026 guidance",
 "news_session": "2026-10-28",
-"n": 9032.097212277742,
-"R": 0.014633021638655276,
-"days": 23,
+"n": 9092.094808918158,
+"R": 0.02093218387076812,
+"days": 24,
 "e": [
 -0.00809431,
 -0.0159399,
@@ -712,15 +729,16 @@
 -0.00606272,
 -0.00660408,
 0.02043769,
-0.00041187
+0.00041187,
+0.00629916
 ],
-"news_until": 1796244000,
+"news_until": 1796330400,
 "increased": true,
 "H0": 22,
 "ext": 1,
 "stop_R": -0.08102294905822789,
 "target_R": 0.15816563722695942,
-"ext_pnl": 1.8777191198932146
+"ext_pnl": 61.87531576030965
 },
 {
 "id": "2026-10-28|BIIB",
@@ -744,9 +762,9 @@
 "driving_event": "Q3 2026 earnings beat, revenue +10.6%, FY profit guidance floor raised",
 "report_session": "2027-02-05",
 "news_session": "2026-10-28",
-"n": 8169.910323139629,
-"R": 0.06625530148971262,
-"days": 23,
+"n": 9698.366608032467,
+"R": 0.2530746047359033,
+"days": 24,
 "e": [
 0.02672155,
 -0.01525358,
@@ -770,9 +788,10 @@
 0.00066267,
 -0.01638272,
 -0.02541916,
-0.01611996
+0.01611996,
+0.1868193
 ],
-"news_until": 1796244000,
+"news_until": 1796330400,
 "increased": true
 },
 {
@@ -798,9 +817,9 @@
 "structural": true,
 "report_session": "2027-02-03",
 "news_session": "2026-10-28",
-"n": -9278.673003932992,
-"R": -0.05494420006727123,
-"days": 23,
+"n": -9280.77748862429,
+"R": -0.05498749744893217,
+"days": 24,
 "e": [
 0.00911945,
 -0.05777049,
@@ -824,103 +843,10 @@
 0.00398859,
 0.0126209,
 0.01425817,
-0.0050806
+0.0050806,
+-4.33e-05
 ],
-"news_until": 1796244000,
-"increased": true
-},
-{
-"id": "2026-11-04|AMD",
-"ticker": "AMD",
-"side": 1,
-"w0": 0.031,
-"beta": 1.9574529482,
-"sigma_e": 0.03461766546030086,
-"H": 19,
-"W": 0.15089490540274988,
-"kill_conditions": [
-"AMD cuts or withdraws its Q4 revenue guidance",
-"A major AI customer cancels or delays chip orders from AMD",
-"AMD data center revenue misses expectations or declines sequentially"
-],
-"first_reported": "2026-11-04",
-"score": 1,
-"cohort": "2026-11-04",
-"entry_day": "2026-11-05",
-"entry_close_ts": 1793911200,
-"driving_event": "AMD Q3 2026 earnings beat with data center sales nearly doubling and Q4 revenue guidance above consensus",
-"news_session": "2026-11-04",
-"n": 4577.116637995818,
-"R": 0.15181128364375393,
-"days": 18,
-"e": [
-0.10427039,
-0.08627255,
-0.02023999,
-0.0473396,
-0.06553019,
--0.08043502,
--0.01834425,
-0.01814161,
-0.05908429,
--0.0388292,
--0.0612062,
--0.0236692,
--0.07911732,
--0.01185435,
-0.01385119,
--0.0047313,
-0.06759664,
--0.01232834
-],
-"news_until": 1796244000,
-"increased": true
-},
-{
-"id": "2026-11-04|XOM",
-"ticker": "XOM",
-"side": 1,
-"w0": 0.041885684525968345,
-"beta": -0.0198556456,
-"sigma_e": 0.018475729025817077,
-"H": 48,
-"W": 0.09051221747836073,
-"kill_conditions": [
-"Uaru production halted or Guyana capacity guidance cut",
-"Longtail FID cancelled or regulatory approval denied",
-"Exxon suspends buyback or cuts dividend"
-],
-"first_reported": "2026-11-16",
-"score": 1,
-"cohort": "2026-11-04",
-"entry_day": "2026-11-05",
-"entry_close_ts": 1793911200,
-"driving_event": "Q3 earnings beat on record refining margins and dividend hike",
-"news_session": "2026-11-02",
-"n": 4148.751642130232,
-"R": -0.005457810984033635,
-"days": 18,
-"e": [
-0.00351031,
--0.00640299,
--0.00165141,
-0.01388136,
-0.01834492,
-0.00469876,
--0.01601192,
-0.00183599,
--0.03971146,
--0.01066491,
-0.00594679,
--0.0183788,
-0.00838025,
--0.00100545,
-0.01360634,
-0.00836614,
-0.00394316,
-0.00585511
-],
-"news_until": 1796244000,
+"news_until": 1796330400,
 "increased": true
 },
 {
@@ -946,9 +872,9 @@
 "structural": true,
 "report_session": "2026-12-08",
 "news_session": "2026-11-04",
-"n": -2077.981806927736,
-"R": 0.06801622849251288,
-"days": 18,
+"n": -2087.6747904473173,
+"R": 0.06404644055175486,
+"days": 19,
 "e": [
 -0.00315045,
 0.00618167,
@@ -967,9 +893,10 @@
 -0.00527509,
 -0.02076437,
 0.02437432,
-0.01826374
+0.01826374,
+-0.00396979
 ],
-"news_until": 1796244000,
+"news_until": 1796330400,
 "increased": true,
 "reduced": true
 },
@@ -995,9 +922,9 @@
 "driving_event": "FIS cut FY26 EPS and sales guidance after Q3 beat, with CFO exit compounding the selloff.",
 "structural": true,
 "news_session": "2026-11-04",
-"n": -4205.588027322391,
-"R": 0.08428193814597468,
-"days": 18,
+"n": -4083.6869250811624,
+"R": 0.11348853325241705,
+"days": 19,
 "e": [
 0.02405143,
 0.02565468,
@@ -1016,9 +943,10 @@
 -0.0123458,
 0.02484767,
 0.03651592,
--0.00761907
+-0.00761907,
+0.0292066
 ],
-"news_until": 1796244000,
+"news_until": 1796330400,
 "increased": true
 },
 {
@@ -1044,9 +972,9 @@
 "structural": true,
 "report_session": "2027-02-02",
 "news_session": "2026-11-06",
-"n": 4252.619408458126,
-"R": 0.05153490607961851,
-"days": 13,
+"n": 4198.859484890358,
+"R": 0.03865428477814968,
+"days": 14,
 "e": [
 0.04288343,
 0.00465833,
@@ -1060,34 +988,35 @@
 0.00622729,
 0.00857485,
 0.01955337,
--0.00166081
+-0.00166081,
+-0.01288062
 ],
-"news_until": 1796244000
+"news_until": 1796330400
 },
 {
 "id": "2026-11-11|CRM",
 "ticker": "CRM",
 "side": -1,
-"w0": -0.03,
+"w0": -0.045,
 "beta": 0.5792998647,
 "sigma_e": 0.028021960837719625,
-"H": 17,
+"H": 31,
 "W": 0.09293832998874907,
 "kill_conditions": [
-"S&P upgrades Salesforce's credit rating or revises its outlook to stable/positive",
-"Salesforce terminates or walks away from the Braze or Cresta acquisition",
-"Salesforce cuts its buyback or announces debt reduction that eases leverage concerns"
+"Salesforce raises FY2027 guidance or issues Q4 outlook above consensus",
+"Salesforce reports stronger-than-expected Agentforce ARR and bookings",
+"Company announces large buyback or analysts upgrade CRM citing AI momentum"
 ],
-"first_reported": "2026-11-06",
+"first_reported": "2026-12-02",
 "score": -1,
 "cohort": "2026-11-11",
 "entry_day": "2026-11-12",
 "entry_close_ts": 1794516000,
 "driving_event": "S&P cuts Salesforce rating to A on Braze/Cresta deals and $25B buyback",
 "news_session": "2026-11-06",
-"n": -2570.1659449356016,
-"R": 0.10264716788628088,
-"days": 13,
+"n": -4495.398371392313,
+"R": 0.15223007887580414,
+"days": 14,
 "e": [
 -0.0033451,
 0.002744,
@@ -1101,14 +1030,16 @@
 0.00432157,
 0.02711877,
 4.044e-05,
-0.01075137
+0.01075137,
+0.04958291
 ],
-"news_until": 1796244000,
+"news_until": 1796330400,
 "H0": 11,
 "ext": 1,
 "stop_R": -0.026469086092446595,
 "target_R": 0.26180263305898227,
-"ext_pnl": 15.899035579733937
+"ext_pnl": 141.6644922470491,
+"increased": true
 },
 {
 "id": "2026-11-18|PANW",
@@ -1133,9 +1064,9 @@
 "structural": true,
 "report_session": "2027-02-16",
 "news_session": "2026-11-16",
-"n": 7253.906308332896,
-"R": 0.07858862116477257,
-"days": 8,
+"n": 8281.803012709595,
+"R": 0.21976588235620653,
+"days": 9,
 "e": [
 -0.00674597,
 -0.02765549,
@@ -1144,9 +1075,10 @@
 0.01015704,
 0.09376906,
 -0.02596167,
-0.0179439
+0.0179439,
+0.14117726
 ],
-"news_until": 1796244000,
+"news_until": 1796330400,
 "increased": true
 },
 {
@@ -1172,9 +1104,9 @@
 "structural": true,
 "report_session": "2027-02-01",
 "news_session": "2026-11-17",
-"n": 3356.802066043596,
-"R": 0.06484518802436665,
-"days": 8,
+"n": 3321.0234372467853,
+"R": 0.05386904980932929,
+"days": 9,
 "e": [
 0.0078172,
 -0.01511772,
@@ -1183,47 +1115,11 @@
 0.00116817,
 0.00597841,
 0.01245302,
-0.00301338
+0.00301338,
+-0.01097614
 ],
-"news_until": 1796244000,
+"news_until": 1796330400,
 "increased": true
-},
-{
-"id": "2026-11-18|NKE",
-"ticker": "NKE",
-"side": -1,
-"w0": -0.035,
-"beta": 0.8446189402,
-"sigma_e": 0.02203565639967087,
-"H": 20,
-"W": 0.09854645127698468,
-"kill_conditions": [
-"Nike reports FY27 revenue growth instead of the guided decline.",
-"Nike forecasts FY28 adjusted EPS growth, reversing its 'challenging' FY28 guidance."
-],
-"first_reported": "2026-11-17",
-"score": -1,
-"cohort": "2026-11-18",
-"entry_day": "2026-11-19",
-"entry_close_ts": 1795120800,
-"driving_event": "Nike investor day guides FY27 revenue decline and 'challenging' FY28, overshadowing $5B 2031 growth target",
-"structural": true,
-"report_session": "2026-12-17",
-"news_session": "2026-11-17",
-"n": -3534.8457038795027,
-"R": -0.01924831894265362,
-"days": 8,
-"e": [
-0.01032507,
-0.01425284,
--0.06304996,
--0.0278987,
--0.0043093,
-0.03346958,
-0.02100734,
--0.00304519
-],
-"news_until": 1796244000
 },
 {
 "id": "2026-11-18|CVS",
@@ -1248,9 +1144,9 @@
 "structural": true,
 "report_session": "2027-02-09",
 "news_session": "2026-11-17",
-"n": -4556.596598818252,
-"R": -0.03758753568084811,
-"days": 8,
+"n": -4616.66574637987,
+"R": -0.05058391925492889,
+"days": 9,
 "e": [
 -0.02567206,
 0.03499777,
@@ -1259,63 +1155,27 @@
 -0.01213943,
 0.00344625,
 0.02237837,
--0.03961689
+-0.03961689,
+-0.01299638
 ],
-"news_until": 1796244000,
+"news_until": 1796330400,
 "increased": true
-},
-{
-"id": "2026-11-18|UNH",
-"ticker": "UNH",
-"side": -1,
-"w0": -0.03,
-"beta": 0.634219573,
-"sigma_e": 0.024962594190712842,
-"H": 20,
-"W": 0.11163611501035053,
-"kill_conditions": [
-"CMS withdraws or substantially waters down its proposed Medicare Advantage star-ratings overhaul and $107 billion bonus cuts.",
-"Court rules in favor of UnitedHealth in its lawsuit challenging CMS's 2027 Medicare Advantage star ratings.",
-"Final CMS rule omits or reverses the $107 billion Medicare Advantage bonus cuts."
-],
-"first_reported": "2026-11-21",
-"score": -1,
-"cohort": "2026-11-18",
-"entry_day": "2026-11-19",
-"entry_close_ts": 1795120800,
-"driving_event": "CMS proposes anti-fraud rule enabling retroactive Medicare Advantage overpayment clawbacks; Warren calls for breakup",
-"report_session": "2027-01-26",
-"news_session": "2026-11-17",
-"n": -2889.911263641916,
-"R": -0.06341721399369066,
-"days": 8,
-"e": [
--0.05144036,
-0.04095563,
--0.02033981,
--0.01444206,
--0.0047957,
--0.00658025,
-0.01806038,
--0.02483504
-],
-"news_until": 1796244000
 },
 {
 "id": "2026-11-25|BA",
 "ticker": "BA",
 "side": 1,
-"w0": 0.03,
+"w0": 0.04355658307924984,
 "beta": 0.9996795403,
 "sigma_e": 0.021183259193836068,
 "H": 40,
 "W": 0.13397469463644848,
 "kill_conditions": [
-"Xiamen Airlines cancels or cuts the 50-jet 737-8 order",
-"China order talks collapse or new tariffs halt Boeing jet purchases",
-"Malaysia Aviation Group cancels or reduces its 787 Dreamliner commitment"
+"Qantas awards its 20-jet long-range order to Airbus instead of Boeing",
+"FedEx cancels or reduces its order for 16 Boeing 777 freighters",
+"Boeing reports a material decline in commercial backlog or cuts delivery guidance"
 ],
-"first_reported": "2026-11-24",
+"first_reported": "2026-12-01",
 "score": 1,
 "cohort": "2026-11-25",
 "entry_day": "2026-11-27",
@@ -1324,15 +1184,16 @@
 "structural": true,
 "report_session": "2027-01-26",
 "news_session": "2026-11-24",
-"n": 4342.070742930893,
-"R": 0.019234669490032243,
-"days": 3,
+"n": 4358.89658097464,
+"R": 0.022676780937151985,
+"days": 4,
 "e": [
 0.01628837,
 0.00654941,
--0.00360311
+-0.00360311,
+0.00344211
 ],
-"news_until": 1796244000,
+"news_until": 1796330400,
 "increased": true
 },
 {
@@ -1356,15 +1217,16 @@
 "entry_close_ts": 1795801200,
 "driving_event": "ConocoPhillips sells Norway business and Teesside interest to V\u00e5r Energi for $4.425B, enabling buybacks.",
 "news_session": "2026-11-23",
-"n": 2938.7899494915546,
-"R": 0.02761310987847975,
-"days": 3,
+"n": 2872.568993137501,
+"R": 0.005064654629237348,
+"days": 4,
 "e": [
 0.01206128,
 0.01068575,
-0.00486607
+0.00486607,
+-0.02254846
 ],
-"news_until": 1796244000
+"news_until": 1796330400
 },
 {
 "id": "2026-11-25|TSLA",
@@ -1388,15 +1250,16 @@
 "driving_event": "Tesla and SpaceX name five directors to negotiate a ~$3.5T all-stock merger, with Dec 3 meeting as possible announcement.",
 "report_session": "2027-01-27",
 "news_session": "2026-11-24",
-"n": 3996.8789545297236,
-"R": 0.0371458604807991,
-"days": 3,
+"n": 3998.4792499259183,
+"R": 0.03684295721035424,
+"days": 4,
 "e": [
 0.02406891,
 0.01235321,
-0.00072374
+0.00072374,
+-0.0003029
 ],
-"news_until": 1796244000,
+"news_until": 1796330400,
 "increased": true
 },
 {
@@ -1420,15 +1283,168 @@
 "entry_close_ts": 1795801200,
 "driving_event": "SEC accounting probe, California AG subpoena, congressional China-chip scrutiny create governance overhang",
 "news_session": "2026-11-20",
-"n": -3126.1739771597395,
-"R": 0.014107807231414556,
-"days": 3,
+"n": -3102.4783531567496,
+"R": 0.02243098158754203,
+"days": 4,
 "e": [
 -0.00284727,
 -0.01265094,
-0.02960602
+0.02960602,
+0.00832317
 ],
-"news_until": 1796244000
+"news_until": 1796330400
+},
+{
+"id": "2026-12-02|WMT",
+"ticker": "WMT",
+"side": 1,
+"w0": 0.02897935757936488,
+"beta": 0.3587414672,
+"sigma_e": 0.016574182493055003,
+"H": 41,
+"W": 0.10612654963691569,
+"kill_conditions": [
+"Walmart cuts FY27 outlook or withdraws guidance",
+"Walmart reports weak holiday comparable sales or Q4 miss",
+"Meta AI shopping deal with Walmart terminated or Amazon wins exclusive"
+],
+"first_reported": "2026-11-19",
+"score": 1,
+"cohort": "2026-12-02",
+"entry_day": "2026-12-03",
+"entry_close_ts": 1796330400,
+"driving_event": "Walmart Q3 beat and raised FY27 outlook",
+"structural": true,
+"report_session": "2027-02-19",
+"news_session": "2026-11-19",
+"n": 2894.972374806052,
+"R": 0.0,
+"days": 0
+},
+{
+"id": "2026-12-02|TTWO",
+"ticker": "TTWO",
+"side": 1,
+"w0": 0.02570749462685594,
+"beta": 0.6547390932,
+"sigma_e": 0.030267810924787107,
+"H": 3,
+"W": 0.052425386355619594,
+"kill_conditions": [
+"Take-Two cuts FY guidance or reports GTA VI bookings materially below consensus",
+"Analysts downgrade TTWO or cut estimates on GTA VI sales data",
+"Industry data (Circana/NPD) shows GTA VI first-week units well below the 53M figure"
+],
+"first_reported": "2026-11-23",
+"score": 1,
+"cohort": "2026-12-02",
+"entry_day": "2026-12-03",
+"entry_close_ts": 1796330400,
+"driving_event": "GTA VI record debut, $3.79B day one, driving positive sales datapoints and estimate revisions",
+"news_session": "2026-11-23",
+"n": 2568.120655069885,
+"R": 0.0,
+"days": 0
+},
+{
+"id": "2026-12-02|TGT",
+"ticker": "TGT",
+"side": -1,
+"w0": -0.0315,
+"beta": 0.6068494981,
+"sigma_e": 0.020957886756466756,
+"H": 24,
+"W": 0.10267225728075345,
+"kill_conditions": [
+"Roth upgrades Target or removes Sell rating",
+"Target raises FY guidance or reports strong holiday sales",
+"NY AG settlement is overturned or penalty reduced"
+],
+"first_reported": "2026-12-02",
+"score": -1,
+"cohort": "2026-12-02",
+"entry_day": "2026-12-03",
+"entry_close_ts": 1796330400,
+"driving_event": "Roth downgrades Target to Sell, says tariff refunds overstate earnings",
+"news_session": "2026-12-02",
+"n": -3146.778859974619,
+"R": 0.0,
+"days": 0
+},
+{
+"id": "2026-12-02|LITE",
+"ticker": "LITE",
+"side": -1,
+"w0": -0.031,
+"beta": 1.9424026354,
+"sigma_e": 0.05844690990913277,
+"H": 25,
+"W": 0.29223454954566386,
+"kill_conditions": [
+"Marvell announces financing that eliminates dilution concerns from the Lumentum deal",
+"Regulators approve Marvell-Lumentum deal without conditions",
+"Lumentum reports an earnings beat and raises guidance"
+],
+"first_reported": "2026-12-01",
+"score": -1,
+"cohort": "2026-12-02",
+"entry_day": "2026-12-03",
+"entry_close_ts": 1796330400,
+"driving_event": "Marvell Q3 earnings beat overshadowed by dilution and regulatory concerns from $115B all-stock Lumentum bid",
+"news_session": "2026-12-01",
+"n": -3096.829989181371,
+"R": 0.0,
+"days": 0
+},
+{
+"id": "2026-12-02|SMCI",
+"ticker": "SMCI",
+"side": -1,
+"w0": -0.03,
+"beta": 1.9403077823,
+"sigma_e": 0.044690411217620206,
+"H": 22,
+"W": 0.2096166090881156,
+"kill_conditions": [
+"DOJ closes the China chip-smuggling probe without charging Supermicro",
+"Nvidia resumes AI server shipments to Southeast Asia",
+"Supermicro cleared of export-control or smuggling violations"
+],
+"first_reported": "2026-11-26",
+"score": -1,
+"cohort": "2026-12-02",
+"entry_day": "2026-12-03",
+"entry_close_ts": 1796330400,
+"driving_event": "DOJ China chip-smuggling probe; Nvidia halts SE Asia server shipments naming Supermicro",
+"news_session": "2026-11-27",
+"n": -2996.932247594875,
+"R": 0.0,
+"days": 0
+},
+{
+"id": "2026-12-02|AAPL",
+"ticker": "AAPL",
+"side": -1,
+"w0": -0.026,
+"beta": 0.7330522776,
+"sigma_e": 0.013409304421652883,
+"H": 25,
+"W": 0.06704652210826442,
+"kill_conditions": [
+"OpenAI drops or settles its trade-secret dispute with Apple",
+"Berkshire Hathaway publicly commits to holding its Apple stake",
+"Michael Burry closes his Apple short position"
+],
+"first_reported": "2026-12-02",
+"score": -1,
+"cohort": "2026-12-02",
+"entry_day": "2026-12-03",
+"entry_close_ts": 1796330400,
+"driving_event": "OpenAI countersues Apple over trade secrets, adding to Burry short and Buffett death",
+"news_session": "2026-12-02",
+"n": -2597.341281248892,
+"R": 0.0,
+"days": 0
 }
 ],
 "events": [
@@ -3817,6 +3833,137 @@
 "R": -0.007522,
 "W": 0.057055,
 "days_held": 3
+},
+{
+"day": "2026-12-03",
+"id": "2026-11-04|AMD",
+"ticker": "AMD",
+"action": "horizon",
+"from": 4903.89,
+"to": 0.0,
+"R": 0.222356,
+"W": 0.150895,
+"days_held": 19
+},
+{
+"day": "2026-12-03",
+"id": "2026-11-04|XOM",
+"ticker": "XOM",
+"action": "capacity",
+"from": 4105.75,
+"to": 0.0,
+"R": -0.015813,
+"W": 0.090512,
+"days_held": 19
+},
+{
+"day": "2026-12-03",
+"id": "2026-11-18|NKE",
+"ticker": "NKE",
+"action": "capacity",
+"from": -3595.65,
+"to": 0.0,
+"R": -0.036085,
+"W": 0.098546,
+"days_held": 9
+},
+{
+"day": "2026-12-03",
+"id": "2026-11-18|UNH",
+"ticker": "UNH",
+"action": "capacity",
+"from": -2919.84,
+"to": 0.0,
+"R": -0.073497,
+"W": 0.111636,
+"days_held": 9
+},
+{
+"day": "2026-12-03",
+"id": "2026-11-11|CRM",
+"ticker": "CRM",
+"action": "news_increase",
+"from": -2443.37,
+"to": -4495.4,
+"R": 0.15223,
+"W": 0.092938,
+"days_held": 14,
+"stop_R": -0.026469086092446595,
+"target_R": 0.26180263305898227
+},
+{
+"day": "2026-12-03",
+"id": "2026-12-02|WMT",
+"ticker": "WMT",
+"action": "entry",
+"from": 0.0,
+"to": 2894.97,
+"R": 0.0,
+"W": 0.106127,
+"days_held": 0
+},
+{
+"day": "2026-12-03",
+"id": "2026-12-02|TTWO",
+"ticker": "TTWO",
+"action": "entry",
+"from": 0.0,
+"to": 2568.12,
+"R": 0.0,
+"W": 0.052425,
+"days_held": 0
+},
+{
+"day": "2026-12-03",
+"id": "2026-12-02|TGT",
+"ticker": "TGT",
+"action": "entry",
+"from": 0.0,
+"to": -3146.78,
+"R": 0.0,
+"W": 0.102672,
+"days_held": 0
+},
+{
+"day": "2026-12-03",
+"id": "2026-12-02|LITE",
+"ticker": "LITE",
+"action": "entry",
+"from": 0.0,
+"to": -3096.83,
+"R": 0.0,
+"W": 0.292235,
+"days_held": 0
+},
+{
+"day": "2026-12-03",
+"id": "2026-12-02|SMCI",
+"ticker": "SMCI",
+"action": "entry",
+"from": 0.0,
+"to": -2996.93,
+"R": 0.0,
+"W": 0.209617,
+"days_held": 0
+},
+{
+"day": "2026-12-03",
+"id": "2026-12-02|AAPL",
+"ticker": "AAPL",
+"action": "entry",
+"from": 0.0,
+"to": -2597.34,
+"R": 0.0,
+"W": 0.067047,
+"days_held": 0
+},
+{
+"day": "2026-12-03",
+"id": "SPY",
+"ticker": "SPY",
+"action": "hedge",
+"from": -16819.33,
+"to": 3870.46
 }
 ],
 "cohorts": [
@@ -4691,6 +4838,38 @@
 "after_report": false,
 "stop_R": null,
 "target_R": null
+},
+{
+"id": "2026-11-04|AMD",
+"ticker": "AMD",
+"day": "2026-12-03",
+"decision": "exit",
+"rule": 1,
+"z": 1.2084077829900786,
+"id_disc": -0.05263157894736842,
+"to": 1.3853324177712896,
+"label": "CONTRADICTING",
+"kill_hit": false,
+"catalyst": [
+"2027-02-01",
+"amc"
+],
+"catalyst_sessions": 40,
+"sigma": 0.041948746339529344,
+"H0": 19,
+"held": 19,
+"h_ext": 0,
+"ext_no": 0,
+"R": 0.22095778135236452,
+"n": 4893.79011462133,
+"W_new": 0.13265358342156372,
+"guard": 0.13265358342156372,
+"median_new": 0.10267225728075345,
+"hold_cap": 21,
+"report_within_cap": false,
+"after_report": false,
+"stop_R": null,
+"target_R": null
 }
 ],
 "ext_done": [
@@ -4719,5 +4898,5 @@
 "ext": 1
 }
 ],
-"updated": "2026-12-03T01:11:51+00:00"
+"updated": "2026-12-04T01:12:59+00:00"
 }
