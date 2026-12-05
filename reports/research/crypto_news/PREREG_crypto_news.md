@@ -332,3 +332,45 @@ A passing cell goes to the sealed read, where the sign of the R² gain and the n
   flagged: 6 of the 80 pairs read in [0.94, 0.98). They carry little content, and the error is disclosed.
 * *Reader.* Claude, in session, with the criterion written into `DEDUP_JUDGED*.json`. The owner may re-read the pairs
   before the lock.
+
+**A2 (2026-12-05): implementation details, fixed before any model is scored** (`build.py`, `evaluate.py`,
+`dev_models.py`). No market outcome has been examined.
+* *Maps (A2 representation).* PCA-10, UMAP-10, UMAP-5 and UMAP-20 are fitted on all 50,410 kept development
+  headlines (fewer than 100,000), seed 20261205; hashes are in `DEV_REDUCE.json`.
+  * Every headline, the fitting sample included, is placed with the frozen map's `transform`, in calendar-month
+    batches, oldest first. UMAP's transform moves each new point against the fixed training map only, so a
+    headline's coordinates carry no information from other new headlines.
+  * G11 uses the first 5 PCA-10 axes.
+* *A3 state runs.*
+  * Fitted on the grid that starts 120 days before the scored window (warm-up for the trailing 90-day z and the
+    24 h lags), and cached.
+  * The novelty flag is set afterwards from the stored distance to the nearest centroid.
+  * One BLAS thread per worker (operational only).
+* *Novelty threshold.* q95 of the development flow's distance to the nearest centroid, per cadence
+  (`DEV_STATE.json`): loose 0.574267; tight as recorded there.
+* *A3 features.* 17 state features (G1–G11, with G4 and G8 as two each) plus 12 flow features (intensity, novelty
+  share, surprise, inflow to the top cluster, distance to the global centroid, at 1 h and 6 h; and the echo share
+  at 1 h and 6 h). All are z-scored by their trailing 90 days, with at least 30 days present.
+* *A1 and A2 intensities.* log(1 + Σw), z-scored the same way. The weighted means are not z-scored.
+* *Fitting.*
+  * Expanding window; refit at the first candle of each calendar month. A training row t is used only once its
+    target has ended (t + H ≤ refit time). Rows with any missing feature are not used.
+  * Ridge: features standardised on the training rows; unpenalised intercept; the penalty α applies to the
+    **mean** squared error, so the objective is (1/n)‖y − Xβ‖² + α‖β‖². Grid α ∈ {10⁻², …, 10⁵}.
+  * Trees: LightGBM, depth d ∈ {3, 5} with 2^d − 1 leaves, learning rate 0.05, min_child_samples 500, no row or
+    column subsampling, deterministic, 4 threads. Rounds ∈ {50, 100, 200, 400, 800}; the number of rounds is a
+    grid choice on the development window. There is no early stopping and no internal holdout.
+* *Development scoring.*
+  * Training from 2020-01-01; forecasts for 2021-01 to 2021-12 from monthly refits.
+  * For each horizon, all models are scored on the common rows where the target, M and every representation are
+    defined.
+  * The chosen hyper-parameter minimises out-of-sample MSE, separately for M with ridge, M with trees, and each
+    M + A_k.
+  * The hyper-parameters of a primary cell are reused in its secondary analyses: ETH, the residual, stage 1, L,
+    W and the archive subsets.
+* *Validation rows.* For each horizon, the rows where the target, M and all four primary representations are
+  defined. The same rows are used for every cell of that horizon.
+* *Sign strategy.*
+  * One unit long or short on the sign of the stage-2 forecast, held H, rebalanced every H.
+  * The net mean return per period is averaged over the H phase offsets, so no start time is chosen.
+  * Costs: 5 bp per side on each change of position, so a flip costs two sides, and the first entry costs one.
