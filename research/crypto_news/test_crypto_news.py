@@ -138,6 +138,74 @@ def test_targets_and_guard():
         pass
 
 
+def test_oos_trains_only_on_targets_that_have_ended():
+    """At a refit at s, a training row t needs t + H <= s. Mutation: dropping the purge (t <= s) fails it."""
+    import evaluate as EV
+    T = pd.date_range("2021-01-01 00:15", "2021-03-31", freq="15min", tz="UTC")
+    rng = np.random.default_rng(1)
+    tns = T.values.astype("datetime64[ns]").astype(np.int64).astype(np.float64)            # ns, whatever T's unit
+    X = pd.DataFrame({"tns": tns, "x": rng.normal(size=len(T))}, index=T)
+    y = pd.Series(rng.normal(size=len(T)), index=T)
+    seen = []
+    real = EV._ridge_path
+
+    def spy(Xtr, ytr, Xte, alphas):
+        seen.append((Xtr[:, 0].max(), Xte[:, 0].min()))
+        return real(Xtr, ytr, Xte, alphas)
+    EV._ridge_path = spy
+    try:
+        H = 96
+        EV.oos(X, y, H, "ridge", [1.0], pd.Timestamp("2021-02-01", tz="UTC"), T[-1], T[0])
+    finally:
+        EV._ridge_path = real
+    assert len(seen) == 2
+    for tr_max, te_min in seen:
+        s = pd.Timestamp(int(te_min), tz="UTC").floor("D")                    # the refit at the month start
+        assert pd.Timestamp(int(tr_max), tz="UTC") + pd.Timedelta(minutes=15 * H) <= s
+
+
+def test_a3_frame_ignores_future_headlines():
+    """A3 per-candle features at t (as-of state + flow) do not change when later headlines change.
+    Mutation: reindex(method='bfill') in the as-of join fails it."""
+    import build as BD
+    import features as FE2
+    rng = np.random.default_rng(2)
+    T = pd.date_range("2021-01-01 00:15", "2021-02-12", freq="15min", tz="UTC")
+    n = 4000
+    avail = pd.Series(np.sort(T[0] - pd.Timedelta(days=8) + pd.to_timedelta(
+        rng.uniform(0, (T[-1] - T[0]).total_seconds() + 8 * 86400, n), unit="s")))
+    keep = pd.DataFrame({"avail": avail, "sim_prev24": 0.0})
+    V = SA.unit(rng.normal(size=(n, 16)).astype(np.float32))
+    axes = SA.unit(rng.normal(size=(5, 16)))
+    ech = FE2.echo(keep, 0.9, T)
+    cut = pd.Timestamp("2021-02-08 03:00", tz="UTC")
+    F1, _, _ = BD.a3_frame(keep, V, T, "loose", axes, 0.5, ech, workers=2)
+    V2 = V.copy()
+    later = (keep["avail"] > cut).values
+    V2[later] = SA.unit(rng.normal(size=(later.sum(), 16)).astype(np.float32))
+    F2, _, _ = BD.a3_frame(keep, V2, T, "loose", axes, 0.5, ech, workers=2)
+    upto = F1.index <= cut
+    assert F1.loc[upto].notna().any(axis=None)
+    assert np.allclose(F1.loc[upto].values, F2.loc[upto].values, equal_nan=True)
+    assert not np.allclose(F1.loc[~upto].values, F2.loc[~upto].values, equal_nan=True)
+
+
+def test_sign_pnl_costs_and_clark_west_direction():
+    """A flip costs two sides; CW is large when the bigger model carries the signal and the small one does not."""
+    import evaluate as EV
+    y = np.array([0.01, -0.01, 0.01, -0.01])
+    f = np.array([1.0, -1.0, 1.0, -1.0])
+    # one entry (1 side) + three flips (2 sides each) = 7 sides over 4 periods
+    assert abs(EV.sign_pnl(y, f, 1, 5) - (0.04 - 7 * 5e-4) / 4) < 1e-12
+    rng = np.random.default_rng(3)
+    s = rng.normal(size=20000)
+    yy = 0.2 * s + rng.normal(size=20000)
+    t, p, _ = EV.clark_west(yy, np.zeros_like(yy), 0.2 * s, 1)
+    assert t > 5 and p < 1e-6
+    t0, p0, _ = EV.clark_west(yy, 0.2 * s, 0.2 * s + 0.05 * rng.normal(size=20000), 1)
+    assert t0 < 2 and p0 > 0.02                                              # pure noise added: no rejection
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in list(globals().items()):
