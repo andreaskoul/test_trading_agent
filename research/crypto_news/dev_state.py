@@ -3,7 +3,8 @@
     python -I research/crypto_news/dev_state.py run THETA loose|tight   # states + flow, 2020-21 -> $CRYPTO_DATA/feat
     python -I research/crypto_news/dev_state.py inspect THETA            # 20 seeded loose states -> STATE_INSPECT.md
 
-run: the state is fitted on kept headlines (dup_sim < theta) for every tau in the development window; the flow
+run: the state is fitted on kept headlines (dup_sim < theta) for every tau of build.grid (the development window
+and its warm-up; cached for build_news); over the development window, the flow
 distances ('far' = 1 - cosine to the nearest centroid of the state in force) give the novelty threshold q95 for that
 cadence, written to DEV_STATE.json. No market data is read.
 inspect: for 20 seeded loose taus, the 5 heaviest clusters, each with the 5 titles nearest its weighted centroid.
@@ -18,6 +19,7 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import build as BD  # noqa: E402
 import news_load as NL  # noqa: E402
 import state as SA  # noqa: E402
 import stream as STR  # noqa: E402
@@ -42,14 +44,15 @@ def kept(theta):
 
 
 def run(theta, cadence):
+    """The state run on build.grid (development window plus its warm-up), cached for build_news; q95 and the
+    summaries use the development window only."""
     st, V = kept(theta)
     axes = np.load(os.path.join(MODELS, "g11_axes.npy"))
-    T = dev_grid()
+    T = BD.grid(DEV_START, DEV_END)
     t0 = time.time()
-    S, F = SA.run(st, V, T, STEP[cadence], axes, q_novel=1.0)
-    os.makedirs(FEAT, exist_ok=True)
-    S.to_parquet(os.path.join(FEAT, f"dev_state_{cadence}.parquet"))
-    F.to_parquet(os.path.join(FEAT, f"dev_flow_{cadence}.parquet"))
+    S, F = BD.state_run(st, V, T, cadence, axes, BD.tag(theta, 30, T, st))
+    S = S.loc[S.index > DEV_START]
+    F = F.loc[(st["avail"].iloc[F["idx"].values] > DEV_START).values]
     q95 = float(np.quantile(F["far"].values, 0.95))
     p = os.path.join(REP, "DEV_STATE.json")
     D = json.load(open(p)) if os.path.exists(p) else {}

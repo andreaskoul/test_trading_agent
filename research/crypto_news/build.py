@@ -8,6 +8,7 @@ Point in time throughout: the information at t is every headline with avail <= t
 state in force at t was fitted on avail < tau <= t. Warm-up: the grid starts WARM days before `start`, so trailing
 90-day standardisation and the 24 h state lags are defined from `start`; rows before `start` are dropped at the end.
 """
+import hashlib
 import os
 import sys
 
@@ -23,6 +24,7 @@ import market as MK  # noqa: E402
 import state as SA  # noqa: E402
 import stream as STR  # noqa: E402
 
+FEAT = os.path.join(STR.NL.ROOT, "feat")
 WARM = 120                                                                   # days of warm-up before start
 STEP = {"loose": 24, "tight": 1}
 STATE_COLS = ["G1_keff", "G2_hhi", "G3_disp", "G4_sep_mean", "G4_sep_min", "G5_ratio", "G6_pr", "G7_drift",
@@ -30,10 +32,14 @@ STATE_COLS = ["G1_keff", "G2_hhi", "G3_disp", "G4_sep_mean", "G4_sep_min", "G5_r
 FLOW_Q = ["novel", "surprise", "to_top", "dist_g"]
 
 
+def utc(x):
+    x = pd.Timestamp(x)
+    return x.tz_localize("UTC") if x.tzinfo is None else x.tz_convert("UTC")
+
+
 def grid(start, end):
-    s = pd.Timestamp(start, tz="UTC") - pd.Timedelta(days=WARM)
-    return pd.date_range(s.floor("D") + pd.Timedelta(minutes=15), pd.Timestamp(end, tz="UTC").floor("15min"),
-                         freq="15min", tz="UTC")
+    s = utc(start) - pd.Timedelta(days=WARM)
+    return pd.date_range(s.floor("D") + pd.Timedelta(minutes=15), utc(end).floor("15min"), freq="15min", tz="UTC")
 
 
 def z_cols(F, cols):
@@ -42,9 +48,28 @@ def z_cols(F, cols):
     return F
 
 
-def a3_frame(keep, V, T, cadence, axes, q95, ech, workers=None):
+def tag(theta, L_min, T, keep):
+    """Cache key of a state run: theta, L, the grid and the exact kept headlines."""
+    h = hashlib.sha1("|".join(keep["key"]).encode()).hexdigest()[:12]
+    return f"{theta}_{L_min}_{T[0]:%Y%m%d%H%M}_{T[-1]:%Y%m%d%H%M}_{h}"
+
+
+def state_run(keep, V, T, cadence, axes, key=None, workers=None):
+    """SA.run, cached under $CRYPTO_DATA/feat when a key is given. The novelty flag is set later from 'far'."""
+    p = os.path.join(FEAT, f"state_{key}_{cadence}.pkl") if key else None
+    if p and os.path.exists(p):
+        return pd.read_pickle(p)
+    S, Fl = SA.run(keep, V, T, STEP[cadence], axes, q_novel=np.inf, workers=workers)
+    if p:
+        os.makedirs(FEAT, exist_ok=True)
+        pd.to_pickle((S, Fl), p)
+    return S, Fl
+
+
+def a3_frame(keep, V, T, cadence, axes, q95, ech, workers=None, key=None):
     """State features carried forward from the last refit (as-of, no look-ahead) + EW flow means; trailing z."""
-    S, Fl = SA.run(keep, V, T, STEP[cadence], axes, q_novel=q95, workers=workers)
+    S, Fl = state_run(keep, V, T, cadence, axes, key, workers)
+    Fl = Fl.assign(novel=Fl["far"] > q95)
     state = S.reindex(T, method="ffill")[STATE_COLS]
     # the state at tau is in force from tau on; before the first tau nothing is in force
     state[T < S.index.min()] = np.nan
@@ -85,14 +110,14 @@ def build_news(theta, start, end, L_min=30, q95=None, cadences=("loose", "tight"
     if cadences:
         axes = np.load(os.path.join(DR.MODELS, "g11_axes.npy"))
         for c in cadences:
-            out[f"A3:{c}"], _, _ = a3_frame(keep, V, T, c, axes, q95[c], ech, workers)
-    s = pd.Timestamp(start, tz="UTC")
+            out[f"A3:{c}"], _, _ = a3_frame(keep, V, T, c, axes, q95[c], ech, workers, tag(theta, L_min, T, keep))
+    s = utc(start)
     return {k: v.loc[v.index > s] for k, v in out.items()}
 
 
 def build_market(sym, start, end):
     end = guard.check(end)
-    s = pd.Timestamp(start, tz="UTC")
+    s = utc(start)
     c = MK.candles(sym, s - pd.Timedelta(days=WARM), end)
     M = MK.base(c)
     Y = {H: MK.targets(c, H) for H in MK.HORIZONS}
