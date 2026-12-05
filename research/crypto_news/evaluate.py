@@ -10,7 +10,8 @@ oos(X, y, H, kind, hps, first, last, train_start) -> DataFrame of forecasts, one
         per depth predicting at each round count. The thread count does not change a forecast (deterministic=True;
         test_tree_threads_do_not_change_forecasts); one thread avoids OpenMP spin-waits when the CPU is shared.
 clark_west(y, f0, f1, lag) -> (stat, one-sided p) with Newey–West HAC at `lag` (Bartlett kernel).
-sign_pnl(y, f, n, cost_bp) -> mean net log return per position over the n phase offsets, rebalanced every n candles.
+sign_pnl(y, f, n, cost_bp) -> mean net log return per position over the n phase offsets, rebalanced every n candles
+    of time (Series on the 15-minute grid; gaps are flat, not skipped).
 """
 import numpy as np
 import pandas as pd
@@ -90,7 +91,19 @@ def r2_oos(y, f, f_bench=None):
 
 
 def sign_pnl(y, f, n, cost_bp):
-    """Mean over the n phase offsets of the mean net return per period of a unit sign position held n candles."""
+    """Mean over the n phase offsets of the mean net return per period of a unit sign position held n candles.
+
+    y, f: Series on a 15-minute DatetimeIndex; rows may be missing. Both are first put on the full 15-minute grid, so
+    "every n candles" is n candles in time, not n rows: a gap in the rows does not shift the phases. A candle without
+    a forecast is flat (exiting costs one side). Plain arrays are refused, since their positions are not times.
+    """
+    if not (isinstance(y, pd.Series) and isinstance(f, pd.Series)):
+        raise TypeError("sign_pnl needs Series on a 15-minute DatetimeIndex")
+    lo, hi = min(y.index.min(), f.index.min()), max(y.index.max(), f.index.max())
+    g = pd.date_range(lo, hi, freq="15min")
+    if not (y.index.isin(g).all() and f.index.isin(g).all()):
+        raise ValueError("sign_pnl: index is not on the 15-minute grid")
+    y, f = y.reindex(g).values.astype(np.float64), f.reindex(g).values.astype(np.float64)
     res = []
     c = cost_bp / 1e4
     for ph in range(n):

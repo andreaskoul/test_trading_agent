@@ -212,10 +212,16 @@ def test_a3_frame_ignores_future_headlines():
 def test_sign_pnl_costs_and_clark_west_direction():
     """A flip costs two sides; CW is large when the bigger model carries the signal and the small one does not."""
     import evaluate as EV
-    y = np.array([0.01, -0.01, 0.01, -0.01])
-    f = np.array([1.0, -1.0, 1.0, -1.0])
+    t4 = pd.date_range("2021-01-01", periods=4, freq="15min", tz="UTC")
+    y = pd.Series([0.01, -0.01, 0.01, -0.01], t4)
+    f = pd.Series([1.0, -1.0, 1.0, -1.0], t4)
     # one entry (1 side) + three flips (2 sides each) = 7 sides over 4 periods
     assert abs(EV.sign_pnl(y, f, 1, 5) - (0.04 - 7 * 5e-4) / 4) < 1e-12
+    try:
+        EV.sign_pnl(y.values, f.values, 1, 5)
+        raise AssertionError("plain arrays must be refused")
+    except TypeError:
+        pass
     rng = np.random.default_rng(3)
     s = rng.normal(size=20000)
     yy = 0.2 * s + rng.normal(size=20000)
@@ -223,6 +229,24 @@ def test_sign_pnl_costs_and_clark_west_direction():
     assert t > 5 and p < 1e-6
     t0, p0, _ = EV.clark_west(yy, 0.2 * s, 0.2 * s + 0.05 * rng.normal(size=20000), 1)
     assert t0 < 2 and p0 > 0.02                                              # pure noise added: no rejection
+
+
+def test_sign_pnl_steps_through_time_not_rows():
+    """2026-12-05, found in the development pass: the strategy strided the common rows, so a gap shifted the phases.
+    A missing row must count as a flat candle at its own time."""
+    import evaluate as EV
+    t = pd.date_range("2021-01-01", periods=40, freq="15min", tz="UTC")
+    y = pd.Series(np.where(np.arange(40) % 4 == 0, 0.01, -0.002), t)
+    f = pd.Series(1.0, t)
+    gap = t[1]
+    dropped = EV.sign_pnl(y.drop(gap), f.drop(gap), 4, 5)
+    flat = EV.sign_pnl(y, f.where(t != gap), 4, 5)
+    assert abs(dropped - flat) < 1e-15
+    assert abs(dropped - EV.sign_pnl(y, f, 4, 5)) > 1e-7                    # the gap does matter, at its own time
+    # the old row-striding result differs, so this test would have caught it
+    yy, ff = y.drop(gap).values, f.drop(gap).values
+    old = np.mean([(np.sign(ff[p::4]) * yy[p::4]).sum() / len(ff[p::4]) - 5e-4 / len(ff[p::4]) for p in range(4)])
+    assert abs(old - dropped) > 1e-4
 
 
 def test_tree_threads_do_not_change_forecasts():

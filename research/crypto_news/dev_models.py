@@ -72,6 +72,7 @@ def main(theta):
                                                      "seconds": round(time.time() - t1)}
                 print(H, name, kind, best, round(time.time() - t1), flush=True)
             yy = y[common].values
+            ys, idx = y[common], y.index[common]       # sign strategy on the time grid (gaps are flat)
             for name in reps:
                 if name == "M":
                     continue
@@ -79,7 +80,8 @@ def main(theta):
                 c = res["cells"][f"{H}|{name}|{kind}"]
                 c.update({"dev_r2_vs_zero": EV.r2_oos(yy, fc[name]), "dev_r2_M": EV.r2_oos(yy, fc["M"]),
                           "dev_cw": cw, "dev_cw_p": p,
-                          "dev_sign_5bp": EV.sign_pnl(yy, fc[name], n, 5), "dev_sign_10bp": EV.sign_pnl(yy, fc[name], n, 10)})
+                          "dev_sign_5bp": EV.sign_pnl(ys, pd.Series(fc[name], idx), n, 5),
+                          "dev_sign_10bp": EV.sign_pnl(ys, pd.Series(fc[name], idx), n, 10)})
     json.dump(res, open(os.path.join(REP, "DEV_MODELS.json"), "w"), indent=1, default=str)
     L = ["# Hyper-parameters chosen on the development window (2020-21; scored 2021)", "",
          "The 2021 numbers are diagnostics on the window used for the choice; they are not evidence.", "",
