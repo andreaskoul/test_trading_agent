@@ -378,3 +378,37 @@ A passing cell goes to the sealed read, where the sign of the R² gain and the n
   * One unit long or short on the sign of the stage-2 forecast, held H, rebalanced every H.
   * The net mean return per period is averaged over the H phase offsets, so no start time is chosen.
   * Costs: 5 bp per side on each change of position, so a flip costs two sides, and the first entry costs one.
+  * *Note (2026-12-05, found in the development pass).* Steps are in time on the 15-minute grid; a candle without
+    a forecast (outside the common rows) is flat. The first implementation stepped through the common rows, so
+    each of their 14 gaps in 2021 shifted the phases. Fixed before the table was committed; the sign figures moved
+    by at most 1.7 × 10⁻⁵ and nothing else changed. `test_sign_pnl_steps_through_time_not_rows`.
+
+**A3 (2026-12-05): development pass results, before the lock** (`DEV_MODELS.md`, `.json`; `dev_placebo/`). Only
+development data (2020–21) has been read; no validation-window target exists.
+* *Values fixed by the development pass.* θ = 0.94 (A1). Novelty q95: loose 0.574267, tight 0.57391
+  (`DEV_STATE.json`). Map hashes: `DEV_REDUCE.json`.
+* *Chosen hyper-parameters, primary cells and their benchmarks* (minimum 2021 MSE; every other cell is in
+  `DEV_MODELS.json`):
+
+  | horizon | M, ridge α | A1, ridge α | M, trees | A2-umap10, trees | A3-loose, trees | A3-tight, trees |
+  |---|---:|---:|---|---|---|---|
+  | 15 min | 1 | 10 | depth 3, 50 | depth 3, 50 | depth 3, 50 | depth 3, 50 |
+  | 1 h | 1 | 100 | depth 3, 50 | depth 3, 50 | depth 3, 50 | depth 3, 50 |
+  | 4 h | 1 | 100 | depth 3, 50 | depth 3, 50 | depth 3, 50 | depth 3, 50 |
+  | 1 day | 10 | 100 | depth 3, 50 | depth 3, 50 | depth 3, 50 | depth 3, 50 |
+
+* *Observations, recorded before any decision on them.*
+  1. **The rounds floor binds in every tree cell.** All 28 tree cells chose 50 rounds, the lowest in the grid; in
+     every cell the 2021 MSE rises with the number of rounds, and depth 3 beats depth 5 in all but two. The tree
+     benchmark M overfits at long horizons: 2021 R² −0.0039 at 4 h and −0.034 at 1 day, against +0.0022 and
+     −0.0029 for M with ridge.
+  2. **The tree test is not specific to headline content** (`dev_placebo/DEV_PLACEBO.md`). The real news features
+     shifted by 365 days, which breaks their alignment with returns, beat M with trees about as strongly as the
+     aligned ones (A3-loose: CW t 2.88 at 4 h and 2.66 at 1 day). Gaussian noise columns do not do this, so the
+     route is persistence: trees split the training rows by period. A tree cell could meet conditions 1 and 2 of
+     §5 without any headline information.
+  3. **Long-horizon forecasts lean long** (2020–21 drift). Share of 2021 rows with a long position: at 1 day, M with
+     ridge 100% and A3 with ridge (secondary) 100%; the primary cells 71–83%. At 4 h, the primary cells 65–86%.
+     Condition 4 of §5 therefore carries part of the market's drift, not only the forecast's information.
+* *Open: the owner's decision before the lock.* Observation 2 bears on the primary tests of 12 of the 16 cells.
+  Until the owner decides, no lock is proposed for those cells.
