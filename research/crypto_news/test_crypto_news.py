@@ -225,6 +225,23 @@ def test_sign_pnl_costs_and_clark_west_direction():
     assert t0 < 2 and p0 > 0.02                                              # pure noise added: no rejection
 
 
+def test_tree_threads_do_not_change_forecasts():
+    """2026-12-05: trees moved from 4 threads to 1 for speed. That is operational only if forecasts are identical."""
+    import lightgbm as lgb
+    import evaluate as EV
+    rng = np.random.default_rng(7)
+    X = rng.normal(size=(6000, 12))
+    y = 0.02 * X[:, 0] - 0.01 * np.tanh(X[:, 1] * X[:, 2]) + 0.05 * rng.normal(size=6000)
+    Xt = rng.normal(size=(500, 12))
+    pred = {}
+    for nt in (1, 4):
+        p = dict(EV.TREE_PARAMS, num_threads=nt, min_child_samples=50)
+        pred[nt] = lgb.LGBMRegressor(max_depth=5, num_leaves=31, n_estimators=200, **p).fit(X, y).predict(Xt)
+    assert EV.TREE_PARAMS["deterministic"] and EV.TREE_PARAMS["num_threads"] == 1
+    assert np.array_equal(pred[1], pred[4])
+    assert pred[1].std() > 0                                                 # the trees did split
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in list(globals().items()):

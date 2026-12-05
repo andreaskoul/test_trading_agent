@@ -6,8 +6,9 @@ oos(X, y, H, kind, hps, first, last, train_start) -> DataFrame of forecasts, one
     row t is used only if its target has ended by the refit time s (t + H <= s): no overlap with the future.
     kind 'ridge': features standardised on the training rows, intercept unpenalised; hps = penalties.
     kind 'trees': LightGBM, depth d (num_leaves 2^d - 1), learning rate 0.05, min_child_samples 500, no bagging,
-        deterministic, no early stopping and no internal holdout; hps = (depth, rounds) pairs, one fit per depth
-        predicting at each round count.
+        deterministic, one thread, no early stopping and no internal holdout; hps = (depth, rounds) pairs, one fit
+        per depth predicting at each round count. The thread count does not change a forecast (deterministic=True;
+        test_tree_threads_do_not_change_forecasts); one thread avoids OpenMP spin-waits when the CPU is shared.
 clark_west(y, f0, f1, lag) -> (stat, one-sided p) with Newey–West HAC at `lag` (Bartlett kernel).
 sign_pnl(y, f, n, cost_bp) -> mean net log return per position over the n phase offsets, rebalanced every n candles.
 """
@@ -15,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 TREE_PARAMS = dict(objective="regression", learning_rate=0.05, min_child_samples=500, subsample=1.0,
-                   colsample_bytree=1.0, reg_lambda=0.0, deterministic=True, force_row_wise=True, num_threads=4,
+                   colsample_bytree=1.0, reg_lambda=0.0, deterministic=True, force_row_wise=True, num_threads=1,
                    random_state=20261205, verbose=-1)
 
 

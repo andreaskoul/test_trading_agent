@@ -358,8 +358,12 @@ A passing cell goes to the sealed read, where the sign of the R² gain and the n
   * Ridge: features standardised on the training rows; unpenalised intercept; the penalty α applies to the
     **mean** squared error, so the objective is (1/n)‖y − Xβ‖² + α‖β‖². Grid α ∈ {10⁻², …, 10⁵}.
   * Trees: LightGBM, depth d ∈ {3, 5} with 2^d − 1 leaves, learning rate 0.05, min_child_samples 500, no row or
-    column subsampling, deterministic, 4 threads. Rounds ∈ {50, 100, 200, 400, 800}; the number of rounds is a
+    column subsampling, deterministic, one thread (see the note below). Rounds ∈ {50, 100, 200, 400, 800}; the number of rounds is a
     grid choice on the development window. There is no early stopping and no internal holdout.
+  * *Note (2026-12-05, operational only).* The first development run used 4 threads. Sharing 4 cores with the
+    embedding job, one fit took 207 s at 4 threads and 2.6 s at 1 thread, with bit-identical forecasts
+    (`deterministic=True`). That run was stopped before any table was written and restarted at one thread; its
+    forecasts would have been the same. `test_tree_threads_do_not_change_forecasts` checks the equality.
 * *Development scoring.*
   * Training from 2020-01-01; forecasts for 2021-01 to 2021-12 from monthly refits.
   * For each horizon, all models are scored on the common rows where the target, M and every representation are

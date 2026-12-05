@@ -43,6 +43,8 @@ def main(theta):
         pd.to_pickle(news, cache)
     print("news built", {k: v.shape for k, v in news.items()}, round(time.time() - t0), flush=True)
     M, Y = BD.build_market("BTCUSDT", START, END)
+    cdir = os.path.join(NL.ROOT, "feat", f"dev_oos_{theta}")      # forecasts per cell, so a restart resumes
+    os.makedirs(cdir, exist_ok=True)
     res = {"theta": theta, "q95": q95, "scored": [str(FIRST), str(LAST)], "train_start": START, "cells": {}}
     for H, n in MK.HORIZONS.items():
         y = Y[H][0]
@@ -57,7 +59,12 @@ def main(theta):
             fc = {}
             for name, X in reps.items():
                 t1 = time.time()
-                P = EV.oos(X, y, n, kind, hps, FIRST, LAST, pd.Timestamp(START, tz="UTC"))
+                cpath = os.path.join(cdir, f"{H}_{name.replace(':', '-')}_{kind}.pkl")
+                if os.path.exists(cpath):
+                    P = pd.read_pickle(cpath)
+                else:
+                    P = EV.oos(X, y, n, kind, hps, FIRST, LAST, pd.Timestamp(START, tz="UTC"))
+                    pd.to_pickle(P, cpath)
                 mse = {str(h): float(((P.loc[common, str(h)] - y[common]) ** 2).mean()) for h in hps}
                 best = min(hps, key=lambda h: mse[str(h)])
                 fc[name] = P.loc[common, str(best)].values
