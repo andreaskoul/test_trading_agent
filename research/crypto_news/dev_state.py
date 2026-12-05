@@ -3,7 +3,7 @@
     python -I research/crypto_news/dev_state.py run THETA loose|tight   # states + flow, 2020-21 -> $CRYPTO_DATA/feat
     python -I research/crypto_news/dev_state.py inspect THETA            # 20 seeded loose states -> STATE_INSPECT.md
 
-run: the state is fitted on kept headlines (sim_prev24 < theta) for every tau in the development window; the flow
+run: the state is fitted on kept headlines (dup_sim < theta) for every tau in the development window; the flow
 distances ('far' = 1 - cosine to the nearest centroid of the state in force) give the novelty threshold q95 for that
 cadence, written to DEV_STATE.json. No market data is read.
 inspect: for 20 seeded loose taus, the 5 heaviest clusters, each with the 5 titles nearest its weighted centroid.
@@ -37,7 +37,7 @@ def dev_grid():
 
 def kept(theta):
     st, X = STR.stream(until=DEV_END)
-    k = st[st["sim_prev24"] < theta].reset_index(drop=True)
+    k = st[st["dup_sim"] < theta].reset_index(drop=True)
     return k, X[k["row"].values]
 
 

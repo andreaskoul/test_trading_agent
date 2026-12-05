@@ -297,3 +297,38 @@ A passing cell goes to the sealed read, where the sign of the R² gain and the n
 3. **Horizons:** all four horizons are in the primary family.
 4. **Costs:** 5 bp per side, with 10 bp as the stress cost.
 5. **Embedder:** FinLang 768. **Coins:** BTC and ETH. **Fastest horizon:** 15 minutes. **Store:** fund-research-store.
+
+## 9. Dated amendments (development pass, before the lock; no market data read)
+
+**A1 (2026-12-05): near duplicates need the same numbers; θ = 0.94.**
+* *Round 1, as registered* (`DEDUP_CHECK.md`). 280 seeded pairs were read. No band reached 36 of 40, and precision
+  falls at the top: 17 of 40 in [0.98, 1.00), against 36 of 40 in [0.88, 0.90). The failure class is recurring
+  columns whose titles differ only in a date or a name, which FinLang places at cosine ≥ 0.98:
+  * "Market Analysis Report (18 Oct 2021)" against "(19 Oct 2021)";
+  * "Bitcoin News Roundup for May 20, 2020" against "May 21";
+  * dated price analyses;
+  * "Most Influential 2021: <name>" and "Top Blockchain University: <name>".
+
+  Under the rule as written, θ = 1.00, which means no removal at all.
+* *Amendment.* A headline is a near duplicate if an earlier headline within the previous 24 hours has cosine ≥ θ
+  **and the same set of numbers in its title** (`stream.numkey`):
+  * '1,000' = '1000' and '2.0' = '2';
+  * a token that is not a single number, such as '3.1.2', is compared as written.
+
+  Everything else in §3 is unchanged: the strictly-earlier window, the bands, and 36 of 40. Contract test:
+  `test_near_duplicates_need_the_same_numbers`, which fails without the guard.
+* *Round 2* (`DEDUP_CHECK_R2.md`). A fresh seed, 20261206, read from the top band down:
+
+  | Band | Same event (of 40) |
+  |---|---:|
+  | [0.98, 1.00) | 40 |
+  | [0.96, 0.98) | 37 |
+  | [0.94, 0.96) | 37 |
+  | [0.92, 0.94) | 34 |
+
+  The bands below [0.92, 0.94) cannot change θ, so they were not read. **θ = 0.94.** At this θ, 1.23% of development
+  headlines are near duplicates.
+* *Residual error at θ.* The named list series ("Most Influential 2021", "Top Blockchain University") are still
+  flagged: 6 of the 80 pairs read in [0.94, 0.98). They carry little content, and the error is disclosed.
+* *Reader.* Claude, in session, with the criterion written into `DEDUP_JUDGED*.json`. The owner may re-read the pairs
+  before the lock.

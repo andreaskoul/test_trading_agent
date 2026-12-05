@@ -1,7 +1,7 @@
 """Per-candle news features with memory: A1 (raw 768-d), A2 (UMAP map), A3 (Leiden cluster state + flow).
 
 PREREG_crypto_news.md §3. Every function takes the headline stream (stream.stream) restricted to kept headlines
-(sim_prev24 < theta) plus the near-duplicate flags for the echo feature, and the candle grid T (closes, UTC).
+(dup_sim < theta) plus the near-duplicate flags for the echo feature, and the candle grid T (closes, UTC).
 Information at t: headlines with avail <= t. The candle (t - 15 min, t] holds the headlines that arrive in it.
 """
 import numpy as np
@@ -51,7 +51,7 @@ def arrival(st, T):
 def echo(st_all, theta, T):
     """Share of near duplicates among all arrivals, EW at 1 h and 6 h."""
     k, age = arrival(st_all, T)
-    dup = (st_all["sim_prev24"].values >= theta).astype(np.float64)[:, None]
+    dup = (st_all["dup_sim"].values >= theta).astype(np.float64)[:, None]
     out = {}
     for h in ("1h", "6h"):
         D, N = ew_sums(k, age, dup, len(T), HALF[h])

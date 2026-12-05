@@ -2,7 +2,7 @@
 
     python -I research/crypto_news/dev_reduce.py fit THETA     # fits, saves $CRYPTO_DATA/models/*, writes DEV_REDUCE.json
 
-Sample: kept development headlines (avail in 2020-01-01 .. 2021-12-31, sim_prev24 < theta), a seeded sample of
+Sample: kept development headlines (avail in 2020-01-01 .. 2021-12-31, dup_sim < theta), a seeded sample of
 100,000 (all of them if fewer). Maps: UMAP d = 10 (primary), 5 and 20 (secondary): cosine, 15 neighbours,
 min_dist 0, random_state 20261205. PCA-10 on the same sample is the linear control; its first 5 axes are the G11
 location axes. Every headline, the fitting sample included, is later placed with the frozen map's transform, in
@@ -44,7 +44,7 @@ def fit(theta):
     import umap
     from sklearn.decomposition import PCA
     st, X = STR.stream(until=DEV_END)
-    dev = st[(st["avail"] >= DEV_START) & (st["sim_prev24"] < theta)]
+    dev = st[(st["avail"] >= DEV_START) & (st["dup_sim"] < theta)]
     rng = np.random.default_rng(SEED)
     pick = np.sort(rng.choice(len(dev), min(N_FIT, len(dev)), replace=False))
     Vs = X[dev["row"].values[pick]]

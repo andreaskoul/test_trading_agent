@@ -71,7 +71,7 @@ def build_news(theta, start, end, L_min=30, q95=None, cadences=("loose", "tight"
     end = guard.check(end)
     T = grid(start, end)
     st, X = STR.stream(L_min, until=end)
-    keep = st[st["sim_prev24"] < theta].reset_index(drop=True)
+    keep = st[st["dup_sim"] < theta].reset_index(drop=True)
     V = X[keep["row"].values]
     ech = FE.echo(st, theta, T)
     out = {}

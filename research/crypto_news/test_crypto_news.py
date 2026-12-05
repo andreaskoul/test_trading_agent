@@ -65,6 +65,25 @@ def test_sim_prev_sees_only_strictly_earlier_within_24h():
     assert s[3] == -1                                                        # 25 h after the last one
 
 
+def test_near_duplicates_need_the_same_numbers():
+    """Amendment A1: a dated series item is not a near duplicate of the previous day's; a re-post with the same
+    numbers is. Mutation: dropping the group condition in sim_prev fails it."""
+    t0 = pd.Timestamp("2021-10-18 12:00", tz="UTC")
+    titles = ["Market Analysis Report (18 Oct 2021)", "Market Analysis Report (19 Oct 2021)",
+              "Beeple NFT Sold for Record-Setting $69.3M", "Beeple NFT Artwork Sells for $69.3 Million",
+              "Ethereum 2.0 goes live", "Eth2 goes live", "Bitcoin passes $1,000", "Bitcoin passes $1000.0"]
+    a = pd.Series([t0 + pd.Timedelta(hours=h) for h in (0, 20, 1, 2, 3, 4, 5, 6)])
+    order = np.argsort(a.values, kind="stable")
+    a, titles = a.iloc[order].reset_index(drop=True), [titles[i] for i in order]
+    g = np.array([STR.numkey(t) for t in titles])
+    v = np.tile(np.array([[1.0, 0.0]], np.float32), (len(titles), 1))
+    s = dict(zip(titles, STR.sim_prev(a.values, v, group=g)))
+    assert s["Market Analysis Report (19 Oct 2021)"] == -1                  # 18 vs 19: different items
+    assert abs(s["Beeple NFT Artwork Sells for $69.3 Million"] - 1) < 1e-6   # same numbers: a re-post
+    assert abs(s["Eth2 goes live"] - 1) < 1e-6                              # 2.0 == 2
+    assert abs(s["Bitcoin passes $1000.0"] - 1) < 1e-6                      # 1,000 == 1000.0
+
+
 def test_features_ignore_future_headlines():
     """A1 memory at t uses only avail <= t. Mutation: searchsorted side='right' in candle_index fails it."""
     T = pd.date_range("2021-01-01 00:15", periods=12, freq="15min", tz="UTC")
@@ -174,7 +193,7 @@ def test_a3_frame_ignores_future_headlines():
     n = 4000
     avail = pd.Series(np.sort(T[0] - pd.Timedelta(days=8) + pd.to_timedelta(
         rng.uniform(0, (T[-1] - T[0]).total_seconds() + 8 * 86400, n), unit="s")))
-    keep = pd.DataFrame({"avail": avail, "sim_prev24": 0.0})
+    keep = pd.DataFrame({"avail": avail, "sim_prev24": 0.0, "dup_sim": 0.0})
     V = SA.unit(rng.normal(size=(n, 16)).astype(np.float32))
     axes = SA.unit(rng.normal(size=(5, 16)))
     ech = FE2.echo(keep, 0.9, T)
