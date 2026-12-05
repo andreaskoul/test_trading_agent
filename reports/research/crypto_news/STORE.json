@@ -1,0 +1,32 @@
+{
+ "datasets": {
+  "crypto_binance": {
+   "added_utc": "2026-12-05T15:26:32+00:00",
+   "bytes": 502253497,
+   "licence": "Binance public data terms; private",
+   "manifest_sha256": "681938eec89d86a8197645f9e2e46696f6082acfe9b02902b47db6ce2a2acd44",
+   "n_files": 8081,
+   "revision": "52d45144835b281aad2f9fe47f8d27e314cc09ca",
+   "shards": {
+    "shards/0000.tar": "d6a9880ed825463c777c27021151cbe5aabee9f7613e6f08179f5cbfcc5b5ff3"
+   },
+   "source": "data.binance.vision: spot 1m klines BTCUSDT/ETHUSDT 2017-08..2026-10; USD-M metrics 2021-12..2026-11; funding 2020-01..2026-10; each zip sha256-checked against Binance CHECKSUM",
+   "studies": "crypto_news"
+  },
+  "crypto_news_raw": {
+   "added_utc": "2026-12-05T15:26:03+00:00",
+   "bytes": 561859211,
+   "licence": "CryptoVision CC BY 4.0; CryptoCompare feed CC-BY-NC; katelabs CC-BY-NC; CryptoPanic CC0; private",
+   "manifest_sha256": "165a0356e10022a83f9c4c193e1467b434b8190998d4018735da6a472d44fdf5",
+   "n_files": 22,
+   "revision": "89b8cfb52891999d16cfe30964ca4ee23a15bbba",
+   "shards": {
+    "shards/0000.tar": "0c5a822cb380d300f9545d38c9441d5ed964e2534d31ed0a9645ba99f2564b94"
+   },
+   "source": "CryptoVision (Mendeley wvjjxr8bxx v2, raw file); HF maryamfakhari/crypto-news-coindesk-2020-2025; HF katelabs/crypto-news-scored; github soheilrahsaz/cryptoNewsDataset a3cac04 (RAR + extracted CSV)",
+   "studies": "crypto_news"
+  }
+ },
+ "note": "Catalog entries for research/datastore/catalog.json (branch research/volforecast-20261128); add them there when the store branch is merged.",
+ "repo": "apollonas/fund-research-store"
+}

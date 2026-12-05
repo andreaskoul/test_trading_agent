@@ -4,7 +4,12 @@ Typed fields only (CLAUDE.md rule 1): each archive's documented columns, no gues
     cryptocompare  published_on (unix s, UTC), title, source, categories ("|"-separated tickers)
     cryptovision   Date Time (ISO, UTC offset), Title, URL, Coin Type
     katelabs       published_at, ingested_at (UTC), headline, source, coins (list)
-    cryptopanic    not loadable here yet: the repository ships RAR archives only (needs an extractor)
+    cryptopanic    newsDatetime (naive; UTC: 6,308 of 6,548 titles shared with outlet-stamped UTC rows agree to the
+                   second), title, sourceDomain, currencies (","-separated tickers); from the joined CSV
+Exclusions (typed fields, registered):
+    cryptopanic rows whose sourceDomain is a social site (twitter.com, reddit.com, x.com): posts, not news
+    cryptovision rows whose URL domain is cryptopanic.com: stamped 6 h late against CryptoPanic's UTC time
+                   (366 of 418 matches); CryptoPanic's own rows replace them
 Output columns: archive, published_utc, available_utc (ingested_at where the archive records it, else NaT),
 source, title, btc, eth (bool tags from the archive's own coin field), key (sha1 of the normalised title).
 """
@@ -36,14 +41,29 @@ def cryptocompare():
                          "btc": cat.map(lambda c: "BTC" in c), "eth": cat.map(lambda c: "ETH" in c)})
 
 
+SOCIAL = ("twitter.com", "reddit.com", "x.com")
+
+
 def cryptovision():
     d = pd.read_csv(os.path.join(RAW, "cryptovision", "raw.csv"))
-    coin = d["Coin Type"].fillna("").str.lower()
     dom = d["URL"].fillna("").str.extract(r"https?://(?:www\.)?([^/]+)")[0]
+    d, dom = d[dom != "cryptopanic.com"], dom[dom != "cryptopanic.com"]
+    coin = d["Coin Type"].fillna("").str.lower()
     return pd.DataFrame({"archive": "cryptovision",
                          "published_utc": pd.to_datetime(d["Date Time"], utc=True, errors="coerce", format="mixed"),
                          "available_utc": pd.NaT, "source": dom, "title": d["Title"].map(norm),
                          "btc": coin.str.contains("bitcoin"), "eth": coin.str.contains("ethereum")})
+
+
+def cryptopanic():
+    d = pd.read_csv(os.path.join(RAW, "cryptopanic_x", "news_currencies_source_joinedResult.csv"),
+                    usecols=["title", "sourceDomain", "newsDatetime", "currencies"])
+    d = d[~d["sourceDomain"].isin(SOCIAL)]
+    cur = d["currencies"].fillna("").str.upper().str.split(",")
+    return pd.DataFrame({"archive": "cryptopanic",
+                         "published_utc": pd.to_datetime(d["newsDatetime"], errors="coerce").dt.tz_localize("UTC"),
+                         "available_utc": pd.NaT, "source": d["sourceDomain"], "title": d["title"].map(norm),
+                         "btc": cur.map(lambda c: "BTC" in c), "eth": cur.map(lambda c: "ETH" in c)})
 
 
 def katelabs():
@@ -55,7 +75,7 @@ def katelabs():
 
 
 def load_all():
-    parts = [cryptocompare(), cryptovision(), katelabs()]
+    parts = [cryptocompare(), cryptovision(), cryptopanic(), katelabs()]
     for p in parts:
         for c in ("published_utc", "available_utc"):
             p[c] = pd.to_datetime(p[c], utc=True).astype("datetime64[ns, UTC]")
