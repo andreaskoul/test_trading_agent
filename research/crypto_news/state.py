@@ -118,6 +118,14 @@ _G = {}                            # shared with forked workers (no per-job copy
 
 
 def _chunk(args):
+    """One BLAS thread per worker: the workers already use every core (oversubscription made a 15-minute run take
+    hours on 4 cores, 2026-12-05)."""
+    from threadpoolctl import threadpool_limits
+    with threadpool_limits(1):
+        return _chunk_body(args)
+
+
+def _chunk_body(args):
     """States at taus[i0:i1] (with a 24 h warm-up before i0 for G7-G10) and the flow of their arrivals."""
     i0, i1 = args
     taus, step, a_ns, V, axes, W_ns, q_novel = (_G[k] for k in ("taus", "step", "a_ns", "V", "axes", "W_ns",
