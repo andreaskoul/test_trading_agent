@@ -1,6 +1,7 @@
 """Out-of-sample forecasts, Clark–West and the sign strategy (PREREG_crypto_news.md §5).
 
-oos(X, y, H, kind, hps, first, last, train_start) -> DataFrame of forecasts, one column per hyper-parameter.
+oos(X, y, H, kind, hps, first, last, train_start) -> DataFrame of forecasts, one column per hyper-parameter, labelled
+    str(h).
     Expanding window from train_start, refit at the first candle of each calendar month in [first, last]. A training
     row t is used only if its target has ended by the refit time s (t + H <= s): no overlap with the future.
     kind 'ridge': features standardised on the training rows, intercept unpenalised; hps = penalties.
@@ -51,7 +52,8 @@ def oos(X, y, H, kind, hps, first, last, train_start):
     """X: DataFrame of features (rows with any NaN are not used), y: Series, H: horizon in candles."""
     ok = X.notna().all(1) & y.notna()
     Xv, yv, idx = X.values.astype(np.float64), y.values.astype(np.float64), X.index
-    out = pd.DataFrame(np.nan, index=idx, columns=pd.Index(list(hps), tupleize_cols=False))
+    out = np.full((len(idx), len(hps)), np.nan)
+    col = {h: j for j, h in enumerate(hps)}
     ms = month_starts(first, last)
     edges = list(ms) + [pd.Timestamp(last)]
     for s, e in zip(edges[:-1], edges[1:]):
@@ -61,8 +63,8 @@ def oos(X, y, H, kind, hps, first, last, train_start):
             continue
         f = (_ridge_path if kind == "ridge" else _trees_path)(Xv[tr.values], yv[tr.values], Xv[te.values], hps)
         for h, p in f.items():
-            out.loc[te, h] = p
-    return out
+            out[te.values, col[h]] = p
+    return pd.DataFrame(out, index=idx, columns=[str(h) for h in hps])
 
 
 def clark_west(y, f0, f1, lag):

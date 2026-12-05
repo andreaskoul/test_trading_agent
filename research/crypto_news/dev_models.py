@@ -58,9 +58,9 @@ def main(theta):
             for name, X in reps.items():
                 t1 = time.time()
                 P = EV.oos(X, y, n, kind, hps, FIRST, LAST, pd.Timestamp(START, tz="UTC"))
-                mse = {str(h): float(((P.loc[common, h] - y[common]) ** 2).mean()) for h in hps}
+                mse = {str(h): float(((P.loc[common, str(h)] - y[common]) ** 2).mean()) for h in hps}
                 best = min(hps, key=lambda h: mse[str(h)])
-                fc[name] = P.loc[common, best].values
+                fc[name] = P.loc[common, str(best)].values
                 res["cells"][f"{H}|{name}|{kind}"] = {"mse": mse, "best": best, "n": int(common.sum()),
                                                      "seconds": round(time.time() - t1)}
                 print(H, name, kind, best, round(time.time() - t1), flush=True)
