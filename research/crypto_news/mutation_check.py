@@ -39,8 +39,8 @@ MUTATIONS = [
      "test_diebold_mariano_direction_and_prevailing_mean", "prevailing mean without the purge"),
     ("evaluate", "for _, a in self.groups])[:, self.inv]", "for _, a in self.groups])",
      "test_cols_and_placebo_rows_equal_the_frames", "Cols rows without the column order"),
-    ("evaluate", "ok &= p.notna if pm is None else p.notna[pm]", "ok &= p.notna",
-     "test_cols_and_placebo_rows_equal_the_frames", "placebo map ignores missing rows"),
+    ("evaluate", "ok &= p.notna if pm is None else p.notna[pm]", "ok &= p.notna",            # NaN rows enter the sums:
+     "test_cols_and_placebo_rows_equal_the_frames", "placebo map ignores missing rows", "LinAlgError"),  # eigh fails
     ("read", '    if fam["bench"]:\n        for b in B[fam["bench"]]:\n            r &= b.notna().all(axis=1).values\n', "",
      "test_read_families_jobs_and_rows", "rows ignore the benchmark features"),
     ("read", "r &= F.notna if isinstance(F, EV.Cols) else", "r &= True if isinstance(F, EV.Cols) else",
@@ -55,10 +55,18 @@ MUTATIONS = [
      "test_read_decision_rules", "Holm without the step-down maximum"),
     ("read", '"3_periods": sum(g > 0 for g in c["gain_by_period"].values()) >= 2', '"3_periods": sum(g >= 0 for g in c["gain_by_period"].values()) >= 2',
      "test_read_decision_rules", "a zero period gain counted as a gain"),
+    ("state", "done = {j: pd.read_pickle(path(j)) for j in jobs if os.path.exists(path(j))}", "done = {}",
+     "test_state_checkpoints_resume_to_the_same_result", "checkpoints never read"),
+    ("state", "for j in jobs:                                                   # assembled",
+     "for j in jobs[::-1]:                                                   # assembled",
+     "test_state_checkpoints_resume_to_the_same_result", "chunks assembled out of tau order"),
 ]
 
 
-def run(modname, a, b, test):
+def run(modname, a, b, test, expect="AssertionError"):
+    """The mutant replaces the module in sys.modules and in every loaded module that holds a reference to it (the test
+    module's own top-level imports included), so the test runs the mutant's code. Caught only if the test fails with
+    the expected exception: a failure for another reason (e.g. the pool cannot pickle a function) is not a catch."""
     src = open(os.path.join(HERE, f"{modname}.py")).read()
     if src.count(a) != 1:
         return f"PATTERN COUNT {src.count(a)}"
@@ -66,25 +74,36 @@ def run(modname, a, b, test):
     m = types.ModuleType(modname)
     m.__file__ = orig.__file__
     exec(compile(src.replace(a, b), f"{modname}_mutant", "exec"), m.__dict__)
+    refs = []
+    for mod in list(sys.modules.values()):
+        try:
+            refs += [(mod, k) for k, v in list(vars(mod).items()) if v is orig]
+        except TypeError:
+            pass
     sys.modules[modname] = m
+    for mod, k in refs:
+        setattr(mod, k, m)
     try:
         getattr(T, test)()
         return "NOT CAUGHT"
     except Exception as e:  # noqa: BLE001
-        return f"caught ({type(e).__name__})"
+        got = type(e).__name__
+        return f"caught ({got})" if got == expect else f"WRONG REASON ({got}: {str(e)[:60]})"
     finally:
         sys.modules[modname] = orig
+        for mod, k in refs:
+            setattr(mod, k, orig)
 
 
 if __name__ == "__main__":
-    for mod in ("secondary", "evaluate", "read"):
+    for mod in ("secondary", "evaluate", "read", "state"):
         importlib.import_module(mod)
     bad = 0
-    for modname, a, b, test, label in MUTATIONS:
-        r = run(modname, a, b, test)
+    for modname, a, b, test, label, *expect in MUTATIONS:
+        r = run(modname, a, b, test, *expect)
         bad += not r.startswith("caught")
         print(f"{r:22s} {label:45s} {test}")
-    for test in sorted({m[3] for m in MUTATIONS}):
+    for test in sorted({mu[3] for mu in MUTATIONS}):
         getattr(T, test)()
     print(f"clean tree passes all named tests; mutations caught: {len(MUTATIONS) - bad} of {len(MUTATIONS)}")
     sys.exit(1 if bad else 0)

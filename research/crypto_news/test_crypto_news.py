@@ -209,6 +209,37 @@ def test_a3_frame_ignores_future_headlines():
     assert not np.allclose(F1.loc[~upto].values, F2.loc[~upto].values, equal_nan=True)
 
 
+def test_state_checkpoints_resume_to_the_same_result():
+    """SA.run with a checkpoint directory: a fresh run equals the run without one; a run resumed after chunks were
+    lost equals it too; a chunk on disk is used, not recomputed (shown by planting a marked chunk).
+    Mutations caught: checkpoints never read; chunks assembled out of tau order."""
+    rng = np.random.default_rng(5)
+    T = pd.date_range("2021-01-01 00:15", "2021-01-20", freq="15min", tz="UTC")
+    n = 2500
+    avail = pd.Series(np.sort(T[0] - pd.Timedelta(days=8) + pd.to_timedelta(
+        rng.uniform(0, (T[-1] - T[0]).total_seconds() + 8 * 86400, n), unit="s")))
+    keep = pd.DataFrame({"avail": avail})
+    V = SA.unit(rng.normal(size=(n, 16)).astype(np.float32))
+    axes = SA.unit(rng.normal(size=(5, 16)))
+    S0, F0 = SA.run(keep, V, T, 24, axes, np.inf, workers=2)
+    assert len(S0) > 60 and len(F0) > 1000
+    assert S0.index.is_monotonic_increasing and F0["idx"].is_monotonic_increasing        # flows in arrival order
+    with tempfile.TemporaryDirectory() as d:
+        S1, F1 = SA.run(keep, V, T, 24, axes, np.inf, workers=2, ckpt=d)
+        files = sorted(os.listdir(d))
+        assert len(files) == 16 and S1.equals(S0) and F1.equals(F0)
+        for f in files[::3]:
+            os.remove(os.path.join(d, f))                                    # chunks lost in a stopped run
+        S2, F2 = SA.run(keep, V, T, 24, axes, np.inf, workers=2, ckpt=d)
+        assert S2.equals(S0) and F2.equals(F0) and len(os.listdir(d)) == 16
+        p = os.path.join(d, files[1])
+        r, f = pd.read_pickle(p)
+        r[0] = dict(r[0], n_nodes=-7)
+        pd.to_pickle((r, f), p)
+        S3, _ = SA.run(keep, V, T, 24, axes, np.inf, workers=2, ckpt=d)
+        assert (S3["n_nodes"] == -7).sum() == 1
+
+
 def test_sign_pnl_costs_and_clark_west_direction():
     """A flip costs two sides; CW is large when the bigger model carries the signal and the small one does not."""
     import evaluate as EV

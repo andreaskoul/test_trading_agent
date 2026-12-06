@@ -169,8 +169,13 @@ def _chunk_body(args):
     return rows, flow
 
 
-def run(st, V, T, step, axes, q_novel, W_days=7, workers=None):
-    """st: kept headlines sorted by avail (V aligned, L2-normalised). T: candle closes. step: candles per refit."""
+def run(st, V, T, step, axes, q_novel, W_days=7, workers=None, ckpt=None):
+    """st: kept headlines sorted by avail (V aligned, L2-normalised). T: candle closes. step: candles per refit.
+
+    ckpt: a directory for per-chunk results. A chunk's result does not depend on where the chunks are cut (each chunk
+    recomputes its own 24 h warm-up), so a run stopped part-way resumes from the chunks it finished and gives the
+    result of an uninterrupted run (test_state_checkpoints_resume_to_the_same_result). The caller keys the directory on
+    the inputs; a chunk file is named by its tau range and the number of taus."""
     a_ns = st["avail"].values.astype("datetime64[ns]").astype(np.int64)
     t_ns = T.values.astype("datetime64[ns]").astype(np.int64)
     taus = t_ns[::step] if step > 1 else t_ns
@@ -183,11 +188,25 @@ def run(st, V, T, step, axes, q_novel, W_days=7, workers=None):
     _G.update(taus=taus, step=step, a_ns=a_ns, V=np.ascontiguousarray(V, dtype=np.float32), axes=axes, W_ns=W_ns,
               q_novel=q_novel)
     jobs = [(a, b) for a, b in zip(cuts[:-1], cuts[1:]) if b > a]
+    path = (lambda j: os.path.join(ckpt, f"chunk_{n}_{j[0]}_{j[1]}.pkl")) if ckpt else None  # noqa: E731
+    done = {}
+    if ckpt:
+        os.makedirs(ckpt, exist_ok=True)
+        done = {j: pd.read_pickle(path(j)) for j in jobs if os.path.exists(path(j))}
+    todo = [j for j in jobs if j not in done]
+    if todo:
+        with ProcessPoolExecutor(workers, mp_context=mp.get_context("fork")) as ex:
+            for j, res in zip(todo, ex.map(_chunk, todo)):
+                done[j] = res
+                if ckpt:
+                    tmp = path(j) + f".tmp{os.getpid()}"
+                    pd.to_pickle(res, tmp)
+                    os.replace(tmp, path(j))                         # a killed run leaves no half-written chunk
     rows, flows = [], []
-    with ProcessPoolExecutor(workers, mp_context=mp.get_context("fork")) as ex:
-        for r, f in ex.map(_chunk, jobs):
-            rows += r
-            flows += f
+    for j in jobs:                                                   # assembled in tau order, as before
+        r, f = done[j]
+        rows += r
+        flows += f
     S = pd.DataFrame(rows)
     S["tau"] = pd.to_datetime(S["tau"], utc=True)
     S = S.set_index("tau").sort_index()

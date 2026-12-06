@@ -59,7 +59,8 @@ def state_run(keep, V, T, cadence, axes, key=None, workers=None):
     p = os.path.join(FEAT, f"state_{key}_{cadence}.pkl") if key else None
     if p and os.path.exists(p):
         return pd.read_pickle(p)
-    S, Fl = SA.run(keep, V, T, STEP[cadence], axes, q_novel=np.inf, workers=workers)
+    S, Fl = SA.run(keep, V, T, STEP[cadence], axes, q_novel=np.inf, workers=workers,
+                   ckpt=p[:-4] + ".chunks" if p else None)          # the tight state takes hours: resumable
     if p:
         os.makedirs(FEAT, exist_ok=True)
         pd.to_pickle((S, Fl), p)
