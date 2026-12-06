@@ -10,6 +10,7 @@ oos(X, y, H, kind, hps, first, last, train_start) -> DataFrame of forecasts, one
         per depth predicting at each round count. The thread count does not change a forecast (deterministic=True;
         test_tree_threads_do_not_change_forecasts); one thread avoids OpenMP spin-waits when the CPU is shared.
 clark_west(y, f0, f1, lag) -> (stat, one-sided p) with Newey–West HAC at `lag` (Bartlett kernel).
+placebo_shift(F, weeks) -> F moved circularly by whole weeks along the 15-minute grid (PREREG A4, condition 5).
 sign_pnl(y, f, n, cost_bp) -> mean net log return per position over the n phase offsets, rebalanced every n candles
     of time (Series on the 15-minute grid; gaps are flat, not skipped).
 """
@@ -114,3 +115,22 @@ def sign_pnl(y, f, n, cost_bp):
         turn = np.abs(np.diff(np.concatenate([[0.0], pos])))
         res.append(float((r - c * turn).sum() / max(1, np.isfinite(ff).sum())))
     return float(np.mean(res))
+
+
+def placebo_shift(F, weeks):
+    """PREREG A4: the news features F moved circularly by `weeks` weeks along its own rows.
+
+    F must be on the full 15-minute grid (no missing rows). The row at t receives the features of t - weeks; rows
+    within `weeks` of the start wrap around with a period of P = the span rounded down to whole weeks, so every row,
+    wrapped or not, keeps its time of day and weekday and only the alignment with returns is broken. The caller
+    passes F over the span the amendment names (2020-01-01 .. 2024-12-31 for validation).
+    """
+    d = np.diff(F.index.values).astype("timedelta64[m]").astype(np.int64)
+    if len(F) < 2 or not (d == 15).all():
+        raise ValueError("placebo_shift needs F on the full 15-minute grid")
+    k, P = int(weeks) * 672, (len(F) // 672) * 672
+    if not 0 < k < P:
+        raise ValueError("shift must be shorter than the span in whole weeks")
+    i = np.arange(len(F))
+    src = np.where(i >= k, i - k, i - k + P)
+    return pd.DataFrame(F.values[src], index=F.index, columns=F.columns)

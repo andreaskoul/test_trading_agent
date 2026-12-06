@@ -1,6 +1,7 @@
 """Hyper-parameter choice on the development window (PREREG_crypto_news.md §5, 'Fitting').
 
     python -I research/crypto_news/dev_models.py THETA      # -> reports/research/crypto_news/DEV_MODELS.json, .md
+    python -I research/crypto_news/dev_models.py THETA a4   # PREREG A4: tree rounds from 10 -> DEV_MODELS_A4.json, .md
 
 Development only (2020-01-01 .. 2021-12-31; the guard refuses anything later). Training expands from 2020-01-01,
 refits monthly; forecasts for 2021-01 .. 2021-12 are scored. For each horizon, every model is scored on the
@@ -28,11 +29,13 @@ START, END = "2020-01-01", "2021-12-31 23:59:59"
 FIRST, LAST = pd.Timestamp("2021-01-01", tz="UTC"), pd.Timestamp("2021-12-31 23:59:59", tz="UTC")
 ALPHAS = [10.0 ** k for k in range(-2, 6)]
 TREES = [(d, r) for d in (3, 5) for r in (50, 100, 200, 400, 800)]
+TREES_A4 = [(d, r) for d in (3, 5) for r in (10, 20, 50, 100, 200, 400, 800)]   # PREREG A4: floor lowered to 10
 MAPS = ("umap10", "umap5", "umap20", "pca10")
 TREES_SKIP = ("A1",)                         # primary: ridge for A1, trees for A2 and A3; ridge on A2/A3 is secondary
 
 
-def main(theta):
+def main(theta, a4=False):
+    trees, sfx = (TREES_A4, "_A4") if a4 else (TREES, "")
     q95 = {c: v["q95_far"] for c, v in json.load(open(os.path.join(REP, "DEV_STATE.json"))).items()}
     t0 = time.time()
     cache = os.path.join(NL.ROOT, "feat", f"dev_news_{theta}.pkl")
@@ -45,21 +48,21 @@ def main(theta):
     M, Y = BD.build_market("BTCUSDT", START, END)
     cdir = os.path.join(NL.ROOT, "feat", f"dev_oos_{theta}")      # forecasts per cell, so a restart resumes
     os.makedirs(cdir, exist_ok=True)
-    res = {"theta": theta, "q95": q95, "scored": [str(FIRST), str(LAST)], "train_start": START, "cells": {}}
+    res = {"theta": theta, "a4": a4, "trees_grid": trees, "q95": q95, "scored": [str(FIRST), str(LAST)], "train_start": START, "cells": {}}
     for H, n in MK.HORIZONS.items():
         y = Y[H][0]
         common = y.notna() & M.notna().all(1)
         for k, F in news.items():
             common &= F.reindex(M.index).notna().all(1)
         common &= (M.index > FIRST)
-        for kind, hps in (("ridge", ALPHAS), ("trees", TREES)):
+        for kind, hps in (("ridge", ALPHAS), ("trees", trees)):
             reps = {"M": M}
             reps.update({k: pd.concat([M, F.reindex(M.index)], axis=1) for k, F in news.items()
                          if kind == "ridge" or k.split(":")[0] not in TREES_SKIP})
             fc = {}
             for name, X in reps.items():
                 t1 = time.time()
-                cpath = os.path.join(cdir, f"{H}_{name.replace(':', '-')}_{kind}.pkl")
+                cpath = os.path.join(cdir, f"{H}_{name.replace(':', '-')}_{kind}{'_a4' if a4 and kind == 'trees' else ''}.pkl")
                 if os.path.exists(cpath):
                     P = pd.read_pickle(cpath)
                 else:
@@ -82,8 +85,8 @@ def main(theta):
                           "dev_cw": cw, "dev_cw_p": p,
                           "dev_sign_5bp": EV.sign_pnl(ys, pd.Series(fc[name], idx), n, 5),
                           "dev_sign_10bp": EV.sign_pnl(ys, pd.Series(fc[name], idx), n, 10)})
-    json.dump(res, open(os.path.join(REP, "DEV_MODELS.json"), "w"), indent=1, default=str)
-    L = ["# Hyper-parameters chosen on the development window (2020-21; scored 2021)", "",
+    json.dump(res, open(os.path.join(REP, f"DEV_MODELS{sfx}.json"), "w"), indent=1, default=str)
+    L = [f"# Hyper-parameters chosen on the development window (2020-21; scored 2021){' — PREREG A4 tree grid' if a4 else ''}", "",
          "The 2021 numbers are diagnostics on the window used for the choice; they are not evidence.", "",
          "| horizon | model | kind | chosen | rows | R² (vs 0) | R² of M | CW t | sign net 5 bp | 10 bp |",
          "|---|---|---|---|---:|---:|---:|---:|---:|---:|"]
@@ -92,9 +95,9 @@ def main(theta):
         f = lambda k, fmt: format(c[k], fmt) if k in c else ""  # noqa: E731
         L.append(f"| {H} | {name} | {kind} | {c['best']} | {c['n']:,} | {f('dev_r2_vs_zero', '.5f')} | "
                  f"{f('dev_r2_M', '.5f')} | {f('dev_cw', '.2f')} | {f('dev_sign_5bp', '.6f')} | {f('dev_sign_10bp', '.6f')} |")
-    open(os.path.join(REP, "DEV_MODELS.md"), "w").write("\n".join(L) + "\n")
+    open(os.path.join(REP, f"DEV_MODELS{sfx}.md"), "w").write("\n".join(L) + "\n")
     print("\n".join(L))
 
 
 if __name__ == "__main__":
-    main(float(sys.argv[1]))
+    main(float(sys.argv[1]), a4=len(sys.argv) > 2 and sys.argv[2] == "a4")

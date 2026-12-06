@@ -446,3 +446,6 @@ Written before the development reruns it calls for, and before any validation-wi
    * At 80% power, the correlation of the forecast increment with returns must be about (2.91 + 0.84)/√N_eff:
      about 0.023 at 1 hour, 0.012 at 15 minutes and 0.11 at 1 day.
    * Condition 5 lowers power further by an amount not computed here.
+5. *Note (2026-12-06, before any rerun).* In the circular shift, rows within 52·j weeks of the start wrap with a
+   period of the span rounded down to whole weeks, so the wrapped rows also keep their weekday (2020–21 is not a
+   whole number of weeks; found by `test_placebo_shift_keeps_time_of_day_and_weekday`).

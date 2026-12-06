@@ -249,6 +249,25 @@ def test_sign_pnl_steps_through_time_not_rows():
     assert abs(old - dropped) > 1e-4
 
 
+def test_placebo_shift_keeps_time_of_day_and_weekday():
+    """PREREG A4: a placebo moves features by whole weeks along the full grid; it refuses a grid with gaps."""
+    import evaluate as EV
+    t = pd.date_range("2020-01-01", "2021-12-31 23:45", freq="15min", tz="UTC")
+    F = pd.DataFrame({"slot": t.dayofweek * 96 + t.hour * 4 + t.minute // 15, "row": np.arange(len(t))}, t)
+    for w in (26, 52, 78):
+        S = EV.placebo_shift(F, w)
+        assert (S["slot"].values == F["slot"].values).all()                  # same weekday and time of day
+        k, P = w * 672, (len(t) // 672) * 672
+        assert (S["row"].values[k:] == np.arange(len(t) - k)).all()          # t gets the features of t - w weeks
+        assert (S["row"].values[:k] == np.arange(P - k, P)).all()            # the start wraps by whole weeks
+    for bad in (F.drop(t[5]), F.iloc[:100]):
+        try:
+            EV.placebo_shift(bad, 52)
+            raise AssertionError("must refuse")
+        except ValueError:
+            pass
+
+
 def test_tree_threads_do_not_change_forecasts():
     """2026-12-05: trees moved from 4 threads to 1 for speed. That is operational only if forecasts are identical."""
     import lightgbm as lgb
