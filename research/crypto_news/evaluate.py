@@ -11,8 +11,13 @@ oos(X, y, H, kind, hps, first, last, train_start) -> DataFrame of forecasts, one
         test_tree_threads_do_not_change_forecasts); one thread avoids OpenMP spin-waits when the CPU is shared.
 clark_west(y, f0, f1, lag) -> (stat, one-sided p) with Newey–West HAC at `lag` (Bartlett kernel).
 placebo_shift(F, weeks) -> F moved circularly by whole weeks along the 15-minute grid (PREREG A4, condition 5).
-sign_pnl(y, f, n, cost_bp) -> mean net log return per position over the n phase offsets, rebalanced every n candles
-    of time (Series on the 15-minute grid; gaps are flat, not skipped).
+sign_pnl(y, f, n, cost_bp, hedge=None) -> mean net log return per position over the n phase offsets, rebalanced every
+    n candles of time (Series on the 15-minute grid; gaps are flat, not skipped). With a hedge ratio (A6, S3) the
+    position is long or short ETH against hedge·BTC and both legs pay the cost.
+link='log_smear' (A6, S5): the model is fitted to log RV and the forecast returned is exp(f)·s, s the mean of
+    exp(training residual) at that refit (Duan's smearing).
+prevailing_mean(y, H, first, last, train_start) -> the training-row mean of y at each refit (A6, S1 benchmark).
+qlike(rv, h); diebold_mariano(d, lag) -> (t, one-sided p for mean d > 0, two-sided p, n), Newey-West at `lag`.
 """
 import numpy as np
 import pandas as pd
@@ -26,7 +31,12 @@ def month_starts(first, last):
     return pd.date_range(pd.Timestamp(first).floor("D"), last, freq="MS", tz="UTC")
 
 
-def _ridge_path(Xtr, ytr, Xte, alphas):
+def _smear(f_te, ytr, f_tr):
+    """Variance forecast from a log-RV model: exp(f) times the mean of exp(training residual) (Duan's smearing)."""
+    return np.exp(f_te) * np.mean(np.exp(ytr - f_tr))
+
+
+def _ridge_path(Xtr, ytr, Xte, alphas, smear=False):
     mu, sd = Xtr.mean(0), Xtr.std(0)
     sd[sd < 1e-12] = 1.0
     A = (Xtr - mu) / sd
@@ -36,10 +46,14 @@ def _ridge_path(Xtr, ytr, Xte, alphas):
     lam = np.maximum(lam, 0)
     qy = Q.T @ (A.T @ (ytr - ym))
     BQ = B @ Q
-    return {a: ym + BQ @ (qy / (lam + a * len(A))) for a in alphas}
+    out = {a: ym + BQ @ (qy / (lam + a * len(A))) for a in alphas}
+    if smear:
+        AQ = A @ Q
+        out = {a: _smear(f, ytr, ym + AQ @ (qy / (lam + a * len(A)))) for a, f in out.items()}
+    return out
 
 
-def _trees_path(Xtr, ytr, Xte, hps):
+def _trees_path(Xtr, ytr, Xte, hps, smear=False):
     import lightgbm as lgb
     out = {}
     for d in sorted({d for d, _ in hps}):
@@ -48,10 +62,12 @@ def _trees_path(Xtr, ytr, Xte, hps):
         m.fit(Xtr, ytr)
         for r in rounds:
             out[(d, r)] = m.predict(Xte, num_iteration=r)
+            if smear:
+                out[(d, r)] = _smear(out[(d, r)], ytr, m.predict(Xtr, num_iteration=r))
     return out
 
 
-def oos(X, y, H, kind, hps, first, last, train_start):
+def oos(X, y, H, kind, hps, first, last, train_start, link="identity"):
     """X: DataFrame of features (rows with any NaN are not used), y: Series, H: horizon in candles."""
     ok = X.notna().all(1) & y.notna()
     Xv, yv, idx = X.values.astype(np.float64), y.values.astype(np.float64), X.index
@@ -64,10 +80,27 @@ def oos(X, y, H, kind, hps, first, last, train_start):
         te = ok & (idx > s) & (idx <= e)
         if tr.sum() < 1000 or te.sum() == 0:
             continue
-        f = (_ridge_path if kind == "ridge" else _trees_path)(Xv[tr.values], yv[tr.values], Xv[te.values], hps)
+        f = (_ridge_path if kind == "ridge" else _trees_path)(Xv[tr.values], yv[tr.values], Xv[te.values], hps,
+                                                               smear=_link(link))
         for h, p in f.items():
             out[te.values, col[h]] = p
     return pd.DataFrame(out, index=idx, columns=[str(h) for h in hps])
+
+
+def _link(link):
+    if link not in ("identity", "log_smear"):
+        raise ValueError(f"unknown link {link}")
+    return link == "log_smear"
+
+
+def _hac_t(a, lag):
+    """t statistic of mean(a) with a Newey-West (Bartlett) variance at `lag`."""
+    u = a - a.mean()
+    n = len(a)
+    s = (u @ u) / n
+    for k in range(1, lag + 1):
+        s += 2 * (1 - k / (lag + 1)) * (u[k:] @ u[:-k]) / n
+    return a.mean() / np.sqrt(s / n)
 
 
 def clark_west(y, f0, f1, lag):
@@ -76,13 +109,37 @@ def clark_west(y, f0, f1, lag):
     m = np.isfinite(y) & np.isfinite(f0) & np.isfinite(f1)
     y, f0, f1 = y[m], f0[m], f1[m]
     a = (y - f0) ** 2 - ((y - f1) ** 2 - (f0 - f1) ** 2)
-    u = a - a.mean()
-    n = len(a)
-    s = (u @ u) / n
-    for k in range(1, lag + 1):
-        s += 2 * (1 - k / (lag + 1)) * (u[k:] @ u[:-k]) / n
-    t = a.mean() / np.sqrt(s / n)
-    return float(t), float(1 - norm.cdf(t)), int(n)
+    t = _hac_t(a, lag)
+    return float(t), float(1 - norm.cdf(t)), int(len(a))
+
+
+def diebold_mariano(d, lag):
+    """d = loss(benchmark) - loss(model), per row. Returns (t, one-sided p for mean d > 0, two-sided p, n)."""
+    from scipy.stats import norm
+    d = np.asarray(d, dtype=np.float64)
+    d = d[np.isfinite(d)]
+    t = _hac_t(d, lag)
+    return float(t), float(1 - norm.cdf(t)), float(2 * (1 - norm.cdf(abs(t)))), int(len(d))
+
+
+def qlike(rv, h):
+    """QLIKE loss of a variance forecast h for a realised variance rv (both > 0); 0 when h = rv."""
+    x = np.asarray(rv, dtype=np.float64) / np.asarray(h, dtype=np.float64)
+    return x - np.log(x) - 1.0
+
+
+def prevailing_mean(y, H, first, last, train_start):
+    """A6, S1 benchmark: at each refit, the mean of the training targets that have ended (same windows as oos)."""
+    idx = y.index
+    out = np.full(len(idx), np.nan)
+    edges = list(month_starts(first, last)) + [pd.Timestamp(last)]
+    for s, e in zip(edges[:-1], edges[1:]):
+        tr = y.notna() & (idx >= train_start) & (idx + pd.Timedelta(minutes=15 * H) <= s)
+        te = (idx > s) & (idx <= e)
+        if tr.sum() < 1000 or te.sum() == 0:
+            continue
+        out[np.asarray(te)] = float(y[tr].mean())
+    return pd.Series(out, index=idx)
 
 
 def r2_oos(y, f, f_bench=None):
@@ -91,12 +148,15 @@ def r2_oos(y, f, f_bench=None):
     return float(1 - ((y[m] - f[m]) ** 2).sum() / ((y[m] - b) ** 2).sum())
 
 
-def sign_pnl(y, f, n, cost_bp):
+def sign_pnl(y, f, n, cost_bp, hedge=None):
     """Mean over the n phase offsets of the mean net return per period of a unit sign position held n candles.
 
     y, f: Series on a 15-minute DatetimeIndex; rows may be missing. Both are first put on the full 15-minute grid, so
     "every n candles" is n candles in time, not n rows: a gap in the rows does not shift the phases. A candle without
     a forecast is flat (exiting costs one side). Plain arrays are refused, since their positions are not times.
+    hedge (A6, S3): a Series of hedge ratios b on the same grid. The position pos is pos units of ETH against
+    -pos·b units of BTC, b fixed at entry; the cost is c·(|change in pos| + |change in pos·b|), both legs. Where b is
+    missing the position is flat.
     """
     if not (isinstance(y, pd.Series) and isinstance(f, pd.Series)):
         raise TypeError("sign_pnl needs Series on a 15-minute DatetimeIndex")
@@ -105,16 +165,56 @@ def sign_pnl(y, f, n, cost_bp):
     if not (y.index.isin(g).all() and f.index.isin(g).all()):
         raise ValueError("sign_pnl: index is not on the 15-minute grid")
     y, f = y.reindex(g).values.astype(np.float64), f.reindex(g).values.astype(np.float64)
+    if hedge is not None:
+        if not isinstance(hedge, pd.Series) or not hedge.index.isin(g).all():
+            raise ValueError("sign_pnl: hedge must be a Series on the same 15-minute grid")
+        b = hedge.reindex(g).values.astype(np.float64)
     res = []
     c = cost_bp / 1e4
     for ph in range(n):
         yy, ff = y[ph::n], f[ph::n]
         pos = np.sign(ff)
         pos[~np.isfinite(ff)] = 0.0
+        if hedge is not None:
+            bb = b[ph::n]
+            pos[~np.isfinite(bb)] = 0.0
         r = np.where(np.isfinite(yy), pos * yy, 0.0)
         turn = np.abs(np.diff(np.concatenate([[0.0], pos])))
-        res.append(float((r - c * turn).sum() / max(1, np.isfinite(ff).sum())))
+        if hedge is not None:
+            turn = turn + np.abs(np.diff(np.concatenate([[0.0], pos * np.where(np.isfinite(bb), bb, 0.0)])))
+        held = np.isfinite(ff) & np.isfinite(bb) if hedge is not None else np.isfinite(ff)
+        res.append(float((r - c * turn).sum() / max(1, held.sum())))
     return float(np.mean(res))
+
+
+class Cols:
+    """A feature frame held as one array per dtype; rows(ix) returns float64 rows in the frame's column order.
+
+    The values are those of F.values (upcasting float32 to float64 is exact) without materialising F.values, which for
+    a mixed-dtype frame is a full float64 copy (A1 over 2020-24: 4.3 GB per call).
+    """
+
+    def __init__(self, F):
+        self.index, self.columns = F.index, F.columns
+        dts = [str(t) for t in F.dtypes]
+        self.groups = []
+        for dt in sorted(set(dts)):
+            cols = [i for i, t in enumerate(dts) if t == dt]
+            self.groups.append((cols, F.iloc[:, cols].to_numpy()))
+        self.inv = np.argsort(np.concatenate([c for c, _ in self.groups]))
+        self.notna = np.logical_and.reduce([~np.isnan(a).any(axis=1) for _, a in self.groups])
+
+    def rows(self, ix):
+        return np.hstack([a[ix].astype(np.float64) for _, a in self.groups])[:, self.inv]
+
+
+def placebo_index(n, weeks):
+    """Row map of placebo_shift for n rows on the full 15-minute grid: row i takes row src[i]."""
+    k, P = int(weeks) * 672, (n // 672) * 672
+    if not 0 < k < P:
+        raise ValueError("shift must be shorter than the span in whole weeks")
+    i = np.arange(n)
+    return np.where(i >= k, i - k, i - k + P)
 
 
 def placebo_shift(F, weeks):
@@ -128,35 +228,44 @@ def placebo_shift(F, weeks):
     d = np.diff(F.index.values).astype("timedelta64[m]").astype(np.int64)
     if len(F) < 2 or not (d == 15).all():
         raise ValueError("placebo_shift needs F on the full 15-minute grid")
-    k, P = int(weeks) * 672, (len(F) // 672) * 672
-    if not 0 < k < P:
-        raise ValueError("shift must be shorter than the span in whole weeks")
-    i = np.arange(len(F))
-    src = np.where(i >= k, i - k, i - k + P)
-    return pd.DataFrame(F.values[src], index=F.index, columns=F.columns)
+    src = placebo_index(len(F), weeks)
+    G = F.iloc[src].copy()                                       # keeps each column's dtype (A1: float32 blocks)
+    G.index = F.index
+    return G
 
 
-def ridge_stream(parts, y, H, alpha, first, last, train_start, block=20000):
+def ridge_stream(parts, y, H, alpha, first, last, train_start, block=20000, link="identity", perms=None):
     """The ridge of oos(kind='ridge') for one penalty, built from running cross-products (validation read).
 
-    parts: DataFrames on one 15-minute index, used side by side as the features (rows with any NaN are not used).
+    parts: DataFrames (or Cols) on one 15-minute index, used side by side as the features (rows with any NaN are not
+    used). perms: per part None or a row map (placebo_index); part j then supplies row perms[j][i] at row i, which
+    equals passing placebo_shift(part) without copying it.
     Same windows, rows, standardisation and solution as _ridge_path: features standardised on the training rows
     (population sd), unpenalised intercept, penalty alpha on the mean squared error. Training rows are added in
     time order as their targets end, so the full design matrix is never held in float64. Sums are taken about a
     fixed reference (the first block's mean) to keep the variance arithmetic exact enough. Returns a Series of
-    forecasts (NaN outside the scored months).
+    forecasts (NaN outside the scored months). link='log_smear': y is log RV, and the forecast is exp(f) times the mean
+    of exp(residual) over the same training rows (a second pass over them at each refit).
     """
+    smear = _link(link)
+    parts = [p if isinstance(p, Cols) else Cols(p) for p in parts]
+    perms = list(perms) if perms is not None else [None] * len(parts)
+    if len(perms) != len(parts):
+        raise ValueError("ridge_stream: one perm (or None) per part")
     idx = parts[0].index
-    ok = y.notna().values.copy()
     for p in parts:
-        ok &= p.notna().all(axis=1).values
+        if not p.index.equals(idx):
+            raise ValueError("ridge_stream: parts must share one index")
+    ok = y.notna().values.copy()
+    for p, pm in zip(parts, perms):
+        ok &= p.notna if pm is None else p.notna[pm]                   # a placebo part: row i holds row pm[i]
     yv = y.values.astype(np.float64)
     elig = np.where(ok & (idx >= train_start))[0]
     tend = idx[elig] + pd.Timedelta(minutes=15 * H)
     out = np.full(len(idx), np.nan)
 
     def rows(ix):
-        return np.hstack([p.values[ix].astype(np.float64) for p in parts])
+        return np.hstack([p.rows(ix if pm is None else pm[ix]) for p, pm in zip(parts, perms)])
 
     S = sx = sxy = ref = None
     sy, n, cut = 0.0, 0, 0
@@ -189,6 +298,13 @@ def ridge_stream(parts, y, H, alpha, first, last, train_start, block=20000):
         Aty = (sxy - mu * sy) / sd
         lam, Q = np.linalg.eigh(AtA)
         lam = np.maximum(lam, 0)
-        B = (rows(te) - ref - mu) / sd
-        out[te] = ym + (B @ Q) @ ((Q.T @ Aty) / (lam + alpha * n))
+        w = Q @ ((Q.T @ Aty) / (lam + alpha * n))                  # coefficients on the standardised features
+        f = ym + ((rows(te) - ref - mu) / sd) @ w
+        if smear:
+            acc = 0.0
+            for j in range(0, cut, block):
+                ix = elig[j:min(cut, j + block)]
+                acc += float(np.exp(yv[ix] - (ym + ((rows(ix) - ref - mu) / sd) @ w)).sum())
+            f = np.exp(f) * acc / n
+        out[te] = f
     return pd.Series(out, index=idx)
