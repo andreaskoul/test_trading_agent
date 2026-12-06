@@ -483,5 +483,19 @@ results of the rules A4 fixed; nothing in A4 is changed by them.
   4. **1-day A3-tight with ridge chose α = 10⁵.** At that penalty its forecast barely moves: the aligned features
      and all three placebos give the same gain (−0.00046), so condition 5, which asks for a strictly larger gain,
      cannot hold. This is the choice the rule makes; it is not changed.
-* *Next, before the lock:* the dry run of `read.py` on 2020–21, inspected against the development forecasts (trees
-  identical, ridge equal to about 1e-9, since `evaluate.ridge_stream` replaces the in-memory ridge for the read).
+* *Dry run of `read.py` on 2020–21 (2026-12-06; `READ_dry.md`, `.json`, which record the code's sha256).* The same
+  code as the validation read, on the development window (scored 2021, placebo shifts 26 / 52 / 78 weeks).
+  1. **It reproduces the development pass.** Trees are identical in every cell. The streamed ridge
+     (`evaluate.ridge_stream`) agrees with the in-memory ridge to 6e-14 relative. Clark–West t agrees to 2e-13 and
+     the sign figures are identical, in both tables. The gate passed (2021: 34,560 kept headlines, 98.8% of the
+     unique titles).
+  2. **The first dry run found a difference, now removed** (`dry/READ_dry_1_float32cast.md`). It differed for
+     A2-umap10 with trees at 4 h and 1 day (up to 3.7%), because `read.py` cast A1 and A2 to float32, while the
+     development pass kept five float64 columns. The cast is removed. Forecast caches are keyed on the code.
+  3. **On this window the registered test passes one cell, and condition 5 stops it.** A3-loose with trees at
+     1 day (the A3 choice, 50 rounds) meets conditions 1–4: CW t 3.03, Holm p 0.019 over 16, sign +5.1 bp at 5 bp
+     and +2.2 bp at 10 bp. Two of its three placebos gain more than it does (0.0249 and 0.0377, against 0.0142).
+     The A4 family passes no cell. This is the window the choices were made on, so it is not evidence about news;
+     it shows the registered test passing a cell that its own placebos beat.
+  4. Runtime 27 minutes. The validation read is estimated at about 15–16 hours, most of it the tight state over
+     2019-09 – 2024-12.
