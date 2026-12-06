@@ -332,6 +332,7 @@ A passing cell goes to the sealed read, where the sign of the R² gain and the n
   flagged: 6 of the 80 pairs read in [0.94, 0.98). They carry little content, and the error is disclosed.
 * *Reader.* Claude, in session, with the criterion written into `DEDUP_JUDGED*.json`. The owner may re-read the pairs
   before the lock.
+* *Owner's review (2026-12-06):* "Accept deduplication". θ = 0.94 with the numbers guard stands for the lock.
 
 **A2 (2026-12-05): implementation details, fixed before any model is scored** (`build.py`, `evaluate.py`,
 `dev_models.py`). No market outcome has been examined.
