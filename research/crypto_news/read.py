@@ -75,6 +75,16 @@ def sha256(p):
     return h.hexdigest()
 
 
+def code_hash():
+    """sha256 over the source files of research/crypto_news, in name order."""
+    h = hashlib.sha256()
+    for f in sorted(os.listdir(HERE)):
+        if f.endswith(".py"):
+            h.update(f.encode())
+            h.update(open(os.path.join(HERE, f), "rb").read())
+    return h.hexdigest()
+
+
 def git(*a):
     return subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True)
 
@@ -90,6 +100,10 @@ def check_lock():
         raise SystemExit("the code differs from the locked commit")
     if git("status", "--porcelain", "--", "research/crypto_news").stdout.strip():
         raise SystemExit("uncommitted changes in research/crypto_news")
+    br = git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()                # §6: committed and pushed
+    if git("fetch", "-q", "origin", br).returncode != 0 or \
+            git("diff", "--quiet", "FETCH_HEAD", "HEAD", "--", lock, "research/crypto_news").returncode != 0:
+        raise SystemExit("the lock and the code must be pushed to origin as they are here")
     if sha256(PLAN) != L["plan_sha256"]:
         raise SystemExit("the plan differs from the locked plan")
     store = json.load(open(os.path.join(REP, "STORE.json")))["datasets"]
@@ -143,7 +157,8 @@ class Forecasts:
 
     def __init__(self, mode, M, Y, news, cfg):
         self.M, self.Y, self.news, self.cfg = M, Y, news, cfg
-        self.dir = os.path.join(NL.ROOT, "feat", f"read_{mode}")
+        # Keyed on the code: a forecast cached by other code (or other features) is never reused.
+        self.dir = os.path.join(NL.ROOT, "feat", f"read_{mode}_{code_hash()[:12]}")
         os.makedirs(self.dir, exist_ok=True)
         self.first, self.last, self.start = ts(cfg["first"]), ts(cfg["last"]), ts(cfg["start"])
 
@@ -261,7 +276,8 @@ def main(mode):
     t0 = time.time()
     q95 = {c: v["q95_far"] for c, v in json.load(open(os.path.join(REP, "DEV_STATE.json"))).items()}
     news = BD.build_news(THETA, cfg["start"], cfg["last"], q95=q95, maps=("umap10",))
-    news = {k: v.astype(np.float32) for k, v in news.items()}
+    # The features exactly as build_news returns them, as in the development pass (A1 and A2 keep five float64
+    # columns). A cast to float32 moved tree splits (dry run, 2026-12-06: up to 3.7% at 1 day for A2-umap10).
     M, Y = BD.build_market("BTCUSDT", cfg["start"], cfg["last"])
     for F in news.values():
         if not F.index.equals(M.index):
@@ -274,7 +290,7 @@ def main(mode):
     reg_hp, a4_hp = choices()
     fc = Forecasts(mode, M, Y, news, cfg)
     first, last = ts(cfg["first"]), ts(cfg["last"])
-    res = {"mode": mode, "theta": THETA, "window": [cfg["first"], cfg["last"]], "train_start": cfg["start"],
+    res = {"mode": mode, "code_sha256": code_hash(), "theta": THETA, "window": [cfg["first"], cfg["last"]], "train_start": cfg["start"],
            "shifts_weeks": cfg["shifts"], "lock": L, "kept_headlines": kept, "rows": {}, "a4": {}, "registered": {}}
     for H, n in MK.HORIZONS.items():
         y = Y[H][0]
