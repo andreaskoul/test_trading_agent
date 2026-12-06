@@ -463,14 +463,14 @@ def family_rows(fam, H, win, T, B, news):
     return r
 
 
-def main(mode):
+def prepare(mode, t0):
+    """Features, targets and benchmarks of the read, after the lock and input checks (validation) or the guard (dry)."""
     cfg = MODES[mode]
     L = check_lock() if mode == "validation" else None
     if L:
         verify_inputs(L)
     elif guard.allowed_end() != guard.OPEN_END:
         raise SystemExit("dry runs only without a lock")
-    t0 = time.time()
     q95 = {c: v["q95_far"] for c, v in json.load(open(os.path.join(REP, "DEV_STATE.json"))).items()}
     news = BD.build_news(THETA, cfg["start"], cfg["last"], q95=q95, maps=MAPS)
     # The features exactly as build_news returns them (dry run 1, 2026-12-06: a float32 cast moved tree splits).
@@ -491,12 +491,19 @@ def main(mode):
     kp = st[(st["dup_sim"] < THETA) & (st["avail"] > ts(cfg["first"]))]
     kept = kp["avail"].dt.year.astype(str).value_counts().to_dict()
     del st, kp
-    reg_hp, a4_hp, sec_hp = choices()
-    FAM = families(reg_hp, a4_hp, sec_hp)
     T = {"btc": {H: Y[H][0] for H in MK.HORIZONS}, "eth": E["y_ETH"], "res": E["resid"],
          "lrv": {H: SE.log_rv(Y[H][1]) for H in MK.HORIZONS}}
     B = {"M": [M], "M_ETH": [E["M_ETH"]], "M_RES": [E["M_RES"]]}
     fc = Forecasts(mode, cfg, grid, T, B, news, {H: Y[H][1] for H in MK.HORIZONS})
+    return cfg, L, fc, M, E, kept
+
+
+def main(mode):
+    t0 = time.time()
+    cfg, L, fc, M, E, kept = prepare(mode, t0)
+    grid, T, B, news = fc.grid, fc.T, fc.B, fc.news
+    reg_hp, a4_hp, sec_hp = choices()
+    FAM = families(reg_hp, a4_hp, sec_hp)
     first, last = ts(cfg["first"]), ts(cfg["last"])
     win = ((grid > first) & (grid <= last))
     n_tests = sum(len(FAM[f]["cells"]) * len(MK.HORIZONS) for f in SECONDARY)
