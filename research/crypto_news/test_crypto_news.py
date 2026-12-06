@@ -268,6 +268,55 @@ def test_placebo_shift_keeps_time_of_day_and_weekday():
             pass
 
 
+def test_ridge_stream_equals_ridge_path():
+    """The read's memory-light ridge must give the forecasts of oos(kind='ridge'), and use only ended targets."""
+    import evaluate as EV
+    rng = np.random.default_rng(11)
+    t = pd.date_range("2020-01-01 00:15", "2020-12-31 23:45", freq="15min", tz="UTC")
+    X = pd.DataFrame(rng.normal(size=(len(t), 6)) * [1, 2, 0.1, 5, 1, 1] + [0, 3, -9, 0, 50, 0], t)
+    X.iloc[:, 5] = (t.hour == 3).astype(float)                                # a one-hot column
+    y = pd.Series(0.3 * X.iloc[:, 0] - 0.01 * X.iloc[:, 4] + rng.normal(size=len(t)), t)
+    y.iloc[rng.choice(len(t), 500, replace=False)] = np.nan
+    X.iloc[rng.choice(len(t), 300, replace=False), 2] = np.nan
+    first, last, start = pd.Timestamp("2020-07-01", tz="UTC"), pd.Timestamp("2020-12-31 23:59:59", tz="UTC"), t[0]
+    for H in (1, 96):
+        for a in (0.01, 10.0):
+            ref = EV.oos(X, y, H, "ridge", [a], first, last, start)[str(a)]
+            new = EV.ridge_stream([X.iloc[:, :3], X.iloc[:, 3:]], y, H, a, first, last, start, block=3000)
+            m = ref.notna()
+            assert m.sum() > 10000 and (new.notna() == m).all()
+            assert np.allclose(new[m], ref[m], rtol=1e-9, atol=1e-12)
+    # a target that has not ended by the refit must not enter: move one late training target far away
+    y2 = y.copy()
+    y2[pd.Timestamp("2020-06-30 23:00", tz="UTC")] = 1e6                     # ends after the 07-01 refit for H = 96
+    a = EV.ridge_stream([X], y, 96, 10.0, first, last, start)
+    b = EV.ridge_stream([X], y2, 96, 10.0, first, last, start)
+    july = (a.index > first) & (a.index <= pd.Timestamp("2020-07-31 23:59", tz="UTC"))
+    assert np.allclose(a[july].dropna(), b[july].dropna())
+
+
+def test_read_decision_rules():
+    """read.py: Holm step-down with monotone adjusted p; conditions 1-5 of §5 and A4 exactly as registered."""
+    import read as RD
+    h = RD.holm({"a": 0.01, "b": 0.04, "c": 0.03})
+    assert np.allclose([h["a"], h["c"], h["b"]], [0.03, 0.06, 0.06])
+    base = {"p": 0.001, "gain": 0.002, "gain_by_period": {"y1": 0.001, "y2": -0.001, "y3": 0.003},
+            "sign_5bp": 1e-5, "sign_10bp": 0.0, "placebo_gain": {"52": 0.001, "104": -0.002}}
+    cells = {"x": dict(base), "y": dict(base, placebo_gain={"52": 0.0021}), "z": dict(base, sign_10bp=-1e-9),
+             "w": dict(base, gain_by_period={"y1": 0.001, "y2": -0.001, "y3": 0.0}), "v": dict(base, p=0.2),
+             "u": dict(base, placebo_gain={"52": 0.003, "104": -0.003})}       # beats the mean, not each placebo
+    RD.verdicts(cells, True)
+    assert cells["x"]["pass"]                                                  # all five hold (10 bp: does not lose)
+    assert not cells["y"]["pass"] and not cells["y"]["conditions"]["5_placebo"]
+    assert not cells["z"]["pass"] and not cells["z"]["conditions"]["4_sign"]
+    assert not cells["u"]["pass"] and not cells["u"]["conditions"]["5_placebo"]
+    assert not cells["w"]["pass"] and not cells["w"]["conditions"]["3_periods"]   # a zero gain is not a gain
+    assert not cells["v"]["pass"] and abs(cells["v"]["holm_p"] - 0.2) < 1e-12   # last of 6: multiplier 1
+    reg = {"x": dict(base, placebo_gain={"52": 0.01})}
+    RD.verdicts(reg, False)
+    assert reg["x"]["pass"] and "5_placebo" not in reg["x"]["conditions"]     # the registered table: 1-4 only
+
+
 def test_tree_threads_do_not_change_forecasts():
     """2026-12-05: trees moved from 4 threads to 1 for speed. That is operational only if forecasts are identical."""
     import lightgbm as lgb

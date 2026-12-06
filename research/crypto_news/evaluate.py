@@ -134,3 +134,61 @@ def placebo_shift(F, weeks):
     i = np.arange(len(F))
     src = np.where(i >= k, i - k, i - k + P)
     return pd.DataFrame(F.values[src], index=F.index, columns=F.columns)
+
+
+def ridge_stream(parts, y, H, alpha, first, last, train_start, block=20000):
+    """The ridge of oos(kind='ridge') for one penalty, built from running cross-products (validation read).
+
+    parts: DataFrames on one 15-minute index, used side by side as the features (rows with any NaN are not used).
+    Same windows, rows, standardisation and solution as _ridge_path: features standardised on the training rows
+    (population sd), unpenalised intercept, penalty alpha on the mean squared error. Training rows are added in
+    time order as their targets end, so the full design matrix is never held in float64. Sums are taken about a
+    fixed reference (the first block's mean) to keep the variance arithmetic exact enough. Returns a Series of
+    forecasts (NaN outside the scored months).
+    """
+    idx = parts[0].index
+    ok = y.notna().values.copy()
+    for p in parts:
+        ok &= p.notna().all(axis=1).values
+    yv = y.values.astype(np.float64)
+    elig = np.where(ok & (idx >= train_start))[0]
+    tend = idx[elig] + pd.Timedelta(minutes=15 * H)
+    out = np.full(len(idx), np.nan)
+
+    def rows(ix):
+        return np.hstack([p.values[ix].astype(np.float64) for p in parts])
+
+    S = sx = sxy = ref = None
+    sy, n, cut = 0.0, 0, 0
+    edges = list(month_starts(first, last)) + [pd.Timestamp(last)]
+    for s, e in zip(edges[:-1], edges[1:]):
+        new_cut = int(np.searchsorted(tend.values, np.datetime64(s.tz_convert(None) if s.tzinfo else s), side="right"))
+        while cut < new_cut:
+            ix = elig[cut:min(new_cut, cut + block)]
+            Xb, yb = rows(ix), yv[ix]
+            if ref is None:
+                ref = Xb.mean(0)
+                p_ = Xb.shape[1]
+                S, sx, sxy = np.zeros((p_, p_)), np.zeros(p_), np.zeros(p_)
+            Xb -= ref
+            S += Xb.T @ Xb
+            sx += Xb.sum(0)
+            sxy += Xb.T @ yb
+            sy += yb.sum()
+            n += len(ix)
+            cut += len(ix)
+        te = np.where(ok & (idx > s) & (idx <= e))[0]
+        if n < 1000 or len(te) == 0:
+            continue
+        mu = sx / n
+        var = np.maximum(np.diag(S) / n - mu ** 2, 0.0)
+        sd = np.sqrt(var)
+        sd[sd < 1e-12] = 1.0
+        ym = sy / n
+        AtA = (S - n * np.outer(mu, mu)) / np.outer(sd, sd)
+        Aty = (sxy - mu * sy) / sd
+        lam, Q = np.linalg.eigh(AtA)
+        lam = np.maximum(lam, 0)
+        B = (rows(te) - ref - mu) / sd
+        out[te] = ym + (B @ Q) @ ((Q.T @ Aty) / (lam + alpha * n))
+    return pd.Series(out, index=idx)

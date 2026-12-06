@@ -59,30 +59,38 @@ def echo(st_all, theta, T):
     return pd.DataFrame(out, index=T)
 
 
-def mean_memory(st, V, T, halves=("1h", "6h", "24h"), with_var=False):
-    """Weighted mean vectors (carried forward when no weight), intensities, optional weighted variances."""
+def mean_memory(st, V, T, halves=("1h", "6h", "24h"), with_var=False, keep_means=None):
+    """Weighted mean vectors (carried forward when no weight), intensities, optional weighted variances.
+
+    Each block is cast to float32 before stacking (the same values as stacking in float64 and casting after, with
+    less memory); only the float64 means named in keep_means (all if None) are returned for later use.
+    """
     k, age = arrival(st, T)
     cols, blocks = [], []
     means = {}
     for h in halves:
         S, N = ew_sums(k, age, V, len(T), HALF[h])
         M = np.where(N[:, None] > 1e-9, S / np.maximum(N, 1e-12)[:, None], np.nan)
+        del S
         M = pd.DataFrame(M, index=T).ffill().values                    # no news: last available mean
-        means[h] = M
-        blocks.append(M)
+        blocks.append(M.astype(np.float32))
         cols += [f"m{h}_{j}" for j in range(V.shape[1])]
-        blocks.append(np.log1p(N)[:, None])
+        blocks.append(np.log1p(N)[:, None].astype(np.float32))
         cols.append(f"n_{h}")
         if with_var:
             S2, _ = ew_sums(k, age, V ** 2, len(T), HALF[h])
             var = np.where(N[:, None] > 1e-9, S2 / np.maximum(N, 1e-12)[:, None] - M ** 2, np.nan)
-            blocks.append(var)
+            del S2
+            blocks.append(var.astype(np.float32))
             cols += [f"v{h}_{j}" for j in range(V.shape[1])]
-    return pd.DataFrame(np.hstack(blocks).astype(np.float32), index=T, columns=cols), means
+        if keep_means is None or h in keep_means:
+            means[h] = M
+        del M
+    return pd.DataFrame(np.hstack(blocks), index=T, columns=cols), means
 
 
 def a1(st, X, T, ech):
-    F, means = mean_memory(st, X[st["row"].values], T)
+    F, means = mean_memory(st, X[st["row"].values], T, keep_means=("1h", "24h"))
     shock = pd.DataFrame((means["1h"] - means["24h"]).astype(np.float32), index=T,
                          columns=[f"shock_{j}" for j in range(X.shape[1])])
     return pd.concat([F, shock, ech], axis=1)
