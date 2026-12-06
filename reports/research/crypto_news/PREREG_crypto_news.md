@@ -586,3 +586,79 @@ target exists.
    direction of the Diebold–Mariano statistic; the prevailing mean trains only on ended targets. Then the
    development choices for S1 and S5, and a dry run of the whole lock-1 read on 2020–21, inspected against the
    development forecasts.
+
+**A7 (2026-12-06): how the lock-1 secondaries are implemented, their development choices, and the dry run; written
+before any validation-window target exists.** Nothing here changes a definition of A6; items 1–3 state where the
+code is more specific than A6's text.
+1. **S3 cost, as implemented.** Each period of the sign strategy holds pos units of ETH against −pos·β units of BTC,
+   with β the value at the period's entry. The cost is c·|Δpos| on the ETH leg plus c·|Δ(pos·β)| on the BTC leg.
+   Entering or leaving from flat therefore costs c·(1 + |β|), as A6 says. Holding the same sign over consecutive
+   periods also pays c·|Δβ| for re-hedging the BTC leg, which A6 did not mention. Where β is missing the position
+   is flat (`evaluate.sign_pnl(hedge=…)`; `test_hedged_sign_strategy_charges_both_legs`).
+2. **Rows and benchmarks.** The registered table keeps conditions 1–4 and has no placebos (A4.3). S4c reads the
+   UMAP-10 forecasts of the primary family and the PCA-10 forecasts of S4 PCA-10, on the rows where the BTC target, M
+   and both maps are defined; its only defined condition is condition 1 (Holm over 8 on the two-sided p), and the
+   report gives the direction. S1's benchmark is the prevailing mean, which needs no hyper-parameter. S5's benchmark
+   M uses the S5 choice for M (A6 §3: choices "for M and for each cell type").
+3. **Engineering that does not change a forecast.** Each forecast is a job computed once, in a pool of four
+   one-thread workers, and cached under a directory keyed on the code. The tight state run saves each chunk as it
+   finishes and resumes from them; a chunk's result does not depend on where chunks are cut
+   (`test_state_checkpoints_resume_to_the_same_result`).
+4. **Contract tests and the mutation check** (CLAUDE.md rule 12; A6 §5). New tests in `test_crypto_news.py`:
+   * β and the residual use only candles ending at or before t;
+   * the hedged sign strategy charges both legs;
+   * smearing and QLIKE;
+   * the direction of the Diebold–Mariano statistic, and the purge in the prevailing mean;
+   * per-dtype rows and placebo row maps equal the plain frames;
+   * the read's families, jobs and rows;
+   * every kind of forecast job, computed on synthetic data;
+   * the whole read end to end on synthetic data (one horizon), with a planted signal that passes exactly its own
+     two primary cells, and a feature gap whose placebo image is scored, which fails the gate;
+   * the state run resumes to the same result.
+
+   `mutation_check.py` plants 26 faults; each must make its test fail with the expected exception. All 26 are
+   caught. 23 fail an assertion. Three fail another way, which is the failure the read itself would show:
+   * a placebo row map that ignores missing rows: a LinAlgError (NaN rows enter the cross-products);
+   * a stage-1 job looked up as a benchmark: a KeyError;
+   * every family scored on the primary rows: the read's own quality gate (forecasts missing on scored rows).
+
+   Two faults in the harness were found and fixed on the way.
+   * It let the test module keep the original `state` module, so the two state mutations failed for an unrelated
+     reason (a PicklingError). It now replaces every loaded reference to the module, and counts only the expected
+     exception.
+   * It let the read's own exit (SystemExit, raised by the quality gate) stop the harness instead of counting it.
+5. **Development choices for S1 and S5** (`DEV_SECONDARY.json`, `.md`; 100 minutes). Read before any validation
+   target exists. Two consequences of the registered rule are recorded here so that the read is not read wrongly:
+   * *S1.* Every tree cell chose (3, 10), the smallest of the grid. Nine of the 16 ridge cells chose α = 10⁵, the
+     largest. Such a forecast is the prevailing mean in all but name: on 2021, in all nine, it differs from it by
+     at most 3.7e-7 (under 1e-5 of the target's sd), and it is long in 100% of candles. For such a cell the gain is
+     about 0, condition 5 cannot hold (the placebos give the same forecast), and the sign strategy is buy-and-hold
+     in the sign of the training mean, so condition 4 there measures the market's drift, not news.
+   * *S5.* Several choices sit at an edge of the grid: 800 rounds (the most) for M and the three tree cells at
+     15 min, and α = 0.01 (the least) for M at 15 min and for A3 with ridge at 15 min, 1 h and 4 h. M + A1 with ridge
+     cannot reproduce M at any penalty, because the penalty shrinks M's coefficients with A1's: at 15 min the best
+     grid point's mean QLIKE is 1.15 times M's. Smearing behaves as intended: for M, mean RV/h is 0.99–1.05 on 2021.
+6. **Dry run of the whole lock-1 read on 2020–21** (`READ_dry.md`, `.json`; code sha256 c841f29c…; 708 forecasts in
+   55 minutes on four workers). Scored 2021, placebo shifts 26 / 52 / 78 weeks. Inspected for content (rule 11).
+   * *The first attempt stopped at its first S1 job*, before anything was scored: the stage-1 marker was looked up as
+     a benchmark. It is fixed, and the two read tests of item 4 that run the read itself were added.
+   * *It reproduces the development pass wherever one exists.* 142 forecasts have a development counterpart. The 72
+     tree forecasts are identical; the ridge forecasts agree to 6.0e-14 (returns) and 1.9e-13 (log variance),
+     relative. The primary family's aligned and placebo gains agree with `dev_placebo` to 4.4e-16. Every S1 and S5
+     cell has the R², Clark–West t, QLIKE ratio, Diebold–Mariano t and row count of `DEV_SECONDARY.json`.
+   * *ETH and the residual have no development counterpart; their content was checked.*
+     * β over 2021: median 1.04, 1–99% 0.79–1.27, defined on every candle. It equals a direct OLS fit at 40 random
+       candles to 2.0e-14.
+     * The residual carries 28–38% of ETH's variance, by horizon. Its correlation with the BTC return is −0.08 to
+       0.02; ETH's own is 0.79–0.85.
+     * M_ETH differs from M in every non-calendar column.
+     * The S3 sign figures equal a hedged recomputation exactly, and differ from the unhedged one.
+   * *Rows and gate.* Every family keeps at least 97.1% of the 35,039 candles (the primary rows at 1 day: 34,030).
+     The gate passed (2021: 34,560 kept headlines). None of the seven representations has a gap on 2020–21. A
+     placebo forecast must exist on every scored row, so a gap in 2022–24 whose placebo image is a scored candle
+     would fail the gate, after the records are saved.
+   * *What it shows on this window.* This is the window the choices were made on, so it is not evidence. No cell of
+     the primary family or of any secondary family meets all its conditions. The registered table again passes only
+     A3-loose with trees at 1 day, the cell its own placebos beat (A5).
+   * *Runtime.* The validation read is estimated at about 19–21 hours: about 13 for the tight state over
+     2019-09 – 2024-12, and about six times the dry run's forecasting.
