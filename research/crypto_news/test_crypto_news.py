@@ -317,6 +317,24 @@ def test_read_decision_rules():
     assert reg["x"]["pass"] and "5_placebo" not in reg["x"]["conditions"]     # the registered table: 1-4 only
 
 
+def test_read_quality_gate():
+    """read.py gate (rule 9): coverage against what was expected (rule 3), finite forecasts, headline volume."""
+    import read as RD
+    cfg = dict(RD.MODES["validation"])
+    good_rows = {"candles": 1000, "target_and_M": 950, "scored": 941, "target_missing_minute": 50}
+    kept = {"2022": 41802, "2023": 63468, "2024": 131996}                  # 80% of the plan's counts, rounded up
+    res = {"rows": {"1h": dict(good_rows)}, "a4": {"c": {"finite": True}}, "registered": {"c": {"finite": True}}}
+    assert RD.gate(res, cfg, kept) == []
+    bad = [dict(res, rows={"1h": dict(good_rows, target_and_M=949)}),       # 94.9% of candles have a target
+           dict(res, rows={"1h": dict(good_rows, scored=940)}),             # news missing on > 1% of those
+           dict(res, a4={"c": {"finite": False}}),                          # a forecast missing on a scored row
+           dict(res, registered={"c": {"finite": False}})]
+    for r in bad:
+        assert len(RD.gate(r, cfg, kept)) == 1
+    assert len(RD.gate(res, cfg, dict(kept, **{"2024": 131995}))) == 1       # one headline below 80% of 164,994
+    assert len(RD.gate(res, cfg, {"2022": 41802, "2023": 63468})) == 1       # a year with no headlines at all
+
+
 def test_tree_threads_do_not_change_forecasts():
     """2026-12-05: trees moved from 4 threads to 1 for speed. That is operational only if forecasts are identical."""
     import lightgbm as lgb

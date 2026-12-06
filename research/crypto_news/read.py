@@ -49,16 +49,17 @@ MODES = {
     "validation": dict(start="2020-01-01", first="2022-01-01", last="2024-12-31 23:59:59",
                        periods=[("2022", "2022-01-01", "2022-12-31 23:59:59"), ("2023", "2023-01-01", "2023-12-31 23:59:59"),
                                 ("2024", "2024-01-01", "2024-12-31 23:59:59")],
-                       shifts=(52, 104, 156, 208), kept_min={"2022": 41800, "2023": 63400, "2024": 132000}),
+                       shifts=(52, 104, 156, 208), years=("2022", "2023", "2024")),
     "dry": dict(start="2020-01-01", first="2021-01-01", last="2021-12-31 23:59:59",
                 periods=[("2021-01..04", "2021-01-01", "2021-04-30 23:59:59"), ("2021-05..08", "2021-05-01", "2021-08-31 23:59:59"),
                          ("2021-09..12", "2021-09-01", "2021-12-31 23:59:59")],
-                shifts=(26, 52, 78), kept_min={"2021": 28000}),
+                shifts=(26, 52, 78), years=("2021",)),
 }
 # Quality gate: candles with a complete target and M >= 95% of the window's candles; scored rows (news defined too)
 # >= 99% of those; kept headlines per year >= 80% of the plan's unique-title counts (§2: 2021 34,972; 2022 52,252;
 # 2023 79,334; 2024 164,994).
-TARGET_MIN, SCORED_MIN = 0.95, 0.99
+TARGET_MIN, SCORED_MIN, KEPT_MIN = 0.95, 0.99, 0.80
+UNIQUE_TITLES = {"2021": 34972, "2022": 52252, "2023": 79334, "2024": 164994}
 ALPHA = 0.05
 
 
@@ -229,9 +230,9 @@ def gate(res, cfg, kept):
         for k, c in res[tab].items():
             if not c["finite"]:
                 fails.append(f"{tab} {k}: a forecast is missing on a scored row")
-    for y, m in cfg["kept_min"].items():
-        if kept.get(y, 0) < m:
-            fails.append(f"kept headlines {y}: {kept.get(y, 0)} < {m}")
+    for y in cfg["years"]:
+        if kept.get(y, 0) < KEPT_MIN * UNIQUE_TITLES[y]:
+            fails.append(f"kept headlines {y}: {kept.get(y, 0)} < {KEPT_MIN:.0%} of {UNIQUE_TITLES[y]}")
     return fails
 
 
