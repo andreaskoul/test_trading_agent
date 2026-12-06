@@ -500,3 +500,89 @@ results of the rules A4 fixed; nothing in A4 is changed by them.
      it shows the registered test passing a cell that its own placebos beat.
   4. Runtime 27 minutes. The validation read is estimated at about 15–16 hours, most of it the tight state over
      2019-09 – 2024-12.
+
+**A6 (2026-12-06): the secondary analyses, defined before any of them is coded or run; a correction to §4.** The
+owner, 2026-12-06: "Accept deduplication. Plan and execute the secondary analysis per your recommendation (all with
+stat rigor and depth)". The recommendation: the secondaries that reuse the primary features are read with the
+primary family under one lock (lock 1); those that need new state runs or new data are defined here and read under
+a second lock (lock 2). Written before any secondary model is fitted on any window and before any validation-window
+target exists.
+1. **Correction to §4 (M+).** Binance USD-M futures metrics start on **2020-09-01 for BTCUSDT** (2021-12-01 for
+   ETHUSDT), not 2021-12. The earlier date was an unchecked assumption in `fetch_binance.py`, repeated in §4
+   (`FUTURES_CHECK.md`; store `crypto_binance` cf0e8ec9). M+ is therefore developed on 2020-09-01 – 2021-12-31
+   (scored 2021) and trained from 2020-09-01 in validation.
+2. **Rules for every secondary family.**
+   * *Measurement only.* No secondary cell goes to the sealed read, and no secondary result changes a primary
+     choice or verdict.
+   * *Families and Holm.* The families are listed below. Holm at α = 0.05 within each family; no correction across
+     families. Each report states the number of families and of secondary tests, and the Bonferroni threshold over
+     all of them (0.05 / N), as a diagnostic.
+   * *Conditions.* Conditions 1–5 of §5 and A4 are computed for every cell where they are defined, with the same
+     four placebos (news features moved by 52·j weeks, j = 1…4, over 2020-01-01 – 2024-12-31). A cell "meets all
+     conditions" when every defined condition holds.
+   * *Rows.* Per family and horizon: the candles where the family's target, its benchmark features and every
+     representation of the family are defined. The same rows for every cell, benchmark and placebo of that family
+     and horizon.
+   * *Machinery.* As in A2 and A4: expanding window from 2020-01-01 (M+: 2020-09-01), refit at each month start,
+     training rows only where the target has ended by the refit time, ridge (streamed) and one-thread trees.
+   * *Hyper-parameters* come from the development window only. Where a family needs new choices, they are made on
+     2020–21 (scored 2021) by the registered rule (minimum of the family's loss over the ridge grid 10⁻² … 10⁵ and
+     the A4 tree grid) and recorded in `DEV_SECONDARY.json` / `.md` before the lock.
+3. **Lock 1: read with the primary family (2022–24).** The seven cell types of A4 are: A1 with ridge; A2-umap10,
+   A3-loose and A3-tight each with trees and with ridge.
+   * **S1, news alone (stage 1), BTC: 28 cells** (seven cell types × four horizons). The forecast uses A_k alone,
+     without M. The benchmark is the prevailing mean, the training-row mean of the target at each refit
+     (Campbell and Thompson 2008, cited, not re-read here); A_k alone nests it. Clark–West with HAC lag H; gain is
+     R² (vs a zero forecast) of A_k minus that of the prevailing mean; sign strategy on the stage-1 forecast;
+     placebos are the shifted A_k alone. New hyper-parameter choices on 2020–21 (minimum 2021 MSE).
+   * **S2, ETH: 28 cells.** Target: the ETH log return, defined as for BTC (entry to entry). Benchmark M_ETH: the
+     base of §4 built from ETH's own candles. Cells M_ETH + A_k against M_ETH. Hyper-parameters: the BTC choices of
+     the same cell (A4, `DEV_MODELS_A4.json` / `DEV_MODELS.json`); no new choice.
+   * **S3, the ETH residual: 28 cells.** Target e = y_ETH − β_t·y_BTC over the same horizon. β_t is the OLS slope,
+     with intercept, of ETH on BTC 15-minute log returns over the 2,880 candles ending at t, with at least 2,000
+     complete pairs (else missing). Benchmark M_res: the BTC and ETH bases side by side (calendar columns once).
+     Hyper-parameters: the BTC choices of the same cell. Sign strategy: one unit long or short the residual
+     portfolio (ETH against β_t BTC, β_t fixed at entry), cost per side c·(1 + |β_t|) per unit of turnover.
+   * **S4, the other maps: three families of 8 cells** (UMAP-5, UMAP-20, PCA-10; each with trees and with ridge, at
+     four horizons), M + A2-map against M, BTC. Hyper-parameters: `DEV_MODELS.json` (ridge) and
+     `DEV_MODELS_A4.json` (trees). **S4c, the non-linearity contrast: 8 tests**, UMAP-10 against PCA-10 with the
+     same model and horizon: Diebold–Mariano on the difference of squared errors, HAC lag H, two-sided, Holm over 8.
+     This is the test §3 asks of the PCA control.
+   * **S5, variance: 28 cells.** Target: log realised variance over (t, t + H] (`market.targets`; RV ≤ 0 is
+     missing). The models fit log RV; the variance forecast is h = exp(f)·s, where s is the mean of exp(residual)
+     over the training rows of that refit (Duan's smearing, 1983; cited, not re-read). Loss: QLIKE(RV, h) =
+     RV/h − log(RV/h) − 1, which ranks forecasts consistently when RV is a noisy proxy (Patton 2011; cited, not
+     re-read). Cells M + A_k against M. Test: one-sided Diebold–Mariano on QLIKE(M) − QLIKE(M + A_k), HAC lag H.
+     Between nested models this test is conservative under the null (Clark and McCracken 2001; cited, not
+     re-read): a rejection is not overstated, power is lower. Gain: 1 − mean QLIKE(M + A_k) / mean QLIKE(M).
+     Conditions 1, 2 (gain > 0), 3 (gain > 0 in at least 2 of 3 years) and 5 (gain above each placebo's gain);
+     condition 4 is not defined. New hyper-parameter choices on 2020–21 (minimum 2021 mean QLIKE, smearing
+     included), for M and for each cell type.
+   * Lock 1 has 8 secondary families and 144 secondary tests.
+4. **Lock 2: defined now, coded after the lock-1 read, read under a second lock.** The code for these families
+   will be written after lock-1 results exist; only the definitions below bind it, and any change is a dated
+   amendment that says when it was written. The five cell types here are A1 with ridge, A2-umap10 with trees and
+   with ridge, and A3-loose with trees and with ridge; A3-tight is left out (about 13 hours of state per variant).
+   Hyper-parameters are the A4 choices of the same cell unless stated.
+   * **L = 15 and L = 60 minutes: two families of 20 cells.** The stream is rebuilt with that delay; θ, the maps,
+     the G11 axes and the novelty thresholds are those of L = 30.
+   * **W = 30 days: one family of 8 cells** (A3-loose with trees and with ridge). The novelty threshold is
+     recomputed on 2020–21 for W = 30 by the rule of §3; hyper-parameters are chosen on 2020–21 by the registered
+     rule.
+   * **The union without CryptoCompare, and CryptoVision alone: two families of 20 cells.** Near duplicates are
+     recomputed within the subset by the rule of §3 (θ = 0.94); the maps, axes and novelty thresholds are those of
+     the union.
+   * **M+ (BTC).** M+ is M plus, as of t: the change in log open interest over 1 h, 4 h and 1 day; log open-interest
+     value relative to its 30-day mean; the logs of the two top-trader ratios and of the account long/short
+     ratio; the log of the 1-hour mean of the taker long/short volume ratio; the last settled funding rate and
+     the mean of the last three. A metrics row stamped s is used at t only if s ≤ t − 5 min; a funding settlement
+     only if its time is ≤ t. Exact duplicate rows are dropped; blank or non-positive values are missing and are
+     carried forward at most one hour. Families: M+ against M (trees and ridge, four horizons: 8 cells), and
+     M+ + A_k against M+ (seven cell types: 28 cells). Both trained from 2020-09-01; hyper-parameters chosen on
+     2020-09-01 – 2021-12-31 (scored 2021) by the registered rule.
+   * Lock 2 has 7 families and 124 tests.
+5. **Before lock 1.** Contract tests on fixtures, each shown to fail on a planted fault: β and the residual use
+   only candles ending at or before t; the residual sign strategy charges both legs; smearing and QLIKE; the
+   direction of the Diebold–Mariano statistic; the prevailing mean trains only on ended targets. Then the
+   development choices for S1 and S5, and a dry run of the whole lock-1 read on 2020–21, inspected against the
+   development forecasts.
