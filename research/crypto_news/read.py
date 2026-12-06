@@ -222,7 +222,7 @@ class Forecasts:
         link = "log_smear" if target == "lrv" else "identity"
         if kind == "pm":
             return EV.prevailing_mean(y, n, self.first, self.last, self.start)
-        parts = list(self.B[bench]) if bench else []
+        parts = list(self.B[bench]) if bench != "none" else []            # "none": stage 1 (S1), news alone
         if rep != "BENCH":
             parts.append(self.news[rep])
         if not parts:
@@ -501,9 +501,13 @@ def prepare(mode, t0):
 def main(mode):
     t0 = time.time()
     cfg, L, fc, M, E, kept = prepare(mode, t0)
+    run_read(mode, cfg, L, fc, families(*choices()), M, E, kept, REP, t0)
+
+
+def run_read(mode, cfg, L, fc, FAM, M, E, kept, out_dir, t0):
+    """Compute every job, score every family, write READ_<mode>.json / .md in out_dir; in validation mode commit and
+    push them; then the quality gate. Returns the result dict (tests run it end to end on synthetic data)."""
     grid, T, B, news = fc.grid, fc.T, fc.B, fc.news
-    reg_hp, a4_hp, sec_hp = choices()
-    FAM = families(reg_hp, a4_hp, sec_hp)
     first, last = ts(cfg["first"]), ts(cfg["last"])
     win = ((grid > first) & (grid <= last))
     n_tests = sum(len(FAM[f]["cells"]) * len(MK.HORIZONS) for f in SECONDARY)
@@ -597,7 +601,7 @@ def main(mode):
                 f"{', '.join(s['all_conditions']) or 'none'}; raw p ≤ Bonferroni: "
                 f"{', '.join(s['raw_p_le_bonferroni']) or 'none'}.", ""]
     out += [f"Cells passing the primary family: {', '.join(res['summary']['primary_pass']) or 'none'}."]
-    jp, mp = os.path.join(REP, f"READ_{mode}.json"), os.path.join(REP, f"READ_{mode}.md")
+    jp, mp = os.path.join(out_dir, f"READ_{mode}.json"), os.path.join(out_dir, f"READ_{mode}.md")
     json.dump(res, open(jp, "w"), indent=1, default=str)
     open(mp, "w").write("\n".join(out) + "\n")
     print("\n".join(out), flush=True)
@@ -606,6 +610,7 @@ def main(mode):
                         + ("passed" if not fails else "FAILED") + TRAILER)
     if fails:
         raise SystemExit("quality gate failed: " + "; ".join(fails))
+    return res
 
 
 if __name__ == "__main__":

@@ -5,6 +5,7 @@
 Each test is built to fail under the defect it guards against; the mutations named in the docstrings were tried.
 """
 import io
+import json
 import os
 import sys
 import tempfile
@@ -552,6 +553,149 @@ def test_read_families_jobs_and_rows():
     assert R["S2_eth"] == {1, 3, 5, 7}
     assert R["S3_eth_residual"] == {0, 4, 5, 7}
     assert R["S4_umap5"] == {0, 2} and R["S4_pca10"] == R["S4c_contrast"] == {0, 2, 6}
+
+
+def test_read_forecasts_compute_every_job_kind():
+    """read.Forecasts.compute on synthetic data, one job of each kind the families make: the prevailing mean; stage 1
+    (news alone, ridge and trees); a benchmark alone; M_ETH and M_RES with placebos; the variance link. Stage 1 must
+    equal the ridge on the news part alone (no M); variance forecasts must be positive.
+    Mutations caught: a stage-1 job looked up as a benchmark; M added to stage 1; placebo applied to the benchmark."""
+    import evaluate as EV
+    import read as RD
+    rng = np.random.default_rng(17)
+    t = pd.date_range("2020-01-01 00:15", "2020-04-30 23:45", freq="15min", tz="UTC")
+    n = len(t)
+
+    def frame(k, seed):
+        r = np.random.default_rng(seed)
+        return pd.DataFrame(r.normal(size=(n, k)), t, columns=[f"c{j}" for j in range(k)])
+    M, ME, MR = frame(3, 1), frame(3, 2), frame(5, 3)
+    news = {"A1": EV.Cols(frame(6, 4).astype(np.float32)), "A2:umap10": frame(4, 5), "A3:loose": frame(4, 6)}
+    y = pd.Series(0.01 * news["A2:umap10"]["c0"].values + rng.normal(size=n) * 0.01, t)
+    rv = pd.Series(np.exp(rng.normal(size=n) - 9), t)
+    T = {"btc": {"1h": y}, "eth": {"1h": y * 1.1}, "res": {"1h": y * 0.5}, "lrv": {"1h": np.log(rv)}}
+    fc = RD.Forecasts.__new__(RD.Forecasts)                                # no cache directory: compute only
+    fc.cfg, fc.grid, fc.T, fc.B, fc.news, fc.RV = {}, t, T, {"M": [M], "M_ETH": [ME], "M_RES": [MR]}, news, {"1h": rv}
+    fc.first, fc.last, fc.start = (pd.Timestamp("2020-03-01", tz="UTC"), pd.Timestamp("2020-04-30 23:59:59", tz="UTC"),
+                                   t[0])
+    jobs = [("btc", "1h", "none", "PM", "pm", None, 0), ("btc", "1h", "none", "A1", "ridge", 1.0, 0),
+            ("btc", "1h", "none", "A2:umap10", "trees", (3, 10), 0), ("btc", "1h", "M", "BENCH", "trees", (3, 10), 0),
+            ("eth", "1h", "M_ETH", "A2:umap10", "ridge", 1.0, 4), ("res", "1h", "M_RES", "A3:loose", "trees", (3, 10), 4),
+            ("lrv", "1h", "M", "A1", "ridge", 1.0, 0), ("lrv", "1h", "M", "BENCH", "trees", (3, 10), 0)]
+    out = {j: fc.compute(j) for j in jobs}
+    scored = (t > fc.first) & (t <= fc.last)
+    for j, f in out.items():
+        assert isinstance(f, pd.Series) and f.index.equals(t), j
+        assert np.isfinite(f[scored]).mean() > 0.99 and f[~scored & (t < fc.first)].isna().all(), j
+    a = EV.ridge_stream([news["A1"]], y, 4, 1.0, fc.first, fc.last, t[0])
+    assert np.array_equal(out[jobs[1]].values, a.values, equal_nan=True)   # stage 1: the news part alone
+    b = EV.ridge_stream([ME, news["A2:umap10"]], T["eth"]["1h"], 4, 1.0, fc.first, fc.last, t[0],
+                        perms=[None, EV.placebo_index(n, 4)])
+    assert np.array_equal(out[jobs[4]].values, b.values, equal_nan=True)   # the placebo moves the news part only
+    assert (out[jobs[6]][scored] > 0).all() and (out[jobs[7]][scored] > 0).all()
+    assert out[jobs[0]][scored].nunique() == 2                             # the prevailing mean: one value a month
+
+
+def test_read_end_to_end_on_synthetic_data():
+    """read.run_read on synthetic data at one horizon: every family is scored on its own rows, the report and the
+    record are written, the counts match A6 (36 secondary tests at one horizon), the gate passes, and S3's sign
+    strategy is the hedged one. A signal planted in A2-umap10 passes exactly its two primary cells (a positive
+    control). Run before each dry read so that a fault in scoring cannot surface only after hours of forecasts."""
+    import evaluate as EV
+    import market as MK
+    import read as RD
+    rng = np.random.default_rng(19)
+    t = pd.date_range("2020-01-01 00:15", "2020-04-30 23:45", freq="15min", tz="UTC")
+    n = len(t)
+
+    def frame(k, seed, dtype=np.float64):
+        r = np.random.default_rng(seed)
+        return pd.DataFrame(r.normal(size=(n, k)).astype(dtype), t, columns=[f"c{j}" for j in range(k)])
+    news = {r: frame(4, 30 + i) for i, r in enumerate(RD.PRIMARY + ("A2:umap5", "A2:umap20", "A2:pca10"))}
+    news["A1"] = EV.Cols(frame(6, 40, np.float32))
+    y = pd.Series(0.01 * news["A2:umap10"]["c0"].values + rng.normal(size=n) * 0.01, t)
+    rv = pd.Series(np.exp(rng.normal(size=n) - 9), t)
+    beta = pd.Series(0.8 + 0.1 * rng.normal(size=n), t)
+    res_y = y * 0.5 + rng.normal(size=n) * 0.005
+    eth_y = y * 1.1
+    # missing values that differ by family, at disjoint candles of the scored window. Feature gaps sit in its last
+    # 13 days: a placebo moves a gap by 2, 4 or 6 weeks, which from there lands in January (not scored), so every
+    # placebo forecast stays defined on the family's rows; a gap whose image is scored fails the gate, by design.
+    inwin = np.where(t > pd.Timestamp("2020-03-01", tz="UTC"))[0]
+    late = np.where(t > pd.Timestamp("2020-04-18", tz="UTC"))[0]
+    g_feat = rng.choice(late, 70, replace=False)
+    g_tight, g_u5 = g_feat[:40], g_feat[40:]
+    g_tg = rng.choice(np.setdiff1d(inwin, g_feat), 160, replace=False)
+    g_eth, g_res = g_tg[:100], g_tg[100:]
+    eth_y.iloc[g_eth] = np.nan
+    res_y.iloc[g_res] = np.nan
+    news["A3:tight"].iloc[g_tight, 0] = np.nan
+    news["A2:umap5"].iloc[g_u5, 1] = np.nan
+    T = {"btc": {"1h": y}, "eth": {"1h": eth_y}, "res": {"1h": res_y}, "lrv": {"1h": np.log(rv)}}
+    M = frame(3, 1)
+    fc = RD.Forecasts.__new__(RD.Forecasts)
+    fc.cfg, fc.grid, fc.T, fc.news, fc.RV = {}, t, T, news, {"1h": rv}
+    fc.B = {"M": [M], "M_ETH": [frame(3, 2)], "M_RES": [frame(5, 3)]}
+    cfg = dict(start="2020-01-01", first="2020-03-01", last="2020-04-30 23:59:59", shifts=(2, 4, 6), years=("2021",),
+               periods=[("a", "2020-03-01", "2020-03-20 23:59:59"), ("b", "2020-03-21", "2020-04-09 23:59:59"),
+                        ("c", "2020-04-10", "2020-04-30 23:59:59")])
+    fc.first, fc.last, fc.start = RD.ts(cfg["first"]), RD.ts(cfg["last"]), RD.ts(cfg["start"])
+
+    class HP(dict):
+        def __missing__(self, k):
+            return 1.0 if k.endswith("|ridge") else (3, 10)
+    FAM = RD.families(HP(), HP(), {"S1": HP(), "S5": HP()})
+    saved = MK.HORIZONS, RD.WORKERS
+    MK.HORIZONS, RD.WORKERS = {"1h": 4}, 1
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            fc.dir = d
+            res = RD.run_read("test", cfg, None, fc, FAM, M, {"beta": beta}, {"2021": 10 ** 6}, d, 0.0)
+            assert os.path.exists(os.path.join(d, "READ_test.json")) and os.path.exists(os.path.join(d, "READ_test.md"))
+            md = open(os.path.join(d, "READ_test.md")).read()
+            f1 = pd.read_pickle(RD.Forecasts.path(fc, ("res", "1h", "M_RES", "A1", "ridge", 1.0, 0)))
+    finally:
+        MK.HORIZONS, RD.WORKERS = saved
+    assert res["gate"]["passed"], res["gate"]
+    # the planted signal (in A2-umap10 only) is found by its two cells and by no other cell of the primary family
+    assert set(res["summary"]["primary_pass"]) == {"1h|A2:umap10|trees", "1h|A2:umap10|ridge"}
+    assert res["summary"]["n_secondary_tests"] == 36 and res["summary"]["n_secondary_families"] == 8
+    assert sum(len(v) for v in res["secondary"].values()) == 36 and len(res["a4"]) == 7 and len(res["registered"]) == 4
+    for f in RD.SECONDARY:
+        assert f"{f}:" in md, f
+        for k, c in res["secondary"][f].items():
+            assert np.isfinite(c["p"]) and 0 <= c["holm_p"] <= 1 and "conditions" in c, (f, k)
+    assert "5_placebo" in res["secondary"]["S5_variance"]["1h|A1|ridge"]["conditions"]
+    assert "4_sign" not in res["secondary"]["S5_variance"]["1h|A1|ridge"]["conditions"]
+    W = len(inwin)
+    expect = {"primary": W - 40, "S1_news_alone": W - 40, "S2_eth": W - 140, "S3_eth_residual": W - 100,
+              "S4_umap5": W - 30, "S4_umap20": W, "S5_variance": W - 40}
+    for f, rws in expect.items():
+        assert res["family_rows"][f]["1h"] == {"candles": W, "rows": rws}, f
+        tab = res["a4"] if f == "primary" else res["secondary"][f]
+        assert all(c["n"] == rws for c in tab.values()), f                 # each cell scored on its family's rows
+    rows = pd.Series(np.isfinite(res_y.values) & (t > fc.first) & (t <= fc.last), t)
+    rows.iloc[g_tight] = False
+    c = res["secondary"]["S3_eth_residual"]["1h|A1|ridge"]
+    assert c["n"] == int(rows.sum())
+    assert c["sign_5bp"] == EV.sign_pnl(res_y[rows], f1[rows], 4, 5, hedge=beta[rows])
+    assert c["sign_5bp"] != EV.sign_pnl(res_y[rows], f1[rows], 4, 5)
+    s1 = res["secondary"]["S1_news_alone"]["1h|A2:umap10|trees"]
+    assert s1["hp_bench"] is None and s1["r2"] - s1["r2_bench"] == s1["gain"]
+    # a feature gap whose 2-week placebo image is a scored candle: the gate fails, after the record is written
+    news["A2:umap20"].iloc[inwin[100], 0] = np.nan
+    MK.HORIZONS, RD.WORKERS = {"1h": 4}, 1
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            fc.dir = d
+            try:
+                RD.run_read("test", cfg, None, fc, FAM, M, {"beta": beta}, {"2021": 10 ** 6}, d, 0.0)
+                raise AssertionError("the gate must fail")
+            except SystemExit as e:
+                assert "S4_umap20 1h|A2:umap20" in str(e) and "S4_umap5" not in str(e), e
+            assert not json.load(open(os.path.join(d, "READ_test.json")))["gate"]["passed"]
+    finally:
+        MK.HORIZONS, RD.WORKERS = saved
 
 
 def test_tree_threads_do_not_change_forecasts():

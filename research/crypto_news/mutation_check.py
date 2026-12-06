@@ -55,6 +55,16 @@ MUTATIONS = [
      "test_read_decision_rules", "Holm without the step-down maximum"),
     ("read", '"3_periods": sum(g > 0 for g in c["gain_by_period"].values()) >= 2', '"3_periods": sum(g >= 0 for g in c["gain_by_period"].values()) >= 2',
      "test_read_decision_rules", "a zero period gain counted as a gain"),
+    ("read", 'parts = list(self.B[bench]) if bench != "none" else []', "parts = list(self.B[bench]) if bench else []",
+     "test_read_forecasts_compute_every_job_kind", "stage-1 job looked up as a benchmark", "KeyError"),
+    ("read", 'if bench != "none" else []', 'if bench != "none" else list(self.B["M"])',
+     "test_read_forecasts_compute_every_job_kind", "M added to stage 1"),
+    ("read", "perms[-1] = EV.placebo_index(len(self.grid), shift)", "perms[0] = EV.placebo_index(len(self.grid), shift)",
+     "test_read_forecasts_compute_every_job_kind", "placebo moves the benchmark"),
+    ("read", 'hedge=E["beta"] if fam.get("hedge") else None', "hedge=None",
+     "test_read_end_to_end_on_synthetic_data", "S3 sign strategy without the hedge"),
+    ("read", "rows = pd.Series(R[f], index=grid)", 'rows = pd.Series(R["primary"], index=grid)',     # forecasts are
+     "test_read_end_to_end_on_synthetic_data", "every family scored on the primary rows", "SystemExit"),  # missing: gate
     ("state", "done = {j: pd.read_pickle(path(j)) for j in jobs if os.path.exists(path(j))}", "done = {}",
      "test_state_checkpoints_resume_to_the_same_result", "checkpoints never read"),
     ("state", "for j in jobs:                                                   # assembled",
@@ -86,7 +96,7 @@ def run(modname, a, b, test, expect="AssertionError"):
     try:
         getattr(T, test)()
         return "NOT CAUGHT"
-    except Exception as e:  # noqa: BLE001
+    except (Exception, SystemExit) as e:  # noqa: BLE001   SystemExit: the read's own quality gate
         got = type(e).__name__
         return f"caught ({got})" if got == expect else f"WRONG REASON ({got}: {str(e)[:60]})"
     finally:
