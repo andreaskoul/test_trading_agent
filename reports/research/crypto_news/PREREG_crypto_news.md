@@ -449,3 +449,39 @@ Written before the development reruns it calls for, and before any validation-wi
 5. *Note (2026-12-06, before any rerun).* In the circular shift, rows within 52·j weeks of the start wrap with a
    period of the span rounded down to whole weeks, so the wrapped rows also keep their weekday (2020–21 is not a
    whole number of weeks; found by `test_placebo_shift_keeps_time_of_day_and_weekday`).
+
+**A5 (2026-12-06): the A4 development reruns, before the lock** (`DEV_MODELS_A4.md`, `.json`; `DEV_PLACEBO_A4.md`,
+`.json`). Only development data (2020–21, scored 2021) has been read; no validation-window target exists. These are
+results of the rules A4 fixed; nothing in A4 is changed by them.
+* *Tree choices of the A4 family* (minimum 2021 MSE on the grid from 10 rounds; depth, rounds):
+
+  | horizon | M, trees | A2-umap10, trees | A3-loose, trees | A3-tight, trees |
+  |---|---|---|---|---|
+  | 15 min | 5, 20 | 5, 20 | 5, 20 | 3, 20 |
+  | 1 h | 3, 20 | 3, 20 | 3, 20 | 5, 10 |
+  | 4 h | 3, 10 | 5, 10 | 3, 10 | 3, 10 |
+  | 1 day | 3, 10 | 5, 10 | 3, 10 | 3, 10 |
+
+  Ridge choices are those of `DEV_MODELS.json` (the ridge rows of the rerun are identical). For the cells A4 adds,
+  at 15 min / 1 h / 4 h / 1 day: A2-umap10 α 1 / 1 / 1 / 10; A3-loose 1 / 1 / 10 / 100; A3-tight 1 / 1 / 10 / 10⁵.
+* *Observations, recorded before the lock.*
+  1. **The new floor still binds in 14 of 28 tree cells**, 12 of them at 4 h and 1 day. From 20 rounds on, the 2021
+     MSE does not fall as rounds are added in 53 of 56 (cell, depth) paths. The grid is A4's and is not changed
+     again. The tree benchmark M improves at long horizons (2021 R² −0.00014 at 4 h and −0.0077 at 1 day, against
+     −0.0039 and −0.034 with the old floor) and is still below M with ridge (+0.0022 and −0.0029).
+  2. **The placebo route is still open for A3 with trees; ridge does not show it.** Of the 84 placebo fits (28 cells
+     × shifts of 26, 52 and 78 weeks), Clark–West t ≥ 1.645 in 10, ≥ 2.33 in 2, ≥ 2.91 in none.
+     * Ridge: 3 of 48 at ≥ 1.645 (largest 1.81), none at ≥ 2.33.
+     * Trees: 7 of 36 at ≥ 1.645 and 2 at ≥ 2.33 (largest 2.79). All seven are A3 at 4 h and 1 day (7 of those
+       12 fits).
+     * The placebos of one cell share the cell's features and returns, so these counts are a reading, not a test of
+       size.
+  3. **Condition 5 does what it was written for on this window.** The aligned features beat all three placebos in
+     7 of 28 cells, about the 1 in 4 expected by chance with three placebos. The only aligned cell with CW t above
+     1.645 (A3-loose with trees at 1 day, t 2.05) is beaten by its own 78-week placebo (gain 0.0133 against
+     0.0085), so it would fail condition 5.
+  4. **1-day A3-tight with ridge chose α = 10⁵.** At that penalty its forecast barely moves: the aligned features
+     and all three placebos give the same gain (−0.00046), so condition 5, which asks for a strictly larger gain,
+     cannot hold. This is the choice the rule makes; it is not changed.
+* *Next, before the lock:* the dry run of `read.py` on 2020–21, inspected against the development forecasts (trees
+  identical, ridge equal to about 1e-9, since `evaluate.ridge_stream` replaces the in-memory ridge for the read).
