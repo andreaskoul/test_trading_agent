@@ -412,3 +412,37 @@ development data (2020–21) has been read; no validation-window target exists.
      Condition 4 of §5 therefore carries part of the market's drift, not only the forecast's information.
 * *Open: the owner's decision before the lock.* Observation 2 bears on the primary tests of 12 of the 16 cells.
   Until the owner decides, no lock is proposed for those cells.
+
+**A4 (2026-12-06): the owner's answer to A3 observation 2, before the lock.** The owner, 2026-12-06: "Do all 3",
+i.e. all three answers proposed on 2026-12-05 (placebo condition; ridge everywhere; the registered test reported).
+Written before the development reruns it calls for, and before any validation-window target exists.
+1. **Placebo condition (answer 1).**
+   * *Condition 5 of §5*, for every primary cell: the cell's validation R² gain over its M,
+     R²(M + A_k) − R²(M), exceeds the gain of each of four placebos M + S_j(A_k), j = 1, …, 4.
+   * S_j shifts the cell's news features circularly by 52·j weeks over all rows from 2020-01-01 to 2024-12-31,
+     so time of day and weekday are kept and only the alignment with returns is broken
+     (`evaluate.placebo_shift`).
+   * Each placebo is fitted exactly like its cell: the same model and chosen hyper-parameters, refits, training
+     start and rows. Without any alignment effect, the aligned features beat all four with probability of about
+     1/5; this is a filter on top of Holm, not a test of its own.
+   * The sealed read is unchanged (no placebo there).
+   * *Tree rounds.* The grid becomes {10, 20, 50, 100, 200, 400, 800} (floor lowered from 50 to 10, because the
+     floor bound in every tree cell). Every tree cell is chosen again on 2020–21 by the same minimum-MSE rule; the
+     rerun is recorded as `DEV_MODELS_A4.json` / `.md`. Ridge choices are unchanged (`DEV_MODELS.json`).
+2. **Ridge everywhere (answer 2).**
+   * The primary family adds ridge for A2-umap10, A3-loose and A3-tight at every horizon, each against M with
+     ridge.
+   * The family therefore has **28 cells**: A1 with ridge, and A2-umap10, A3-loose and A3-tight each with trees
+     and with ridge, at 4 horizons. Holm over m = 28 at α = 0.05; conditions 1–5 apply to every cell.
+   * Before the lock, the placebo is run on the development window for all 28 cells (shifts of 26, 52 and 78
+     weeks over 2020–21; `DEV_PLACEBO_A4.md`). It is a diagnostic: it changes no choice.
+3. **The registered test, reported (answer 3).**
+   * The verdict of §5 as registered on 2026-12-05 is computed and reported in its own table: 16 cells, the A3
+     choices (tree rounds floor 50), conditions 1–4, Holm over 16. Each cell's four placebo gains are shown
+     beside it.
+   * It is a record, not the decision. Only the A4 family decides which cells go to the sealed read.
+4. **Power (restated for m = 28).**
+   * The smallest p must be below about 0.0018 (one-sided z ≈ 2.91).
+   * At 80% power, the correlation of the forecast increment with returns must be about (2.91 + 0.84)/√N_eff:
+     about 0.023 at 1 hour, 0.012 at 15 minutes and 0.11 at 1 day.
+   * Condition 5 lowers power further by an amount not computed here.
