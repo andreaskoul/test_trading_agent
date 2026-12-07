@@ -139,21 +139,24 @@ def test_prompt_carries_no_price_or_return():
 
 
 def test_checker_requires_exact_quotes():
-    hl = [("2026-11-03", "microsoft beats estimates as azure grows 40"), ("2026-11-04", "stocks rally")]
-    ck = TC.checker(hl)
-    assert ck({"status": "PENDING", "evidence": []}) is None
-    assert ck({"status": "RESOLVED", "evidence": [{"headline": 0, "quote": "Microsoft beats estimates"}]}) is None
-    assert ck({"status": "RESOLVED", "evidence": []})                                   # no quote
-    assert ck({"status": "RESOLVED", "evidence": [{"headline": 0, "quote": "microsoft crushes"}]})   # not a substring
-    assert ck({"status": "RESOLVED", "evidence": [{"headline": 5, "quote": "stocks"}]})  # bad index
-    assert ck({"status": "MAYBE", "evidence": []})
+    hl = [("2026-11-03", "microsoft beats estimates as azure grows 40"), ("2026-11-02", "stocks rally")]
+    ck = TC.checker(hl, "2026-11-02")
+    assert ck({"status": "SPENT", "evidence": []}) is None                              # the default needs no quote
+    assert ck({"status": "RUNNING", "evidence": [{"headline": 0, "quote": "Microsoft beats estimates"}]}) is None
+    assert ck({"status": "RUNNING", "evidence": [{"headline": 1, "quote": "stocks rally"}]})      # dated the entry day
+    assert ck({"status": "RUNNING", "evidence": []})                                    # no quote
+    assert ck({"status": "CONTRADICTED", "evidence": []})
+    assert ck({"status": "CONTRADICTED", "evidence": [{"headline": 1, "quote": "stocks rally"}]}) is None
+    assert ck({"status": "RUNNING", "evidence": [{"headline": 0, "quote": "microsoft crushes"}]})  # not a substring
+    assert ck({"status": "RUNNING", "evidence": [{"headline": 5, "quote": "stocks"}]})  # bad index
+    assert ck({"status": "PENDING", "evidence": []})                                    # Amendment 1 label, retired
 
 
 def test_combine_majority_and_contradiction():
-    assert TC.combine(["RESOLVED", "RESOLVED", "PENDING"]) == "RESOLVED"
-    assert TC.combine(["PENDING", "RESOLVED", "CONTRADICTED"]) == "CONTRADICTED"
-    assert TC.combine(["CONTRADICTED", "CONTRADICTED", "PENDING"]) == "CONTRADICTED"
-    assert TC.combine(["RESOLVED", None, None]) is None and TC.combine(["RESOLVED", "PENDING", None]) is None
+    assert TC.combine(["SPENT", "SPENT", "RUNNING"]) == "SPENT"
+    assert TC.combine(["RUNNING", "SPENT", "CONTRADICTED"]) == "CONTRADICTED"
+    assert TC.combine(["CONTRADICTED", "CONTRADICTED", "RUNNING"]) == "CONTRADICTED"
+    assert TC.combine(["SPENT", None, None]) is None and TC.combine(["SPENT", "RUNNING", None]) is None
 
 
 def _fake(script):
@@ -170,7 +173,7 @@ def _fake(script):
         lines = [l for l in user.split("\n") if l.startswith("[")]
         i = next((n for n, l in enumerate(lines) if "earnings" in l), 0)
         q = lines[i].split(": ", 1)[1][:20]
-        out = {"status": act, "evidence": [] if act == "PENDING" else [{"headline": i, "quote": q}]}
+        out = {"status": act, "evidence": [] if act == "SPENT" else [{"headline": i, "quote": q}]}
         err = check(out)
         return ("ok", out, {"provider": "fake"}, None, {}) if err is None else ("rejected", None, {}, err, {})
     return llm, calls
@@ -179,22 +182,22 @@ def _fake(script):
 def test_label_no_news_retry_and_shuffle_mapping():
     assert TC.label(LOT, [], "k") == {"label": "NO_NEWS", "headlines": 0}
     hl, _ = TC.headlines(FIX, LOT["id"], LOT["entry_day"], "2026-11-04")
-    llm, calls = _fake(["fail", "RESOLVED", "RESOLVED", "PENDING"])
+    llm, calls = _fake(["fail", "RUNNING", "RUNNING", "SPENT"])
     r = TC.label(LOT, hl, f"{LOT['id']}|2026-11-04", llm)
-    assert calls == ["fail", "RESOLVED", "RESOLVED", "PENDING"] and r["label"] == "RESOLVED"
-    assert r["votes"] == ["RESOLVED", "RESOLVED", "PENDING"] and r["passes"][0]["attempt"] == 1
+    assert calls == ["fail", "RUNNING", "RUNNING", "SPENT"] and r["label"] == "RUNNING"
+    assert r["votes"] == ["RUNNING", "RUNNING", "SPENT"] and r["passes"][0]["attempt"] == 1
     for p in r["passes"][:2]:                                   # evidence maps back to the real headline text
         ev = p["evidence"][0]
-        assert ev["quote"].lower() in ev["headline"] and (ev["day"], ev["headline"]) in hl
-    llm, _ = _fake(["fail", "fail", "fail", "fail", "PENDING", "x"])
+        assert ev["quote"].lower() in ev["headline"] and (ev["day"], ev["headline"]) in hl and ev["day"] > LOT["entry_day"]
+    llm, _ = _fake(["fail", "fail", "fail", "fail", "SPENT", "x"])
     assert TC.label(LOT, hl, "k2", llm)["defect"] == "llm_failed"
 
 
-def test_tp3n_exits_unless_pending():
+def test_tp3n_exits_unless_running():
     c = {"rule": "TP3", "id": "a|X", "ticker": "X", "side": 1, "day": "2026-12-09", "cohort": "2026-W50",
          "sample": "forward", "delta_usd": 12.0, "delta_W": 0.3, "null_usd": 4.0, "final": True}
-    assert X.tp3n(c, {"label": "PENDING"})["delta_usd"] == 0.0
-    for lab in ("RESOLVED", "CONTRADICTED", "NO_NEWS"):
+    assert X.tp3n(c, {"label": "RUNNING"})["delta_usd"] == 0.0
+    for lab in ("SPENT", "CONTRADICTED", "NO_NEWS"):
         r = X.tp3n(c, {"label": lab})
         assert r["rule"] == "TP3n" and r["exits"] and r["delta_usd"] == 12.0 and r["null_usd"] == 4.0
     assert X.tp3n(c, None)["defect"] == "unlabelled"

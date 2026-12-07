@@ -140,13 +140,13 @@ def z_rows(lot, path, e_full):
 
 
 def tp3n(case, lab):
-    """TP3n from a TP3 case and its thesis label: exit unless PENDING (Amendment 1)."""
+    """TP3n from a TP3 case and its thesis label: exit unless RUNNING (Amendments 1 and 1b)."""
     c = {**case, "rule": "TP3n"}
     if lab is None:
         return {**{k: case[k] for k in ("id", "ticker", "side", "day", "cohort", "sample")}, "rule": "TP3n", "defect": "unlabelled"}
     if lab.get("defect"):
         return {**{k: case[k] for k in ("id", "ticker", "side", "day", "cohort", "sample")}, "rule": "TP3n", "defect": lab["defect"]}
-    ex = lab["label"] in ("RESOLVED", "CONTRADICTED", "NO_NEWS")
+    ex = lab["label"] in ("SPENT", "CONTRADICTED", "NO_NEWS")
     c.update({"label": lab["label"], "exits": ex, "delta_usd": case["delta_usd"] if ex else 0.0,
               "delta_W": case["delta_W"] if ex else 0.0, "null_usd": case["null_usd"] if ex else 0.0})
     return c
