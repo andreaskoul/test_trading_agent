@@ -662,3 +662,23 @@ code is more specific than A6's text.
      A3-loose with trees at 1 day, the cell its own placebos beat (A5).
    * *Runtime.* The validation read is estimated at about 19–21 hours: about 13 for the tight state over
      2019-09 – 2024-12, and about six times the dry run's forecasting.
+
+**A8 (2026-12-07): lock 2 compares each cell with its benchmark fitted with the cell's own hyper-parameters. Written
+after the lock-1 read, before any lock-2 code is written and before any lock-2 model is fitted on any window.** The
+owner, 2026-12-07: "Option 1, amend lock 2 and proceed". The reason comes from lock-1 outcomes, which this amendment
+therefore follows rather than precedes. In `RESULTS_lock1.md` and `POSTHOC_shrink.json` (exploratory, not
+registered), the ridge penalty also shrinks the benchmark's coefficients. Of the seven Holm-significant lock-1 ridge
+cells whose penalty exceeds their benchmark's, six gain no more than the benchmark fitted alone at the cell's penalty.
+No lock-1 verdict changes; no lock-2 outcome exists.
+1. **The decision comparison.** In every lock-2 family, a cell X + A_k (X is M or M+) is compared with X fitted with
+   the same model and the same hyper-parameters as the cell: the same α for ridge, the same depth and rounds for
+   trees. In the family M+ against M, M is fitted with the M+ cell's hyper-parameters. Conditions 1–3 are computed
+   against this benchmark. Conditions 4 and 5 do not depend on the benchmark (condition 5 compares the cell with each
+   placebo, both against the same benchmark), so they are as in A6.
+2. **The A6 comparison is kept as a record.** Every cell also reports its gain, Clark–West statistic, p and Holm p
+   (within the family) against the benchmark at the benchmark's own choice, as in lock 1. It decides nothing.
+3. **Everything else is A6 §2, §4 and §5.** That covers families and cell types, hyper-parameter sources (the
+   choices made on 2020–21 for W = 30 and M+ use the cell's own loss, as registered), rows, the four placebos, Holm
+   within each family and the Bonferroni diagnostic over 124 tests. It also covers the quality gate and the order of
+   work: development choices and contract tests, then a dry run inspected for content, then lock 2, then the
+   validation read. Where the code is more specific than A6, the next amendment says so before lock 2.
