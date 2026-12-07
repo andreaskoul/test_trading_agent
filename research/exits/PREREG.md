@@ -124,3 +124,60 @@ The effect size d is the mean over the standard deviation of weekly cohort sums.
 
 `research/exits/shadow.py` at the commit that adds this file. A change to it before the read is a dated amendment
 here, written before any forward outcome is examined.
+
+## Amendment 1 (2026-12-07 23:05 UTC, before the forward sample's first session; no forward case exists)
+
+The owner's points of 2026-12-07:
+* a big gain should not have to "prove" that prices reverse before it is taken;
+* at the trigger, an LLM should check whether the thesis has already played out or has changed;
+* taking good gains raises the number of winning trades.
+
+Changes:
+
+**1. The burden of proof moves to holding (TP3, TP3c and the new TP3n).**
+* Exiting is free here, because it only moves an exit that happens anyway. So the question is not "does the price
+  reverse?" but "does the exposure after the trigger earn more than the book's other exposure?".
+* For each final case, q = the mean of side · e_t / σ21 over the lot's sessions after the trigger: residual return
+  per unit of the lot's own risk.
+* Benchmark b = the same quantity over every other held session of the live book in the same ISO week. That is what
+  the freed risk budget earns elsewhere.
+* The test is a one-sided t, over weekly cohort sums of (q − b), that holding is better (q > b), with Holm across
+  TP3, TP3c and TP3n.
+* Verdicts for the take-profit rules:
+  * **rejected:** holding is Holm-significantly better;
+  * **supported:** not rejected, the point estimate of (b − q) ≥ 0, and ≥ 30 final cases;
+  * **inconclusive:** otherwise.
+* This replaces the TP3/TP3c verdict rows above.
+* HOLD2 keeps its burden: it adds exposure, so holding must show Holm-significant Δ > 0. It must also show q > b as a
+  point estimate.
+
+**2. New rule TP3n: take profit unless the thesis is still pending.**
+* At every TP3 trigger, `research/exits/thesis_check.py` labels the thesis from the fund's own frozen daily news
+  records (`lifecycle/news/<day>.json`):
+  * the headlines from the entry day to the trigger day, those with `news_until` ≤ the trigger day's close;
+  * the recorded driving event and kill conditions.
+* **No prices or returns are in the prompt** (CLAUDE.md rule 8). The move enters only through the mechanical trigger.
+* Labels:
+  * **RESOLVED:** the event the thesis rests on has happened and been reported;
+  * **PENDING:** it, or a stated catalyst, is still ahead;
+  * **CONTRADICTED:** a headline goes against it.
+* Every RESOLVED or CONTRADICTED label must quote a headline verbatim (grounding, CLAUDE.md rule 6).
+* `guards.guarded_llm` runs three passes at temperature 0, each with the headlines in a different seeded order:
+  * a failed pass is re-run once (rule 7);
+  * the majority label wins, and a split that includes CONTRADICTED counts as CONTRADICTED;
+  * fewer than two valid passes is a typed defect, `llm_failed`.
+* No headline at all is label **NO_NEWS**, not a defect. Large moves without news tend to reverse (Chan, 2003).
+* Labels are written once to an append-only log on `research-data` and never re-run (rule 4).
+* **Rule:** exit at the trigger close if the label is RESOLVED, CONTRADICTED or NO_NEWS; hold if PENDING. Δ is TP3's
+  Δ when it exits and 0 when it holds.
+
+**3. Winning trades are reported, never judged.**
+* For each rule, the read reports:
+  * the win rate (share of closed lots with residual P&L > 0);
+  * the payoff ratio (mean win / mean |loss|);
+  * the residual P&L per unit of risk, with and without the rule.
+* A higher win rate with a lower payoff ratio can lose money. Early profit-taking typically does exactly that, by
+  cutting the right tail. The verdict uses only point 1.
+
+Everything else (sample, read date, typed defects, first-seen values) is unchanged. `shadow.py` and the new
+`thesis_check.py` are frozen at the commit that adds this amendment.
