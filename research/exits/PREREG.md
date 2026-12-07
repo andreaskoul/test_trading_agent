@@ -181,3 +181,12 @@ Changes:
 
 Everything else (sample, read date, typed defects, first-seen values) is unchanged. `shadow.py` and the new
 `thesis_check.py` are frozen at the commit that adds this amendment.
+
+### Amendment 1a (2026-12-07 23:06 UTC, before the forward sample's first session)
+
+* **Frozen code.** `shadow.py` and `thesis_check.py` are frozen at commit `e01228e7`, the commit after Amendment 1,
+  which added the code.
+* **A case Amendment 1 did not spell out.** Two valid passes that disagree, with no CONTRADICTED among them, have no
+  majority. That is the typed defect `llm_failed`, as for fewer than two valid passes (`thesis_check.combine`).
+* **Retries.** A label that fails for transport or key reasons is not written. It is retried at the next weekly run
+  from the same frozen inputs. A label, once written, is never re-run.
