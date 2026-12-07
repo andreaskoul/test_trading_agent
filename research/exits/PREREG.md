@@ -190,3 +190,30 @@ Everything else (sample, read date, typed defects, first-seen values) is unchang
   majority. That is the typed defect `llm_failed`, as for fewer than two valid passes (`thesis_check.combine`).
 * **Retries.** A label that fails for transport or key reasons is not written. It is retried at the next weekly run
   from the same frozen inputs. A label, once written, is never re-run.
+
+### Amendment 1b (2026-12-07 23:20 UTC, before the forward sample's first session; no forward case exists)
+
+**Why.** The content check of the dry run (CLAUDE.md rule 11) ran on the 5 in-sample triggers. It looked at labels
+and their quotes, never at outcomes. It showed that the labels of Amendment 1 carry no information:
+* 4 of 5 came back PENDING with no evidence: BIIB, MSFT and PANW (earnings beats) and CRM (a rating cut).
+* The events those theses rest on were already public at entry. "Has the event happened?" is therefore yes on day
+  one.
+* PENDING was the only label that needed no quote, so it became the default.
+* CRL's CONTRADICTED was correct and grounded: a short on a feared miss, against "tops q3 earnings and revenue
+  estimates".
+
+**The question at a 3σ day is redefined.** Has anything new appeared since the entry day that supports a further
+move? If not, the move is the entry news being priced.
+* **RUNNING** (hold): a headline dated after the entry day reports a new development in the thesis's direction, or
+  names a dated catalyst still ahead that the thesis depends on. At least one exact quote is required, from a headline
+  dated after the entry day.
+* **SPENT** (exit): nothing new. The news since entry only recaps or comments on what was known at entry, or is
+  unrelated. No quote is needed: this is the default, which puts the burden on holding (Amendment 1, point 1).
+* **CONTRADICTED** (exit): a headline goes against the thesis or meets an end condition. At least one exact quote is
+  required.
+
+**The rule:** exit at the trigger close unless RUNNING. NO_NEWS is still an exit.
+
+Everything else in Amendment 1 and 1a is unchanged: three passes, the retry, the majority, the split rule, `llm_failed`
+and the append-only labels. The 5 in-sample labels of the dry run were never written to `research-data`. The code is
+frozen at the commit that implements this amendment, which follows this one.
