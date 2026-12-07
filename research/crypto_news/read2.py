@@ -184,13 +184,19 @@ def verdicts(cells, placebo):
         c["direction"]["holm_p"] = hd.get(k, float("nan"))          # NaN: every call the same, no test
 
 
-def family_rows(fam, H, win, T, B, masks):
-    """A6 §2: candles where the target, the benchmark's features and every representation of the family are defined."""
+def family_rows(fam, H, win, T, B, masks, shifts=()):
+    """A6 §2: candles where the target, the benchmark's features and every representation of the family are defined.
+    With `shifts` (a family with placebos), also where each representation's placebo image at every shift is defined
+    (EV.placebo_index on the read's grid), so that every cell, benchmark and placebo is scored on the same rows (A6 §2,
+    A9). Without `shifts`: the rows at t alone (the data-quality count of the gate)."""
     r = win & T[fam["target"]][H].notna().values
     for b in B[fam["bench"]]:
         r &= b.notna().all(axis=1).values
     for rep in fam["reps"]:
-        r &= masks[rep]
+        m = masks[rep]
+        r &= m
+        for w in (shifts if fam["placebo"] else ()):
+            r &= m[EV.placebo_index(len(m), w)]
     return r
 
 
@@ -204,18 +210,27 @@ def kept_by_year(avail, first, years):
     return {y: int(c.get(y, 0)) for y in years}
 
 
-def gate(res, cfg, expected):
-    """Quality gate (rule 9): expected candles, every family's rows, finite forecasts on scored rows, and the kept
-    headlines of every news variant against its expected count (the plan's §2 table for the union streams;
-    DEV_LOCK2.json for the subsets)."""
+ROWS_MIN = 0.99          # A9: scored rows (placebo images included) against their expected count
+
+
+def gate(res, cfg, expected, expected_rows=None):
+    """Quality gate (rule 9): expected candles; every family's rows at t (>= 94% of candles); the scored rows, which
+    also need every placebo image defined, against their expected count (>= 99%): for the subsets, the count of
+    EXPECTED_ROWS_lock2.json (computed before the lock from the subsets' coverage); for every other family, its rows at
+    t; finite forecasts on scored rows; and the kept headlines of every news variant against its expected count (the
+    plan's §2 table for the union streams; DEV_LOCK2.json for the subsets)."""
     fails = []
+    expected_rows = expected_rows or {}
     for H, r in res["rows"].items():
         if r["target_and_M"] < RD.TARGET_MIN * r["candles"]:
             fails.append(f"{H}: {r['target_and_M']} candles with target and M of {r['candles']}")
     for f, byH in res["family_rows"].items():
         for H, r in byH.items():
-            if r["rows"] < RD.FAMILY_MIN * r["candles"]:
-                fails.append(f"{f} {H}: {r['rows']} rows of {r['candles']} candles")
+            if r["rows_at_t"] < RD.FAMILY_MIN * r["candles"]:
+                fails.append(f"{f} {H}: {r['rows_at_t']} rows at t of {r['candles']} candles")
+            want = expected_rows[f][H] if f in expected_rows else r["rows_at_t"]
+            if r["rows"] < ROWS_MIN * want:
+                fails.append(f"{f} {H}: {r['rows']} scored rows < {ROWS_MIN:.0%} of {want} expected")
     for f, cells in res["families"].items():
         for k, c in cells.items():
             if not c["finite"]:
@@ -250,7 +265,8 @@ def builder(v, cfg, q95, d2, grid):
     return load
 
 
-CHOICES = ("DEV_MODELS.json", "DEV_MODELS_A4.json", "DEV_SECONDARY.json", "DEV_STATE.json", "DEV_LOCK2.json")
+CHOICES = ("DEV_MODELS.json", "DEV_MODELS_A4.json", "DEV_SECONDARY.json", "DEV_STATE.json", "DEV_LOCK2.json",
+           "EXPECTED_ROWS_lock2.json")
 
 
 def check_choices(L, rep=REP):
@@ -285,16 +301,17 @@ def prepare(mode, t0):
     fc = Forecasts(mode, cfg, grid, T, {"M": [M], "M9": [M], "MP": [M, X]},
                    {"M": cfg["start"], "M9": MP.START, "MP": MP.START}, {"MPX": X})
     loaders = {v: builder(v, cfg, q95, d2, grid) for v in VARIANTS}
-    return cfg, L, fc, families(a4, dev2), M, loaders, expected_titles(d2)
+    er = json.load(open(os.path.join(REP, "EXPECTED_ROWS_lock2.json")))[mode]["rows"]
+    return cfg, L, fc, families(a4, dev2), M, loaders, expected_titles(d2), er
 
 
 def main(mode):
     t0 = time.time()
-    cfg, L, fc, FAM, M, loaders, expected = prepare(mode, t0)
-    run_read(mode, cfg, L, fc, FAM, M, loaders, expected, REP, t0)
+    cfg, L, fc, FAM, M, loaders, expected, expected_rows = prepare(mode, t0)
+    run_read(mode, cfg, L, fc, FAM, M, loaders, expected, REP, t0, expected_rows)
 
 
-def run_read(mode, cfg, L, fc, FAM, M, loaders, expected, out_dir, t0):
+def run_read(mode, cfg, L, fc, FAM, M, loaders, expected, out_dir, t0, expected_rows=None):
     """Forecast every job (variant by variant), score, write READ2_<mode>.json / .md; in validation mode commit and
     push them; then the quality gate. Returns the result dict (tests run it end to end on synthetic data)."""
     grid, T, B = fc.grid, fc.T, fc.B
@@ -326,8 +343,9 @@ def run_read(mode, cfg, L, fc, FAM, M, loaders, expected, out_dir, t0):
                           "target_and_M": int((win & y.notna().values & M.notna().all(axis=1).values).sum())}
         for f in FAMILIES:
             fam = FAM[f]
-            r = family_rows(fam, H, win, T, B, masks)
-            res["family_rows"][f][H] = {"candles": int(win.sum()), "rows": int(r.sum())}
+            r0 = family_rows(fam, H, win, T, B, masks)
+            r = family_rows(fam, H, win, T, B, masks, cfg["shifts"])
+            res["family_rows"][f][H] = {"candles": int(win.sum()), "rows_at_t": int(r0.sum()), "rows": int(r.sum())}
             rows = pd.Series(r, index=grid)
             for rep, kind in fam["cells"]:
                 res["families"][f][f"{H}|{rep}|{kind}"] = score(fc, fam, H, rows, rep, kind, fam["hp"](H, rep, kind),
@@ -346,7 +364,7 @@ def run_read(mode, cfg, L, fc, FAM, M, loaders, expected, out_dir, t0):
             "raw_p_le_bonferroni": [k for k, c in res["families"][f].items() if c["p"] <= bonf],
             "a6_record_holm_le_0.05": sum(c["a6_record"]["holm_p"] <= ALPHA for c in res["families"][f].values())}
         for f in FAMILIES}}
-    fails = gate(res, cfg, expected)
+    fails = gate(res, cfg, expected, expected_rows)
     res["gate"] = {"passed": not fails, "failures": fails}
     out = report(res, cfg, mode, fails)
     jp, mp_ = os.path.join(out_dir, f"READ2_{mode}.json"), os.path.join(out_dir, f"READ2_{mode}.md")
@@ -386,10 +404,12 @@ def report(res, cfg, mode, fails):
            "its own choice) is a record and decides nothing.", "",
            "Kept headlines by year (scored window): " + "; ".join(
                f"{v} " + ", ".join(f"{y}: {n:,}" for y, n in byY.items()) for v, byY in res["kept_headlines"].items()),
-           "", "Rows per family and horizon (target, benchmark features and every representation defined):", "",
+           "", "Rows per family and horizon: scored rows (target, benchmark features and every representation "
+           "defined at t and, with placebos, at every placebo image; A9) / rows at t / candles:", "",
            "| family | " + " | ".join(MK.HORIZONS) + " |", "|---|" + "---:|" * len(MK.HORIZONS)]
     for f in FAMILIES:
-        out.append(f"| {f} | " + " | ".join(f"{res['family_rows'][f][H]['rows']:,} of "
+        out.append(f"| {f} | " + " | ".join(f"{res['family_rows'][f][H]['rows']:,} / "
+                                            f"{res['family_rows'][f][H]['rows_at_t']:,} / "
                                             f"{res['family_rows'][f][H]['candles']:,}" for H in MK.HORIZONS) + " |")
     out.append("")
     for f in FAMILIES:

@@ -128,6 +128,13 @@ MUTATIONS = [
      "test_read2_end_to_end_on_synthetic_data", "kept-headline counts not gated"),
     ("read2", 'if RD.sha256(os.path.join(rep, f)) != L["choices"][f]:', "if False:",
      "test_read2_checks_the_locked_choice_files", "choice files not compared with the lock"),
+    ("read2", '        for w in (shifts if fam["placebo"] else ()):\n', "        for w in ():\n",
+     "test_read2_end_to_end_on_synthetic_data", "rows not restricted to defined placebo images",
+     "SystemExit:a forecast is missing on a scored row"),
+    ("read2", '            if r["rows"] < ROWS_MIN * want:', "            if False:",
+     "test_read2_end_to_end_on_synthetic_data", "scored rows not gated"),
+    ("read2", '            want = expected_rows[f][H] if f in expected_rows else r["rows_at_t"]', '            want = r["rows_at_t"]',
+     "test_read2_end_to_end_on_synthetic_data", "expected rows ignored", "SystemExit:scored rows < 99% of"),
     ("evaluate", "    exp = pf * py + (1 - pf) * (1 - py)\n", "    exp = 0.5\n",
      "test_direction_record_against_independent_calls", "expected hit = coin flip"),
     ("evaluate", "    b, t, p = hac_slope(u, d, lag)\n", "    b, t, p = hac_slope(u, d, 0)\n",
@@ -140,7 +147,9 @@ MUTATIONS = [
 def run(modname, a, b, test, expect="AssertionError"):
     """The mutant replaces the module in sys.modules and in every loaded module that holds a reference to it (the test
     module's own top-level imports included), so the test runs the mutant's code. Caught only if the test fails with
-    the expected exception: a failure for another reason (e.g. the pool cannot pickle a function) is not a catch."""
+    the expected exception: a failure for another reason (e.g. the pool cannot pickle a function) is not a catch.
+    `expect` may be "Type:text": then the exception's message must also contain the text (for the read's gate, whose
+    SystemExit carries the failed check)."""
     src = open(os.path.join(HERE, f"{modname}.py")).read()
     if src.count(a) != 1:
         return f"PATTERN COUNT {src.count(a)}"
@@ -162,7 +171,8 @@ def run(modname, a, b, test, expect="AssertionError"):
         return "NOT CAUGHT"
     except (Exception, SystemExit) as e:  # noqa: BLE001   SystemExit: the read's own quality gate
         got = type(e).__name__
-        return f"caught ({got})" if got == expect else f"WRONG REASON ({got}: {str(e)[:60]})"
+        want, _, text = expect.partition(":")
+        return f"caught ({got})" if got == want and text in str(e) else f"WRONG REASON ({got}: {str(e)[:60]})"
     finally:
         sys.modules[modname] = orig
         for mod, k in refs:

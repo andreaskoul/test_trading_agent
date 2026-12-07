@@ -1083,6 +1083,17 @@ def test_read2_end_to_end_on_synthetic_data():
     y = pd.Series(0.01 * frames["CV"]["CV:A2:umap10"]["c0"].values + 0.01 * rng.normal(size=n), t)
     late = np.where(t > pd.Timestamp("2020-04-18", tz="UTC"))[0]
     frames["noCC"]["noCC:A3:loose"].iloc[rng.choice(late, 30, replace=False), 0] = np.nan
+    # a gap before the scored window (A9): CV's A3 undefined on 2020-02-01 .. 02-03; scored candles whose placebo
+    # image (t - 2, 4 or 6 weeks) falls there leave CV's rows (counted here by date arithmetic, not placebo_index)
+    gap = (t >= pd.Timestamp("2020-02-01", tz="UTC")) & (t < pd.Timestamp("2020-02-04", tz="UTC"))
+    frames["CV"]["CV:A3:loose"].iloc[np.where(gap)[0], 1] = np.nan
+    scored = (t > pd.Timestamp("2020-03-01", tz="UTC")) & (t <= pd.Timestamp("2020-04-30 23:59:59", tz="UTC"))
+    hit = np.zeros(n, bool)
+    for w in (2, 4, 6):
+        back = t - pd.Timedelta(weeks=w)
+        hit |= (back >= pd.Timestamp("2020-02-01", tz="UTC")) & (back < pd.Timestamp("2020-02-04", tz="UTC"))
+    cv_lost = int((scored & hit).sum())
+    assert cv_lost == 191 + 288, cv_lost                # 4 weeks: 03-01 00:15 .. 03-02 23:45; 6 weeks: 03-14 .. 03-16
     calls = []
 
     def loader(v):
@@ -1108,7 +1119,9 @@ def test_read2_end_to_end_on_synthetic_data():
     try:
         with tempfile.TemporaryDirectory() as d:
             fc.dir = d
-            res = R2.run_read("test", cfg, None, fc, FAM, M, loaders, expected, d, 0.0)
+            W = int(((t > fc.first) & (t <= fc.last)).sum())
+            exp_rows = {"noCC": {"1h": W - 30}, "CV": {"1h": W - cv_lost}}
+            res = R2.run_read("test", cfg, None, fc, FAM, M, loaders, expected, d, 0.0, exp_rows)
             md = open(os.path.join(d, "READ2_test.md")).read()
             get = lambda *job: pd.read_pickle(R2.Forecasts.path(fc, job))  # noqa: E731
             rows = pd.Series(np.isfinite(y.values) & (t > fc.first) & (t <= fc.last), t)
@@ -1124,16 +1137,31 @@ def test_read2_end_to_end_on_synthetic_data():
     assert res["summary"]["n_tests"] == 31 and sum(len(v) for v in res["families"].values()) == 31
     passed = {f: v["all_conditions"] for f, v in res["summary"]["families"].items() if v["all_conditions"]}
     assert passed == {"CV": ["1h|CV:A2:umap10|trees", "1h|CV:A2:umap10|ridge"]}, passed
-    W = int(((t > fc.first) & (t <= fc.last)).sum())
-    assert res["family_rows"]["noCC"]["1h"] == {"candles": W, "rows": W - 30}
+    assert res["family_rows"]["noCC"]["1h"] == {"candles": W, "rows_at_t": W - 30, "rows": W - 30}
     assert all(c["n"] == W - 30 for c in res["families"]["noCC"].values())
-    assert all(res["family_rows"][f]["1h"]["rows"] == W for f in R2.FAMILIES if f != "noCC")
+    assert res["family_rows"]["CV"]["1h"] == {"candles": W, "rows_at_t": W, "rows": W - cv_lost}
+    assert all(c["n"] == W - cv_lost and c["finite"] for c in res["families"]["CV"].values())
+    assert all(res["family_rows"][f]["1h"]["rows"] == W for f in R2.FAMILIES if f not in ("noCC", "CV"))
     assert "5_placebo" not in res["families"]["MPvsM"]["1h|MPX|ridge"]["conditions"]
     assert "5_placebo" in res["families"]["MPplus"]["1h|L30:A1|ridge"]["conditions"]
     cv = res["families"]["CV"]["1h|CV:A2:umap10|ridge"]["direction"]
     assert cv["hit"] > cv["hit_expected"] and cv["slope_t"] > 3 and cv["holm_p"] < 0.05
     for f in R2.FAMILIES:
         assert f"## {f}:" in md and f"Direction of the calls, {f}" in md, f
+    # scored rows below their expected count: the gate fails, after the record is written
+    MK.HORIZONS, RD.WORKERS = {"1h": 4}, 1
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            fc.dir = d
+            try:
+                R2.run_read("test", cfg, None, fc, FAM, M, loaders, expected, d, 0.0,
+                            {"noCC": {"1h": W - 30}, "CV": {"1h": W}})
+                raise AssertionError("the gate must fail")
+            except SystemExit as e:
+                assert f"CV 1h: {W - cv_lost} scored rows < 99% of {W} expected" in str(e), e
+            assert not json.load(open(os.path.join(d, "READ2_test.json")))["gate"]["passed"]
+    finally:
+        MK.HORIZONS, RD.WORKERS = saved
     # one variant with too few kept headlines: the gate fails, after the record is written
     expected["CV"] = {"2021": 1000}
     MK.HORIZONS, RD.WORKERS = {"1h": 4}, 1
@@ -1141,7 +1169,7 @@ def test_read2_end_to_end_on_synthetic_data():
         with tempfile.TemporaryDirectory() as d:
             fc.dir = d
             try:
-                R2.run_read("test", cfg, None, fc, FAM, M, loaders, expected, d, 0.0)
+                R2.run_read("test", cfg, None, fc, FAM, M, loaders, expected, d, 0.0, exp_rows)
                 raise AssertionError("the gate must fail")
             except SystemExit as e:
                 assert "CV kept headlines 2021: 50" in str(e), e
