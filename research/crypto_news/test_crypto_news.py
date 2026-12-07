@@ -1035,6 +1035,28 @@ def test_direction_record_against_independent_calls():
     assert z["n"] == len(y) - 100 and np.isclose(z["zero_share"], 100 / len(y))
 
 
+def test_read2_checks_the_locked_choice_files():
+    """Lock 2 names every development-choice file the read opens with its sha256, and the read refuses a file that
+    differs or is not named. Failure controls: one byte changed in DEV_LOCK2.json; DEV_STATE.json left out of the
+    lock. Mutation caught: the hash comparison skipped."""
+    import read as RD
+    import read2 as R2
+    with tempfile.TemporaryDirectory() as d:
+        for i, f in enumerate(R2.CHOICES):
+            open(os.path.join(d, f), "w").write(json.dumps({"file": f, "i": i}))
+        L = {"choices": {f: RD.sha256(os.path.join(d, f)) for f in R2.CHOICES}}
+        R2.check_choices(L, d)
+        open(os.path.join(d, "DEV_LOCK2.json"), "a").write(" ")
+        for bad, msg in ((L, "DEV_LOCK2.json differs"),
+                         ({"choices": {f: h for f, h in L["choices"].items() if f != "DEV_STATE.json"}},
+                          "does not name the choice files ['DEV_STATE.json']")):
+            try:
+                R2.check_choices(bad, d)
+                raise AssertionError("a changed or unnamed choice file must be refused")
+            except SystemExit as e:
+                assert msg in str(e), e
+
+
 def test_read2_end_to_end_on_synthetic_data():
     """read2.run_read on synthetic data at one horizon: the six news variants are loaded one at a time (each loader
     once, the news emptied after), every family is scored on its own rows, the counts match (31 tests at one

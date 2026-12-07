@@ -126,6 +126,8 @@ MUTATIONS = [
      "test_read2_end_to_end_on_synthetic_data", "a variant's news kept after its turn"),
     ("read2", "if byY.get(y, 0) < RD.KEPT_MIN * expected[v][y]:", "if False:",
      "test_read2_end_to_end_on_synthetic_data", "kept-headline counts not gated"),
+    ("read2", 'if RD.sha256(os.path.join(rep, f)) != L["choices"][f]:', "if False:",
+     "test_read2_checks_the_locked_choice_files", "choice files not compared with the lock"),
     ("evaluate", "    exp = pf * py + (1 - pf) * (1 - py)\n", "    exp = 0.5\n",
      "test_direction_record_against_independent_calls", "expected hit = coin flip"),
     ("evaluate", "    b, t, p = hac_slope(u, d, lag)\n", "    b, t, p = hac_slope(u, d, 0)\n",

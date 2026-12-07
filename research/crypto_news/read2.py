@@ -250,10 +250,24 @@ def builder(v, cfg, q95, d2, grid):
     return load
 
 
+CHOICES = ("DEV_MODELS.json", "DEV_MODELS_A4.json", "DEV_SECONDARY.json", "DEV_STATE.json", "DEV_LOCK2.json")
+
+
+def check_choices(L, rep=REP):
+    """Validation only: every development-choice file this read opens is named in the lock, with its sha256."""
+    missing = [f for f in CHOICES if f not in L.get("choices", {})]
+    if missing:
+        raise SystemExit(f"the lock does not name the choice files {missing}")
+    for f in CHOICES:
+        if RD.sha256(os.path.join(rep, f)) != L["choices"][f]:
+            raise SystemExit(f"{f} differs from the locked choices")
+
+
 def prepare(mode, t0):
     cfg = RD.MODES[mode]
     L = RD.check_lock() if mode == "validation" else None
     if L:
+        check_choices(L)
         RD.verify_inputs(L)
     elif guard.allowed_end() != guard.OPEN_END:
         raise SystemExit("dry runs only without a lock")
