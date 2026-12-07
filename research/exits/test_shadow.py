@@ -98,6 +98,117 @@ def test_forward_split_and_counts_only():
     assert not any("delta" in k or "mean" in k for v in s.values() for k in v)   # no outcome statistic before the read
 
 
+# ---- Amendment 1: TP3n's thesis check, on the real MSFT news records (fixtures/msft, from fund-data)
+import json                                                       # noqa: E402
+import re                                                         # noqa: E402
+import shutil                                                     # noqa: E402
+import tempfile                                                   # noqa: E402
+import thesis_check as TC                                         # noqa: E402
+
+FIX = os.path.join(HERE, "fixtures", "msft")
+LOT = json.load(open(os.path.join(FIX, "lot.json")))
+
+
+def test_headlines_stop_at_the_trigger_day():
+    hl, late = TC.headlines(FIX, LOT["id"], LOT["entry_day"], "2026-11-04")
+    assert 0 < len(hl) <= TC.MAX_HEADLINES and late == 0
+    assert all(d <= "2026-11-04" for d, _ in hl) and len({h for _, h in hl}) == len(hl)
+    later, _ = TC.headlines(FIX, LOT["id"], LOT["entry_day"], "2026-11-05")
+    assert any(d == "2026-11-05" for d, _ in later)               # the next day's news enters only after the trigger
+
+
+def test_news_past_the_trigger_close_is_dropped():
+    d = tempfile.mkdtemp()
+    shutil.copytree(FIX, os.path.join(d, "f"))
+    p = os.path.join(d, "f", "lifecycle", "news", "2026-11-03.json")
+    r = json.load(open(p))
+    close = json.load(open(os.path.join(d, "f", "lifecycle", "news", "2026-11-04.json")))["close_ts"]
+    r["lots"][LOT["id"]]["news_until"] = close + 1
+    json.dump(r, open(p, "w"))
+    _, late = TC.headlines(os.path.join(d, "f"), LOT["id"], LOT["entry_day"], "2026-11-04")
+    assert late == 1
+
+
+def test_prompt_carries_no_price_or_return():
+    hl, _ = TC.headlines(FIX, LOT["id"], LOT["entry_day"], "2026-11-04")
+    head = TC.prompt(LOT, hl).split("HEADLINES")[0]
+    # every number in the prompt's frame comes from the recorded thesis or the entry date: the template adds none
+    src = " ".join([LOT["entry_day"], LOT["driving_event"], *LOT["kill_conditions"]])
+    assert set(re.findall(r"\d+(?:\.\d+)?", head)) <= set(re.findall(r"\d+(?:\.\d+)?", src))
+    assert "$" not in head and "%" not in head
+
+
+def test_checker_requires_exact_quotes():
+    hl = [("2026-11-03", "microsoft beats estimates as azure grows 40"), ("2026-11-04", "stocks rally")]
+    ck = TC.checker(hl)
+    assert ck({"status": "PENDING", "evidence": []}) is None
+    assert ck({"status": "RESOLVED", "evidence": [{"headline": 0, "quote": "Microsoft beats estimates"}]}) is None
+    assert ck({"status": "RESOLVED", "evidence": []})                                   # no quote
+    assert ck({"status": "RESOLVED", "evidence": [{"headline": 0, "quote": "microsoft crushes"}]})   # not a substring
+    assert ck({"status": "RESOLVED", "evidence": [{"headline": 5, "quote": "stocks"}]})  # bad index
+    assert ck({"status": "MAYBE", "evidence": []})
+
+
+def test_combine_majority_and_contradiction():
+    assert TC.combine(["RESOLVED", "RESOLVED", "PENDING"]) == "RESOLVED"
+    assert TC.combine(["PENDING", "RESOLVED", "CONTRADICTED"]) == "CONTRADICTED"
+    assert TC.combine(["CONTRADICTED", "CONTRADICTED", "PENDING"]) == "CONTRADICTED"
+    assert TC.combine(["RESOLVED", None, None]) is None and TC.combine(["RESOLVED", "PENDING", None]) is None
+
+
+def _fake(script):
+    """An llm stand-in: each call pops the next action; 'fail' is a transport failure, a label answers with a quote of
+    the first headline containing 'earnings' (found in the shuffled prompt the call receives)."""
+    calls = []
+
+    def llm(system, user, check, temperature):
+        assert temperature == 0.0 and "price" not in system.lower().replace("its price", "")
+        act = script.pop(0)
+        calls.append(act)
+        if act == "fail":
+            return "error", None, {}, "timeout", {}
+        lines = [l for l in user.split("\n") if l.startswith("[")]
+        i = next((n for n, l in enumerate(lines) if "earnings" in l), 0)
+        q = lines[i].split(": ", 1)[1][:20]
+        out = {"status": act, "evidence": [] if act == "PENDING" else [{"headline": i, "quote": q}]}
+        err = check(out)
+        return ("ok", out, {"provider": "fake"}, None, {}) if err is None else ("rejected", None, {}, err, {})
+    return llm, calls
+
+
+def test_label_no_news_retry_and_shuffle_mapping():
+    assert TC.label(LOT, [], "k") == {"label": "NO_NEWS", "headlines": 0}
+    hl, _ = TC.headlines(FIX, LOT["id"], LOT["entry_day"], "2026-11-04")
+    llm, calls = _fake(["fail", "RESOLVED", "RESOLVED", "PENDING"])
+    r = TC.label(LOT, hl, f"{LOT['id']}|2026-11-04", llm)
+    assert calls == ["fail", "RESOLVED", "RESOLVED", "PENDING"] and r["label"] == "RESOLVED"
+    assert r["votes"] == ["RESOLVED", "RESOLVED", "PENDING"] and r["passes"][0]["attempt"] == 1
+    for p in r["passes"][:2]:                                   # evidence maps back to the real headline text
+        ev = p["evidence"][0]
+        assert ev["quote"].lower() in ev["headline"] and (ev["day"], ev["headline"]) in hl
+    llm, _ = _fake(["fail", "fail", "fail", "fail", "PENDING", "x"])
+    assert TC.label(LOT, hl, "k2", llm)["defect"] == "llm_failed"
+
+
+def test_tp3n_exits_unless_pending():
+    c = {"rule": "TP3", "id": "a|X", "ticker": "X", "side": 1, "day": "2026-12-09", "cohort": "2026-W50",
+         "sample": "forward", "delta_usd": 12.0, "delta_W": 0.3, "null_usd": 4.0, "final": True}
+    assert X.tp3n(c, {"label": "PENDING"})["delta_usd"] == 0.0
+    for lab in ("RESOLVED", "CONTRADICTED", "NO_NEWS"):
+        r = X.tp3n(c, {"label": lab})
+        assert r["rule"] == "TP3n" and r["exits"] and r["delta_usd"] == 12.0 and r["null_usd"] == 4.0
+    assert X.tp3n(c, None)["defect"] == "unlabelled"
+    assert X.tp3n(c, {"label": None, "defect": "llm_failed"})["defect"] == "llm_failed"
+
+
+def test_z_rows_are_risk_units_with_prior_sigma():
+    e = _e([0.02, -0.01])
+    lot = {"id": "c|AAA", "side": -1}
+    rows = X.z_rows(lot, _path(e, 21, 2), e)
+    assert len(rows) == 2 and abs(rows[0]["z"] - (-0.02 / float(np.std(e.values[0:21], ddof=1)))) < 1e-6
+    assert X.z_rows(lot, _path(e, 5, 2), e) == []                 # no 21 prior sessions: no row
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
