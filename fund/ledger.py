@@ -548,10 +548,17 @@ def p9_block():
                        "traded": pd.Timestamp(k) >= core.P9_START}
     out["since_oct"] = core.yardsticks(nav, r_spy, start="2026-10-01") if len(nav) > 1 else None
     s = pd.Series({pd.Timestamp(d): v["sleeve"] for d, v in S.items() if pd.Timestamp(d) >= core.P9_START}).sort_index()
-    if len(s) and len(nav[nav.index >= core.P9_START]):
-        y = core.yardsticks(nav, r_spy, s, core.P9_START)
-        r_core = (s.reindex(r_spy.index).dropna() * r_spy).dropna()
-        y["core_part"] = float((1 + r_core[r_core.index >= core.P9_START]).prod() - 1)        # approximate split
+    if len(s) > 1 and len(nav[nav.index > core.P9_START]):
+        # the weight decided on trade day D earns the next session's return; flat after a halted decision
+        halted = {}
+        for f in glob.glob(os.path.join(lc, "live", "20*.json")):
+            if not f.endswith(".plan.json"):
+                r_ = json.load(open(f))
+                halted[pd.Timestamp(r_["day"])] = bool((r_.get("p9") or {}).get("halted"))
+        sh = core.in_force(s, pd.Series(halted, dtype=bool).reindex(s.index).fillna(False)).dropna()
+        y = core.yardsticks(nav, r_spy, sh, sh.index[0])
+        r_core = (sh * r_spy.reindex(sh.index)).dropna()
+        y["core_part"] = float((1 + r_core).prod() - 1)                                        # approximate split
         y["overlay_part"] = y["account"]["total"] - y["core_part"]
         out["since_p9"] = y
     lives = sorted(f for f in glob.glob(os.path.join(lc, "live", "20*.json")) if not f.endswith(".plan.json"))

@@ -4,6 +4,40 @@ Operational changes during the protocol window that cannot change a decision
 (crashes, retries, logging) are recorded here. Anything that could change a
 decision restarts the clock under a new protocol number (PROTOCOL_fund.md).
 
+- 2026-12-07: **Broker equity history dated by New York session; the fidelity composite holds what was traded.**
+  * Defect 1, `execute.py` → `nav.csv`: dates were the UTC date of Alpaca's stamps. Alpaca stamps a session at 20:00
+    New York time, which is 01:00 UTC the next day, and at 17:00 on an early close. So most sessions were labelled
+    one day late:
+    * Saturdays and Thanksgiving appeared; Mondays and 11-30 were missing;
+    * 89,911 was labelled 12-04 but is the 12-03 close (the 12-04 close is 88,245).
+
+    The file now uses `core.history_dates`, the New York dating the halts already used since 2026-11-24. The whole
+    file is rewritten from the broker at every reconcile, so the next reconcile re-dates it. Values do not change.
+  * Defect 2, `score.py` and `ledger.py` (the Protocol 9 composite, yardsticks and core/overlay split):
+    * the core weight decided on trade day D was applied to D's own return; it is traded at D's close and earns
+      D + 1 (`core.in_force`);
+    * the composite ignored the risk halt, which PROTOCOL_fund.md makes part of the rule.
+
+    Both are fixed: shift by one session, and zero after a halted decision (`p9.halted` in the live record).
+  * Effect on the real record:
+    * November fidelity goes from +485 bp (a reported BREACH) to −27 bp, and December from −53 bp to −1 bp, inside
+      the 30 bp bound;
+    * the account since the core started (close of 11-16 to 12-04) is −8.2% against SPY −1.6%. The page showed about
+      −6.1% against −6.6%.
+  * Contract tests (`fund/tests/test_core.py`) use the real Alpaca payload of 2026-12-07 and the recorded SPY closes,
+    core weights and halt flags (`fixtures/core/history_2026-12-07.json`):
+    * re-dated account returns match the core in force × SPY within 0.5% a day and are exactly flat while halted;
+    * the old dating misses by up to 3.3% a day;
+    * two mutations (UTC dating, no shift) fail the tests.
+  * Could this change a decision? **No.**
+    * The halts already read New York dates through `hist`, which is unchanged except that it now calls the same
+      helper.
+    * `nav.csv` feeds only reporting: the scorer's Protocol 9 block, the site ledger, `perf_report` and
+      `shadow_ledger`.
+    * A fidelity breach opens an issue and is an operational matter (PROTOCOL_fund.md).
+    * The 7B gate's STOP rules use the model NAV, not `nav.csv`.
+
+    No runner change.
 - 2026-11-29: **Protocol 12: the risk halt ends by the trend re-entry** (PROTOCOL_fund.md).
   * This is a protocol change, not an operational one: it decides when a halted account invests again.
   * Recorded here because `runner.py` changed too: the daily report's halt line now names the re-entry rule.

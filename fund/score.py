@@ -442,16 +442,22 @@ try:
         _m = pd.DataFrame(_st.get("rows", []))
         _m = _m.assign(date=pd.to_datetime(_m["date"])).set_index("date") if len(_m) else _m
         _rm = _m["nav"].pct_change() if len(_m) else pd.Series(dtype=float)
-        _net = {}
+        _net, _halt = {}, {}
         for f_ in glob.glob(os.path.join(base, "lifecycle", "live", "20*.json")):
             if not f_.endswith(".plan.json"):
                 r_ = json.load(open(f_))
                 _net[pd.Timestamp(r_["day"])] = sum(L["w"] for L in r_.get("lots_after", [])) + (r_.get("hedge_w") or 0)
-        _idx = _s.index.intersection(_rs.index).intersection(_rm.dropna().index)
-        _comp = _core.composite(_s.reindex(_idx), _rs.reindex(_idx), _rm.reindex(_idx),
-                                pd.Series(_net).reindex(_idx).ffill().fillna(0))
+                _halt[pd.Timestamp(r_["day"])] = bool((r_.get("p9") or {}).get("halted"))
+        # weights decided on trade day D earn the next session's return; after a halted decision the account is flat
+        _h = pd.Series(_halt, dtype=bool).reindex(_s.index).fillna(False)
+        _sh = _core.in_force(_s, _h)
+        _lam = _core.in_force(pd.Series(_core.LAMBDA, index=_s.index), _h)
+        _nh = _core.in_force(pd.Series(_net, dtype=float).reindex(_s.index).ffill().fillna(0), _h)
+        _idx = _sh.dropna().index.intersection(_rs.index).intersection(_rm.dropna().index)
+        _comp = _core.composite(_sh.reindex(_idx), _rs.reindex(_idx), _rm.reindex(_idx), _nh.reindex(_idx),
+                                lam=_lam.reindex(_idx))
         _fid = _core.fidelity(_N.pct_change().dropna(), _comp)
-        _y = _core.yardsticks(_N, _rs, _s, _core.P9_START)
+        _y = _core.yardsticks(_N, _rs, _sh.dropna(), _sh.dropna().index[0] if _sh.notna().any() else _core.P9_START)
         _ok = all(abs(v) <= _core.FIDELITY_BP for v in _fid.values())
         _pp = lambda x: "—" if x is None or x.get("per_year") is None else f"{x['per_year'] * 100:+.1f}%/yr ({x['total'] * 100:+.2f}%)"
         g += ["", f"**Protocol 9 (from {_core.P9_START.date()}), {_y['sessions']} sessions.** Fidelity {'OK' if _ok else 'BREACH'} "
