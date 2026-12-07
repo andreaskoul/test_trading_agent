@@ -114,10 +114,14 @@ own at the cell's penalty, then compares the cell with it.
 
 Fields: `P["cells"][cell]`: `hp`, `hp_bench`, `gain_json`, `gain_shrink`, `gain_same_penalty`, `p_same_penalty`.
 
-* Seven of these cells use a larger penalty than their benchmark. In six of the seven, the benchmark alone at the
-  cell's penalty gains as much as the cell or more; the news adds nothing at equal penalty. The exception is S3 1 h
-  A1: there the news adds 0.00012 at equal penalty, with a one-sided p of 0.019. That is one test chosen after the
-  read, and it would not survive a correction across its family. *Status: numerical, exploratory.*
+* Seven of these cells use a larger penalty than their benchmark. In five of the seven, the benchmark alone at the
+  cell's penalty gains as much as the cell or more; the news adds nothing at equal penalty. In two it adds a little:
+  * S4 UMAP-20 at 1 h: +0.00002 at equal penalty, one-sided p 0.19. That is about 3% of its registered gain
+    (`gain_same_penalty` / `gain_json`); the rest is the penalty's.
+  * S3 1 h A1: +0.00012 at equal penalty, one-sided p 0.019. That is one test chosen after the read, and it would
+    not survive a correction across its family.
+
+  *Status: numerical, exploratory.*
 * UMAP-5 at 1 h has the same penalty as its benchmark (α = 1). Its gain is positive only in 2022 (2023 −0.00018,
   2024 −0.00025), and it is below its 52-week placebo. It fails conditions 3 and 5.
 * *Reasoning:* this also explains why the placebo gains in these cells are positive and close to the aligned ones.
@@ -145,3 +149,19 @@ Fields: `P["cells"][cell]`: `hp`, `hp_bench`, `gain_json`, `gain_shrink`, `gain_
     not yet coded.
   * Anything about models outside the registered grid.
   * Anything outside 2022–2024.
+
+## Corrections
+
+* 2026-12-07, the same day: the exploratory section first said that in six of the seven cells with a larger penalty
+  the benchmark alone gains as much as the cell or more. `POSTHOC_shrink.json` shows five: in S4 UMAP-20 at 1 h,
+  `gain_shrink` (0.000569) is below `gain_json` (0.000588), and `gain_same_penalty` is +0.000018 (p 0.19). Found
+  while building the results page from the same fields. No registered verdict is affected.
+
+## Results page
+
+A page that shows these results in detail (charts of every cell against its placebos, Holm p of every test, the
+penalty check, the S4c contrast, rows and headlines) is a private artifact of the owner's claude.ai account:
+https://claude.ai/artifact/YPwwUzN8ZsS3VKNNdaS3qr. Its data files were made from `READ_validation.json` and
+`POSTHOC_shrink.json` by `research/crypto_news/page_lock1_data.py` (kept verbatim; its text is also in each file's
+metadata). No number is recomputed there; three counts on the page (sections 3–5) are page calculations whose code
+is shown with them.
