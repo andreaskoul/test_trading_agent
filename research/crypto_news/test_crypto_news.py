@@ -715,6 +715,419 @@ def test_tree_threads_do_not_change_forecasts():
     assert pred[1].std() > 0                                                 # the trees did split
 
 
+# ---- lock 2 (PREREG A6 §4, A8, A9) ----------------------------------------------------------------------------------
+FUT = os.path.join(FX, "futures")
+
+
+def _fx_metrics(*days):
+    d = pd.concat([pd.read_csv(os.path.join(FUT, f"BTCUSDT-metrics-{x}.csv")) for x in days], ignore_index=True)
+    d["t"] = pd.to_datetime(d["create_time"], utc=True)
+    return d
+
+
+def _fx_funding(*months):
+    f = pd.concat([pd.read_csv(os.path.join(FUT, f"BTCUSDT-fundingRate-{x}.csv")) for x in months], ignore_index=True)
+    f["t"] = pd.to_datetime(f["calc_time"], unit="ms", utc=True)
+    return f
+
+
+def _same(a, b):
+    return np.allclose(a.values, b.values, equal_nan=True, rtol=0, atol=0)
+
+
+def test_mplus_reads_metrics_five_minutes_before_t_and_funding_settled_by_t():
+    """A6 §4: a metrics row stamped s is used at t only if s <= t - 5 min; a funding settlement only if calc_time <= t.
+    Real files (2021-05-22 metrics, 2021-05 funding). Mutations caught: LAG 0 or 10 min; side='left' in the funding
+    lookup."""
+    import mplus as MP
+    m, f = MP.clean_metrics(_fx_metrics("2021-05-22")), MP.clean_funding(_fx_funding("2021-05"))
+    T = pd.date_range("2021-05-22 06:00", "2021-05-22 23:45", freq="15min", tz="UTC")
+    A = MP.asof(m, f, T)
+    t = pd.Timestamp("2021-05-22 12:00", tz="UTC")
+    mA = m.copy()
+    mA.loc[t] = mA.loc[t] * 1.5                                           # stamped t: first usable at t + 5 min
+    B = MP.asof(mA, f, T)
+    assert _same(B.loc[:t], A.loc[:t])
+    assert B.loc[t + pd.Timedelta(minutes=15), "l_taker_1h"] != A.loc[t + pd.Timedelta(minutes=15), "l_taker_1h"]
+    mC = m.copy()
+    mC.loc[t - pd.Timedelta(minutes=5)] = mC.loc[t - pd.Timedelta(minutes=5)] * 1.5     # stamped t - 5 min: used at t
+    C = MP.asof(mC, f, T)
+    assert _same(C.loc[:t - pd.Timedelta(minutes=15)], A.loc[:t - pd.Timedelta(minutes=15)])
+    for c in ("oi_d1h", "l_top_acc", "l_top_pos", "l_acc", "l_taker_1h", "oiv_rel30"):
+        assert not np.isclose(C.loc[t, c], A.loc[t, c]) or np.isnan(A.loc[t, c]), c
+    assert np.isclose(C.loc[t, "l_acc"] - A.loc[t, "l_acc"], np.log(1.5))
+    # funding: the last settlement with calc_time <= t, the mean of the last three; one planted exactly at a candle
+    for tt in T:
+        past = f[f.index <= tt]
+        assert A.loc[tt, "fund_last"] == past.iloc[-1] and np.isclose(A.loc[tt, "fund_mean3"], past.iloc[-3:].mean())
+    s = f.index[(f.index > T[0]) & (f.index < T[-1])][0]                  # a real settlement a few ms after the hour
+    assert s > s.floor("15min") and A.loc[s.floor("15min"), "fund_last"] != f.loc[s]
+    assert A.loc[s.floor("15min") + pd.Timedelta(minutes=15), "fund_last"] == f.loc[s]
+    f2 = f.drop(s)
+    f2.loc[s.floor("15min")] = f.loc[s]                                  # the same settlement, exactly on the candle
+    f2 = f2.sort_index()
+    assert MP.asof(m, f2, T).loc[s.floor("15min"), "fund_last"] == f.loc[s]
+
+
+def test_mplus_duplicates_nonpositive_and_one_hour_carry():
+    """A6 §4 on real files: exact duplicate rows dropped (2020-09-27 has 284), a conflicting duplicate is an
+    input_defect; zero and blank values are missing (the zero taker ratio at 11:35, the zero open interest of
+    2021-05-22 04:25-05:10); a value is carried forward at most one hour (the 5 h 20 min gap after 2021-02-19 20:00).
+    Mutations caught: the non-positive rule dropped; no carry-forward limit; duplicates kept; the hour taken as 12
+    rows instead of 12 stamps."""
+    import mplus as MP
+    raw = _fx_metrics("2020-09-27")
+    assert raw["t"].duplicated().sum() == 284
+    m = MP.clean_metrics(raw)
+    assert len(m) == 284 and m.index.is_unique
+    bad = raw.copy()
+    bad.loc[1, "sum_open_interest"] *= 1.001                              # row 1 repeats row 0's stamp
+    try:
+        MP.clean_metrics(bad)
+        raise AssertionError("a conflicting duplicate must be an input_defect")
+    except MP.InputDefect:
+        pass
+    f = MP.clean_funding(_fx_funding("2021-02"))
+    T = pd.date_range("2020-09-27 06:00", "2020-09-27 18:00", freq="15min", tz="UTC")
+    A = MP.asof(m, f, T)
+    tk = m["sum_taker_long_short_vol_ratio"]
+    assert np.isnan(tk.loc["2020-09-27 11:35"])                           # a zero ratio is missing
+    w = tk.loc["2020-09-27 11:00":"2020-09-27 11:55"]
+    assert w.notna().sum() == 5 and len(w) == 8                           # 11:15-11:30 are not in the file at all:
+    assert np.isclose(A.loc["2020-09-27 12:00", "l_taker_1h"], np.log(w.mean()))  # the hour is 12 stamps, not rows
+    # zero open interest: missing, the 04:20 value carried (10 stamps) and used for the changes
+    m5 = MP.clean_metrics(_fx_metrics("2021-05-22"))
+    T5 = pd.date_range("2021-05-22 02:00", "2021-05-22 08:00", freq="15min", tz="UTC")
+    A5 = MP.asof(m5, f, T5)
+    oi = m5["sum_open_interest"]
+    one_day = ["oi_d1h", "l_top_acc", "l_top_pos", "l_acc", "l_taker_1h"]       # defined from a single day's file
+    assert np.isnan(oi.loc["2021-05-22 04:25"]) and np.isfinite(A5[one_day].values).all()
+    assert np.isclose(A5.loc["2021-05-22 05:15", "oi_d1h"],
+                      np.log(oi.loc["2021-05-22 04:20"]) - np.log(oi.loc["2021-05-22 04:10"]))
+    # the long gap: 55 minutes old is used, 70 minutes old is not
+    mg = MP.clean_metrics(_fx_metrics("2021-02-19", "2021-02-20"))
+    last = mg.loc[:"2021-02-19 23:59"].index.max()
+    assert last == pd.Timestamp("2021-02-19 20:00", tz="UTC") and mg.index[mg.index > last][0] == \
+        pd.Timestamp("2021-02-20 01:20", tz="UTC")
+    Tg = pd.date_range("2021-02-19 20:00", "2021-02-20 02:00", freq="15min", tz="UTC")
+    G = MP.asof(mg, f, Tg)
+    assert np.isclose(G.loc["2021-02-19 21:00", "l_acc"], np.log(mg.loc[last, "count_long_short_ratio"]))
+    assert np.isfinite(G.loc["2021-02-19 21:00", ["oi_d1h", "l_top_acc", "l_taker_1h"]]).all()
+    assert G.loc["2021-02-19 21:15":"2021-02-20 01:15", MP.COLS[:8]].isna().all(axis=None)
+    assert G.loc["2021-02-20 01:30", ["l_acc", "l_top_pos", "l_taker_1h"]].notna().all()
+
+
+def test_mplus_thirty_day_mean_is_trailing():
+    """oiv_rel30 at t = log(value at t - 5 min / mean of the valid values over the 8,640 stamps ending there), defined
+    only with at least 4,320 of them; later values never enter. Synthetic metrics (40 days); mutation caught: a
+    centred rolling mean, or min_periods dropped."""
+    import mplus as MP
+    rng = np.random.default_rng(23)
+    G = pd.date_range("2021-01-01", "2021-02-09 23:55", freq="5min", tz="UTC")
+    m = pd.DataFrame({c: np.exp(rng.normal(size=len(G)) * 0.1) for c in MP.METRIC_COLS}, index=G)
+    m.iloc[3000:3100] = np.nan
+    f = pd.Series([0.0001, 0.0002, 0.0003], index=pd.DatetimeIndex(["2020-12-31", "2021-01-01", "2021-01-02"],
+                                                                     tz="UTC"))
+    T = pd.date_range("2021-01-14", "2021-02-09 23:45", freq="15min", tz="UTC")
+    A = MP.asof(m, f, T)
+    v = m["sum_open_interest_value"]
+    for t in T[::97]:
+        x = t - pd.Timedelta(minutes=5)
+        w = v.loc[x - pd.Timedelta(minutes=5 * 8639):x].dropna()
+        ok = len(w) >= 4320
+        assert (np.isclose(A.loc[t, "oiv_rel30"], np.log(v.ffill(limit=12).loc[x] / w.mean())) if ok
+                else np.isnan(A.loc[t, "oiv_rel30"])), t
+    assert A.loc[:"2021-01-16 00:00", "oiv_rel30"].isna().all() and A.loc["2021-01-17":, "oiv_rel30"].notna().all()
+    m2 = m.copy()
+    m2.loc["2021-02-01":] *= 3.0
+    B = MP.asof(m2, f, T)
+    assert _same(B.loc[:"2021-02-01 00:00"], A.loc[:"2021-02-01 00:00"])
+
+
+def test_archive_subset_comes_before_exact_and_near_duplicates():
+    """A6 §4: a subset of archives is chosen by the typed `archive` field before exact and near duplicates are found.
+    Real fixture rows, two planted: a CryptoVision copy of a CryptoCompare title an hour later (the union keeps the
+    CryptoCompare row; CryptoVision alone keeps its own) and a CryptoVision near duplicate (same numbers, same vector)
+    of a CryptoCompare headline nine hours later (dropped in the union, kept alone). Mutations caught: the filter
+    applied after the exact-duplicate drop, or after the near-duplicate search; an unknown archive name
+    accepted."""
+    d = NL.load_all()
+    d.loc[10, "title"] = d.loc[3, "title"]
+    d.loc[10, "published_utc"] = d.loc[3, "published_utc"] + pd.Timedelta(hours=1)
+    d.loc[9, "title"] = "Staking to generate $16 billion of crypto activity with Ethereum 2.0"
+    d.loc[9, "published_utc"] = d.loc[0, "published_utc"] + pd.Timedelta(hours=9)
+    d["key"] = d["title"].map(NL.key)
+    keys = d["key"].unique()
+    rowmap = pd.Series(np.arange(len(keys)), index=keys)
+    X = SA.unit(np.random.default_rng(29).normal(size=(len(keys), 8))).astype(np.float32)
+    X[rowmap[d.loc[9, "key"]]] = X[rowmap[d.loc[0, "key"]]]
+    saved = NL.load_all
+    NL.load_all = lambda: d.copy()
+    try:
+        U, _ = STR.stream(30, X=X, rowmap=rowmap)
+        C, _ = STR.stream(30, X=X, rowmap=rowmap, archives=("cryptovision",))
+        for bad in (("coindesk",), ()):
+            try:
+                STR.stream(30, X=X, rowmap=rowmap, archives=bad)
+                raise AssertionError("an unknown archive must be refused")
+            except ValueError:
+                pass
+    finally:
+        NL.load_all = saved
+    U, C = U.set_index("key"), C.set_index("key")
+    k10, k9 = d.loc[10, "key"], d.loc[9, "key"]
+    assert k10 in U.index and k10 in C.index and k9 in U.index and k9 in C.index
+    assert U.loc[k10, "archive"] == "cryptocompare" and C.loc[k10, "archive"] == "cryptovision"
+    assert U.loc[k9, "dup_sim"] >= 0.94 and C.loc[k9, "dup_sim"] == -1
+    assert set(C["archive"]) == {"cryptovision"} and len(C) == 5 and len(U) == 10     # 6 + 5 - 1 copy
+
+
+def test_state_window_passes_through_and_w7_keys_unchanged():
+    """W (A6 §4, W = 30) reaches the state run through state_run and a3_frame; the cache key gains '_W30' only when
+    W != 7, so lock-1 keys are unchanged. build_news passes W, the archives and the kept headlines' times through.
+    Mutations caught: W dropped in state_run, in a3_frame or in build_news; W appended to every key."""
+    import hashlib
+    import build as BD
+    import features as FE2
+    rng = np.random.default_rng(31)
+    T = pd.date_range("2021-01-10 00:15", "2021-01-12", freq="15min", tz="UTC")
+    n = 1500
+    avail = pd.Series(np.sort(T[0] - pd.Timedelta(days=9) + pd.to_timedelta(
+        rng.uniform(0, 11 * 86400, n), unit="s")))
+    keep = pd.DataFrame({"avail": avail, "key": [f"k{i}" for i in range(n)], "sim_prev24": 0.0, "dup_sim": 0.0})
+    V = SA.unit(rng.normal(size=(n, 16)).astype(np.float32))
+    axes = SA.unit(rng.normal(size=(5, 16)))
+    h = hashlib.sha1("|".join(keep["key"]).encode()).hexdigest()[:12]
+    assert BD.tag(0.94, 30, T, keep) == f"0.94_30_202101100015_202101120000_{h}" == BD.tag(0.94, 30, T, keep, 7)
+    assert BD.tag(0.94, 30, T, keep, 30) == f"0.94_30_202101100015_202101120000_{h}_W30"
+    S7, _ = BD.state_run(keep, V, T, "loose", axes, workers=1)
+    S2, _ = BD.state_run(keep, V, T, "loose", axes, workers=1, W_days=2)
+    R2, _ = SA.run(keep, V, T, 24, axes, np.inf, W_days=2, workers=1)
+    assert S2.equals(R2) and (S2["n_nodes"] < S7["n_nodes"]).all()
+    ech = FE2.echo(keep, 0.9, T)
+    _, A2, _ = BD.a3_frame(keep, V, T, "loose", axes, 0.5, ech, workers=1, W_days=2)
+    assert A2.equals(S2)
+    # build_news: stub the stream and the A3 frame, record what they receive
+    calls = {}
+
+    def fake_stream(L, until=None, archives=None):
+        calls["stream"] = (L, archives)
+        st = keep.assign(row=np.arange(n), title="t")
+        return st, V
+
+    def fake_a3(kp, Vk, Tk, c, ax, q, e, workers=None, key=None, W_days=7):
+        calls["a3"] = (key, W_days)
+        return pd.DataFrame({"x": 0.0}, index=Tk), None, None
+    saved = STR.stream, BD.a3_frame, BD.DR.MODELS
+    with tempfile.TemporaryDirectory() as dd:
+        np.save(os.path.join(dd, "g11_axes.npy"), axes)
+        STR.stream, BD.a3_frame, BD.DR.MODELS = fake_stream, fake_a3, dd
+        try:
+            info = {}
+            BD.build_news(0.94, "2021-01-01", "2021-01-12", L_min=15, q95={"loose": 0.5}, cadences=("loose",), maps=(),
+                          with_a1=False, W_days=30, archives=("cryptovision",), info=info)
+        finally:
+            STR.stream, BD.a3_frame, BD.DR.MODELS = saved
+    assert calls["stream"] == (15, ("cryptovision",)) and calls["a3"][1] == 30 and calls["a3"][0].endswith("_W30")
+    assert info["kept_avail"].equals(keep["avail"])
+
+
+
+class _HP(dict):
+    def __missing__(self, k):
+        return 1.0 if k.endswith("|ridge") else (3, 10)
+
+
+def _lock2_choices():
+    a4, dev2 = _HP(), {"W30": _HP(), "MP": _HP(), "MPplus": _HP()}
+    a4["1h|M|ridge"], a4["1h|M|trees"] = 100.0, (3, 20)                 # the benchmark's own choice differs
+    a4["1h|A3:loose|ridge"] = 10.0
+    dev2["MP"]["1h|MP|ridge"], dev2["MP"]["1h|MP|trees"] = 10.0, (5, 10)
+    dev2["W30"]["1h|A3:loose|ridge"], dev2["MPplus"]["1h|A3:tight|trees"] = 1000.0, (5, 20)
+    return a4, dev2
+
+
+def test_read2_families_jobs_and_hyper_parameters():
+    """read2 (A6 §4, A8): 7 families and 124 tests; every cell's decision benchmark is fitted with the cell's own
+    hyper-parameter and the A6 record benchmark with the benchmark's own choice; L15/L60/noCC/CV use the A4 choice of
+    the same cell type, W30 and M+ the lock-2 development choices; M+ against M uses M from 2020-09-01 and has no
+    placebo; M+ + A_k covers the seven A4 cell types of the registered stream. Mutations caught: the decision benchmark
+    at the benchmark's choice; a variant's cells mapped to another variant's representations; placebos for M+ vs M."""
+    import market as MK
+    import read2 as R2
+    a4, dev2 = _lock2_choices()
+    F = R2.families(a4, dev2)
+    assert tuple(F) == R2.FAMILIES or set(F) == set(R2.FAMILIES)
+    assert sum(len(F[f]["cells"]) for f in R2.FAMILIES) * len(MK.HORIZONS) == R2.N_TESTS == 124
+    cfg = __import__("read").MODES["validation"]
+    J = {f: R2.jobs_for(F[f], "1h", cfg) for f in F}
+    for v in ("L15", "L60", "noCC", "CV"):
+        assert {r for r, _ in F[v]["cells"]} == {f"{v}:A1", f"{v}:A2:umap10", f"{v}:A3:loose"}
+        assert ("btc", "1h", "M", "BENCH", "ridge", 10.0, 0) in J[v]                 # A3-loose ridge: the cell's α
+        assert ("btc", "1h", "M", "BENCH", "ridge", 100.0, 0) in J[v]                # the A6 record: M's own α
+        assert ("btc", "1h", "M", f"{v}:A3:loose", "ridge", 10.0, 156) in J[v]
+        assert {R2.variant(j[3]) for j in J[v]} == {None, v}
+    assert ("btc", "1h", "M", "W30:A3:loose", "ridge", 1000.0, 0) in J["W30"]
+    assert ("btc", "1h", "M", "BENCH", "ridge", 1000.0, 0) in J["W30"]
+    assert set(J["MPvsM"]) == {("btc", "1h", "M9", "MPX", "ridge", 10.0, 0), ("btc", "1h", "M9", "BENCH", "ridge", 10.0, 0),
+                               ("btc", "1h", "M9", "BENCH", "ridge", 100.0, 0), ("btc", "1h", "M9", "MPX", "trees", (5, 10), 0),
+                               ("btc", "1h", "M9", "BENCH", "trees", (5, 10), 0), ("btc", "1h", "M9", "BENCH", "trees", (3, 20), 0)}
+    assert {r for r, _ in F["MPplus"]["cells"]} == {f"L30:{r}" for r in __import__("read").PRIMARY}
+    assert ("btc", "1h", "MP", "L30:A3:tight", "trees", (5, 20), 208) in J["MPplus"]
+    assert ("btc", "1h", "MP", "BENCH", "trees", (5, 20), 0) in J["MPplus"]          # decision: the cell's hp
+    assert ("btc", "1h", "MP", "BENCH", "trees", (5, 10), 0) in J["MPplus"]          # record: M+'s own choice
+    assert R2.base("noCC:A2:umap10") == "A2:umap10" and R2.variant("noCC:A2:umap10") == "noCC"
+    assert R2.base("MPX") == "MPX" and R2.variant("MPX") is None and R2.variant("BENCH") is None
+
+
+def test_read2_forecasts_train_each_benchmark_from_its_own_start():
+    """A6 §1: M+ and the M of M+ vs M are trained from 2020-09-01, M elsewhere from 2020-01-01. On synthetic data the
+    M9 forecast equals the ridge of M with the later start and differs from M's; a placebo of a benchmark alone is
+    refused. Mutation caught: every benchmark trained from the read's start."""
+    import evaluate as EV
+    import read2 as R2
+    rng = np.random.default_rng(37)
+    t = pd.date_range("2020-01-01 00:15", "2020-04-30 23:45", freq="15min", tz="UTC")
+    M = pd.DataFrame(rng.normal(size=(len(t), 3)), t, columns=list("abc"))
+    X = pd.DataFrame(rng.normal(size=(len(t), 2)), t, columns=["oi", "fund"])
+    y = pd.Series(0.01 * M["a"].values + 0.01 * rng.normal(size=len(t)), t)
+    fc = R2.Forecasts.__new__(R2.Forecasts)
+    fc.grid, fc.T, fc.B, fc.news = t, {"btc": {"1h": y}}, {"M": [M], "M9": [M], "MP": [M, X]}, {"MPX": X}
+    fc.first, fc.last = pd.Timestamp("2020-03-01", tz="UTC"), pd.Timestamp("2020-04-30 23:59:59", tz="UTC")
+    late = pd.Timestamp("2020-01-20", tz="UTC")
+    fc.starts = {"M": t[0], "M9": late, "MP": late}
+    a = fc.compute(("btc", "1h", "M", "BENCH", "ridge", 1.0, 0))
+    b = fc.compute(("btc", "1h", "M9", "BENCH", "ridge", 1.0, 0))
+    c = fc.compute(("btc", "1h", "M9", "MPX", "ridge", 1.0, 0))
+    assert np.array_equal(b.values, EV.ridge_stream([M], y, 4, 1.0, fc.first, fc.last, late).values, equal_nan=True)
+    assert np.array_equal(c.values, EV.ridge_stream([M, X], y, 4, 1.0, fc.first, fc.last, late).values, equal_nan=True)
+    assert not np.allclose(a.dropna().values, b.dropna().values)
+    tr = fc.compute(("btc", "1h", "MP", "BENCH", "trees", (3, 10), 0))
+    assert np.array_equal(tr.values, EV.oos(pd.concat([M, X], axis=1), y, 4, "trees", [(3, 10)], fc.first, fc.last,
+                                            late)["(3, 10)"].values, equal_nan=True)
+    try:
+        fc.compute(("btc", "1h", "M", "BENCH", "ridge", 1.0, 4))
+        raise AssertionError("a placebo of a benchmark alone must be refused")
+    except ValueError:
+        pass
+
+
+def test_direction_record_against_independent_calls():
+    """EV.direction (A9 record): equals statsmodels' OLS with Newey–West (no small-sample correction) on the slope; hit −
+    expected = 2·p_f·(1 − p_f)·slope; calls shuffled against the outcome give |t| < 2 (failure control); always long
+    has hit = up share = expected and no test; returns of exactly 0 are left out."""
+    import statsmodels.api as sm
+    import evaluate as EV
+    rng = np.random.default_rng(41)
+    y = np.convolve(rng.normal(size=20003), np.ones(4), "valid")
+    f = y + 3 * rng.normal(size=len(y))
+    u, d = (y > 0).astype(float), (f > 0).astype(float)
+    r = sm.OLS(u, sm.add_constant(d)).fit(cov_type="HAC", cov_kwds={"maxlags": 4, "use_correction": False})
+    o = EV.direction(y, f, 4)
+    assert np.isclose(o["slope"], r.params[1]) and np.isclose(o["slope_t"], r.tvalues[1]) and o["slope_t"] > 20
+    assert np.isclose(o["hit"] - o["hit_expected"], 2 * o["long_share"] * (1 - o["long_share"]) * o["slope"])
+    assert abs(EV.direction(y, rng.permutation(f), 4)["slope_t"]) < 2
+    a = EV.direction(y, np.abs(f) + 1e-9, 4)
+    assert a["hit"] == a["up_share"] == a["hit_expected"] and np.isnan(a["slope_t"])
+    y0 = y.copy()
+    y0[:100] = 0.0
+    z = EV.direction(y0, f, 4)
+    assert z["n"] == len(y) - 100 and np.isclose(z["zero_share"], 100 / len(y))
+
+
+def test_read2_end_to_end_on_synthetic_data():
+    """read2.run_read on synthetic data at one horizon: the six news variants are loaded one at a time (each loader
+    once, the news emptied after), every family is scored on its own rows, the counts match (31 tests at one
+    horizon), the gate passes, and the decision benchmark of each cell is the benchmark at the cell's
+    hyper-parameter while the A6 record uses the benchmark's own. A signal planted in CryptoVision's A2-umap10 passes
+    exactly that variant's two A2-umap10 cells (a positive control). Too few kept headlines in one variant fails the
+    gate after the record is written."""
+    import evaluate as EV
+    import market as MK
+    import read as RD
+    import read2 as R2
+    rng = np.random.default_rng(43)
+    t = pd.date_range("2020-01-01 00:15", "2020-04-30 23:45", freq="15min", tz="UTC")
+    n = len(t)
+
+    def frame(k, seed, dtype=np.float64):
+        r = np.random.default_rng(seed)
+        return pd.DataFrame(r.normal(size=(n, k)).astype(dtype), t, columns=[f"c{j}" for j in range(k)])
+    reps = {"L30": ("A1", "A2:umap10", "A3:loose", "A3:tight"), "L15": ("A1", "A2:umap10", "A3:loose"),
+            "L60": ("A1", "A2:umap10", "A3:loose"), "noCC": ("A1", "A2:umap10", "A3:loose"),
+            "CV": ("A1", "A2:umap10", "A3:loose"), "W30": ("A3:loose",)}
+    frames = {v: {f"{v}:{r}": frame(6 if r == "A1" else 4, 100 + 10 * i + j, np.float32 if r == "A1" else np.float64)
+                  for j, r in enumerate(rs)} for i, (v, rs) in enumerate(reps.items())}
+    y = pd.Series(0.01 * frames["CV"]["CV:A2:umap10"]["c0"].values + 0.01 * rng.normal(size=n), t)
+    late = np.where(t > pd.Timestamp("2020-04-18", tz="UTC"))[0]
+    frames["noCC"]["noCC:A3:loose"].iloc[rng.choice(late, 30, replace=False), 0] = np.nan
+    calls = []
+
+    def loader(v):
+        def load():
+            calls.append(v)
+            fr = {k: (EV.Cols(F) if k.endswith(":A1") else F) for k, F in frames[v].items()}
+            return fr, pd.Series(pd.to_datetime(["2021-06-01"] * 50, utc=True))
+        return load
+    loaders = {v: loader(v) for v in R2.VARIANTS}
+    M, X = frame(3, 1), frame(2, 2)
+    fc = R2.Forecasts.__new__(R2.Forecasts)
+    fc.grid, fc.T, fc.B = t, {"btc": {"1h": y}}, {"M": [M], "M9": [M], "MP": [M, X]}
+    fc.base_news, fc.news = {"MPX": X}, {"MPX": X}
+    cfg = dict(start="2020-01-01", first="2020-03-01", last="2020-04-30 23:59:59", shifts=(2, 4, 6), years=("2021",),
+               periods=[("a", "2020-03-01", "2020-03-20 23:59:59"), ("b", "2020-03-21", "2020-04-09 23:59:59"),
+                        ("c", "2020-04-10", "2020-04-30 23:59:59")])
+    fc.first, fc.last = RD.ts(cfg["first"]), RD.ts(cfg["last"])
+    fc.starts = {"M": RD.ts(cfg["start"]), "M9": RD.ts("2020-01-15"), "MP": RD.ts("2020-01-15")}
+    FAM = R2.families(*_lock2_choices())
+    expected = {v: {"2021": 50} for v in R2.VARIANTS}
+    saved = MK.HORIZONS, RD.WORKERS
+    MK.HORIZONS, RD.WORKERS = {"1h": 4}, 1
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            fc.dir = d
+            res = R2.run_read("test", cfg, None, fc, FAM, M, loaders, expected, d, 0.0)
+            md = open(os.path.join(d, "READ2_test.md")).read()
+            get = lambda *job: pd.read_pickle(R2.Forecasts.path(fc, job))  # noqa: E731
+            rows = pd.Series(np.isfinite(y.values) & (t > fc.first) & (t <= fc.last), t)
+            c = res["families"]["L15"]["1h|L15:A3:loose|ridge"]
+            f10, f100 = get("btc", "1h", "M", "BENCH", "ridge", 10.0, 0), get("btc", "1h", "M", "BENCH", "ridge", 100.0, 0)
+            assert c["hp"] == c["hp_bench"] == 10.0 and c["a6_record"]["hp_bench"] == 100.0
+            assert c["r2_bench"] == EV.r2_oos(y[rows].values, f10[rows].values)
+            assert c["a6_record"]["r2_bench"] == EV.r2_oos(y[rows].values, f100[rows].values) != c["r2_bench"]
+    finally:
+        MK.HORIZONS, RD.WORKERS = saved
+    assert calls == list(R2.VARIANTS) and fc.news == {"MPX": X}
+    assert res["gate"]["passed"], res["gate"]
+    assert res["summary"]["n_tests"] == 31 and sum(len(v) for v in res["families"].values()) == 31
+    passed = {f: v["all_conditions"] for f, v in res["summary"]["families"].items() if v["all_conditions"]}
+    assert passed == {"CV": ["1h|CV:A2:umap10|trees", "1h|CV:A2:umap10|ridge"]}, passed
+    W = int(((t > fc.first) & (t <= fc.last)).sum())
+    assert res["family_rows"]["noCC"]["1h"] == {"candles": W, "rows": W - 30}
+    assert all(c["n"] == W - 30 for c in res["families"]["noCC"].values())
+    assert all(res["family_rows"][f]["1h"]["rows"] == W for f in R2.FAMILIES if f != "noCC")
+    assert "5_placebo" not in res["families"]["MPvsM"]["1h|MPX|ridge"]["conditions"]
+    assert "5_placebo" in res["families"]["MPplus"]["1h|L30:A1|ridge"]["conditions"]
+    cv = res["families"]["CV"]["1h|CV:A2:umap10|ridge"]["direction"]
+    assert cv["hit"] > cv["hit_expected"] and cv["slope_t"] > 3 and cv["holm_p"] < 0.05
+    for f in R2.FAMILIES:
+        assert f"## {f}:" in md and f"Direction of the calls, {f}" in md, f
+    # one variant with too few kept headlines: the gate fails, after the record is written
+    expected["CV"] = {"2021": 1000}
+    MK.HORIZONS, RD.WORKERS = {"1h": 4}, 1
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            fc.dir = d
+            try:
+                R2.run_read("test", cfg, None, fc, FAM, M, loaders, expected, d, 0.0)
+                raise AssertionError("the gate must fail")
+            except SystemExit as e:
+                assert "CV kept headlines 2021: 50" in str(e), e
+            assert not json.load(open(os.path.join(d, "READ2_test.json")))["gate"]["passed"]
+    finally:
+        MK.HORIZONS, RD.WORKERS = saved
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in list(globals().items()):

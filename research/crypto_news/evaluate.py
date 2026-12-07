@@ -308,3 +308,43 @@ def ridge_stream(parts, y, H, alpha, first, last, train_start, block=20000, link
             f = np.exp(f) * acc / n
         out[te] = f
     return pd.Series(out, index=idx)
+
+
+def hac_slope(u, d, lag):
+    """OLS of u on [1, d]; the slope, its Newey–West t (Bartlett, `lag`) and the one-sided p for slope > 0. NaN when d is
+    constant (every call the same)."""
+    from scipy.stats import norm
+    if d.min() == d.max():
+        return float("nan"), float("nan"), float("nan")
+    X = np.column_stack([np.ones(len(d)), d])
+    XtX_inv = np.linalg.inv(X.T @ X)
+    b = XtX_inv @ (X.T @ u)
+    g = X * (u - X @ b)[:, None]
+    S = g.T @ g
+    for k in range(1, lag + 1):
+        G = g[k:].T @ g[:-k]
+        S += (1 - k / (lag + 1)) * (G + G.T)
+    V = XtX_inv @ S @ XtX_inv
+    t = b[1] / np.sqrt(V[1, 1])
+    return float(b[1]), float(t), float(1 - norm.cdf(t))
+
+
+def direction(y, f, lag):
+    """Directional record (PREREG A9): how often the sign of f is the sign of y, against calls unrelated to y.
+
+    Rows with y == 0 are left out. hit = P(sign f == sign y); expected = p_f·p_y + (1 − p_f)(1 − p_y), the hit rate of
+    calls independent of the outcome with the same share of long calls (p_f) and of rises (p_y), the yardstick of
+    Pesaran and Timmermann (1992; cited from memory). Their test assumes independent rows; overlapping targets do not,
+    so the test is the regression of 1{y > 0} on 1{f > 0} with a Newey–West variance at `lag` (one-sided, slope > 0).
+    The slope is P(up | long) − P(up | short), and hit − expected = 2·p_f·(1 − p_f)·slope.
+    """
+    y, f = np.asarray(y, dtype=np.float64), np.asarray(f, dtype=np.float64)
+    nz = y != 0
+    u, d = (y[nz] > 0).astype(float), (f[nz] > 0).astype(float)
+    pf, py = float(d.mean()), float(u.mean())
+    hit = float((u == d).mean())
+    exp = pf * py + (1 - pf) * (1 - py)
+    b, t, p = hac_slope(u, d, lag)
+    return {"n": int(nz.sum()), "zero_share": float(1 - nz.mean()), "up_share": py, "long_share": pf, "hit": hit,
+            "hit_expected": exp, "excess": hit - exp, "slope": b, "slope_t": t, "p": p,
+            "gross_bp": float((np.sign(f[nz]) * y[nz]).mean() * 1e4)}

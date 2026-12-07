@@ -70,6 +70,68 @@ MUTATIONS = [
     ("state", "for j in jobs:                                                   # assembled",
      "for j in jobs[::-1]:                                                   # assembled",
      "test_state_checkpoints_resume_to_the_same_result", "chunks assembled out of tau order"),
+    # lock 2 (PREREG A6 §4, A8, A9)
+    ("mplus", "LAG = pd.Timedelta(minutes=5)", "LAG = pd.Timedelta(minutes=0)",
+     "test_mplus_reads_metrics_five_minutes_before_t_and_funding_settled_by_t", "M+ metrics read at t (no 5 min lag)"),
+    ("mplus", "LAG = pd.Timedelta(minutes=5)", "LAG = pd.Timedelta(minutes=10)",
+     "test_mplus_reads_metrics_five_minutes_before_t_and_funding_settled_by_t", "M+ metrics lagged 10 min"),
+    ("mplus", 'side="right") - 1', 'side="left") - 1',
+     "test_mplus_reads_metrics_five_minutes_before_t_and_funding_settled_by_t", "funding settled at t not used at t"),
+    ("mplus", "    return u.where(u > 0)", "    return u",
+     "test_mplus_duplicates_nonpositive_and_one_hour_carry", "non-positive metric values kept"),
+    ("mplus", "ff = u.ffill(limit=CARRY)", "ff = u.ffill()",
+     "test_mplus_duplicates_nonpositive_and_one_hour_carry", "carried forward without the one-hour limit"),
+    ("mplus", 'm = m[["t"] + METRIC_COLS].drop_duplicates()', 'm = m[["t"] + METRIC_COLS]',
+     "test_mplus_duplicates_nonpositive_and_one_hour_carry", "exact duplicate rows kept", "InputDefect"),
+    ("mplus", 'taker = u["sum_taker_long_short_vol_ratio"]', 'taker = m["sum_taker_long_short_vol_ratio"]',
+     "test_mplus_duplicates_nonpositive_and_one_hour_carry", "taker hour = 12 rows, not 12 stamps"),
+    ("mplus", "v.rolling(MEAN30, min_periods=MEAN30_MIN).mean()", "v.rolling(MEAN30, min_periods=MEAN30_MIN, center=True).mean()",
+     "test_mplus_thirty_day_mean_is_trailing", "30-day mean centred"),
+    ("mplus", "v.rolling(MEAN30, min_periods=MEAN30_MIN).mean()", "v.rolling(MEAN30, min_periods=1).mean()",
+     "test_mplus_thirty_day_mean_is_trailing", "30-day mean without the 15-day minimum"),
+    ("stream", '        d = d[d["archive"].isin(archives)]\n    d = d[d["published_utc"].notna() & (d["title"].str.len() >= 15)]'
+     '.copy()\n    d["avail"] = availability(d, L_min)\n    d = d.sort_values(["avail", "archive", "key"]).drop_duplicates("key", '
+     'keep="first")\n',
+     '        pass\n    d = d[d["published_utc"].notna() & (d["title"].str.len() >= 15)].copy()\n    d["avail"] = availability(d, '
+     'L_min)\n    d = d.sort_values(["avail", "archive", "key"]).drop_duplicates("key", keep="first")\n    if archives is not '
+     'None:\n        d = d[d["archive"].isin(archives)]\n',
+     "test_archive_subset_comes_before_exact_and_near_duplicates", "archive subset after the exact-duplicate drop"),
+    ("stream", '        d = d[d["archive"].isin(archives)]\n    d = d[d["published_utc"]',
+     '        pass\n    d = d[d["published_utc"]',
+     "test_archive_subset_comes_before_exact_and_near_duplicates", "archive subset ignored"),
+    ("stream", "        if bad or not archives:", "        if False:",
+     "test_archive_subset_comes_before_exact_and_near_duplicates", "unknown archive names accepted"),
+    ("build", "q_novel=np.inf, W_days=W_days, ", "q_novel=np.inf, ",
+     "test_state_window_passes_through_and_w7_keys_unchanged", "W dropped in state_run"),
+    ("build", "state_run(keep, V, T, cadence, axes, key, workers, W_days)", "state_run(keep, V, T, cadence, axes, key, workers)",
+     "test_state_window_passes_through_and_w7_keys_unchanged", "W dropped in a3_frame"),
+    ("build", "tag(theta, L_min, T, keep, W_days),\n                                            W_days)",
+     "tag(theta, L_min, T, keep, W_days))",
+     "test_state_window_passes_through_and_w7_keys_unchanged", "W dropped in build_news"),
+    ("build", 'return k if W_days == 7 else f"{k}_W{W_days}"', 'return f"{k}_W{W_days}"',
+     "test_state_window_passes_through_and_w7_keys_unchanged", "W appended to every cache key"),
+    ("build", "STR.stream(L_min, until=end, archives=archives)", "STR.stream(L_min, until=end)",
+     "test_state_window_passes_through_and_w7_keys_unchanged", "archives dropped in build_news"),
+    ("read2", '"BENCH", kind, hp, 0), (', '"BENCH", kind, hp0, 0), (',
+     "test_read2_families_jobs_and_hyper_parameters", "decision benchmark at the benchmark's choice"),
+    ("read2", "hp=lambda H, r, k: mp(H, k), hp0=a4M, placebo=False)", "hp=lambda H, r, k: mp(H, k), hp0=a4M, placebo=True)",
+     "test_read2_families_jobs_and_hyper_parameters", "placebos for M+ vs M"),
+    ("read2", "hp0=mp, placebo=True)", "hp0=a4M, placebo=True)",
+     "test_read2_families_jobs_and_hyper_parameters", "M+ + A_k record benchmark at M's choice"),
+    ("read2", 'hp=lambda H, r, k: dev2["W30"][f"{H}|A3:loose|{k}"]', "hp=a4",
+     "test_read2_families_jobs_and_hyper_parameters", "W30 at the A4 choice, not its own"),
+    ("read2", "        start = self.starts[bench]\n", '        start = self.starts["M"]\n',
+     "test_read2_forecasts_train_each_benchmark_from_its_own_start", "every benchmark trained from M's start"),
+    ("read2", "        fc.news = dict(fc.base_news)\n", "",
+     "test_read2_end_to_end_on_synthetic_data", "a variant's news kept after its turn"),
+    ("read2", "if byY.get(y, 0) < RD.KEPT_MIN * expected[v][y]:", "if False:",
+     "test_read2_end_to_end_on_synthetic_data", "kept-headline counts not gated"),
+    ("evaluate", "    exp = pf * py + (1 - pf) * (1 - py)\n", "    exp = 0.5\n",
+     "test_direction_record_against_independent_calls", "expected hit = coin flip"),
+    ("evaluate", "    b, t, p = hac_slope(u, d, lag)\n", "    b, t, p = hac_slope(u, d, 0)\n",
+     "test_direction_record_against_independent_calls", "direction test without the HAC lag"),
+    ("evaluate", "    nz = y != 0\n    u, d = (y[nz] > 0)", "    nz = y == y\n    u, d = (y[nz] > 0)",
+     "test_direction_record_against_independent_calls", "zero returns counted as falls"),
 ]
 
 
@@ -106,7 +168,7 @@ def run(modname, a, b, test, expect="AssertionError"):
 
 
 if __name__ == "__main__":
-    for mod in ("secondary", "evaluate", "read", "state"):
+    for mod in ("secondary", "evaluate", "read", "state", "mplus", "stream", "build", "read2"):
         importlib.import_module(mod)
     bad = 0
     for modname, a, b, test, label, *expect in MUTATIONS:

@@ -7,6 +7,8 @@ the previous 24 hours, strictly earlier; -1 if none), and dup_sim (the same, ove
 the same set of numbers: amendment A1 of 2026-12-05, DEDUP_CHECK.md). A near duplicate is dup_sim >= theta.
 
 Availability: katelabs rows use their own ingested_at; every other row is published_utc + L minutes.
+archives (PREREG A6 §4, lock 2): only rows of these archives (the typed `archive` field) enter, before exact and near
+duplicates are found, so both are recomputed within the subset.
 """
 import glob
 import hashlib
@@ -61,10 +63,18 @@ def availability(d, L_min):
     return d["available_utc"].where(d["available_utc"].notna(), pub + pd.Timedelta(minutes=L_min))
 
 
-def stream(L_min=30, X=None, rowmap=None, until=None):
-    """Headlines available up to `until` (default: the guard's allowed end)."""
+ARCHIVES = ("cryptocompare", "cryptovision", "cryptopanic", "katelabs")
+
+
+def stream(L_min=30, X=None, rowmap=None, until=None, archives=None):
+    """Headlines available up to `until` (default: the guard's allowed end); with `archives`, only those archives."""
     until = guard.check(until) if until is not None else guard.allowed_end()
     d = NL.load_all()
+    if archives is not None:
+        bad = sorted(set(archives) - set(ARCHIVES))
+        if bad or not archives:
+            raise ValueError(f"unknown archives {bad}")
+        d = d[d["archive"].isin(archives)]
     d = d[d["published_utc"].notna() & (d["title"].str.len() >= 15)].copy()
     d["avail"] = availability(d, L_min)
     d = d.sort_values(["avail", "archive", "key"]).drop_duplicates("key", keep="first")

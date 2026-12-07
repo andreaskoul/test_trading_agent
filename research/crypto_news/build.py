@@ -48,18 +48,20 @@ def z_cols(F, cols):
     return F
 
 
-def tag(theta, L_min, T, keep):
-    """Cache key of a state run: theta, L, the grid and the exact kept headlines."""
+def tag(theta, L_min, T, keep, W_days=7):
+    """Cache key of a state run: theta, L, the grid and the exact kept headlines; the window W only when it is not the
+    registered 7 days, so every key written before lock 2 is unchanged."""
     h = hashlib.sha1("|".join(keep["key"]).encode()).hexdigest()[:12]
-    return f"{theta}_{L_min}_{T[0]:%Y%m%d%H%M}_{T[-1]:%Y%m%d%H%M}_{h}"
+    k = f"{theta}_{L_min}_{T[0]:%Y%m%d%H%M}_{T[-1]:%Y%m%d%H%M}_{h}"
+    return k if W_days == 7 else f"{k}_W{W_days}"
 
 
-def state_run(keep, V, T, cadence, axes, key=None, workers=None):
+def state_run(keep, V, T, cadence, axes, key=None, workers=None, W_days=7):
     """SA.run, cached under $CRYPTO_DATA/feat when a key is given. The novelty flag is set later from 'far'."""
     p = os.path.join(FEAT, f"state_{key}_{cadence}.pkl") if key else None
     if p and os.path.exists(p):
         return pd.read_pickle(p)
-    S, Fl = SA.run(keep, V, T, STEP[cadence], axes, q_novel=np.inf, workers=workers,
+    S, Fl = SA.run(keep, V, T, STEP[cadence], axes, q_novel=np.inf, W_days=W_days, workers=workers,
                    ckpt=p[:-4] + ".chunks" if p else None)          # the tight state takes hours: resumable
     if p:
         os.makedirs(FEAT, exist_ok=True)
@@ -67,9 +69,9 @@ def state_run(keep, V, T, cadence, axes, key=None, workers=None):
     return S, Fl
 
 
-def a3_frame(keep, V, T, cadence, axes, q95, ech, workers=None, key=None):
+def a3_frame(keep, V, T, cadence, axes, q95, ech, workers=None, key=None, W_days=7):
     """State features carried forward from the last refit (as-of, no look-ahead) + EW flow means; trailing z."""
-    S, Fl = state_run(keep, V, T, cadence, axes, key, workers)
+    S, Fl = state_run(keep, V, T, cadence, axes, key, workers, W_days)
     Fl = Fl.assign(novel=Fl["far"] > q95)
     state = S.reindex(T, method="ffill")[STATE_COLS]
     # the state at tau is in force from tau on; before the first tau nothing is in force
@@ -93,11 +95,15 @@ def a3_frame(keep, V, T, cadence, axes, q95, ech, workers=None, key=None):
 
 
 def build_news(theta, start, end, L_min=30, q95=None, cadences=("loose", "tight"), maps=("umap10",), workers=None,
-               with_a1=True):
+               with_a1=True, W_days=7, archives=None, info=None):
+    """W_days: the A3 state window (registered 7; lock 2 also 30). archives: a subset of the archives (lock 2).
+    info: a dict that receives the availability times of the kept headlines (the read's headline-count gate)."""
     end = guard.check(end)
     T = grid(start, end)
-    st, X = STR.stream(L_min, until=end)
+    st, X = STR.stream(L_min, until=end, archives=archives)
     keep = st[st["dup_sim"] < theta].reset_index(drop=True)
+    if info is not None:
+        info["kept_avail"] = keep["avail"].copy()
     V = X[keep["row"].values]
     ech = FE.echo(st, theta, T)
     out = {}
@@ -111,7 +117,8 @@ def build_news(theta, start, end, L_min=30, q95=None, cadences=("loose", "tight"
     if cadences:
         axes = np.load(os.path.join(DR.MODELS, "g11_axes.npy"))
         for c in cadences:
-            out[f"A3:{c}"], _, _ = a3_frame(keep, V, T, c, axes, q95[c], ech, workers, tag(theta, L_min, T, keep))
+            out[f"A3:{c}"], _, _ = a3_frame(keep, V, T, c, axes, q95[c], ech, workers, tag(theta, L_min, T, keep, W_days),
+                                            W_days)
     s = utc(start)
     return {k: v.loc[v.index > s] for k, v in out.items()}
 
