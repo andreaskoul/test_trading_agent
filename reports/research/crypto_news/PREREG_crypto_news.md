@@ -870,3 +870,68 @@ before any lock-2 model is scored on 2022–24.** Nothing here changes a definit
         (Holm p 0.060). The Clark–West t of 1.56 to 3.39 repeats the development diagnostic of item 13.
       * W = 30: all conditions in 1 cell of 8 (4 h A3-loose trees). M+ + A_k: 1 of 28 (1 h A3-tight trees).
       * L = 15, L = 60 and the two subsets: none (CryptoVision has one cell with Holm p ≤ 0.05).
+
+**A10 (2026-12-07): the M+ families are scored where M+ is defined. Written after the first lock-2 validation read
+was stopped, and before any lock-2 score exists.** Nothing else in A6 §4, A8 or A9 changes.
+1. **What happened.** The read under `LOCK2.json` (commit afb05fae) prints, before it forecasts anything, the share
+   of 2022–24 candles at which each M+ column is defined. The top-trader ratios were defined at 70.92%, the taker
+   ratio at 88.3% and the account ratio at 98.27%; the other columns were at 99.86% or more. The two M+ families need
+   every M+ column, so their rows at t would fall far below the gate's 94% of the candles. The gate would then have
+   failed, but only after every family had been scored and the records committed. The read was stopped (SIGTERM)
+   while it was still forecasting the benchmarks and M+. It had written no record and computed no score. Its cached
+   forecasts (`feat/read_lock2_validation_2fa5470e464d/`) were not opened, and the read below does not use them: its
+   code has another hash, so it has another cache directory. Its log is kept in the data directory
+   (`read2_validation_attempt1_stopped.log`), not in the repository.
+2. **The cause is in the source.** In Binance's daily metrics files, the top-trader long/short ratios (accounts and
+   positions) are blank (`""`) for most of 2022, and the taker ratio is blank for January–April 2022. The rows and
+   the open interest are present. Examples are `BTCUSDT-metrics-2022-03-15` (all 288 rows blank in those three
+   columns, now a fixture) and `-2022-08-15` (the top-trader ratios blank all day). `MPLUS_COVERAGE.md`
+   (`checks/mplus_coverage.py`) gives the share of each column by month. The share of 15-minute candles at which all
+   ten M+ columns are defined is 99.2% in 2021, 12.8% in 2022, 100.0% in 2023 and 99.7% in 2024. In 2022 the defined
+   candles are mostly in June (79%) and December (56%). The gap begins in mid-December 2021 (95.4% that month), in
+   the development window.
+   * *Why it was not seen before the lock.* `FUTURES_CHECK` (2026-12-06) checked these files on 2020-09 to 2021-12
+     only, and nothing checked M+'s coverage in 2022–24 against what the read needs (CLAUDE.md rule 3). A9 item 7
+     added an expected-rows count for the subsets only.
+3. **The owner's decision** (2026-12-07; answer to a question with four options: score M+ where defined; read the
+   news families only and record M+ as not evaluable; redesign M+ without the gapped columns; hold): "Score M+ where
+   defined". The question gave the M+ families' share of 2022–24 as "~74%". The count below, from coverage, is the
+   correct one.
+4. **The rule.**
+   * The M+ families (M+ against M; M+ + A_k) are scored where every M+ column is defined, which is A6 §2's row rule
+     unchanged.
+   * What changes is the gate. For these two families, the rows at t are checked against a count computed from
+     coverage before the read (at least 99%; `read2.COVERAGE_FLOOR`, `EXPECTED_ROWS_lock2.json` "rows_at_t"), and not
+     against 94% of the candles. Their scored rows are checked against the same file's "rows", as for the subsets.
+     Every other family keeps A9's gate.
+   * This is a change to the gate made to unblock this read, and it is recorded as such. The 94% floor exists to
+     catch unexplained loss. Here the loss is explained by the source and counted in advance, and any further loss
+     still fails the gate.
+   * M+'s columns, its development choices (2020–21, where its coverage is 99.2% in 2021), the hyper-parameters, the
+     conditions and the comparisons are unchanged.
+5. **What it costs.** The counts at 1 h, computed by `checks/expected_rows_lock2.py` before the read, scored / at t /
+   candles: M+ against M 74,531 / 74,531 / 105,215; M+ + A_k the same (its placebo images are all defined). That is
+   70.8% of the candles; the news families have 105,187 rows at t (99.97%). All four horizons are in the file.
+   * By year at 1 h: 4,475 rows in 2022 (June 2,285, December 1,665, May 415, January 99, September 11), 35,016 in
+     2023 and 35,040 in 2024 (counted with the read's row terms; the sum is the file's count).
+   * Condition 3 asks for a positive gain in each of 2022, 2023 and 2024. For these two families the 2022 gain rests
+     on those 4,475 candles, mostly June and December, so it is a small-sample estimate. The power of every test in
+     these families is lower than A6 assumed. No number for that loss of power was computed.
+6. **Checks of this change** (CLAUDE.md rule 12).
+   * A new real fixture, Binance's `BTCUSDT-metrics-2022-03-15` (zip sha256 afcad624…, as in the store manifest). The
+     test `test_mplus_blank_2022_fields_are_missing_and_leave_the_m_plus_rows` checks that blank fields are missing,
+     never zero and never an error, and that the day leaves the M+ rows.
+   * The end-to-end test gets an 11-day M+ gap, which leaves the M+ families at 82% of the candles. They pass with
+     their count from coverage. They fail the gate, after the record is written, with a count that is too high, and
+     with no count (the 94% floor).
+   * Three new mutations, all caught: the floor ignored for the M+ families; their coverage check never failing;
+     blank fields read as 1.
+   * `mutation_check.py` now plants 60 faults (26 from A7, 34 new). All 60 are caught, and the clean tree passes
+     every named test (the code of commit d6771dfb). The full test file passes, 38 of 38.
+   * The dry run again on this code (`READ2_dry.*`, code sha256 eaee79b9…, 2,299 s) passed its gate. The M+
+     families' 34,389 rows at t at 1 h equal their count from coverage. Every cell, row count, headline count and
+     summary equals the A9 dry run (kept as `dry/READ2_dry_2_before_A10.*`), and `checks/dry2_compare.py` again
+     reproduces all 91 development forecasts.
+7. **The lock.** `LOCK2_A10.json` replaces `LOCK2.json` for the read. It names the new code commit, the plan with
+   this amendment, the same store revisions and the choice files, with the new `EXPECTED_ROWS_lock2.json`.
+   `LOCK2.json` stays in the repository as the record of the first lock. No read under it produced a score.
