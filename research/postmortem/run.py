@@ -59,6 +59,12 @@ def weekly(state_args, out=OUT, records=REC):
         if os.path.exists(os.path.join(out, "novelty_log.jsonl")):
             shutil.copyfile(os.path.join(out, "novelty_log.jsonl"), os.path.join(records, "novelty_log.jsonl"))
     bad += step(os.path.join(HERE, "forward.py"), *state_args, "--out", records, check=False) != 0
+    # exit-rule shadow record (research/exits/PREREG.md, registered 2026-12-07): its own tests, then the snapshot
+    exits = os.path.join(REPO, "research", "exits")
+    if step(os.path.join(exits, "test_shadow.py"), check=False) == 0:
+        bad += step(os.path.join(exits, "shadow.py"), *state_args, "--out", os.path.join(records, "exits"), check=False) != 0
+    else:
+        bad += 1
     return 1 if bad else 0
 
 
