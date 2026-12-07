@@ -682,3 +682,191 @@ No lock-1 verdict changes; no lock-2 outcome exists.
    within each family and the Bonferroni diagnostic over 124 tests. It also covers the quality gate and the order of
    work: development choices and contract tests, then a dry run inspected for content, then lock 2, then the
    validation read. Where the code is more specific than A6, the next amendment says so before lock 2.
+
+**A9 (2026-12-07): how lock 2 is implemented, its development choices, and the dry run; written before lock 2 and
+before any lock-2 model is scored on 2022–24.** Nothing here changes a definition of A6 §4 or A8.
+* Items 1–6 state where the code is more specific than their text.
+* Item 7 makes A6 §2's row rule explicit for placebos, after the first dry run showed where it binds.
+* Item 8 records input files parsed past the allowed end.
+* Item 9 corrects A8, and item 10 adds a record that decides nothing.
+* Items 11–14 record the choice-file check, the tests, the development choices and the dry run.
+1. **M+ as implemented** (`mplus.py`; files chosen from the manifest by typed path).
+   * *Point in time.* Every metrics quantity at t is read at x = t − 5 min on the 5-minute grid, so a row stamped
+     s enters at the first candle close t ≥ s + 5 min. The funding columns at t use settlements with time ≤ t.
+   * *Cleaning.* Exact duplicate rows are dropped. Duplicate stamps with different values, and stamps off the
+     5-minute grid, are an `input_defect`. A stamp absent from the file is a missing value.
+   * *Carry-forward.* A missing value takes the last valid value of at most 12 stamps (one hour) before it. The
+     changes in log open interest over 1 h, 4 h and 1 day are differences of carried-forward values at x and at
+     x − h.
+   * *Means.* The 30-day mean of the open-interest value is over the valid values of the 8,640 stamps ending at x,
+     and needs at least 4,320 of them (15 days). The 1-hour taker mean is over the valid values of the 12 stamps
+     ending at x, and is missing when none is valid.
+   * *Funding is signed.* A negative funding rate is a real value, so A6's non-positive rule applies to the six
+     metrics columns and not to the funding rate. A blank rate is missing.
+   * *A data artefact the rule keeps.* On 2021-05-22 the open interest is constant at 26,167.781 from 00:00 to
+     04:20, zero from 04:25 to 05:10, then rises from 2,772 at 05:15 to 28,197 at 05:40 (the real file is the
+     fixture `fixtures/futures/BTCUSDT-metrics-2021-05-22.csv`; `FUTURES_CHECK.md` counts the zeros). The zeros are
+     missing; the ramp is positive, so it is used, and the one-hour change at 05:30 is −0.92. It is left as it is:
+     the rule was fixed before it was seen, and it is in the development window.
+2. **Archive subsets.** The subset is chosen by the typed `archive` field before exact duplicates are dropped, so an
+   exact copy of a CryptoCompare title in CryptoVision is CryptoVision's own headline in the subset (A6 says this
+   of near duplicates only).
+3. **The state window.** W reaches the state run through `build.state_run`, `build.a3_frame` and
+   `build.build_news`. The state cache key gains `_W30` only when W ≠ 7, so lock-1 keys are unchanged.
+4. **Training starts and benchmarks.** M is trained from 2020-01-01. In M+ against M, both M and M+ are trained
+   from 2020-09-01 (A6 §4: "both trained from 2020-09-01"); M+ + A_k and M+ also from 2020-09-01. A8's decision
+   benchmark is X with the cell's own hyper-parameters. The A6 record benchmark is:
+   * M at M's A4 choice for L = 15, L = 60, W = 30 and the two subsets;
+   * M from 2020-09-01 at M's A4 choice for M+ against M (that choice was made with M trained from 2020-01-01);
+   * M+ at M+'s own development choice for M+ + A_k.
+5. **Condition 5 for M+ against M.** The placebos move news features; this family has none, so condition 5 is not
+   defined there (A6 §2: conditions are computed where they are defined). Its cells meet all conditions with
+   conditions 1–4.
+6. **Order of work and the quality gate** (`read2.py`).
+   * The news variants (L = 30 for M+ + A_k, L = 15, L = 60, the two subsets, W = 30) are built and forecast one at
+     a time, because one A1 matrix is about 2.2 GB. Benchmarks and M+ against M are forecast first.
+   * The gate fails if any of these holds:
+     * at some horizon, candles with a target and M are under 95% of the window's candles;
+     * at some horizon, a family's rows at t are under 94% of the candles;
+     * at some horizon, a family's scored rows are under 99% of their expected count (item 7);
+     * a forecast is missing on a scored row;
+     * a variant's kept headlines in a scored year are under 80% of the expected count.
+   * Expected counts: the §2 table for the union streams (L = 15, L = 30, L = 60, W = 30), and `DEV_LOCK2.json` for
+     the subsets.
+   * *How the counts are dated.* §2 counts unique titles by year of publication; `DEV_LOCK2.json` counts them by
+     year of availability (L = 30). The two differ by at most 2 titles a year (union 2021: 34,971 by availability,
+     34,972 by publication). Both were reproduced exactly from the archives by their own rule.
+   * The development script counted titles for 2019–2026. These are counts only, as in §2's table, which already
+     reports 2025 and 2026. No headline content and no market data from 2025–26 was read.
+   * Order: lock check, then the choice files (new, item 11), then the inputs; compute; write `READ2_<mode>.json` and
+     `.md`; in validation mode commit and push them; then the gate, which exits non-zero if it fails.
+7. **Scored rows and placebo images.** A6 §2 scores every cell, benchmark and placebo of a family on the same
+   rows. Lock 1 took the rows where the target, the benchmark and the family's representations are defined at t. Every
+   placebo image of those rows was defined (its gate found no missing forecast), so that rule was enough there.
+   * *What the first lock-2 dry run showed.* The gate failed for the two subsets only. All 40 failures were "a
+     forecast is missing on a scored row": 5 cells × 4 horizons for each of the CryptoCompare-free stream and
+     CryptoVision. At t, both subsets have 34,674 rows of 35,039 candles at 1 h in 2021. But they cover parts of 2020
+     thinly, and the placebo images move 2021 rows into those parts. There a subset's features are undefined: A1 and
+     A2 need a headline within about the last 30 hours, and A3 needs 30 nodes in its window. The read wrote its records,
+     then stopped at its gate, as designed. The dry run is on 2021, the development window.
+   * *The rule as implemented* (`read2.family_rows`). A family's scored rows are the candles where the target, the
+     benchmark's features and each representation are defined at t **and at each placebo image** (EV.placebo_index on
+     the read's grid, at every registered shift). Families without placebos keep lock 1's rule.
+   * *Expected rows* (CLAUDE.md rule 3). The scored rows of the subsets are checked against
+     `EXPECTED_ROWS_lock2.json`, which `checks/expected_rows_lock2.py` computes with the read's own builder, masks and
+     row rule. It reads the subsets' headlines and features, and only whether the BTC target and M are defined at each
+     candle: no return, no forecast, no score. Every other family's scored rows are checked against its own rows at t.
+     Both checks need at least 99%.
+   * *Counts.* Rows at 1 h, scored / at t:
+
+     | mode | CryptoCompare-free | CryptoVision |
+     |---|---:|---:|
+     | dry (2021; shifts 26, 52, 78 weeks) | 34,192 / 34,674 | 20,028 / 34,674 |
+     | validation (2022–24; shifts 52, 104, 156, 208 weeks) | 104,464 / 105,187 | 82,576 / 105,187 |
+
+     All four horizons are in the file. In 2022–24 the subsets' rows at t are lock 1's primary rows (105,187 at
+     1 h). CryptoVision's cells are scored on 78.5% of them, which lowers their power. The rows are fixed by coverage
+     before any lock-2 model is scored. The validation counts were computed under lock 1's committed lock (end
+     2024-12-31), which already allowed reading 2022–24; the script reads no return, forecast or score.
+8. **Files opened past the allowed end.** The futures loaders (`futures_check.metrics`, `.funding`, called by
+   `mplus.load`) parse every file in the store, through November 2026 for metrics and October 2026 for funding. They
+   check only that the expected columns exist, then `mplus.load` drops every row after the guard's allowed end before
+   cleaning. The spot loader has worked the same way since lock 1. `binance_load.klines` parses every monthly file
+   and drops duplicate time stamps; `market.candles` keeps only candles up to the end, and `market.targets` drops every
+   target that ends after it. No value after the allowed end enters a feature, a target, a score or a printed line.
+   This is recorded because the guard's text says "nothing after the development window is computed", and parsing
+   a file is reading it.
+9. **A correction to A8.** A8 says that six of the seven lock-1 ridge cells gain no more than the benchmark fitted
+   at the cell's penalty. The count is five of seven (`RESULTS_lock1.md`, corrected in a57afb59). The decision rule
+   of A8 does not depend on the count.
+10. **A directional record (decides nothing).** After the lock-1 read the owner asked how often the long/short calls
+   are right and whether they beat a coin flip given what was known. The exploratory answers on lock-1 outputs are
+   in `POSTHOC_direction.md` and `POSTHOC_regimes.md` (not registered; no verdict rests on them; no lock-2 choice
+   uses them). Every lock-2 cell now also records (`evaluate.direction`):
+   * the hit rate (sign of the forecast = sign of the return; returns of exactly 0 left out);
+   * the hit rate expected if the calls were unrelated to the outcome, given the share of long calls and of rises
+     (the yardstick of Pesaran and Timmermann 1992; cited from memory, not re-read);
+   * the Newey–West t (lag H) of P(up | long) − P(up | short), one-sided, with Holm within the family;
+   * the same for the decision benchmark, and the cell's hit minus the benchmark's with a one-sided HAC t;
+   * the gross mean of sign(forecast) × return, before costs.
+   Positions at successive candles overlap when H > 15 min. None of this enters a condition.
+11. **The read checks the choice files.** Lock 1 recorded the sha256 of its choice files but did not compare them at
+   read time. Lock 2 names `DEV_MODELS.json`, `DEV_MODELS_A4.json`, `DEV_SECONDARY.json`, `DEV_STATE.json`,
+   `DEV_LOCK2.json` and `EXPECTED_ROWS_lock2.json`, and the read refuses to start if one is missing from the lock or
+   differs from it.
+12. **Contract tests and the mutation check** (CLAUDE.md rule 12; A6 §5). New tests in `test_crypto_news.py`, on
+    real fixtures where the fault is in real data (`fixtures/futures/`: four Binance metrics days and two funding
+    months):
+    * M+ reads metrics 5 minutes before t and funding settled by t, including a settlement exactly at a candle;
+    * duplicates, non-positive values and the one-hour carry-forward (the 284 duplicate rows of 2020-09-27, the zero
+      open interest of 2021-05-22, and the 5 h 20 min gap after 2021-02-19 20:00);
+    * the 30-day mean is trailing and needs 15 days;
+    * the archive subset comes before exact and near duplicates, and unknown archives are refused;
+    * W passes through to the state run, and W = 7 keys are unchanged;
+    * read2's families, jobs and hyper-parameters, the per-benchmark training starts, and the choice-file check;
+    * the directional record, against statsmodels' Newey–West OLS, with a shuffled control;
+    * read2 end to end on synthetic data (one horizon, 31 tests), with:
+      * a signal planted in CryptoVision's A2-umap10 that passes exactly that variant's two A2-umap10 cells;
+      * a planted gap of three days (2020-02-01 to 02-03) in CryptoVision's A3-loose features. Its placebo images
+        remove 479 scored rows, counted in the test by plain date arithmetic, not by the read's index function. Every
+        CryptoVision cell must be scored on exactly the rows at t less those 479, with every forecast finite;
+      * an expected-rows count that is too high, and a variant with too few kept headlines. Each fails the gate after
+        the record is written.
+
+    `mutation_check.py` now plants 57 faults (26 from A7, 31 new); each must make its test fail with the expected
+    exception, and where that exception is the read's gate, with the gate's own message for the fault. All 57 are
+    caught, and the clean tree passes every named test (the code of commit 8ee6d1ca). Of the 31 new faults, 28 fail an
+    assertion. Three fail another way:
+    * keeping exact duplicate rows raises the module's own `InputDefect`;
+    * dropping the placebo-image rule stops the read at its gate with "a forecast is missing on a scored row";
+    * ignoring the expected rows stops it with "scored rows < 99% of".
+
+    A failure control of that matching (`checks/mutation_harness_control.py`): the expected-rows mutant, asked for
+    another gate message, is reported as WRONG REASON; asked for its own, it is caught.
+13. **Development choices** (`DEV_LOCK2.json`, `.md`; `dev_lock2.py`, 1,271 s; 2020–21, scored 2021, the
+    registered rule: minimum 2021 MSE over the ridge grid 10⁻² … 10⁵ and the A4 tree grid). Read before any
+    lock-2 model is fitted on 2022–24. The 2021 numbers are diagnostics on the window of the choice, not evidence.
+    * *W = 30 state.* 2,923 states, none undefined; median 1,525 headlines and 12 clusters per state (W = 7: 386
+      and 7); novelty threshold (q95 of "far") 0.55774 (W = 7: 0.574267). The development rows equal lock 1's
+      development rows for A3-loose at every horizon.
+    * *Choices.* W = 30: ridge α 1, 1, 10, 10⁵ and trees (3, 20), (3, 50), (3, 20), (3, 10) at 15 min, 1 h, 4 h,
+      1 day. M+: ridge α 1, 1, 1, 10 and trees (5, 10), (5, 10), (3, 10), (3, 10). M+ + A_k: as listed in
+      `DEV_LOCK2.md`; 8 of the 12 tree cells chose (3, 10), the smallest point of the grid, and no ridge cell
+      chose an end of the grid.
+    * *One choice at the end of the grid.* W = 30 with ridge at 1 day chose α = 10⁵, the largest. Its 2021 R² equals
+      that of M at the same α (−0.00334 both): at that penalty the news coefficients are about zero, as for S1 in
+      A7. Under A8 this cell is compared with M at α = 10⁵, so its gain is about 0 and conditions 1–3 are very
+      unlikely to hold. That is a consequence of the registered rule, recorded so the read is not misread.
+    * *Diagnostics.* M+ against M at the same hyper-parameter has a 2021 Clark–West t of 1.56 to 3.39 over the
+      eight cells; W = 30 and M+ + A_k range from −1.38 to 3.34 and from −1.90 to 4.79. These are the numbers the
+      choices were made on.
+14. **Dry run** (`READ2_dry.md`, `.json`). It ran without a lock on 2021, the development window, on the code of
+    commit 8ee6d1ca (code sha256 2fa5470e…), in 2,278 s. It is not evidence. The first dry run, on the code before
+    item 7, stopped at its gate (item 7). Its record is kept in `dry/READ2_dry_1_placebo_rows.*`.
+    * *Gate: passed.* At 1 h:
+      * rows at t are 34,674 of 35,039 candles for the news families, and 34,389 for the two M+ families (M+'s
+        columns are missing on about 0.5% of 2021's candles);
+      * scored rows equal the expected count exactly, for both subsets at every horizon (CryptoCompare-free 34,192;
+        CryptoVision 20,028), and equal the rows at t for every other family;
+      * kept headlines in 2021: the union streams 34,560 (L = 60: 34,559) of 34,971 expected; CryptoCompare-free
+        23,315 of 23,471; CryptoVision 15,555 of 15,636.
+    * *Content* (CLAUDE.md rule 11).
+      * `checks/dry2_compare.py`: 91 dry forecasts have a development counterpart. Trees are identical, and ridge
+        agrees to 9.6·10⁻¹³ of the forecast's sd. Failure control: one W = 30 tree forecast, moved by one part in a
+        million, makes the check exit 1 and name the file.
+      * The subset streams, opened on the real archives through 2021. CryptoVision's holds only CryptoVision rows
+        (24,751). The CryptoCompare-free stream holds CryptoVision (24,298) and CryptoPanic (9,380) and no
+        CryptoCompare row; KateLabs has no row before 2022. In the union, CryptoVision has 24,290 rows, fewer than
+        alone because the union assigns exact copies to CryptoCompare (item 2).
+      * M+ at the candle 2021-06-15 12:00, recomputed from the raw Binance files: metrics at 11:55 and 10:55, and the
+        funding settlements of 06-14 16:00, 06-15 00:00 and 06-15 08:00. All seven columns checked equal the read's
+        to 10⁻¹².
+      * Against the first dry run, L = 15, L = 60, W = 30, M+ against M and M+ + A_k are identical cell by cell.
+        Only the two subsets changed, as their rows did.
+    * *The 2021 numbers.* They come from the window on which every hyper-parameter was chosen, so they show that the
+      machinery runs, not that anything works.
+      * M+ against M: Holm p ≤ 0.05 in 7 of 8 cells. All conditions hold in 2 (4 h ridge, 1 d trees). Of the
+        others, four fail condition 4 (the sign strategy), one condition 3 (the periods), and 1 d ridge condition 1
+        (Holm p 0.060). The Clark–West t of 1.56 to 3.39 repeats the development diagnostic of item 13.
+      * W = 30: all conditions in 1 cell of 8 (4 h A3-loose trees). M+ + A_k: 1 of 28 (1 h A3-tight trees).
+      * L = 15, L = 60 and the two subsets: none (CryptoVision has one cell with Holm p ≤ 0.05).
