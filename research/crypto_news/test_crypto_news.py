@@ -817,6 +817,31 @@ def test_mplus_duplicates_nonpositive_and_one_hour_carry():
     assert G.loc["2021-02-20 01:30", ["l_acc", "l_top_pos", "l_taker_1h"]].notna().all()
 
 
+def test_mplus_blank_2022_fields_are_missing_and_leave_the_m_plus_rows():
+    """A10 on a real file (BTCUSDT-metrics-2022-03-15, Binance's daily file, zip sha256 afcad624...; most of 2022 is
+    like this): every row has the top-trader ratios and the taker ratio blank (""), and the account ratio is blank at
+    10:25-10:45. Blank values are missing, never zero and never an error. The columns built on them are undefined at
+    every candle of the day; the account ratio is carried over its 25-minute gap; so no candle of the day is in the M+
+    families' rows (read2.mask, the row rule's M+ term). Mutation caught: blanks read as 1 (log 0)."""
+    import mplus as MP
+    import read2 as R2
+    raw = _fx_metrics("2022-03-15")
+    assert len(raw) == 288
+    for c in ("count_toptrader_long_short_ratio", "sum_toptrader_long_short_ratio", "sum_taker_long_short_vol_ratio"):
+        assert raw[c].isna().all(), c
+    assert raw["count_long_short_ratio"].isna().sum() == 5
+    m = MP.clean_metrics(raw)
+    T = pd.date_range("2022-03-15 01:15", "2022-03-15 23:45", freq="15min", tz="UTC")
+    A = MP.asof(m, MP.clean_funding(_fx_funding("2021-05")), T)
+    for c in ("l_top_acc", "l_top_pos", "l_taker_1h"):
+        assert A[c].isna().all(), c
+    assert A["l_acc"].notna().all() and A["oi_d1h"].notna().all()
+    acc = m["count_long_short_ratio"]
+    assert np.isnan(acc.loc["2022-03-15 10:40"])
+    assert A.loc["2022-03-15 10:45", "l_acc"] == np.log(acc.loc["2022-03-15 10:20"])      # carried 20 minutes
+    assert not R2.mask(A).any()
+
+
 def test_mplus_thirty_day_mean_is_trailing():
     """oiv_rel30 at t = log(value at t - 5 min / mean of the valid values over the 8,640 stamps ending there), defined
     only with at least 4,320 of them; later values never enter. Synthetic metrics (40 days); mutation caught: a
@@ -1062,8 +1087,10 @@ def test_read2_end_to_end_on_synthetic_data():
     once, the news emptied after), every family is scored on its own rows, the counts match (31 tests at one
     horizon), the gate passes, and the decision benchmark of each cell is the benchmark at the cell's
     hyper-parameter while the A6 record uses the benchmark's own. A signal planted in CryptoVision's A2-umap10 passes
-    exactly that variant's two A2-umap10 cells (a positive control). Too few kept headlines in one variant fails the
-    gate after the record is written."""
+    exactly that variant's two A2-umap10 cells (a positive control). An 11-day M+ gap leaves the M+ families' rows
+    at 82% of the candles: they are gated against their count from coverage (A10). Too few kept headlines in one
+    variant, too many expected rows, or no coverage count for the M+ families fails the gate after the record is
+    written."""
     import evaluate as EV
     import market as MK
     import read as RD
@@ -1104,6 +1131,11 @@ def test_read2_end_to_end_on_synthetic_data():
         return load
     loaders = {v: loader(v) for v in R2.VARIANTS}
     M, X = frame(3, 1), frame(2, 2)
+    # an M+ gap inside the scored window (A10: Binance's blank 2022 fields): X undefined 2020-03-25 .. 04-04, 11 days
+    # of 96 candles; the M+ families lose exactly those rows at t, far below 94% of the candles
+    mgap = (t >= pd.Timestamp("2020-03-25", tz="UTC")) & (t < pd.Timestamp("2020-04-05", tz="UTC"))
+    X.iloc[np.where(mgap)[0], 1] = np.nan
+    mp_lost = 11 * 96
     fc = R2.Forecasts.__new__(R2.Forecasts)
     fc.grid, fc.T, fc.B = t, {"btc": {"1h": y}}, {"M": [M], "M9": [M], "MP": [M, X]}
     fc.base_news, fc.news = {"MPX": X}, {"MPX": X}
@@ -1120,8 +1152,11 @@ def test_read2_end_to_end_on_synthetic_data():
         with tempfile.TemporaryDirectory() as d:
             fc.dir = d
             W = int(((t > fc.first) & (t <= fc.last)).sum())
-            exp_rows = {"noCC": {"1h": W - 30}, "CV": {"1h": W - cv_lost}}
-            res = R2.run_read("test", cfg, None, fc, FAM, M, loaders, expected, d, 0.0, exp_rows)
+            assert W - mp_lost < RD.FAMILY_MIN * W
+            exp_rows = {"noCC": {"1h": W - 30}, "CV": {"1h": W - cv_lost},
+                        "MPvsM": {"1h": W - mp_lost}, "MPplus": {"1h": W - mp_lost}}
+            eat = {"MPvsM": {"1h": W - mp_lost}, "MPplus": {"1h": W - mp_lost}}
+            res = R2.run_read("test", cfg, None, fc, FAM, M, loaders, expected, d, 0.0, exp_rows, eat)
             md = open(os.path.join(d, "READ2_test.md")).read()
             get = lambda *job: pd.read_pickle(R2.Forecasts.path(fc, job))  # noqa: E731
             rows = pd.Series(np.isfinite(y.values) & (t > fc.first) & (t <= fc.last), t)
@@ -1141,7 +1176,10 @@ def test_read2_end_to_end_on_synthetic_data():
     assert all(c["n"] == W - 30 for c in res["families"]["noCC"].values())
     assert res["family_rows"]["CV"]["1h"] == {"candles": W, "rows_at_t": W, "rows": W - cv_lost}
     assert all(c["n"] == W - cv_lost and c["finite"] for c in res["families"]["CV"].values())
-    assert all(res["family_rows"][f]["1h"]["rows"] == W for f in R2.FAMILIES if f not in ("noCC", "CV"))
+    assert all(res["family_rows"][f]["1h"]["rows"] == W for f in R2.FAMILIES if f not in ("noCC", "CV", *R2.COVERAGE_FLOOR))
+    for f in R2.COVERAGE_FLOOR:
+        assert res["family_rows"][f]["1h"] == {"candles": W, "rows_at_t": W - mp_lost, "rows": W - mp_lost}, f
+        assert all(c["n"] == W - mp_lost and c["finite"] for c in res["families"][f].values()), f
     assert "5_placebo" not in res["families"]["MPvsM"]["1h|MPX|ridge"]["conditions"]
     assert "5_placebo" in res["families"]["MPplus"]["1h|L30:A1|ridge"]["conditions"]
     cv = res["families"]["CV"]["1h|CV:A2:umap10|ridge"]["direction"]
@@ -1155,11 +1193,23 @@ def test_read2_end_to_end_on_synthetic_data():
             fc.dir = d
             try:
                 R2.run_read("test", cfg, None, fc, FAM, M, loaders, expected, d, 0.0,
-                            {"noCC": {"1h": W - 30}, "CV": {"1h": W}})
+                            {"noCC": {"1h": W - 30}, "CV": {"1h": W}}, eat)
                 raise AssertionError("the gate must fail")
             except SystemExit as e:
                 assert f"CV 1h: {W - cv_lost} scored rows < 99% of {W} expected" in str(e), e
             assert not json.load(open(os.path.join(d, "READ2_test.json")))["gate"]["passed"]
+            # A10: the M+ families' rows at t below their count from coverage fail the gate; without that count the
+            # 94% floor of the candles applies to them as to every other family (same forecasts, cached in d)
+            for at_t, msg in (({"MPvsM": {"1h": W}, "MPplus": {"1h": W - mp_lost}},
+                               f"MPvsM 1h: {W - mp_lost} rows at t < 99% of {W} expected from coverage"),
+                              (None, f"MPplus 1h: {W - mp_lost} rows at t of {W} candles")):
+                try:
+                    R2.run_read("test", cfg, None, fc, FAM, M, loaders, expected, d, 0.0, exp_rows, at_t)
+                    raise AssertionError("the gate must fail")
+                except SystemExit as e:
+                    assert msg in str(e), e
+                    assert "MPplus 1h" not in str(e) or at_t is None, e
+                assert not json.load(open(os.path.join(d, "READ2_test.json")))["gate"]["passed"]
     finally:
         MK.HORIZONS, RD.WORKERS = saved
     # one variant with too few kept headlines: the gate fails, after the record is written
@@ -1169,7 +1219,7 @@ def test_read2_end_to_end_on_synthetic_data():
         with tempfile.TemporaryDirectory() as d:
             fc.dir = d
             try:
-                R2.run_read("test", cfg, None, fc, FAM, M, loaders, expected, d, 0.0, exp_rows)
+                R2.run_read("test", cfg, None, fc, FAM, M, loaders, expected, d, 0.0, exp_rows, eat)
                 raise AssertionError("the gate must fail")
             except SystemExit as e:
                 assert "CV kept headlines 2021: 50" in str(e), e

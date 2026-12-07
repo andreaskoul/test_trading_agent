@@ -1,4 +1,5 @@
-"""Expected scored rows of the subset families (noCC, CV) for the lock-2 read's gate (PREREG A9; CLAUDE.md rule 3).
+"""Expected rows of the subset families (noCC, CV) and the M+ families (MPvsM, MPplus) for the lock-2 read's gate
+(PREREG A9, A10; CLAUDE.md rule 3).
 
     python3 -I research/crypto_news/checks/expected_rows_lock2.py dry
     CRYPTO_READ_LOCK=reports/research/crypto_news/LOCK.json python3 -I research/crypto_news/checks/expected_rows_lock2.py validation
@@ -9,7 +10,11 @@ leave the family's rows. This script computes the rows the read will score, with
 row rule (read2.builder, read2.mask, read2.family_rows), and writes them to EXPECTED_ROWS_lock2.json, which the lock
 names and the read's gate checks (>= 99%).
 
-What it reads: the subsets' headlines and their features (no market data joined to them), and only whether the BTC
+A10: Binance's metrics files leave M+'s top-trader and taker ratios blank for most of 2022, so the M+ families have
+far fewer rows at t than 94% of the candles. Their rows (at t and scored) are computed here too, with the read's own
+M+ columns (mplus.extras), the L = 30 frames (builder("L30")) and the same row rule; the gate checks both counts.
+
+What it reads: the headlines and features of the subsets and of L = 30, the M+ columns, and only whether the BTC
 target and M are defined at each candle; no return, forecast or score. Validation mode reads 2022–24 under lock 1's
 committed lock (end 2024-12-31), which already allows it.
 """
@@ -23,6 +28,7 @@ sys.path.insert(0, HERE)
 import build as BD  # noqa: E402
 import guard  # noqa: E402
 import market as MK  # noqa: E402
+import mplus as MP  # noqa: E402
 import read as RD  # noqa: E402
 import read2 as R2  # noqa: E402
 
@@ -42,7 +48,8 @@ def main(mode):
     M, Y = BD.build_market("BTCUSDT", cfg["start"], cfg["last"])
     grid = M.index
     T = {"btc": {H: Y[H][0] for H in MK.HORIZONS}}                  # family_rows uses only .notna()
-    B = {"M": [M]}
+    X = MP.extras(grid, cfg["last"])
+    B = {"M": [M], "M9": [M], "MP": [M, X]}                         # as read2.prepare
     FAM = R2.families(a4, dev2)
     win = (grid > RD.ts(cfg["first"])) & (grid <= RD.ts(cfg["last"]))
     res = {"code_sha256": RD.code_hash(), "mode": mode, "shifts_weeks": list(cfg["shifts"]), "rows": {},
@@ -54,6 +61,13 @@ def main(mode):
         res["rows"][v] = {H: int(R2.family_rows(FAM[v], H, win, T, B, masks, cfg["shifts"]).sum()) for H in MK.HORIZONS}
         res["rows_at_t"][v] = {H: int(R2.family_rows(FAM[v], H, win, T, B, masks).sum()) for H in MK.HORIZONS}
         print(v, "rows", res["rows"][v], "rows at t", res["rows_at_t"][v], round(time.time() - t0), "s", flush=True)
+    frames, _ = R2.builder("L30", cfg, q95, d2, grid)()           # the M+ families (A10)
+    masks = {"MPX": R2.mask(X), **{r: R2.mask(F) for r, F in frames.items()}}
+    del frames
+    for f in R2.COVERAGE_FLOOR:
+        res["rows"][f] = {H: int(R2.family_rows(FAM[f], H, win, T, B, masks, cfg["shifts"]).sum()) for H in MK.HORIZONS}
+        res["rows_at_t"][f] = {H: int(R2.family_rows(FAM[f], H, win, T, B, masks).sum()) for H in MK.HORIZONS}
+        print(f, "rows", res["rows"][f], "rows at t", res["rows_at_t"][f], round(time.time() - t0), "s", flush=True)
     allm = json.load(open(OUT)) if os.path.exists(OUT) else {}
     allm[mode] = res
     json.dump(allm, open(OUT, "w"), indent=1)

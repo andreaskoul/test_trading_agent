@@ -211,22 +211,32 @@ def kept_by_year(avail, first, years):
 
 
 ROWS_MIN = 0.99          # A9: scored rows (placebo images included) against their expected count
+# A10: Binance's metrics files leave M+'s top-trader and taker ratios blank for most of 2022, so the M+ families are
+# scored where all ten M+ columns are defined; their rows at t are gated against a count computed from coverage
+# before the read (EXPECTED_ROWS_lock2.json), not against 94% of the candles.
+COVERAGE_FLOOR = ("MPvsM", "MPplus")
 
 
-def gate(res, cfg, expected, expected_rows=None):
-    """Quality gate (rule 9): expected candles; every family's rows at t (>= 94% of candles); the scored rows, which
-    also need every placebo image defined, against their expected count (>= 99%): for the subsets, the count of
-    EXPECTED_ROWS_lock2.json (computed before the lock from the subsets' coverage); for every other family, its rows at
-    t; finite forecasts on scored rows; and the kept headlines of every news variant against its expected count (the
-    plan's §2 table for the union streams; DEV_LOCK2.json for the subsets)."""
+def gate(res, cfg, expected, expected_rows=None, expected_at_t=None):
+    """Quality gate (rule 9): expected candles; every family's rows at t (>= 94% of candles; for the M+ families,
+    >= 99% of their count from coverage in EXPECTED_ROWS_lock2.json, A10); the scored rows, which also need every
+    placebo image defined, against their expected count (>= 99%): for the subsets and the M+ families, the count of
+    EXPECTED_ROWS_lock2.json (computed before the lock from coverage); for every other family, its rows at t; finite
+    forecasts on scored rows; and the kept headlines of every news variant against its expected count (the plan's §2
+    table for the union streams; DEV_LOCK2.json for the subsets)."""
     fails = []
     expected_rows = expected_rows or {}
+    expected_at_t = expected_at_t or {}
     for H, r in res["rows"].items():
         if r["target_and_M"] < RD.TARGET_MIN * r["candles"]:
             fails.append(f"{H}: {r['target_and_M']} candles with target and M of {r['candles']}")
     for f, byH in res["family_rows"].items():
         for H, r in byH.items():
-            if r["rows_at_t"] < RD.FAMILY_MIN * r["candles"]:
+            if f in expected_at_t:
+                if r["rows_at_t"] < ROWS_MIN * expected_at_t[f][H]:
+                    fails.append(f"{f} {H}: {r['rows_at_t']} rows at t < {ROWS_MIN:.0%} of {expected_at_t[f][H]} "
+                                 f"expected from coverage")
+            elif r["rows_at_t"] < RD.FAMILY_MIN * r["candles"]:
                 fails.append(f"{f} {H}: {r['rows_at_t']} rows at t of {r['candles']} candles")
             want = expected_rows[f][H] if f in expected_rows else r["rows_at_t"]
             if r["rows"] < ROWS_MIN * want:
@@ -301,17 +311,18 @@ def prepare(mode, t0):
     fc = Forecasts(mode, cfg, grid, T, {"M": [M], "M9": [M], "MP": [M, X]},
                    {"M": cfg["start"], "M9": MP.START, "MP": MP.START}, {"MPX": X})
     loaders = {v: builder(v, cfg, q95, d2, grid) for v in VARIANTS}
-    er = json.load(open(os.path.join(REP, "EXPECTED_ROWS_lock2.json")))[mode]["rows"]
-    return cfg, L, fc, families(a4, dev2), M, loaders, expected_titles(d2), er
+    ER = json.load(open(os.path.join(REP, "EXPECTED_ROWS_lock2.json")))[mode]
+    eat = {f: ER["rows_at_t"][f] for f in COVERAGE_FLOOR}
+    return cfg, L, fc, families(a4, dev2), M, loaders, expected_titles(d2), ER["rows"], eat
 
 
 def main(mode):
     t0 = time.time()
-    cfg, L, fc, FAM, M, loaders, expected, expected_rows = prepare(mode, t0)
-    run_read(mode, cfg, L, fc, FAM, M, loaders, expected, REP, t0, expected_rows)
+    cfg, L, fc, FAM, M, loaders, expected, expected_rows, expected_at_t = prepare(mode, t0)
+    run_read(mode, cfg, L, fc, FAM, M, loaders, expected, REP, t0, expected_rows, expected_at_t)
 
 
-def run_read(mode, cfg, L, fc, FAM, M, loaders, expected, out_dir, t0, expected_rows=None):
+def run_read(mode, cfg, L, fc, FAM, M, loaders, expected, out_dir, t0, expected_rows=None, expected_at_t=None):
     """Forecast every job (variant by variant), score, write READ2_<mode>.json / .md; in validation mode commit and
     push them; then the quality gate. Returns the result dict (tests run it end to end on synthetic data)."""
     grid, T, B = fc.grid, fc.T, fc.B
@@ -364,7 +375,7 @@ def run_read(mode, cfg, L, fc, FAM, M, loaders, expected, out_dir, t0, expected_
             "raw_p_le_bonferroni": [k for k, c in res["families"][f].items() if c["p"] <= bonf],
             "a6_record_holm_le_0.05": sum(c["a6_record"]["holm_p"] <= ALPHA for c in res["families"][f].values())}
         for f in FAMILIES}}
-    fails = gate(res, cfg, expected, expected_rows)
+    fails = gate(res, cfg, expected, expected_rows, expected_at_t)
     res["gate"] = {"passed": not fails, "failures": fails}
     out = report(res, cfg, mode, fails)
     jp, mp_ = os.path.join(out_dir, f"READ2_{mode}.json"), os.path.join(out_dir, f"READ2_{mode}.md")
