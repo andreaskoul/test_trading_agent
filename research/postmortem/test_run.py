@@ -74,9 +74,27 @@ def test_weekly_keeps_the_label_log_append_only():
     assert '{"week": 1}' in open(os.path.join(rec, "novelty_log.jsonl")).read()
 
 
+def test_weekly_runs_the_exit_shadow_after_the_snapshot():
+    out, rec = setup()
+    calls = []
+    run.step = fake(calls)
+    assert run.weekly([], out=out, records=rec) == 0
+    assert calls.index("forward.py") < calls.index("test_shadow.py") < calls.index("shadow.py")
+
+
+def test_weekly_exit_shadow_test_failure_skips_it_and_exits_nonzero():
+    out, rec = setup()
+    calls = []
+    run.step = fake(calls, fail=("test_shadow.py",))
+    assert run.weekly([], out=out, records=rec) == 1
+    assert "forward.py" in calls and "shadow.py" not in calls
+
+
 if __name__ == "__main__":
     test_weekly_keeps_the_label_log_append_only()
     test_weekly_skips_labels_when_validation_did_not_pass()
     test_weekly_labels_then_snapshots_and_keeps_labels()
     test_weekly_snapshots_even_when_labelling_fails_then_exits_nonzero()
-    print("4 weekly-mode contract tests pass")
+    test_weekly_runs_the_exit_shadow_after_the_snapshot()
+    test_weekly_exit_shadow_test_failure_skips_it_and_exits_nonzero()
+    print("6 weekly-mode contract tests pass")
