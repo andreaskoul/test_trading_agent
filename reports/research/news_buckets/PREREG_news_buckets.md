@@ -1,0 +1,270 @@
+# News-state buckets for BTC and ETH: pre-registration — DRAFT (2026-12-08)
+
+Status: draft for the owner. Nothing in it is locked. No outcome of this design has been computed on any window.
+What has been read for it so far:
+* development-window (2020-04-01 – 2021-12-31) BTC return standard deviations, for the rough power figures in §8;
+* counts of coin-tagged headlines per coin and year (news only; no price), from the archives' own coin fields.
+
+## 1. Question
+
+**Idea 1 (owner, 2026-12-08).** Describe each moment by the state of the news about a coin. Group past moments into
+buckets, and record what followed each bucket: return, volatility, risk. Freeze the buckets, assign new moments out
+of sample, and bet only when a moment lands in a bucket chosen on the fit window.
+
+**Idea 2 (owner, 2026-12-08).** Do the same with a combined state: the coin's current and recent price state
+concatenated with its recent news state, projected onto the directions that predict future return and volatility
+before it is bucketed.
+
+**What is new relative to `PREREG_crypto_news.md` (locks 1 and 2).**
+* Those reads scored every candle (out-of-sample R², QLIKE). A forward bias present in a few states only is diluted
+  there. Here the bets are selective: flat outside chosen buckets.
+* Their cluster states (A3) were refit every few hours, and their features were invariant to cluster labels. Here the
+  buckets are fitted once on the fit window and keep their identity and their outcome record.
+* Their models were refit monthly on all candles. Here a bucket's outcome record comes from the fit window only.
+* Idea 2 is close to their stage 2 (market base M plus news features, ridge and trees). The new parts are the
+  supervised projection, the buckets and the selective bets. So every result is judged against the same pipeline run
+  on price state alone (§7, condition 2).
+
+## 2. Data (all already in `apollonas/fund-research-store`; revisions pinned at the lock)
+
+* **News:** `crypto_news_raw`, `crypto_news_emb` (FinLang 768, title only), `crypto_news_models` (the UMAP-10 map
+  fitted once on the 50,410 kept development headlines, seed 20261205).
+* **Kept headlines and timing:** as in `PREREG_crypto_news.md` §3: near duplicates removed at θ = 0.94; a headline
+  is usable from availability + L, with **L = 30 minutes**.
+* **Coin tags:** the archives' own coin fields (`news_load`: `btc`, `eth`). A headline tagged with both counts for
+  both coins.
+* **Market:** `crypto_binance`: BTCUSDT and ETHUSDT 1-minute spot klines.
+* Nothing from 2025 or later is read under this plan unless the owner assigns a sealed window (§12, O1).
+
+## 3. The state at a decision time t
+
+Every input is known at t. Each dimension is standardised by its development-window mean and standard deviation,
+then frozen.
+
+**News block, n_t (21 dimensions).** From the kept headlines tagged with the coin and usable by t:
+* the recency-weighted mean of their UMAP-10 coordinates, at half-lives 24 hours and 7 days (20 dimensions);
+* log intensity (the weighted count at a 24-hour half-life), as a trailing 90-day z-score (1 dimension).
+* The state is undefined if the weighted count at 24 hours is below 5. An undefined state means no bet.
+
+**Market block, m_t (11 dimensions).** From 15-minute candles ending at or before t:
+* log returns over the last 1 hour, 4 hours, 1 day, 7 days and 30 days;
+* HAR log realised variance over 1 hour, 1 day and 1 week (`market.base`), and over 30 days;
+* log volume relative to its 30-day mean;
+* the taker-buy share.
+
+**Combined block, c_t = [n_t, m_t].** Each block is divided by the square root of its number of dimensions, so the
+two blocks carry equal total variance.
+
+## 4. Buckets (fitted once on the development window, then frozen)
+
+**Arms.** A state source (N: news only, Mk: market only, C: combined), crossed with a fitting method:
+* **U (unsupervised):** k-means (k-means++, 50 starts, seed 20261208) on the standardised state.
+* **S (supervised, idea 2's "train given future targets"):** partial least squares with 2 components, from the
+  standardised state to the horizon's target vector, (y_H − ȳ_dev, e_H) (§5). Then k-means on the two scores. The
+  projection is fitted per horizon.
+
+**Number of buckets (outcome-free rule).** K is the largest value in {3, …, 12} for which every bucket has:
+* at least 10 episodes in the development window, where an episode is a maximal run of consecutive days whose
+  00:00 UTC state falls in the bucket; and
+* at least 5% of development days.
+
+This rule guards against the main risk: a bucket that is one historical episode in disguise.
+
+**Abstaining.** A state farther from its nearest centroid than that bucket's development 95th percentile of
+distances is assigned to no bucket. No bet is made, and the volatility forecast stays at HAR.
+
+## 5. Decision times and targets (the three windows)
+
+| Window H | Decision times (UTC) | Positions held over |
+|---|---|---|
+| 1 hour | every hour | (t, t + 1 h] |
+| 4 hours | 00, 04, 08, 12, 16, 20 | (t, t + 4 h] |
+| 1 day | 00:00 | (t, t + 1 day] |
+
+The periods tile the window without overlap. Entry is at the open of the first 1-minute bar after t
+(`market.targets`).
+
+* **Return:** y_H, the log return from entry at t to entry at t + H.
+* **Volatility:** v_H, the log of realised variance over (t, t + H] (sum of squared 1-minute returns).
+* **HAR benchmark:** h_H, the forecast of v_H by the crypto_news S5 machinery on M's HAR terms. It uses an
+  expanding window from 2020-01-01, a monthly refit and the log link with smearing.
+* **Volatility surprise:** e_H = v_H − log h_H.
+* **Risk state (record only):** the tercile of e_H, with cut points from the development window.
+
+## 6. Outcome record, shrinkage and choice (development window only)
+
+For each arm, bucket k and window H, on development decision times 2020-04-01 – 2021-12-31:
+* m_k: the mean of y_H − ȳ_dev, where ȳ_dev is the development mean at that window. This is excess over drift, so
+  a bull market does not make every bucket "long".
+* g_k: the mean of e_H.
+* Their Newey–West standard errors (lag 5 periods).
+* **Shrinkage (empirical Bayes).** Each mean is shrunk toward 0 by τ² / (τ² + s_k²), where
+  τ² = max(0, var_k(m_k) − mean_k(s_k²)). If τ² = 0, every bucket shrinks to 0 and nothing is chosen.
+
+**Chosen for return bets, with side = sign of the shrunk mean,** if both hold:
+* |shrunk m_k| exceeds the bucket's expected cost per period. That cost is 2 × 5 bp × (development entries into k ÷
+  development periods in k) at that window, so persistent buckets are cheaper to hold.
+* The raw mean has the same sign in 2020 (from April) and in 2021.
+
+**Chosen for volatility,** if both hold:
+* |shrunk g_k| ≥ 0.05 (about 5% in variance);
+* the raw mean has the same sign in both development years.
+
+If nothing is chosen for a cell, that cell makes no bet. It is reported as "no bucket chosen" and cannot pass.
+
+## 7. Bets, statistics and the decision
+
+**Return bets (validation).**
+* Position d_t = the side of the chosen bucket containing the state at t, else 0.
+* Net per period: r_t = d_t(exp(y_t) − 1) − c·|d_t − d_{t−1}|, with c = 5 bp per side (10 bp as the stress cost).
+* **Statistic μ_R:** the mean over all periods with a defined state of (d_t − d̄)(exp(y_t) − 1) − c·|d_t − d_{t−1}|.
+  * d̄ is the mean position over the window. This is the constant-exposure placebo baseline of DESIGN_RULES rule
+    5: a strategy with the same net long share but no timing earns 0, so market drift cannot pass.
+  * The net per bet period and the absolute net are records and condition 3.
+
+**Volatility (validation).**
+* Forecast ĥ_t = h_t·exp(shrunk g_k) if t's bucket is chosen, else h_t.
+* **Statistic μ_V:** the mean over periods of QLIKE(RV_t, h_t) − QLIKE(RV_t, ĥ_t). It is positive if the buckets
+  improve on HAR.
+* **Economic record:** always-long BTC sized to a volatility target (exposure = min(2, σ*/√forecast), σ* the
+  development median), with ĥ against h. Recorded: net at 5 bp, Sharpe ratio, maximum drawdown and turnover.
+
+**Inference.** p = the larger of:
+* the one-sided Newey–West p (lag 5 periods);
+* a stationary bootstrap p (mean block 10 periods, 100,000 draws, seed 20261208).
+
+**Primary family (m = 6):** arm C-S (idea 2), BTC, the three windows × {return, volatility}. Holm within the family.
+The admission level comes from DESIGN_RULES rule 2: α = 0.10 / N, with N fixed at the lock (§12, O2).
+
+**A cell passes if all of these hold:**
+1. Its Holm-adjusted p is at or below the admission level.
+2. **News adds:** μ of C-S is above μ of Mk-S (the same pipeline on price state alone), as a point estimate.
+3. Return cells: the absolute net per period of the bets is above 0 at 5 bp and at least 0 at 10 bp.
+   Volatility cells: the economic record is reported, but it is not a condition.
+4. μ is above 0 in at least 2 of 2022, 2023 and 2024.
+5. At least 40 bet periods (return) or 40 adjusted periods (volatility), from at least 10 distinct episodes.
+6. The committed power table gives P ≥ 0.5 (DESIGN_RULES rule 3). A cell below that becomes a precision estimate
+   (rule 6, §8) and cannot pass.
+
+The co-primary all-data estimate of rule 5 does not apply: buckets, sides and thresholds are chosen on the fit
+window, so fit and holdout are not exchangeable.
+
+## 8. Power (rule 3) and precision estimates (rule 6)
+
+* P = Φ(δ/SE − z), where:
+  * δ = ½ × the development estimate of μ, the usual haircut;
+  * SE = σ·√(D/n), with σ, D (the variance inflation from persistence) and n (the expected validation periods)
+    measured on development;
+  * z is the admission z after the Holm step for the smallest p.
+* The table is committed with the development choices, before the lock.
+
+**Rough scale, before the development pass.** Validation σ equal to development σ (BTC: 80.4 bp per hour, 160.5 bp
+per 4 hours, 376.9 bp per day), bets in 40% of periods and D = 1. Smallest net timing edge detectable at 80% power:
+
+| window | periods (2022–24) | bet periods | SE | at α = 0.10/45, Holm 6 (z 3.37) | at 0.10/45 alone (z 2.85) |
+|---|---:|---:|---:|---:|---:|
+| 1 hour | 26,304 | ~10,500 | ~0.8 bp | ~3.3 bp per hour | ~2.9 bp |
+| 4 hours | 6,576 | ~2,630 | ~3.1 bp | ~13 bp per 4 hours | ~11.5 bp |
+| 1 day | 1,096 | ~440 | ~18 bp | ~76 bp per day | ~66 bp |
+
+So the 1-day cells will very likely be precision estimates, not pass/fail reads, unless development shows a very
+large effect.
+
+**Precision rule for a cell with P < 0.5,** on the 95% interval of μ:
+* upper bound below 0: stop;
+* lower bound above 0 at the stress cost: propose a powered read on new data;
+* otherwise: measurement only.
+
+## 9. Controls, placebos and secondary families (measurement; Holm within each family)
+
+* **News alone (idea 1):** N-S and N-U.
+* **Combined, unsupervised:** C-U.
+* **Market alone:** Mk-S and Mk-U, absolute results (Mk-S is also condition 2's comparator).
+* **ETH:** the four arms with ETH-tagged news and ETH's market block. Targets: the ETH return, ETH − β·BTC (β over
+  the trailing 30 days), and ETH log RV.
+* **All-news state:** C-S with the news block built from all kept headlines instead of coin-tagged ones.
+* **Placebo:** C-S with the news block shifted back 52 weeks. It should fail.
+* **Risk state:** the hit rate of the chosen volatility buckets' implied tercile against the base rate.
+* **Annual refit:** buckets and records refit each 1 January on all data to date.
+* **Records for every arm:**
+  * K, the share of periods bet, turnover and the abstain share by year;
+  * each bucket's validation mean next to its development record (calibration).
+
+## 10. Samples and earlier reads (disclosed)
+
+| Window | Span | Use |
+|---|---|---|
+| Development (open) | 2020-04-01 – 2021-12-31 decision times; state history from 2019-10 | every choice in §3–§6 and the power table |
+| Validation (one locked read) | 2022-01-01 – 2024-12-31 | the primary family |
+| Sealed (survivors only, if the owner assigns it) | 2025-01-01 – 2025-12-03 | sign of μ and net at 5 bp |
+
+**2022–24 is not fresh for these targets.**
+* BTC and ETH returns and log variance on 2022–24 were read against news features by crypto_news lock 1 (A1–A3,
+  stages 1 and 2) and lock 2.
+* Volatility of 8 coins, BTC and ETH included, was read by ledger rows vol-1 and sent-1 on 2022-01 – 2026-11-27,
+  and by text-1 (headline text) on 2022–24.
+* **So the 2025 window is not fresh for volatility either.** It is fresh only for news-based hypotheses about
+  returns.
+* This design was written after those nulls. Its selective betting was motivated by them, and by the exploratory
+  `POSTHOC_regimes.md`.
+* The bucket question itself has not been read on any window.
+
+## 11. Guard, tests and lock
+
+* **Contract tests on real fixtures, each shown to fail on a planted fault:**
+  * no headline usable after t enters n_t (mutation: publication time without L);
+  * centroids, abstain thresholds, the projection and the records use development rows only (mutation: one
+    validation row);
+  * the abstain rule;
+  * episode counting;
+  * the shrinkage formula;
+  * the cost on position changes (identity: always long at zero cost equals the mean of exp(y) − 1);
+  * d̄ is computed over the scored window and nothing else.
+* **Inspection before the lock (rule 11),** for each C-S and N-S bucket:
+  * its episode dates;
+  * the 10 most-weighted headlines on its 3 most central days;
+  * its mean market state.
+
+  The owner reads whether the buckets are describable.
+* **Development pass:** K, centroids, thresholds, projections, records, choices and the power table, all on
+  2020–21 → `DEV_BUCKETS.json` / `.md`. No validation target is computed.
+* **Quality gate:**
+  * a defined state at ≥ 99% of decision times;
+  * rows equal to those expected per window.
+
+  Records are saved and committed before any non-zero exit.
+* **The read** runs only after a committed and pushed `LOCK.json` records the commit, the code hash
+  (`research/news_buckets/`), this plan's hash and the store revisions. Its DATA_USE row is added with the lock.
+
+## 12. Owner decisions
+
+* **O1, validation window.**
+  * (a) 2022–24 locked read, with survivors going to a sealed 2025 read (recommended: it keeps 2025 for
+    confirmation);
+  * (b) 2025-01-01 – 2025-12-03 directly: fresh for returns but not for volatility (vol-1, sent-1), and it
+    competes with the regime-leverage plan's D1.
+* **O2, admission.**
+  * DESIGN_RULES rule 2 (α = 0.10/N, Holm within the family; recommended, as signed);
+  * or the crypto_news convention (Holm at 0.05, with the programme Bonferroni as a diagnostic).
+  * N is about 45, to be fixed from the ledger at the lock.
+* **O3, primary arm.** C-S, idea 2 judged against price state alone (recommended); or N-S, idea 1.
+* **O4, news source for the state.** Coin-tagged headlines (recommended); or all headlines.
+* **O5, ledger.** The crypto_news lock-1 and lock-2 reads are not in `DATA_USE.md` on
+  `research/volforecast-20261128` (the branch that holds the ledger). They should be added before this lock, so that
+  N is right.
+
+## 13. Not claimed
+
+* Nothing here is shown to make money. The development records are in-sample by construction.
+* The buckets are not claimed to be topics or regimes in any deeper sense. They are regions of a state space with a
+  development outcome record.
+* Publication times are the outlets' and the scrapers'. L = 30 minutes is a guard, not a measurement.
+* No market impact or funding cost is modelled beyond the per-side cost.
+* This is an in-project draft by an AI session. No separate session or person has reviewed it.
+
+## 14. Next, separately: altcoins
+
+The 1-minute spot klines of 90 coins that the news tags often are being fetched now:
+`research/news_buckets/fetch_binance_alts.py`, 2019-07 – 2024-12, Binance checksums, delisted coins included. A
+per-coin or pooled version of this design gets its own plan, with a dated alias table for reused tickers (LUNA before
+and after 2022-05, LUNC, MATIC to POL, BTT).
