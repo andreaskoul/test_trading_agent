@@ -354,22 +354,34 @@ def shrink(m, s):
 
 
 def records(lab, G, prep):
-    """Per bucket on the rows given (the record months): m_k (mean of y − ȳ), g_k (mean of e), NW SEs, per-year
-    raw means, periods and entries (a period in k after a period not in k)."""
+    """Per bucket on the rows given (the record months): m_k (mean of y − ȳ) and, for volatility (R2), g_k = log of
+    the bucket's mean rv/h relative to the mean rv/h of all scored rows (the QLIKE-optimal scale), with NW SEs
+    (delta method for g), per-year raw values, periods and entries (a period in k after a period not in k)."""
     yex = (G["y"] - prep.ybar).values
-    e = G["e"].values
+    q = (G["rv"] / G["h"]).values
+    q = np.where(np.isfinite(q) & (q > 0), q, np.nan)
     yr = G.index.year.values
+    sc = np.isfinite(q)
+    base = sc & G["defined"].values                    # every scored row with a defined state
+    qall = np.nanmean(q[base]) if base.any() else np.nan
+    qall_y = {y: np.nanmean(q[base & (yr == y)]) if (base & (yr == y)).any() else np.nan for y in (2020, 2021)}
     prev = np.r_[-1, lab[:-1]]
     R = []
     for k in range(int(lab.max()) + 1 if (lab >= 0).any() else 0):
         i = lab == k
         r = {"k": k, "n": int(i.sum()), "entries": int((i & (prev != k)).sum())}
-        for nm, v in (("m", yex), ("g", e)):
-            x = v[i & np.isfinite(v)]
-            r[nm], r[f"s_{nm}"] = (float(x.mean()) if len(x) else np.nan), (nw_se(x) if len(x) > 2 else np.nan)
-            for y in (2020, 2021):
-                xy = v[i & np.isfinite(v) & (yr == y)]
-                r[f"{nm}_{y}"] = float(xy.mean()) if len(xy) else np.nan
+        x = yex[i & np.isfinite(yex)]
+        r["m"], r["s_m"] = (float(x.mean()) if len(x) else np.nan), (nw_se(x) if len(x) > 2 else np.nan)
+        xq = q[i & sc]
+        if len(xq) > 2 and np.isfinite(qall):
+            r["g"], r["s_g"] = float(np.log(xq.mean() / qall)), float(nw_se(xq) / xq.mean())
+        else:
+            r["g"], r["s_g"] = np.nan, np.nan
+        for y in (2020, 2021):
+            xy = yex[i & np.isfinite(yex) & (yr == y)]
+            r[f"m_{y}"] = float(xy.mean()) if len(xy) else np.nan
+            qy = q[i & sc & (yr == y)]
+            r[f"g_{y}"] = float(np.log(qy.mean() / qall_y[y])) if len(qy) and np.isfinite(qall_y[y]) else np.nan
         R.append(r)
     return R
 

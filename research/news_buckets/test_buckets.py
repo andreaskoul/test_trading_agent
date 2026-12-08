@@ -205,9 +205,24 @@ def test_supcon_loss():
        "SupCon loss: lower when same-class states sit together")
 
 
+# 10. volatility records on the RV/h scale, relative to all rows (R2)
+def test_vol_scale():
+    G = grid_fixture().iloc[:300].copy()
+    G["defined"] = True
+    G["h"] = 1e-4
+    G["rv"] = 0.7e-4                            # a common level bias: RV/h = 0.7 in every bucket
+    G["e"] = np.log(G["rv"] / G["h"])
+    prep = bk.Prep(grid_fixture())
+    lab = np.arange(len(G)) % 3
+    R = bk.records(lab, G, prep)
+    ok(all(abs(r["g"]) < 1e-12 for r in R), "volatility: a level bias common to all buckets gives g = 0")
+    ok(abs(np.mean(G["e"].values[lab == 0])) > 0.05, "volatility (fault: g = mean of log RV − log h): |g| > 0.05, so "
+       "every bucket would be chosen")
+
+
 if __name__ == "__main__":
     for f in (test_news_no_lookahead, test_fit_months, test_records_rows, test_abstain, test_episodes, test_shrink,
-              test_costs, test_determinism, test_bootstrap, test_supcon_loss):
+              test_costs, test_determinism, test_bootstrap, test_supcon_loss, test_vol_scale):
         f()
     print(f"{len(FAILED)} failed: {FAILED}" if FAILED else "all checks passed")
     sys.exit(1 if FAILED else 0)

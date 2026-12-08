@@ -25,6 +25,18 @@ explore the best from the web".
 * §12: the owner's instruction is read as authority to run the locked 2022–24 read once the development pass, the
   tests and the inspection are committed, without a further sign-off. A 2025 confirmation is not run without one.
 
+## 0b. Revision R2 (2026-12-08, from the development pass; no validation data read)
+
+The first development pass (stopped after 5 cells, log kept as `nb_dev_R1_stopped.log` in the data folder) showed a
+defect in the volatility leg. g_k was the bucket mean of e_H = log RV − log h, but h is a mean forecast (smeared), so
+e_H has a built-in offset: its development mean is −0.37 (1 h), −0.29 (4 h) and −0.31 (1 d). Every bucket then
+passes |g| ≥ 0.05, and ĥ = h·exp(g) moves the forecast toward the median of RV. That raises QLIKE: at 1 h, scaling
+every forecast by exp(mean e) takes the development QLIKE from 0.309 to 0.360.
+
+The fix: g_k is measured on the scale QLIKE rewards, the bucket's mean of RV/h, relative to the mean over all scored
+rows, so that a level bias common to all buckets is not counted as bucket skill (§6). ẽ, the learning target of the
+algorithms, is unchanged: a constant offset does not change what they fit.
+
 ## 1. Question
 
 **Idea 1 (owner, 2026-12-08).** Describe each moment by the state of the news about a coin. Group past moments into
@@ -148,8 +160,9 @@ The periods tile the window without overlap. Entry is at the open of the first 1
 For each arm, bucket k and window H, on the development decision times of the record months B:
 * m_k: the mean of y_H − ȳ_dev, where ȳ_dev is the development mean at that window. This is excess over drift, so
   a bull market does not make every bucket "long".
-* g_k: the mean of e_H.
-* Their Newey–West standard errors (lag 5 periods).
+* g_k (R2): the log of the bucket's mean of RV/h, relative to the mean of RV/h over all scored record-month rows:
+  g_k = log(mean_k(RV/h) / mean(RV/h)). The year-sign check uses the same quantity within each year.
+* Their Newey–West standard errors (lag 5 periods; for g_k by the delta method, se(mean RV/h) / mean RV/h).
 * **Shrinkage (empirical Bayes).** Each mean is shrunk toward 0 by τ² / (τ² + s_k²), where
   τ² = max(0, var_k(m_k) − mean_k(s_k²)). If τ² = 0, every bucket shrinks to 0 and nothing is chosen.
 
