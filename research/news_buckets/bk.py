@@ -265,16 +265,28 @@ def episodes_and_share(lab, idx, defined):
     return ep, share
 
 
-def k_rule(lab, K, idx, defined):
-    ep, share = episodes_and_share(lab, idx, defined)
-    return all(ep.get(k, 0) >= 10 and share.get(k, 0) >= 0.05 for k in range(K))
+def k_rule(lab, K, idx, defined, groups=None):
+    """Every bucket: ≥ 10 episodes and ≥ 5% of days. With groups (R3, pooled coins): episodes counted per coin and
+    summed; shares over all coin-days."""
+    if groups is None:
+        ep, share = episodes_and_share(lab, idx, defined)
+        return all(ep.get(k, 0) >= 10 and share.get(k, 0) >= 0.05 for k in range(K))
+    ep, days, n = pd.Series(dtype=float), pd.Series(dtype=float), 0
+    for g in np.unique(groups):
+        i = groups == g
+        e, s = episodes_and_share(lab[i], idx[i], defined[i])
+        nd = int(((idx[i].hour == 0) & defined[i]).sum())
+        ep = ep.add(e, fill_value=0)
+        days = days.add(s * nd, fill_value=0)
+        n += nd
+    return all(ep.get(k, 0) >= 10 and days.get(k, 0) / max(n, 1) >= 0.05 for k in range(K))
 
 
 class BucketModel:
     """Fitted on fit-month rows; K by the outcome-free rule on all development rows; abstain thresholds from the
     record months. assign(X) uses x alone and returns labels, -1 for abstain."""
 
-    def __init__(self, alg, X, yt, et, cls, idx, defined, fitm):
+    def __init__(self, alg, X, yt, et, cls, idx, defined, fitm, groups=None):
         self.alg = alg
         tr = defined & fitm & np.isfinite(yt) & np.isfinite(et)
         self.n_fit = int(tr.sum())
@@ -288,7 +300,7 @@ class BucketModel:
                 km = _kmeans(Zall[tr], K)
                 lab = np.full(len(X), -1)
                 lab[defined] = km.predict(Zall[defined])
-                if k_rule(lab, K, idx, defined):
+                if k_rule(lab, K, idx, defined, groups):
                     self.K, self.km = K, km
                     break
         else:
@@ -296,7 +308,7 @@ class BucketModel:
                 g = GMMJ(X[tr], yt[tr], et[tr], K)
                 lab = np.full(len(X), -1)
                 lab[defined] = g.label(X[defined])[0]
-                if k_rule(lab, K, idx, defined):
+                if k_rule(lab, K, idx, defined, groups):
                     self.K, self.g = K, g
                     break
         if self.K is None:

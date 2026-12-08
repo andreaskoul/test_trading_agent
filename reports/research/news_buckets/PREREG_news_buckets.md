@@ -37,6 +37,35 @@ The fix: g_k is measured on the scale QLIKE rewards, the bucket's mean of RV/h, 
 rows, so that a level bias common to all buckets is not counted as bucket skill (§6). ẽ, the learning target of the
 algorithms, is unchanged: a constant offset does not change what they fit.
 
+## 0c. Revision R3 (2026-12-08, before the lock; no validation data read)
+
+The owner, 2026-12-08, on the training window ("only 2020, 2021" is "very small"): "i agree with all Ways to get more
+training data. do them all". The four ways, as adopted:
+
+1. **Annual expanding refit (primary).** For each test year Y in 2022, 2023, 2024, every model, standardisation, K,
+   abstain threshold, record and choice is refitted on the development window 2020-04-01 – (Y − 1)-12-31, with the
+   same fit-month / record-month split (odd / even calendar months), and scores year Y only. The 2022 models are
+   the development pass's. The later refits run inside the locked read, by the locked code; they use only data
+   before Y.
+2. **BTC and ETH pooled (primary).** Each fit uses the BTC and ETH rows together. Each coin's state and targets are
+   standardised by that coin's own development statistics, then the buckets are shared. Records pool both coins.
+   For volatility, RV/h is divided by its mean over the coin's own scored record rows before pooling, so a level
+   bias of either coin is not counted as bucket skill. Episodes for the K rule are counted per coin and summed;
+   day shares are over all coin-days.
+3. **Altcoins.** A separate pre-registered study after this read (alias table, per-coin tags, BTC and ETH inputs
+   per O4). Pooling 90 altcoins here would let them dominate the fit and change the question.
+4. **Moved split.** Folded into 1: the 2023 and 2024 test years are scored by models trained on 2020–22 and
+   2020–23. The 2023–24 part of each primary cell is reported as a record.
+
+**Year-sign check under refits.** "The same sign in the 2020 and the 2021 record months" becomes: the same sign in
+the first and the second half (by time) of the record-month rows of the fit window. On 2020–21 the halves are close
+to the two years.
+
+**Families after R3.** Primary (m = 24, unchanged): BTC, arm C, 4 algorithms × 3 windows × {return, volatility},
+pooled annual refit. Secondary (measurement; Holm within each): ETH scored by the same pooled models; Mk, N and C-U
+arms (pooled annual refit); the 52-week placebo (pooled refit models); and **fit-once BTC-only** (the R1/R2 design,
+development models frozen, its rules as run in the R2 development pass). N is unchanged (95).
+
 ## 1. Question
 
 **Idea 1 (owner, 2026-12-08).** Describe each moment by the state of the news about a coin. Group past moments into

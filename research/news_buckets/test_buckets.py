@@ -1,6 +1,7 @@
 """Contract tests for the news-state buckets (PREREG_news_buckets.md §11). Each check is run on the clean input and on a
 planted fault; the fault must make it fail. Real fixtures: fixtures/btc_1d_dev.parquet (the BTC 1-day development
-grid) and fixtures/heads_btc.parquet (400 kept BTC-tagged headlines).
+grid), fixtures/eth_1d_dev.parquet (ETH, built the same way; the procedure reproduces the BTC fixture exactly) and
+fixtures/heads_btc.parquet (400 kept BTC-tagged headlines). Tests 11-14 cover revision R3 (pooling, annual refit).
 
     python -I research/news_buckets/test_buckets.py      # prints one line per test; exits 1 on any failure
 """
@@ -220,9 +221,105 @@ def test_vol_scale():
        "every bucket would be chosen")
 
 
+# 11. R3 pooled K rule: episodes counted per coin and summed
+def check_pooled_k(rule):
+    idx1 = pd.date_range("2020-04-01", periods=60, freq="D", tz="UTC")
+    # coin 0: bucket 1 in 6 two-day runs; coin 1: bucket 1 in 5 two-day runs (11 summed); bucket 0 everywhere else
+    a = np.zeros(60, int)
+    b = np.zeros(60, int)
+    for j in range(6):
+        a[5 + 9 * j: 7 + 9 * j] = 1
+    for j in range(5):
+        b[3 + 11 * j: 5 + 11 * j] = 1
+    lab = np.r_[a, b]
+    idx = idx1.append(idx1)
+    groups = np.r_[np.zeros(60, int), np.ones(60, int)]
+    defined = np.ones(120, bool)
+    lab9 = lab.copy()
+    lab9[60 + 3: 60 + 5] = 0                    # remove one of coin 1's runs: 10 summed episodes, still passes
+    lab8 = lab9.copy()
+    lab8[5: 7] = 0                              # and one of coin 0's: 9 summed, fails
+    return (rule(lab, 2, idx, defined, groups), rule(lab9, 2, idx, defined, groups),
+            rule(lab8, 2, idx, defined, groups)) == (True, True, False)
+
+
+def test_pooled_k():
+    ok(check_pooled_k(bk.k_rule), "pooled K rule: 6 + 5 and 6 + 4 episodes pass, 5 + 4 = 9 fails (floor 10)")
+    first = lambda lab, K, idx, d, g: bk.k_rule(lab[g == 0], K, idx[g == 0], d[g == 0])   # noqa: E731
+    ok(not check_pooled_k(first), "pooled K rule (fault: episodes of the first coin only): the check flags it")
+
+
+# 12. R3 pooled volatility records: RV/h relative to each coin's own mean
+def check_pooled_vol(coin_ids):
+    import pool
+    G = grid_fixture().iloc[:300]
+    t = np.r_[G.index.values, G.index.values]
+    q = np.r_[np.full(300, 0.7), np.full(300, 1.3)]              # coin 0 always under, coin 1 always over its h
+    lab = np.r_[np.where(np.arange(300) % 5 == 0, 1, 0), np.where(np.arange(300) % 5 == 0, 0, 1)]
+    R = pool.records_pooled(lab, np.zeros(600), q, np.ones(600, bool), coin_ids, pd.DatetimeIndex(t, tz="UTC"))
+    return all(abs(r["g"]) < 1e-12 and abs(r["g_h1"]) < 1e-12 and abs(r["g_h2"]) < 1e-12 for r in R)
+
+
+def test_pooled_vol():
+    coin = np.r_[np.zeros(300, int), np.ones(300, int)]
+    ok(check_pooled_vol(coin), "pooled volatility: a level bias of each coin gives g = 0 in every bucket and half")
+    ok(not check_pooled_vol(np.zeros(600, int)), "pooled volatility (fault: one normalisation for both coins): "
+       "the check flags it")
+
+
+# 13. R3 refit: rows after dev_end do not enter the fit, the records or the choices
+def eth_fixture():
+    G = pd.read_parquet(os.path.join(FIX, "eth_1d_dev.parquet"))
+    G.index = pd.DatetimeIndex(G.index)
+    return G
+
+
+def check_dev_end(dev_end, fit_end):
+    import pool
+    Gs = {"btc": grid_fixture(), "eth": eth_fixture()}
+    m1, _, R1 = pool.fit_from_grids(Gs, "C", "PLS", fit_end)
+    r = np.random.default_rng(3)
+    Gs2 = {}
+    for c, G in Gs.items():
+        G = G.copy()
+        late = G.index > dev_end
+        for col in ("y", "e"):
+            G.loc[late, col] = r.permutation(G.loc[late, col].values) * 3
+        G.loc[late, "rv"] = G.loc[late, "rv"] * np.exp(r.normal(size=late.sum()))
+        Gs2[c] = G
+    m2, _, R2 = pool.fit_from_grids(Gs2, "C", "PLS", fit_end)
+    if m1.K is None or m1.K != m2.K:
+        return False
+    X = bk.Prep(Gs["btc"][Gs["btc"].index <= fit_end]).x(Gs["btc"], "C")
+    same_lab = np.array_equal(m1.assign(X, Gs["btc"]["defined"].values), m2.assign(X, Gs["btc"]["defined"].values))
+    same_rec = all(np.isclose(a["m"], b["m"], equal_nan=True) and np.isclose(a["g"], b["g"], equal_nan=True)
+                   for a, b in zip(R1, R2))
+    return same_lab and same_rec and np.array_equal(m1.side, m2.side) and np.array_equal(m1.adj, m2.adj)
+
+
+def test_dev_end():
+    end = pd.Timestamp("2021-06-30 23:59:59", tz="UTC")
+    ok(check_dev_end(end, end), "refit: changing targets after dev_end leaves buckets, records and choices unchanged")
+    ok(not check_dev_end(end, pd.Timestamp("2021-12-31 23:59:59", tz="UTC")),
+       "refit (fault: fit window runs past the perturbed rows): the check flags it")
+
+
+# 14. R3 sign check on the first and second half of the record rows
+def test_halves():
+    import pool
+    base = {"k": 0, "n": 400, "entries": 4, "m": 0.01, "s_m": 0.001, "g": 0.0, "s_g": 0.01, "g_h1": 0.0, "g_h2": 0.0}
+    rows = [dict(base, m_h1=0.012, m_h2=-0.002), dict(base, k=1, m=-0.01, m_h1=-0.01, m_h2=-0.01)]
+    side, _ = pool.choose_halves(rows, 2)
+    ok(side[0] == 0 and side[1] == -1, "halves: a bucket whose halves disagree in sign is not chosen", f"{side}")
+    wrong = [dict(r, m_h2=r["m_h1"]) for r in rows]                   # fault: the first half used twice
+    side_f, _ = pool.choose_halves(wrong, 2)
+    ok(side_f[0] != 0, "halves (fault: first half used for both): the bucket is chosen, so the check can fail")
+
+
 if __name__ == "__main__":
     for f in (test_news_no_lookahead, test_fit_months, test_records_rows, test_abstain, test_episodes, test_shrink,
-              test_costs, test_determinism, test_bootstrap, test_supcon_loss, test_vol_scale):
+              test_costs, test_determinism, test_bootstrap, test_supcon_loss, test_vol_scale, test_pooled_k,
+              test_pooled_vol, test_dev_end, test_halves):
         f()
     print(f"{len(FAILED)} failed: {FAILED}" if FAILED else "all checks passed")
     sys.exit(1 if FAILED else 0)
