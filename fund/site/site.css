@@ -1,6 +1,6 @@
 /* Shared look of every page of the fund site (display only). */
-:root { --bg:#f7f7f5; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e4e4e0; --pos:#1a7f4b; --neg:#c0392b; --accent:#2c5aa0; --sel:#eef3fb; }
-@media (prefers-color-scheme: dark) { :root { --bg:#121214; --card:#1c1c1f; --ink:#ececec; --muted:#9a9aa0; --line:#2c2c30; --pos:#4cc38a; --neg:#ff6b5e; --accent:#7aa7ff; --sel:#232a36; } }
+:root { --bg:#f7f7f5; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e4e4e0; --pos:#1a7f4b; --neg:#c0392b; --accent:#1d1d1f; --sel:#f0f0ee; }
+@media (prefers-color-scheme: dark) { :root { --bg:#121214; --card:#1c1c1f; --ink:#ececec; --muted:#9a9aa0; --line:#2c2c30; --pos:#4cc38a; --neg:#ff6b5e; --accent:#ececec; --sel:#2a2a2e; } }
 * { box-sizing: border-box; }
 body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
 main { max-width:1200px; margin:0 auto; padding:24px 16px 48px; }
@@ -9,6 +9,7 @@ h1 { font-size:20px; margin:0; }
 h2 { font-size:15px; margin:0 0 10px; }
 h3 { font-size:13px; margin:14px 0 6px; color:var(--muted); }
 a { color:var(--accent); }
+main a:not(nav a) { text-decoration:underline; text-underline-offset:2px; text-decoration-thickness:1px; }
 nav.site { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:13px; }
 nav.site a { text-decoration:none; } nav.site a:hover { text-decoration:underline; }
 nav.site a.on { color:var(--ink); font-weight:600; pointer-events:none; }
