@@ -1,0 +1,24 @@
+{
+ "repo": "apollonas/fund-research-store (private dataset)",
+ "verify": "2026-12-08: remote LFS sha256 of the 6 shards and MANIFEST.json equal the staged files (7 objects, 0 mismatches)",
+ "datasets": {
+  "crypto_binance_alts": {
+   "added_utc": "2026-12-08T12:04:54+00:00",
+   "bytes": 5592312472,
+   "licence": "Binance public data terms; private",
+   "manifest_sha256": "2e59b81070423eda874712c05e16f4a45027f03fbb482077ed49d77d2a25fa3e",
+   "n_files": 7617,
+   "revision": "d50cb6528e66466283da99cc70977f29a41a5c3a",
+   "shards": {
+    "shards/0000.tar": "5eb54001812ba20f53f06faf91ffe65240a64aa1043beee2573b07c5dee33578",
+    "shards/0001.tar": "71e01e0b8e25781685968d0a3814763346c46777696e0248e589e72411242bc8",
+    "shards/0002.tar": "81cfd6f61b6666bd2ca9f2d8fa8c9676e1ea92431a18dffdf424ee0ad72ac02e",
+    "shards/0003.tar": "22ae9dc5f0b5f37ce477a9725a2701be740195584f01e8b64cd8f6f316994827",
+    "shards/0004.tar": "8c4df2303b08acc4c321dde5d7a4c94402ce8221816cebc36d09f53433e56b33",
+    "shards/0005.tar": "1a77bd3bcef047a629b725a75a1b4794c5df96e9ed41f2d31be35b0169304f92"
+   },
+   "source": "data.binance.vision: spot 1m klines, 90 USDT pairs (coins with >=260 tagged headlines in some year 2020-24; delisted included), 2019-07..2024-12; each zip sha256-checked against Binance CHECKSUM; universe and gaps in binance_alts_manifest.json",
+   "studies": "news_buckets"
+  }
+ }
+}
