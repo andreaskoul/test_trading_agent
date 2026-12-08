@@ -1,0 +1,1515 @@
+{
+ "records": {
+  "AVAV": {
+   "ticker": "AVAV",
+   "index": "SP400",
+   "sector": "Industrials",
+   "sub_industry": "Aerospace & Defense",
+   "last_release": "2026-09-09 20:04:03+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/1368622/000110465926106304/avav-20260909xex99d1.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Revenue growth and product mix",
+      "last_report": "Q1 revenue $480.5M, up 6% YoY; product sales $329.1M, service revenue $151.4M. AxS $346.0M, SCDE $134.5M.",
+      "guidance": "FY27 revenue $2.125B-$2.225B; no quarterly revenue guidance."
+     },
+     {
+      "id": "D2",
+      "name": "Gross margin and product profitability",
+      "last_report": "Q1 gross margin 26% vs 21%; product margin $115.5M, service margin $9.1M. Intangible amortization $18.5M impacted gross margin.",
+      "guidance": "FY27 non-GAAP EPS $3.02-$3.34; non-GAAP adjusted EBITDA $305M-$325M."
+     },
+     {
+      "id": "D3",
+      "name": "Funded backlog and bookings",
+      "last_report": "Funded backlog $1.5B, up 37% YoY; bookings $0.7B; book-to-bill 1.4. Backlog rose from $1.2B at April 30, 2026.",
+      "guidance": null
+     },
+     {
+      "id": "D4",
+      "name": "Operating expense and profitability",
+      "last_report": "Q1 loss from operations $(10.9)M vs $(69.3)M; SG&A decreased $19.8M, R&D decreased $9.2M; net loss $(5.1)M.",
+      "guidance": "FY27 net income $10M-$27M; GAAP EPS $0.21-$0.53; non-GAAP adjusted EBITDA $305M-$325M."
+     },
+     {
+      "id": "D5",
+      "name": "Manufacturing capacity and supply chain",
+      "last_report": "CEO said priority is expanding manufacturing capacity and strengthening supply chain to deliver at customer mission speed.",
+      "guidance": null
+     }
+    ],
+    "guidance": "FY2027: revenue $2.125B-$2.225B; net income $10M-$27M; GAAP EPS $0.21-$0.53; non-GAAP adjusted EBITDA $305M-$325M; non-GAAP EPS $3.02-$3.34.",
+    "kill_conditions": [
+     "Q2 revenue below $480.5M or FY27 revenue guidance cut below $2.125B.",
+     "Funded backlog falls below $1.5B or book-to-bill falls below 1.0.",
+     "Gross margin falls below 26% or FY27 non-GAAP EBITDA guidance below $305M."
+    ]
+   },
+   "card_provider": "Ionstream",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 30,
+    "found": 26,
+    "share": 0.8666666666666667,
+    "missing": [
+     "115.5",
+     "151.4",
+     "329.1",
+     "9.1"
+    ]
+   },
+   "peer_defects": {},
+   "news_raw": 297,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "$405M LOCUST X3 laser order from Middle Eastern customer",
+        "date": "2026-11-18",
+        "driver": "D3",
+        "direction": 1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Taiwan MOU with Thunder Tiger for uncrewed systems integration",
+        "date": "2026-11-25",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "$99.8M U.S. Air Force LOBO space technologies contract",
+        "date": "2026-12-02",
+        "driver": "D3",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "$315M defense production award supporting AxS pipeline",
+        "date": "2026-12-03",
+        "driver": "D3",
+        "direction": 1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "$12.93M U.S. Air Force laser weapon system award",
+        "date": "2026-12-07",
+        "driver": "D3",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "above",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "River",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "$405M LOCUST X3 order from Middle Eastern customer",
+        "date": "2026-11-18",
+        "driver": "D3",
+        "direction": 1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Taiwan MOU with Thunder Tiger for uncrewed systems",
+        "date": "2026-11-25",
+        "driver": "D5",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "$99.8M U.S. Air Force contract for space technologies",
+        "date": "2026-12-02",
+        "driver": "D3",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "$315M defense award supporting AxS order pipeline",
+        "date": "2026-12-03",
+        "driver": "D3",
+        "direction": 1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "$12.93M U.S. Air Force award for laser weapon system",
+        "date": "2026-12-07",
+        "driver": "D3",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "above",
+      "confidence": 0.8
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "$405M LOCUST X3 direct commercial order from Middle Eastern customer",
+        "date": "2026-11-18",
+        "driver": "D3",
+        "direction": 1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "$99.8M U.S. Air Force LOBO space technology contract via BlueHalo",
+        "date": "2026-12-02",
+        "driver": "D3",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "$12.93M U.S. Air Force laser weapon system award",
+        "date": "2026-12-07",
+        "driver": "D3",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "$315M defense production award supporting AxS order pipeline",
+        "date": "2026-12-03",
+        "driver": "D3",
+        "direction": 1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Taiwan MOU with Thunder Tiger for uncrewed systems integration/co-production",
+        "date": "2026-11-25",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "above",
+      "confidence": 0.72
+     },
+     "error": null,
+     "provider": "Ionstream",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "MOG.A",
+    "TDG",
+    "SARO",
+    "AXON",
+    "KTOS"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "MOG.A",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Broad defense demand and 14% backlog growth signal healthy industry bookings for AVAV."
+       },
+       {
+        "peer": "TDG",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Aircraft component demand not directly relevant to AVAV's unmanned defense systems."
+       },
+       {
+        "peer": "SARO",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Engine MRO trends and modest military growth do not directly inform AVAV's product demand."
+       },
+       {
+        "peer": "AXON",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Federal Dedrone deployment delays signal drone/counter-drone procurement timing risk for AVAV bookings."
+       },
+       {
+        "peer": "KTOS",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D3",
+        "why": "Strong defense bookings, 2.2 book-to-bill and raised guidance signal robust demand for AVAV's backlog."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "DeepInfra",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "MOG.A",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Broad defense/space demand and 14% backlog growth support AVAV revenue and bookings."
+       },
+       {
+        "peer": "TDG",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Commercial aerospace component strength not relevant to AVAV's defense unmanned/space business."
+       },
+       {
+        "peer": "SARO",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "MRO/engine services demand not relevant to AVAV's unmanned systems and space/cyber products."
+       },
+       {
+        "peer": "AXON",
+        "channel": "contagion",
+        "direction": 0,
+        "size": 1,
+        "driver": "D1",
+        "why": "Strong drone/AI demand but federal Dedrone delays signal procurement timing risk; net unclear."
+       },
+       {
+        "peer": "KTOS",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D3",
+        "why": "Direct defense/unmanned peer shows 2.2x book-to-bill and strong bookings, supporting AVAV backlog/revenue growth."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "KTOS",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Strong defense bookings and revenue growth support AVAV backlog/bookings; KUS unmanned decline was timing-related."
+       },
+       {
+        "peer": "AXON",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Federal Dedrone deployment delays signal weaker federal counter-UAS demand, negative for AVAV revenue."
+       },
+       {
+        "peer": "SARO",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Aerospace MRO demand not relevant to AVAV's defense unmanned systems."
+       },
+       {
+        "peer": "TDG",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Aerospace component strength not directly tied to AVAV's unmanned systems."
+       },
+       {
+        "peer": "MOG.A",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Broad defense and space demand, backlog growth support AVAV revenue/backlog."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "River",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 5.9196002117260145,
+   "score_peer": 1.5,
+   "score_combined": 6.6696002117260145,
+   "overall_votes": [
+    "above",
+    "above",
+    "above"
+   ],
+   "overall": "above",
+   "hour": "amc",
+   "eps_estimate": 0.3975,
+   "revenue_estimate": 519925467,
+   "fiscal": "2027Q2",
+   "report_date": "2026-12-08",
+   "cutoff": "2026-12-07 22:00:00+00:00",
+   "decided_at": "2026-12-08T02:36:09.928926+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "1a1f3d27c7be9c9573050dbdef7f83d6444445d1b575ff8be45a1b9bdc5f7574"
+  },
+  "AZO": {
+   "ticker": "AZO",
+   "index": "SP500",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Automotive Retail",
+   "last_release": "2026-09-22 10:55:14+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/866787/000117184326006159/exh_991.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Domestic same-store sales",
+      "last_report": "Q4 domestic SSS +1.6%; FY +3.3%. CEO: first 8 weeks difficult, last 8 strengthened.",
+      "guidance": "Expects sales in each of three countries to accelerate in fiscal 2027."
+     },
+     {
+      "id": "D2",
+      "name": "International same-store sales",
+      "last_report": "Q4 international SSS +10.7% reported, +1.3% constant currency; FY +13.5% reported, +2.2% constant currency.",
+      "guidance": "Expects sales in each of three countries to accelerate in fiscal 2027."
+     },
+     {
+      "id": "D3",
+      "name": "Gross margin and tariff/LIFO",
+      "last_report": "Q4 gross margin 53.3%, +182 bps, helped by 145 bps tariff refunds and 105 bps LIFO; FY 52.3% vs 52.6%.",
+      "guidance": null
+     },
+     {
+      "id": "D4",
+      "name": "Operating expense deleverage",
+      "last_report": "Q4 operating expenses 33.4% of sales vs 32.4% last year; FY 34.0% vs 33.6%, deleverage from growth initiatives.",
+      "guidance": null
+     },
+     {
+      "id": "D5",
+      "name": "Store openings and Mega Hubs",
+      "last_report": "Q4 opened 175 stores, including 16 U.S. Mega Hubs; FY opened 374; inventory +10.1% on growth initiatives.",
+      "guidance": null
+     }
+    ],
+    "guidance": null,
+    "kill_conditions": [
+     "Domestic same-store sales fall below 1.6% or turn negative.",
+     "Gross margin contracts as tariff refunds and LIFO benefits reverse.",
+     "Operating expenses grow faster than sales, worsening SG&A deleverage."
+    ]
+   },
+   "card_provider": "River",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 20,
+    "found": 20,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 171,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "failed",
+     "out": null,
+     "error": "_Cut('answer cut at max_tokens 24000')",
+     "provider": null,
+     "log": {
+      "attempts": [
+       {
+        "kind": "transport",
+        "error": "_Cut('answer cut at max_tokens 24000')"
+       }
+      ],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "CFO Jamere Jackson to depart November 25, 2026",
+        "date": "2026-10-26",
+        "driver": "other",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.8
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "AutoZone shares safety warning on drivers cutting vehicle maintenance",
+        "date": "2026-09-24",
+        "driver": "D1",
+        "direction": -1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Used car prices high; 3-year-old beaters cost over $32,400",
+        "date": "2026-09-30",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "CFO Jamere Jackson to depart November 25, 2026",
+        "date": "2026-10-26",
+        "driver": "other",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "DeepInfra",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "VVV",
+    "AN",
+    "ORLY",
+    "MUSA",
+    "CVNA"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "VVV",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Valvoline's 9.4% Q4 SSS and 5-7% FY27 outlook signal strong aftermarket maintenance demand, supporting AZO domestic SSS acceleration."
+       },
+       {
+        "peer": "AN",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "AutoNation's record after-sales and 6% customer-pay growth indicate healthy vehicle maintenance demand, supporting AZO domestic SSS."
+       },
+       {
+        "peer": "ORLY",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 3,
+        "driver": "D1",
+        "why": "ORLY's 7.2% comps driven by share gains suggests AZO may be losing share, pressuring domestic SSS."
+       },
+       {
+        "peer": "MUSA",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Fuel and convenience results not relevant to AutoZone's parts demand or margins."
+       },
+       {
+        "peer": "CVNA",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Used-car platform share gains and flat industry not directly relevant to AutoZone's aftermarket parts demand."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "VVV",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Strong maintenance SSS growth and FY27 outlook signal resilient aftermarket demand, supporting AZO's expected sales acceleration."
+       },
+       {
+        "peer": "AN",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Record after-sales and falling new/used vehicle sales imply aging fleet, a tailwind for AZO's repair parts demand."
+       },
+       {
+        "peer": "ORLY",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 3,
+        "driver": "D1",
+        "why": "ORLY's 7.2% comps and share gains suggest it is taking aftermarket share, pressuring AZO's domestic SSS."
+       },
+       {
+        "peer": "MUSA",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Fuel and convenience results have little read-through to AZO's auto parts demand."
+       },
+       {
+        "peer": "CVNA",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Used vehicle retailer growth does not directly inform AZO's parts same-store sales."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "CVNA",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Used-car retailer; no direct read on aftermarket parts demand or AZO drivers."
+       },
+       {
+        "peer": "MUSA",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Fuel and convenience retailer; no direct read on aftermarket parts demand or AZO drivers."
+       },
+       {
+        "peer": "ORLY",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 3,
+        "driver": "D1",
+        "why": "ORLY comps +7.2% on share gains, raising FY guidance; implies AZO may lose share, challenging its acceleration outlook."
+       },
+       {
+        "peer": "AN",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Record after-sales and customer pay +6% signal strong maintenance demand, supporting AZO's SSS acceleration outlook."
+       },
+       {
+        "peer": "VVV",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Valvoline SSS +9.4% and FY27 growth outlook signal strong preventive maintenance demand, supporting AZO's SSS acceleration."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 0.5,
+   "score_peer": 0.5,
+   "score_combined": 0.75,
+   "overall_votes": [
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "bmo",
+   "eps_estimate": 35.58,
+   "revenue_estimate": 4991924161,
+   "fiscal": "2027Q1",
+   "report_date": "2026-12-08",
+   "cutoff": "2026-12-07 22:00:00+00:00",
+   "decided_at": "2026-12-08T02:37:37.414615+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "66d3f1b4f30e54bfaa56a22e4580fcb7ec386f5c08e8122dec5b5c6642141353"
+  },
+  "CASY": {
+   "ticker": "CASY",
+   "index": "SP500",
+   "sector": "Consumer Staples",
+   "sub_industry": "Food Retail",
+   "last_release": "2026-09-08 20:29:49+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/726958/000072695826000084/q1fy2027earningspressrelea.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Inside same-store sales",
+      "last_report": "Inside same-store sales +3.2%; prepared food +4.8%, grocery +2.7%; total inside gross profit +6.3%.",
+      "guidance": "FY27 inside same-store sales +2% to 5%."
+     },
+     {
+      "id": "D2",
+      "name": "Inside margin",
+      "last_report": "Inside margin 42.2%, up ~30 bps; prepared food margin 59.3%, grocery 35.6%.",
+      "guidance": "FY27 inside margin above 42%."
+     },
+     {
+      "id": "D3",
+      "name": "Fuel margin and gallons",
+      "last_report": "Fuel same-store gallons -0.3%; fuel margin 47.8 cpg; total fuel gross profit +19.6%.",
+      "guidance": "FY27 same-store fuel gallons -1% to +1%."
+     },
+     {
+      "id": "D4",
+      "name": "Operating expenses",
+      "last_report": "Operating expenses +8.0%; same-store ex credit card +5.0%; credit card, labor, insurance pressure.",
+      "guidance": "FY27 total operating expenses +5% to 7%."
+     },
+     {
+      "id": "D5",
+      "name": "Store expansion and Fikes integration",
+      "last_report": "Store count 2,959; 9 new, 12 acquisitions, 6 closed; Fikes integration ahead of schedule.",
+      "guidance": "FY27 open at least 120 stores via M&A and new construction."
+     }
+    ],
+    "guidance": "FY27: inside same-store sales +2-5%; inside margin >42%; same-store fuel gallons -1% to +1%; operating expenses +5-7%; EBITDA +8-10%; at least 120 stores; net interest ~$95M; D&A ~$490M; capex ~$800M; tax 24-26%.",
+    "kill_conditions": [
+     "Inside same-store sales growth below 2% or inside margin under 42%.",
+     "Fuel margin below 41.6 cents and same-store gallons negative.",
+     "Operating expense growth above 7% or store openings/integration delayed."
+    ]
+   },
+   "card_provider": "Wafer",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 22,
+    "found": 22,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 183,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Casey's begins rebranding 24 Pak-A-Sak stores",
+        "date": "2026-11-10",
+        "driver": "D5",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Casey's launches Thanksgiving week pizza deals",
+        "date": "2026-11-12",
+        "driver": "D1",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Casey's launches 24 Days of Casey's Rewards holiday deals",
+        "date": "2026-11-30",
+        "driver": "D1",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "October retail sales rose 0.2% despite inflation",
+        "date": "2026-11-19",
+        "driver": "D1",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Reka",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [],
+      "overall": "inline",
+      "confidence": 0.95
+     },
+     "error": null,
+     "provider": "Ionstream",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Casey's begins rebranding 24 Pak-A-Sak stores",
+        "date": "2026-11-10",
+        "driver": "D5",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Thanksgiving week pizza deals to drive traffic",
+        "date": "2026-11-12",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "24 Days of Casey's Rewards holiday promotion",
+        "date": "2026-11-30",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.55
+     },
+     "error": null,
+     "provider": "Ionstream",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    }
+   ],
+   "peers": [
+    "KR",
+    "CART",
+    "SFM"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "KR",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Kroger's near-flat identical sales signal soft grocery demand, pressuring CASY inside same-store sales."
+       },
+       {
+        "peer": "CART",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Online grocery platform results do not speak to Casey's convenience-store drivers."
+       },
+       {
+        "peer": "SFM",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Sprouts' negative comps and weak Q4 outlook signal challenging consumer, downside to CASY inside sales."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "River",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "KR",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Kroger identical sales slowed to +0.1%, signaling weak grocery demand that may pressure CASY inside comps."
+       },
+       {
+        "peer": "CART",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Online grocery strength not directly relevant to Casey's convenience inside sales or fuel."
+       },
+       {
+        "peer": "SFM",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Sprouts comps fell 0.9% and Q4 guided -2% to -4%, signaling weak consumer food demand pressuring CASY inside sales."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "SFM",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Weak grocery comps and soft consumer outlook suggest downside to Casey's inside same-store sales."
+       },
+       {
+        "peer": "CART",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "Strong online grocery demand signals resilient consumer spending, supportive for Casey's inside sales."
+       },
+       {
+        "peer": "KR",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Kroger's weak identical sales signal soft grocery demand, a headwind to Casey's inside same-store sales."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "River",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 0.6708203932499369,
+   "score_peer": -2.3094010767585034,
+   "score_combined": -0.48388014512931476,
+   "overall_votes": [
+    "inline",
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "amc",
+   "eps_estimate": 5.9642,
+   "revenue_estimate": 5675425574,
+   "fiscal": "2027Q2",
+   "report_date": "2026-12-08",
+   "cutoff": "2026-12-07 22:00:00+00:00",
+   "decided_at": "2026-12-08T02:37:19.191375+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "6111536f144ac99508204464a1337a699a8cd0f826d81cb3452bdac3621872cb"
+  },
+  "CNM": {
+   "ticker": "CNM",
+   "index": "SP400",
+   "sector": "Industrials",
+   "sub_industry": "Trading Companies & Distributors",
+   "status": "already_reported",
+   "last_release": "2026-11-10 21:16:12+00:00",
+   "hour": "bmo",
+   "eps_estimate": 0.8952,
+   "revenue_estimate": 2175165077,
+   "fiscal": "2027Q3",
+   "report_date": "2026-12-08",
+   "cutoff": "2026-12-07 22:00:00+00:00",
+   "decided_at": "2026-12-08T02:33:38.890775+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "94307862d090bde3d6e06f914391936254194f33ca2d1ea0b1c87d7750ce2f7e"
+  },
+  "OLLI": {
+   "ticker": "OLLI",
+   "index": "SP400",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Broadline Retail",
+   "last_release": "2026-09-02 11:05:44+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/1639300/000114036126035406/ef20081496_ex99-1.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Comparable store sales trend",
+      "last_report": "Q2 comps fell 1.8% on lower basket size; management cited weather, consumer pressure, promotions.",
+      "guidance": "FY26 comps 0% to 0.5%, implying improvement from Q2's negative trend."
+     },
+     {
+      "id": "D2",
+      "name": "Gross margin and tariff refunds",
+      "last_report": "Q2 gross margin rose 360 bps to 43.5%; IEEPA tariff refunds added 380 bps, so underlying margin was ~39.7%.",
+      "guidance": "FY26 gross margin ~41.3%, including $28.3M tariff refunds to be reinvested in pricing."
+     },
+     {
+      "id": "D3",
+      "name": "SG&A expense leverage",
+      "last_report": "Q2 SG&A rose 80 bps to 26.6% on comp deleverage and an extra merchandise flyer.",
+      "guidance": "No separate SG&A guidance; FY operating income $345-$350M."
+     },
+     {
+      "id": "D4",
+      "name": "New store openings and pre-opening costs",
+      "last_report": "Opened 15 stores, closed one, ending at 686; pre-opening expense fell 42% to $5.2M.",
+      "guidance": "FY26 75 new store openings; capex $103-$113M."
+     },
+     {
+      "id": "D5",
+      "name": "Inventory and closeout deal flow",
+      "last_report": "Inventory rose to $704.4M from $637.2M; management cited strong deal flow and buying opportunities.",
+      "guidance": null
+     }
+    ],
+    "guidance": "FY26: net sales $2.928-$2.941B; comps 0%-0.5%; gross margin ~41.3%; operating income $345-$350M; adjusted EPS $4.57-$4.65; 75 new stores; capex $103-$113M; share repurchases ~$175M.",
+    "kill_conditions": [
+     "Q3 comparable store sales decline is equal to or worse than Q2's -1.8%.",
+     "Q3 gross margin misses the ~41.3% FY pace as tariff refund benefit fades or pricing reinvestment pressures margins.",
+     "Q3 SG&A deleverage exceeds 80 bps or marketing/pre-opening costs rise unexpectedly."
+    ]
+   },
+   "card_provider": "River",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 25,
+    "found": 21,
+    "share": 0.84,
+    "missing": [
+     "39.7",
+     "42",
+     "637.2",
+     "704.4"
+    ]
+   },
+   "peer_defects": {},
+   "news_raw": 119,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "failed",
+     "out": null,
+     "error": "_Cut('answer cut at max_tokens 24000')",
+     "provider": null,
+     "log": {
+      "attempts": [
+       {
+        "kind": "transport",
+        "error": "_Cut('answer cut at max_tokens 24000')"
+       }
+      ],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Ollie's opens 700th store in Maplewood, Minnesota",
+        "date": "2026-09-24",
+        "driver": "D4",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Grocery Outlet Q3 earnings beat estimates",
+        "date": "2026-11-10",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Dollar Tree strong Q3 results and raised guidance",
+        "date": "2026-11-24",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Dollar General Q3 earnings beat and raised guidance",
+        "date": "2026-12-03",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "above",
+      "confidence": 0.65
+     },
+     "error": null,
+     "provider": "Fireworks",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Opened 700th store in Maplewood, Minnesota",
+        "date": "2026-09-24",
+        "driver": "D4",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Ionstream",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "M",
+    "AMZN",
+    "EBAY"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "M",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Comps +1% and third outlook raise signal resilient consumer demand and stable gross margin, supporting OLLI's comp improvement guidance."
+       },
+       {
+        "peer": "AMZN",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 1,
+        "driver": "D1",
+        "why": "Amazon cites retail market-share gains with improving margins, implying competitive pressure on OLLI's traffic and comps."
+       },
+       {
+        "peer": "EBAY",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "Strong recommerce/value GMV growth signals consumers trading down, a modest tailwind for off-price demand."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Venice",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "M",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Positive comps and raised outlook suggest retail demand stabilizing, supporting OLLI's guided comp improvement."
+       },
+       {
+        "peer": "AMZN",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Amazon gaining retail share with faster delivery pressures OLLI traffic and comps."
+       },
+       {
+        "peer": "EBAY",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Strong recommerce growth suggests consumers shifting to used goods, pressuring OLLI's new closeout demand."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "River",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "EBAY",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "eBay's marketplace/recommerce strength is company-specific and does not reveal OLLI's closeout retail conditions."
+       },
+       {
+        "peer": "AMZN",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Amazon gaining retail share pressures OLLI traffic and comps, a competitive headwind."
+       },
+       {
+        "peer": "M",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Macy's positive comps and raised outlook suggest retail demand improving, supportive for OLLI comps."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 2.542791265639721,
+   "score_peer": 0.0,
+   "score_combined": 2.542791265639721,
+   "overall_votes": [
+    "above",
+    "inline"
+   ],
+   "overall": "above",
+   "hour": "bmo",
+   "eps_estimate": 0.7904,
+   "revenue_estimate": 691571434,
+   "fiscal": "2027Q3",
+   "report_date": "2026-12-08",
+   "cutoff": "2026-12-07 22:00:00+00:00",
+   "decided_at": "2026-12-08T02:37:47.547802+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "a899ba20f922e86f64e8f3927964e3ff8c06413b9baacaed4604d9d9701d1901"
+  },
+  "SNPS": {
+   "ticker": "SNPS",
+   "index": "SP500",
+   "sector": "Information Technology",
+   "sub_industry": "Application Software",
+   "last_release": "2026-08-26 20:21:49+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/883241/000119312526368620/d157153dex991.htm",
+   "release_doc": "type EX-99.1",
+   "status": "card_ungrounded",
+   "error": "card numbers not in the release: {'numbers': 21, 'found': 12, 'share': 0.5714285714285714, 'missing': ['1.450', '1.480', '150', '2.530', '2.580', '2.6', '2.8', '9.690', '9.740']}",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Design Automation / EDA growth",
+      "last_report": "Q3 broad-based strength, outperformance in Design Automation; EDA led; double-digit EDA growth expected.",
+      "guidance": "Q4 total revenue $2.530–$2.580B; FY $9.690–$9.740B; double-digit EDA growth expected."
+     },
+     {
+      "id": "D2",
+      "name": "Design IP revenue growth",
+      "last_report": "Design IP returned to year-over-year growth; resources reallocated to higher growth opportunities.",
+      "guidance": null
+     },
+     {
+      "id": "D3",
+      "name": "Ansys contribution and integration",
+      "last_report": "Strong quarter from Ansys one year after acquisition; FY26 includes $2.98B expected Ansys revenue.",
+      "guidance": "FY26 expected Ansys revenue $2.98B."
+     },
+     {
+      "id": "D4",
+      "name": "Non-GAAP operating margin and expenses",
+      "last_report": "Q3 non-GAAP operating margin 41.6%; non-GAAP EPS $3.91 exceeded high end; FY margin raised.",
+      "guidance": "Q4 non-GAAP expenses $1.450–$1.480B; FY non-GAAP operating margin midpoint ~41.5%; Q4 non-GAAP EPS $4.10–$4.16."
+     },
+     {
+      "id": "D5",
+      "name": "Restructuring and divestiture impacts",
+      "last_report": "Restructuring charges; divestitures of Optical Solutions, PowerArtist, Processor IP reduce FY26 revenue by ~$150M.",
+      "guidance": "Q4 GAAP EPS $0.60–$0.85 includes restructuring charges; FY GAAP EPS $3.84–$4.08."
+     }
+    ],
+    "guidance": "Q4 FY26: revenue $2.530–$2.580B, GAAP EPS $0.60–$0.85, non-GAAP EPS $4.10–$4.16. FY26: revenue $9.690–$9.740B, GAAP EPS $3.84–$4.08, non-GAAP EPS $15.04–$15.10, non-GAAP operating margin ~41.5%, operating cash flow ~$2.8B, FCF ~$2.6B.",
+    "kill_conditions": [
+     "Synopsys cuts FY26 revenue guidance below $9.69B or Q4 revenue misses $2.53B.",
+     "Design IP revenue declines again or Ansys FY26 revenue falls short of $2.98B.",
+     "New export controls or Entity List restrictions disrupt demand; non-GAAP operating margin drops below ~41.5%."
+    ]
+   },
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 21,
+    "found": 12,
+    "share": 0.5714285714285714,
+    "missing": [
+     "1.450",
+     "1.480",
+     "150",
+     "2.530",
+     "2.580",
+     "2.6",
+     "2.8",
+     "9.690",
+     "9.740"
+    ]
+   },
+   "hour": "amc",
+   "eps_estimate": 4.2059,
+   "revenue_estimate": 2609825611,
+   "fiscal": "2026Q4",
+   "report_date": "2026-12-08",
+   "cutoff": "2026-12-07 22:00:00+00:00",
+   "decided_at": "2026-12-08T02:33:54.404141+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "sha256": "dc2ee529847ad0da9a294ff52a660bba0c8b70f8518fe2c713e94d19eedb3a09"
+  }
+ },
+ "report_date": "2026-12-08",
+ "cutoff": "2026-12-07 22:00:00+00:00",
+ "version": "r5-v2",
+ "batch_sha256": "65e76bdb8df977112e9c17d2226a5731efa14460d7f12794d021eb1414311080",
+ "runs": [
+  {
+   "at": "2026-12-08T02:37:47.574712+00:00",
+   "version": "r5-v2",
+   "code": "bf3f0b86b0b830dcc1d1a365233068d92ffc77ef",
+   "quality": {
+    "counts": {
+     "ok": 4,
+     "already_reported": 1,
+     "card_ungrounded": 1
+    },
+    "attempted": 5,
+    "bad": 1,
+    "bad_share": 0.2,
+    "threshold": 0.25
+   }
+  }
+ ]
+}
