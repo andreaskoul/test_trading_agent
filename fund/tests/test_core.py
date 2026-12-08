@@ -118,6 +118,44 @@ def test_composite_and_fidelity():
     assert all(v > 0 for v in f2.values())
 
 
+HIST = json.load(open(os.path.join(HERE, "fixtures", "core", "history_2026-12-07.json")))
+
+
+def _series(d):
+    x = pd.Series(d)
+    x.index = pd.to_datetime(x.index)
+    return x
+
+
+def test_history_dates_are_new_york_sessions():
+    # the real Alpaca payload of 2026-12-07: stamps at 20:00 New York (01:00 UTC next day), 17:00 on the 11-27 half day
+    d = [str(x) for x in C.history_dates(HIST["timestamp"])]
+    assert d[0] == "2026-11-09" and d[-1] == "2026-12-04" and "2026-11-26" not in d and "2026-11-30" in d
+    assert all(pd.Timestamp(x).dayofweek < 5 for x in d) and len(set(d)) == len(d)
+    utc = [str(x) for x in pd.to_datetime(HIST["timestamp"], unit="s").date]   # the old nav.csv dating
+    assert "2026-11-21" in utc and "2026-11-30" not in utc                       # a Saturday in, a session out
+
+
+def test_account_follows_the_core_in_force():
+    # 2026-11-17..12-03: the account's daily return is the core weight in force x SPY plus the overlay (|diff| < 0.5%),
+    # and exactly flat while halted; the old UTC dating misses by up to 3.3% a day
+    w = C.in_force(_series(HIST["core_w"]), _series(HIST["halted"]))
+    rs = _series(HIST["spy_close"]).pct_change()
+    ra = pd.Series(HIST["equity"], index=pd.to_datetime(C.history_dates(HIST["timestamp"]))).pct_change()
+    d = pd.DataFrame({"a": ra, "w": w, "s": rs}).dropna()
+    assert len(d) == 12 and (d["a"] - d["w"] * d["s"]).abs().max() < 0.005
+    assert (d.loc["2026-11-25":"2026-12-02", "w"] == 0).all() and d.loc["2026-11-25":"2026-12-02", "a"].abs().max() < 1e-12
+    assert w["2026-11-20"] == 1.3 and w["2026-11-23"] == 0.7                    # 0.7 decided on 11-20, traded at its close
+    old = pd.Series(HIST["equity"], index=pd.to_datetime(pd.to_datetime(HIST["timestamp"], unit="s").date)).pct_change()
+    assert (old.reindex(d.index) - d["w"] * d["s"]).abs().max() > 0.02
+
+
+def test_in_force_shift_and_halt():
+    idx = pd.to_datetime(["2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25"])
+    x = C.in_force(pd.Series([0.7, 0.7, 0.7, 1.3], index=idx), pd.Series([False, True, False, False], index=idx))
+    assert np.isnan(x.iloc[0]) and list(x.iloc[1:]) == [0.7, 0.0, 0.7]
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
