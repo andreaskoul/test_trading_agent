@@ -333,6 +333,13 @@ large effect.
     (measurement only; N unchanged). The rows from `research/volforecast-20261128` (vol-1, sent-1, text-1) are
     combined when the branches are merged, before the lock.
 
+**N at the lock (2026-12-08).** The ledger counts each primary hypothesis of a locked read (the "n read" column):
+DESIGN_RULES' N = 38 on 2026-10-31 is rows 4–10 (35) plus E-val (2) and E-soft (1). Since then: vol-1, sent-1 and
+text-1 (1 each), clust-2 (2), crypto_news lock 1 (cn-1: its primary family of 28 cells) and this read (24 cells).
+**N = 38 + 3 + 2 + 28 + 24 = 95**; α = 0.10/95 = 0.00105; with Holm over 24, the smallest p must be ≤ 4.4 × 10⁻⁵
+(z 3.92). The figure of 45 in O2 counted cn-1 and this read as one each, against the ledger's own convention. The
+development power table is computed with N = 95.
+
 ## 13. Not claimed
 
 * Nothing here is shown to make money. The development records are in-sample by construction.
