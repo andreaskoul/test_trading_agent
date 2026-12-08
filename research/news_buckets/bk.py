@@ -115,7 +115,7 @@ def grid(S, H, start, end):
     G = S.loc[(S.index >= start) & (S.index <= end) & decision_times(S.index, H)].copy()
     G["y"], G["rv"], G["h"] = G[f"y_{H}"], G[f"rv_{H}"], G[f"h_{H}"]
     G["e"] = np.log(G["rv"].where(G["rv"] > 0)) - np.log(G["h"])
-    G["defined"] = G[NEWS + MKT].notna().all(1) & (G["n24"] >= 5)
+    G["defined"] = G[NEWS + MKT].notna().all(axis=1) & (G["n24"] >= 5)
     return G
 
 

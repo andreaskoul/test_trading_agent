@@ -124,7 +124,7 @@ def placebo_frame(g, S):
     sh.index = sh.index + pd.Timedelta(days=364)
     gp = g.copy()
     gp[bk.NEWS + ["n24"]] = sh.reindex(g.index).values
-    gp["defined"] = gp[bk.NEWS + bk.MKT].notna().all(1) & (gp["n24"] >= 5)
+    gp["defined"] = gp[bk.NEWS + bk.MKT].notna().all(axis=1) & (gp["n24"] >= 5)
     return gp
 
 
@@ -317,10 +317,13 @@ def main(dry=None):
                                        r[t].get("bet_episodes", r[t].get("adj_episodes", 0)) >= 10),
                      "6_power": bool(pw >= 0.5)}
                 cell.update(conditions=c, P=pw, mu_mk=mu_mk, passes=all(c.values()))
-                if pw < 0.5:
+                active = r[t].get("bet_periods", r[t].get("adj_periods", 0)) > 0
+                if pw < 0.5 and not active:
+                    cell["precision"] = "no bets or adjustments"
+                elif pw < 0.5:
                     lo10 = r["R"]["ci95_10bp"][0] if t == "R" else r["V"]["ci95"][0]
                     hi = r[t]["ci95"][1]
-                    cell["precision"] = ("no bets or adjustments" if not np.isfinite(hi) else "stop" if hi < 0 else
+                    cell["precision"] = ("stop" if hi < 0 else
                                          "propose a powered read on new data" if lo10 > 0 else "measurement only")
             table[k] = cell
     doc = {"lock": L, "N": N, "alpha": alpha, "integrity": integrity, "gate": gate, "refit_models_sha256": model_shas,
