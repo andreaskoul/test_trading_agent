@@ -26,11 +26,6 @@
   <p class="lead">Six live trading-model tests, each compared over the same dates with what it must beat, under a decision rule written down before its results. <b>No verdict before mid-April 2027.</b></p>
   <details class="fold method top"><summary><span>About this page</span></summary><p class="lead">Six things are being tested. The live fund trades a paper account at Alpaca; everything else is paper only and never sent to the broker. Each test compares a model only with what it must beat, over the same dates, and says when and by what rule it will be decided. Live results are weeks old, so differences are still mostly noise: <b>no verdict before mid-April 2027</b>. Returns are cumulative over the dates shown; % per year appears from 26 weeks. Backtests are labelled and never mixed with live weeks. Models retired on 5 Nov 2026 are listed at the bottom.</p></details>
 
-  <section><h2>Where each test stands</h2>
-    <div class="muted" style="margin-bottom:6px">One row per question. The bar runs from the start of the live test to its final decision, filled to today; each tick is a registered check. Click a row for its section.</div>
-    <div class="scroll" id="board"></div>
-  </section>
-
   <section id="s1" hidden>
     <h2>1 · The live fund: an AI that reads company news, trading paper money at Alpaca</h2>
     <div class="intro" id="s1about"></div>
@@ -44,6 +39,11 @@
       <div class="bar"><select id="cpick"></select></div><dl class="about" id="cabout"></dl>
       <div class="scroll" id="cpos"></div><h3>Weeks</h3><div class="scroll" id="cweeks"></div></details>
   </section>
+
+  <section><details class="fold" id="f-board"><summary><h2>Where each test stands: every test on one table</h2></summary>
+    <div class="muted" style="margin-bottom:6px">One row per question. The bar runs from the start of the live test to its final decision, filled to today; each tick is a registered check. Click a row for its section.</div>
+    <div class="scroll" id="board"></div>
+  </details></section>
 
   <section id="s2" hidden>
     <h2>2 · The account: an S&amp;P 500 core with a third of the live fund on top (from 16 Nov 2026)</h2>
@@ -204,7 +204,7 @@ fetch("shadow.json", { cache: "no-store" }).then(r => r.json()).then(d => {
   let chart = null;
   function draw(win) {
     const base = bases[win]; store.set("s1win", win);
-    const lines = [{ label: "Live fund", pts: nav, col: "#e67e22", w: 2.8, dash: [] }, ...COMP.map(c => ({ label: c.label, pts: c.pts, col: c.col, w: c.key === "sp500_hold" ? 2.2 : 1.6, dash: c.dash }))];
+    const lines = [{ label: "Live fund", pts: nav, col: getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#1d1d1f", w: 2.8, dash: [] }, ...COMP.map(c => ({ label: c.label, pts: c.pts, col: c.col, w: c.key === "sp500_hold" ? 2.2 : 1.6, dash: c.dash }))];
     const dates = [...new Set(lines.flatMap(x => x.pts.map(p => p.date)))].filter(x => weekday(x) && x >= base).sort();
     const sets = lines.map(x => { const v0 = valAt(x.pts, base), m = Object.fromEntries(x.pts.map(p => [p.date, v0 ? p.value / v0 - 1 : null]));
       return { label: x.label, data: dates.map(t => t === base ? 0 : m[t] ?? null), borderColor: x.col, borderWidth: x.w, borderDash: x.dash, pointRadius: dates.length < 25 ? 2 : 0, spanGaps: true, tension: 0.1 }; });
