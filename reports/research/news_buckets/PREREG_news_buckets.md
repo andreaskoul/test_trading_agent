@@ -34,7 +34,8 @@ before it is bucketed.
 * **Coin tags:** the archives' own coin fields (`news_load`: `btc`, `eth`). A headline tagged with both counts for
   both coins.
 * **Market:** `crypto_binance`: BTCUSDT and ETHUSDT 1-minute spot klines.
-* Nothing from 2025 or later is read under this plan unless the owner assigns a sealed window (§12, O1).
+* Nothing from 2025 or later is read under this plan except the confirmation windows of §10, and only for a cell
+  that survives the 2022–24 read (§12, O1).
 
 ## 3. The state at a decision time t
 
@@ -196,7 +197,7 @@ large effect.
 |---|---|---|
 | Development (open) | 2020-04-01 – 2021-12-31 decision times; state history from 2019-10 | every choice in §3–§6 and the power table |
 | Validation (one locked read) | 2022-01-01 – 2024-12-31 | the primary family |
-| Sealed (survivors only, if the owner assigns it) | 2025-01-01 – 2025-12-03 | sign of μ and net at 5 bp |
+| Confirmation (survivors only; O1) | 2025-01-01 – 2025-12-03, and katelabs 2026-02-01 – 2026-04-30 | sign of μ and net at 5 bp, in each |
 
 **2022–24 is not fresh for these targets.**
 * BTC and ETH returns and log variance on 2022–24 were read against news features by crypto_news lock 1 (A1–A3,
@@ -238,17 +239,30 @@ large effect.
 
 ## 12. Owner decisions
 
-* **O1, validation window.**
-  * (a) 2022–24 locked read, with survivors going to a sealed 2025 read (recommended: it keeps 2025 for
-    confirmation);
-  * (b) 2025-01-01 – 2025-12-03 directly: fresh for returns but not for volatility (vol-1, sent-1), and it
-    competes with the regime-leverage plan's D1.
+**Decided by the owner, 2026-12-08:**
+* **O1:** (a). 2022–24 is the locked validation read. A surviving cell is confirmed on 2025, and on what exists of
+  2026. The only 2026 news held is katelabs, 2026-02-01 – 2026-04-30 (25,407 headlines). The katelabs dataset on
+  the Hub has no later file (checked 2026-12-08).
+
+  Confirmation is sign only, as in `PREREG_crypto_news.md` §5: the sign of μ and the net at 5 bp must hold in each
+  confirmation window.
+  * 2025's archive mix thins during the year: CryptoCompare ends 2025-02-01, CryptoPanic 2025-08-27, CryptoVision
+    2025-12-03.
+  * Katelabs is a single archive whose news has never entered a fitted state.
+  * Volatility in both windows was read by vol-1 and sent-1. So a volatility confirmation there is not fresh; a
+    return confirmation is.
+* **O3:** C-S, the combined state with the supervised projection, is the primary arm.
+* **O4:** coin-tagged headlines. For the altcoin plan, the owner adds information flow from other coins: BTC's and
+  ETH's news and price states as inputs to each altcoin's state.
+
+**Open:**
+
 * **O2, admission.**
-  * DESIGN_RULES rule 2 (α = 0.10/N, Holm within the family; recommended, as signed);
-  * or the crypto_news convention (Holm at 0.05, with the programme Bonferroni as a diagnostic).
-  * N is about 45, to be fixed from the ledger at the lock.
-* **O3, primary arm.** C-S, idea 2 judged against price state alone (recommended); or N-S, idea 1.
-* **O4, news source for the state.** Coin-tagged headlines (recommended); or all headlines.
+  * DESIGN_RULES rule 2 (α = 0.10/N, Holm within the family; recommended, as signed). With N = 45 and 6 tests, the
+    smallest p must be ≤ 0.00037 (z 3.37).
+  * Or the crypto_news convention: Holm at 0.05 within the family, with the programme Bonferroni as a diagnostic.
+    The smallest p must be ≤ 0.0083 (z 2.39).
+  * N is about 43–45, to be fixed from the ledger at the lock.
 * **O5, ledger.** The crypto_news lock-1 and lock-2 reads are not in `DATA_USE.md` on
   `research/volforecast-20261128` (the branch that holds the ledger). They should be added before this lock, so that
   N is right.
