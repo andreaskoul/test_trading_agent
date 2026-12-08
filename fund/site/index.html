@@ -236,9 +236,18 @@ fetch("shadow.json", { cache: "no-store" }).then(r => r.json()).then(d => {
     bar: prog(T7B, LOOKS[3], LOOKS), ev: evWeeks,
     res: diffTxt(ev.c0_weekly.f, ev.c0_weekly.o, "live", "weekly") + ` <span class="muted">(${bases.eval} → ${ev.c0_weekly.end})</span>`,
     rule: "The weekly fund takes the account back if it is clearly better at a check (strict bar, because 11 alternatives were tested)." });
-  table("lots", [["Ticker", l => `<b>${esc(l.ticker)}</b>`], ["Side", l => l.side], ["Idea week", l => l.cohort], ["Entry", l => l.entry_day], ["Analyst score", l => l.score ?? "", "n"],
+  // the thesis of each open position, by ticker, from the ledger's open positions (dashboard.json); the table is drawn
+  // at once and redrawn with the theses when they arrive
+  const drawLots = (TH = {}) => table("lots", [["Ticker", l => `<b>${esc(l.ticker)}</b>`], ["Side", l => l.side], ["Idea week", l => l.cohort], ["Entry", l => l.entry_day], ["Analyst score", l => l.score ?? "", "n"],
     ["Weight", l => wt(l.weight), "n"], ["Days held / planned", l => `${l.days ?? ""} / ${l.H ?? ""}`, "n"], ["Return vs market", l => pct(l.R), "n"], ["Stop-loss", l => pct(l.stop), "n"], ["Profit target", l => pct(l.target), "n"],
+    ["Thesis", l => clamp(esc(TH[l.ticker] || "")), "thesis"],
     ["News that would end the thesis", l => esc((l.kill_conditions || []).join(" · ")), "thesis"]], L.lots.slice().sort((a, b) => Math.abs(b.weight) - Math.abs(a.weight)));
+  drawLots();
+  fetch("dashboard.json", { cache: "no-store" }).then(r => r.json()).then(dd => {
+    const TH = {};
+    for (const p of [...(dd.open_std || []), ...(dd.positions || []).filter(p => p.status === "Open")]) if (p.thesis && !TH[p.ticker]) TH[p.ticker] = p.thesis;
+    drawLots(TH);
+  }).catch(() => {});
   table("events", [["Day", e => e.day], ["Ticker", e => `<b>${esc(e.ticker)}</b>`], ["Action", e => esc((e.action || "").replace(/_/g, " "))],
     ["From $", e => fmt(e.from, 0), "n"], ["To $", e => fmt(e.to, 0), "n"], ["Return vs market", e => pct(e.R), "n"], ["Expected move", e => e.W == null ? "" : (e.W * 100).toFixed(1) + "%", "n"], ["Days held", e => e.days_held ?? "", "n"]],
     L.events.slice().sort((a, b) => a.day < b.day ? 1 : a.day > b.day ? -1 : 0));
