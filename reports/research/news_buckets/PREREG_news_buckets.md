@@ -20,6 +20,7 @@ explore the best from the web".
   * PLS (reference).
 * §7: the primary family is the C arm × 4 algorithms × 3 windows × {return, volatility}, **m = 24**, Holm within.
   The owner asked for the algorithms to be tested, so none is pre-selected on development.
+* §4: fit months and record months, so that the records are out of fit.
 * §9: the secondary families are cut to what is run (listed there).
 * §12: the owner's instruction is read as authority to run the locked 2022–24 read once the development pass, the
   tests and the inspection are committed, without a further sign-off. A 2025 confirmation is not run without one.
@@ -67,7 +68,9 @@ then frozen.
 * The state is undefined if the weighted count at 24 hours is below 5. An undefined state means no bet.
 
 **Market block, m_t (11 dimensions).** From 15-minute candles ending at or before t:
-* log returns over the last 1 hour, 4 hours, 1 day, 7 days and 30 days;
+* log returns over the last 1 hour, 4 hours, 1 day, 7 days and 30 days. When the lagged candle falls in an
+  exchange outage, its close is the last close before it (R1: without this, 1.1% of development hours were
+  undefined, below the 99% gate of §11; found from coverage counts, before any outcome);
 * HAR log realised variance over 1 hour, 1 day and 1 week (`market.base`), and over 30 days;
 * log volume relative to its 30-day mean;
 * the taker-buy share.
@@ -98,6 +101,17 @@ crossed with the tercile of ẽ (9 classes).
     two scores.
 
   Each algorithm's hyper-parameters are fixed here and not tuned. Only K is chosen, by the rule below.
+
+**Fit months and record months (R1).** A supervised method scored on its own training rows shows its training labels
+in the records. sUMAP is the extreme case: a training state's nearest neighbour is itself. So the development window
+is split by calendar month:
+* **fit months A** (odd months: April 2020 is even, so A = May, July, … of 2020 and January, March, … of 2021): every
+  algorithm, its standardisation of the targets, the 9-class cut points and the k-means centroids are fitted on A;
+* **record months B** (the even months): bucket outcome records (§6), abstain thresholds, the year-sign check and
+  the development μ of the power table come from B, assigned exactly as validation states are, from x alone.
+
+The frozen model fitted on A is the one applied to 2022–24. The state standardisation (§3) and the K rule use all
+development rows; neither uses an outcome.
 
 **Number of buckets (outcome-free rule).** K is the largest value in {3, …, 12} for which every bucket has:
 * at least 10 episodes in the development window, where an episode is a maximal run of consecutive days whose
@@ -131,7 +145,7 @@ The periods tile the window without overlap. Entry is at the open of the first 1
 
 ## 6. Outcome record, shrinkage and choice (development window only)
 
-For each arm, bucket k and window H, on development decision times 2020-04-01 – 2021-12-31:
+For each arm, bucket k and window H, on the development decision times of the record months B:
 * m_k: the mean of y_H − ȳ_dev, where ȳ_dev is the development mean at that window. This is excess over drift, so
   a bull market does not make every bucket "long".
 * g_k: the mean of e_H.
@@ -142,11 +156,11 @@ For each arm, bucket k and window H, on development decision times 2020-04-01 �
 **Chosen for return bets, with side = sign of the shrunk mean,** if both hold:
 * |shrunk m_k| exceeds the bucket's expected cost per period. That cost is 2 × 5 bp × (development entries into k ÷
   development periods in k) at that window, so persistent buckets are cheaper to hold.
-* The raw mean has the same sign in 2020 (from April) and in 2021.
+* The raw mean has the same sign in the 2020 and the 2021 record months.
 
 **Chosen for volatility,** if both hold:
 * |shrunk g_k| ≥ 0.05 (about 5% in variance);
-* the raw mean has the same sign in both development years.
+* the raw mean has the same sign in the 2020 and the 2021 record months.
 
 If nothing is chosen for a cell, that cell makes no bet. It is reported as "no bucket chosen" and cannot pass.
 
