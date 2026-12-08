@@ -1,0 +1,2470 @@
+{
+ "_files": {
+  "expected": 3808,
+  "status": {
+   "ok": 3808
+  },
+  "not_ok": []
+ },
+ "symbols": {
+  "AAVEUSDT": {
+   "code": "AAVE",
+   "rows": 2214556,
+   "span": [
+    "2020-10-15 03:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.99,
+   "months_below_99pct": {
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 10,
+   "largest_gaps_min": {
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0,
+    "2021-04-20 04:30:00+00:00": 151.0,
+    "2021-09-29 09:00:00+00:00": 121.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "ADAUSDT": {
+   "code": "ADA",
+   "rows": 2892771,
+   "span": [
+    "2019-07-01 00:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9892,
+   "months_below_99pct": {
+    "2019-08": 0.9892,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 18,
+   "largest_gaps_min": {
+    "2019-08-15 10:00:00+00:00": 481.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "ALGOUSDT": {
+   "code": "ALGO",
+   "rows": 2892771,
+   "span": [
+    "2019-07-01 00:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9892,
+   "months_below_99pct": {
+    "2019-08": 0.9892,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 18,
+   "largest_gaps_min": {
+    "2019-08-15 10:00:00+00:00": 481.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "APEUSDT": {
+   "code": "APE",
+   "rows": 1469290,
+   "span": [
+    "2022-03-17 14:30:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9982,
+   "months_below_99pct": {},
+   "gaps_over_60min": 1,
+   "largest_gaps_min": {
+    "2023-03-24 14:00:00+00:00": 81.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "APTUSDT": {
+   "code": "APT",
+   "rows": 1159059,
+   "span": [
+    "2022-10-19 01:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9982,
+   "months_below_99pct": {},
+   "gaps_over_60min": 1,
+   "largest_gaps_min": {
+    "2023-03-24 14:00:00+00:00": 81.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "ARUSDT": {
+   "code": "AR",
+   "rows": 1911130,
+   "span": [
+    "2021-05-14 12:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.994,
+   "months_below_99pct": {},
+   "gaps_over_60min": 3,
+   "largest_gaps_min": {
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2021-09-29 09:00:00+00:00": 121.0,
+    "2023-03-24 14:00:00+00:00": 81.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "ARBUSDT": {
+   "code": "ARB",
+   "rows": 935020,
+   "span": [
+    "2023-03-23 15:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9934,
+   "months_below_99pct": {},
+   "gaps_over_60min": 1,
+   "largest_gaps_min": {
+    "2023-03-24 14:00:00+00:00": 81.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "ARKUSDT": {
+   "code": "ARK",
+   "rows": 672000,
+   "span": [
+    "2023-09-22 08:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 1.0,
+   "months_below_99pct": {},
+   "gaps_over_60min": 0,
+   "largest_gaps_min": {},
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "ARKMUSDT": {
+   "code": "ARKM",
+   "rows": 766800,
+   "span": [
+    "2023-07-18 12:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 1.0,
+   "months_below_99pct": {},
+   "gaps_over_60min": 0,
+   "largest_gaps_min": {},
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "ATOMUSDT": {
+   "code": "ATOM",
+   "rows": 2892771,
+   "span": [
+    "2019-07-01 00:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9892,
+   "months_below_99pct": {
+    "2019-08": 0.9892,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 18,
+   "largest_gaps_min": {
+    "2019-08-15 10:00:00+00:00": 481.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "AVAXUSDT": {
+   "code": "AVAX",
+   "rows": 2247466,
+   "span": [
+    "2020-09-22 06:30:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.99,
+   "months_below_99pct": {
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 10,
+   "largest_gaps_min": {
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0,
+    "2021-04-20 04:30:00+00:00": 151.0,
+    "2021-09-29 09:00:00+00:00": 121.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "AXSUSDT": {
+   "code": "AXS",
+   "rows": 2185156,
+   "span": [
+    "2020-11-04 13:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.99,
+   "months_below_99pct": {
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 10,
+   "largest_gaps_min": {
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0,
+    "2021-04-20 04:30:00+00:00": 151.0,
+    "2021-09-29 09:00:00+00:00": 121.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "BCHUSDT": {
+   "code": "BCH",
+   "rows": 2676914,
+   "span": [
+    "2019-11-28 10:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.99,
+   "months_below_99pct": {
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 15,
+   "largest_gaps_min": {
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0,
+    "2020-06-28 05:30:00+00:00": 211.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "BNBUSDT": {
+   "code": "BNB",
+   "rows": 2892771,
+   "span": [
+    "2019-07-01 00:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9892,
+   "months_below_99pct": {
+    "2019-08": 0.9892,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 18,
+   "largest_gaps_min": {
+    "2019-08-15 10:00:00+00:00": 481.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "BONKUSDT": {
+   "code": "BONK",
+   "rows": 551040,
+   "span": [
+    "2023-12-15 08:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 1.0,
+   "months_below_99pct": {},
+   "gaps_over_60min": 0,
+   "largest_gaps_min": {},
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "BTTUSDT": {
+   "code": "BTT",
+   "rows": 1337891,
+   "span": [
+    "2019-07-01 00:00:00+00:00",
+    "2022-01-17 03:59:00+00:00"
+   ],
+   "coverage_min": 0.9892,
+   "months_below_99pct": {
+    "2019-08": 0.9892,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 17,
+   "largest_gaps_min": {
+    "2019-08-15 10:00:00+00:00": 481.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "CAKEUSDT": {
+   "code": "CAKE",
+   "rows": 2031926,
+   "span": [
+    "2021-02-19 06:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.99,
+   "months_below_99pct": {
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 6,
+   "largest_gaps_min": {
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2021-04-20 04:30:00+00:00": 151.0,
+    "2021-09-29 09:00:00+00:00": 121.0,
+    "2021-03-06 03:30:00+00:00": 91.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "CHZUSDT": {
+   "code": "CHZ",
+   "rows": 2796531,
+   "span": [
+    "2019-09-06 04:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.99,
+   "months_below_99pct": {
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 17,
+   "largest_gaps_min": {
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0,
+    "2020-06-28 05:30:00+00:00": 211.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "DASHUSDT": {
+   "code": "DASH",
+   "rows": 2892771,
+   "span": [
+    "2019-07-01 00:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9892,
+   "months_below_99pct": {
+    "2019-08": 0.9892,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 18,
+   "largest_gaps_min": {
+    "2019-08-15 10:00:00+00:00": 481.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "DOGEUSDT": {
+   "code": "DOGE",
+   "rows": 2886291,
+   "span": [
+    "2019-07-05 12:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9892,
+   "months_below_99pct": {
+    "2019-08": 0.9892,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 18,
+   "largest_gaps_min": {
+    "2019-08-15 10:00:00+00:00": 481.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "DOTUSDT": {
+   "code": "DOT",
+   "rows": 2296876,
+   "span": [
+    "2020-08-18 23:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.99,
+   "months_below_99pct": {
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 10,
+   "largest_gaps_min": {
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0,
+    "2021-04-20 04:30:00+00:00": 151.0,
+    "2021-09-29 09:00:00+00:00": 121.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "DYDXUSDT": {
+   "code": "DYDX",
+   "rows": 1742079,
+   "span": [
+    "2021-09-09 02:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9962,
+   "months_below_99pct": {},
+   "gaps_over_60min": 2,
+   "largest_gaps_min": {
+    "2021-09-29 09:00:00+00:00": 121.0,
+    "2023-03-24 14:00:00+00:00": 81.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "EGLDUSDT": {
+   "code": "EGLD",
+   "rows": 2275036,
+   "span": [
+    "2020-09-03 03:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.99,
+   "months_below_99pct": {
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 10,
+   "largest_gaps_min": {
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0,
+    "2021-04-20 04:30:00+00:00": 151.0,
+    "2021-09-29 09:00:00+00:00": 121.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "ENAUSDT": {
+   "code": "ENA",
+   "rows": 394080,
+   "span": [
+    "2024-04-02 08:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 1.0,
+   "months_below_99pct": {},
+   "gaps_over_60min": 0,
+   "largest_gaps_min": {},
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "ENSUSDT": {
+   "code": "ENS",
+   "rows": 1652620,
+   "span": [
+    "2021-11-10 07:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9982,
+   "months_below_99pct": {},
+   "gaps_over_60min": 1,
+   "largest_gaps_min": {
+    "2023-03-24 14:00:00+00:00": 81.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "EPSUSDT": {
+   "code": "EPS",
+   "rows": 577756,
+   "span": [
+    "2021-04-02 09:00:00+00:00",
+    "2022-05-09 03:59:00+00:00"
+   ],
+   "coverage_min": 0.9895,
+   "months_below_99pct": {
+    "2021-04": 0.9895
+   },
+   "gaps_over_60min": 4,
+   "largest_gaps_min": {
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2021-04-20 04:30:00+00:00": 151.0,
+    "2021-09-29 09:00:00+00:00": 121.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "ETCUSDT": {
+   "code": "ETC",
+   "rows": 2892771,
+   "span": [
+    "2019-07-01 00:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9892,
+   "months_below_99pct": {
+    "2019-08": 0.9892,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 18,
+   "largest_gaps_min": {
+    "2019-08-15 10:00:00+00:00": 481.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "FETUSDT": {
+   "code": "FET",
+   "rows": 2892771,
+   "span": [
+    "2019-07-01 00:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9892,
+   "months_below_99pct": {
+    "2019-08": 0.9892,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 18,
+   "largest_gaps_min": {
+    "2019-08-15 10:00:00+00:00": 481.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "FILUSDT": {
+   "code": "FIL",
+   "rows": 2213716,
+   "span": [
+    "2020-10-15 17:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.99,
+   "months_below_99pct": {
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 10,
+   "largest_gaps_min": {
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0,
+    "2021-04-20 04:30:00+00:00": 151.0,
+    "2021-09-29 09:00:00+00:00": 121.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "FLOKIUSDT": {
+   "code": "FLOKI",
+   "rows": 873000,
+   "span": [
+    "2023-05-05 18:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 1.0,
+   "months_below_99pct": {},
+   "gaps_over_60min": 0,
+   "largest_gaps_min": {},
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "FLOWUSDT": {
+   "code": "FLOW",
+   "rows": 1800189,
+   "span": [
+    "2021-07-30 13:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.994,
+   "months_below_99pct": {},
+   "gaps_over_60min": 3,
+   "largest_gaps_min": {
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2021-09-29 09:00:00+00:00": 121.0,
+    "2023-03-24 14:00:00+00:00": 81.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "FTMUSDT": {
+   "code": "FTM",
+   "rows": 2892771,
+   "span": [
+    "2019-07-01 00:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9892,
+   "months_below_99pct": {
+    "2019-08": 0.9892,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 18,
+   "largest_gaps_min": {
+    "2019-08-15 10:00:00+00:00": 481.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "FTTUSDT": {
+   "code": "FTT",
+   "rows": 2197684,
+   "span": [
+    "2019-12-20 03:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.2889,
+   "months_below_99pct": {
+    "2021-04": 0.99,
+    "2022-11": 0.4729,
+    "2023-09": 0.2889
+   },
+   "gaps_over_60min": 15,
+   "largest_gaps_min": {
+    "2023-09-22 08:00:00+00:00": 448051.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": [
+    "2022-12",
+    "2023-01",
+    "2023-02",
+    "2023-03",
+    "2023-04",
+    "2023-05",
+    "2023-06",
+    "2023-07",
+    "2023-08"
+   ]
+  },
+  "GALUSDT": {
+   "code": "GAL",
+   "rows": 1154260,
+   "span": [
+    "2022-05-05 12:00:00+00:00",
+    "2024-07-15 02:59:00+00:00"
+   ],
+   "coverage_min": 0.9982,
+   "months_below_99pct": {},
+   "gaps_over_60min": 1,
+   "largest_gaps_min": {
+    "2023-03-24 14:00:00+00:00": 81.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "GALAUSDT": {
+   "code": "GALA",
+   "rows": 1736079,
+   "span": [
+    "2021-09-13 06:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9953,
+   "months_below_99pct": {},
+   "gaps_over_60min": 2,
+   "largest_gaps_min": {
+    "2021-09-29 09:00:00+00:00": 121.0,
+    "2023-03-24 14:00:00+00:00": 81.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "GRTUSDT": {
+   "code": "GRT",
+   "rows": 2122846,
+   "span": [
+    "2020-12-17 20:30:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9857,
+   "months_below_99pct": {
+    "2020-12": 0.9857,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 9,
+   "largest_gaps_min": {
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0,
+    "2021-04-20 04:30:00+00:00": 151.0,
+    "2021-09-29 09:00:00+00:00": 121.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "HBARUSDT": {
+   "code": "HBAR",
+   "rows": 2763411,
+   "span": [
+    "2019-09-29 04:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.99,
+   "months_below_99pct": {
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 17,
+   "largest_gaps_min": {
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0,
+    "2020-06-28 05:30:00+00:00": 211.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "HNTUSDT": {
+   "code": "HNT",
+   "rows": 1078296,
+   "span": [
+    "2020-09-24 09:00:00+00:00",
+    "2022-10-14 02:59:00+00:00"
+   ],
+   "coverage_min": 0.99,
+   "months_below_99pct": {
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 9,
+   "largest_gaps_min": {
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0,
+    "2021-04-20 04:30:00+00:00": 151.0,
+    "2021-09-29 09:00:00+00:00": 121.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "ICPUSDT": {
+   "code": "ICP",
+   "rows": 1916110,
+   "span": [
+    "2021-05-11 01:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.994,
+   "months_below_99pct": {},
+   "gaps_over_60min": 3,
+   "largest_gaps_min": {
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2021-09-29 09:00:00+00:00": 121.0,
+    "2023-03-24 14:00:00+00:00": 81.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "IMXUSDT": {
+   "code": "IMX",
+   "rows": 1564600,
+   "span": [
+    "2022-01-10 10:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9982,
+   "months_below_99pct": {},
+   "gaps_over_60min": 1,
+   "largest_gaps_min": {
+    "2023-03-24 14:00:00+00:00": 81.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "INJUSDT": {
+   "code": "INJ",
+   "rows": 2205857,
+   "span": [
+    "2020-10-21 04:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.99,
+   "months_below_99pct": {
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 10,
+   "largest_gaps_min": {
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 231.0,
+    "2021-04-20 04:30:00+00:00": 151.0,
+    "2021-09-29 09:00:00+00:00": 121.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "JOEUSDT": {
+   "code": "JOE",
+   "rows": 1583260,
+   "span": [
+    "2021-12-28 11:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9982,
+   "months_below_99pct": {},
+   "gaps_over_60min": 1,
+   "largest_gaps_min": {
+    "2023-03-24 14:00:00+00:00": 81.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "JUPUSDT": {
+   "code": "JUP",
+   "rows": 482880,
+   "span": [
+    "2024-01-31 16:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 1.0,
+   "months_below_99pct": {},
+   "gaps_over_60min": 0,
+   "largest_gaps_min": {},
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "KLAYUSDT": {
+   "code": "KLAY",
+   "rows": 1758909,
+   "span": [
+    "2021-06-24 08:00:00+00:00",
+    "2024-10-28 02:59:00+00:00"
+   ],
+   "coverage_min": 0.994,
+   "months_below_99pct": {},
+   "gaps_over_60min": 3,
+   "largest_gaps_min": {
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2021-09-29 09:00:00+00:00": 121.0,
+    "2023-03-24 14:00:00+00:00": 81.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "LDOUSDT": {
+   "code": "LDO",
+   "rows": 1393180,
+   "span": [
+    "2022-05-09 11:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9982,
+   "months_below_99pct": {},
+   "gaps_over_60min": 1,
+   "largest_gaps_min": {
+    "2023-03-24 14:00:00+00:00": 81.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "LINKUSDT": {
+   "code": "LINK",
+   "rows": 2892771,
+   "span": [
+    "2019-07-01 00:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9892,
+   "months_below_99pct": {
+    "2019-08": 0.9892,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 18,
+   "largest_gaps_min": {
+    "2019-08-15 10:00:00+00:00": 481.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "LTCUSDT": {
+   "code": "LTC",
+   "rows": 2892772,
+   "span": [
+    "2019-07-01 00:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9892,
+   "months_below_99pct": {
+    "2019-08": 0.9892,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 18,
+   "largest_gaps_min": {
+    "2019-08-15 10:00:00+00:00": 481.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 284.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "LUNAUSDT": {
+   "code": "LUNA",
+   "rows": 2267096,
+   "span": [
+    "2020-08-21 10:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.4122,
+   "months_below_99pct": {
+    "2021-04": 0.99,
+    "2022-05": 0.4122
+   },
+   "gaps_over_60min": 11,
+   "largest_gaps_min": {
+    "2022-05-31 06:00:00+00:00": 26241.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0,
+    "2021-04-20 04:30:00+00:00": 151.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "LUNCUSDT": {
+   "code": "LUNC",
+   "rows": 1216239,
+   "span": [
+    "2022-09-09 08:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9982,
+   "months_below_99pct": {},
+   "gaps_over_60min": 1,
+   "largest_gaps_min": {
+    "2023-03-24 14:00:00+00:00": 81.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "MANAUSDT": {
+   "code": "MANA",
+   "rows": 2314936,
+   "span": [
+    "2020-08-06 10:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.99,
+   "months_below_99pct": {
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 10,
+   "largest_gaps_min": {
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0,
+    "2021-04-20 04:30:00+00:00": 151.0,
+    "2021-09-29 09:00:00+00:00": 121.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "MATICUSDT": {
+   "code": "MATIC",
+   "rows": 2730231,
+   "span": [
+    "2019-07-01 00:00:00+00:00",
+    "2024-09-10 02:59:00+00:00"
+   ],
+   "coverage_min": 0.9892,
+   "months_below_99pct": {
+    "2019-08": 0.9892,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 18,
+   "largest_gaps_min": {
+    "2019-08-15 10:00:00+00:00": 481.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "MEMEUSDT": {
+   "code": "MEME",
+   "rows": 611520,
+   "span": [
+    "2023-11-03 08:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 1.0,
+   "months_below_99pct": {},
+   "gaps_over_60min": 0,
+   "largest_gaps_min": {},
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "MKRUSDT": {
+   "code": "MKR",
+   "rows": 2334856,
+   "span": [
+    "2020-07-23 14:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.99,
+   "months_below_99pct": {
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 10,
+   "largest_gaps_min": {
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0,
+    "2021-04-20 04:30:00+00:00": 151.0,
+    "2021-09-29 09:00:00+00:00": 121.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "NEARUSDT": {
+   "code": "NEAR",
+   "rows": 2215876,
+   "span": [
+    "2020-10-14 05:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.99,
+   "months_below_99pct": {
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 10,
+   "largest_gaps_min": {
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0,
+    "2021-04-20 04:30:00+00:00": 151.0,
+    "2021-09-29 09:00:00+00:00": 121.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "NEOUSDT": {
+   "code": "NEO",
+   "rows": 2892771,
+   "span": [
+    "2019-07-01 00:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9892,
+   "months_below_99pct": {
+    "2019-08": 0.9892,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 18,
+   "largest_gaps_min": {
+    "2019-08-15 10:00:00+00:00": 481.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "NOTUSDT": {
+   "code": "NOT",
+   "rows": 330480,
+   "span": [
+    "2024-05-16 12:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 1.0,
+   "months_below_99pct": {},
+   "gaps_over_60min": 0,
+   "largest_gaps_min": {},
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "OPUSDT": {
+   "code": "OP",
+   "rows": 1360240,
+   "span": [
+    "2022-06-01 08:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9982,
+   "months_below_99pct": {},
+   "gaps_over_60min": 1,
+   "largest_gaps_min": {
+    "2023-03-24 14:00:00+00:00": 81.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "ORDIUSDT": {
+   "code": "ORDI",
+   "rows": 605520,
+   "span": [
+    "2023-11-07 12:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 1.0,
+   "months_below_99pct": {},
+   "gaps_over_60min": 0,
+   "largest_gaps_min": {},
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "PEOPLEUSDT": {
+   "code": "PEOPLE",
+   "rows": 1590760,
+   "span": [
+    "2021-12-23 06:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9982,
+   "months_below_99pct": {},
+   "gaps_over_60min": 1,
+   "largest_gaps_min": {
+    "2023-03-24 14:00:00+00:00": 81.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "PEPEUSDT": {
+   "code": "PEPE",
+   "rows": 873000,
+   "span": [
+    "2023-05-05 18:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 1.0,
+   "months_below_99pct": {},
+   "gaps_over_60min": 0,
+   "largest_gaps_min": {},
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "PYTHUSDT": {
+   "code": "PYTH",
+   "rows": 480240,
+   "span": [
+    "2024-02-02 12:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 1.0,
+   "months_below_99pct": {},
+   "gaps_over_60min": 0,
+   "largest_gaps_min": {},
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "QNTUSDT": {
+   "code": "QNT",
+   "rows": 1802049,
+   "span": [
+    "2021-07-29 06:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.994,
+   "months_below_99pct": {},
+   "gaps_over_60min": 3,
+   "largest_gaps_min": {
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2021-09-29 09:00:00+00:00": 121.0,
+    "2023-03-24 14:00:00+00:00": 81.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "RNDRUSDT": {
+   "code": "RNDR",
+   "rows": 1393420,
+   "span": [
+    "2021-11-27 10:00:00+00:00",
+    "2024-07-22 02:59:00+00:00"
+   ],
+   "coverage_min": 0.9982,
+   "months_below_99pct": {},
+   "gaps_over_60min": 1,
+   "largest_gaps_min": {
+    "2023-03-24 14:00:00+00:00": 81.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "RUNEUSDT": {
+   "code": "RUNE",
+   "rows": 2273366,
+   "span": [
+    "2020-09-04 06:50:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.99,
+   "months_below_99pct": {
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 10,
+   "largest_gaps_min": {
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0,
+    "2021-04-20 04:30:00+00:00": 151.0,
+    "2021-09-29 09:00:00+00:00": 121.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "SANDUSDT": {
+   "code": "SAND",
+   "rows": 2303236,
+   "span": [
+    "2020-08-14 13:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.99,
+   "months_below_99pct": {
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 10,
+   "largest_gaps_min": {
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0,
+    "2021-04-20 04:30:00+00:00": 151.0,
+    "2021-09-29 09:00:00+00:00": 121.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "SEIUSDT": {
+   "code": "SEI",
+   "rows": 726480,
+   "span": [
+    "2023-08-15 12:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 1.0,
+   "months_below_99pct": {},
+   "gaps_over_60min": 0,
+   "largest_gaps_min": {},
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "SHIBUSDT": {
+   "code": "SHIB",
+   "rows": 1916949,
+   "span": [
+    "2021-05-10 11:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.994,
+   "months_below_99pct": {},
+   "gaps_over_60min": 3,
+   "largest_gaps_min": {
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2021-09-29 09:00:00+00:00": 121.0,
+    "2023-03-24 14:00:00+00:00": 81.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "SOLUSDT": {
+   "code": "SOL",
+   "rows": 2307975,
+   "span": [
+    "2020-08-11 06:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.99,
+   "months_below_99pct": {
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 10,
+   "largest_gaps_min": {
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0,
+    "2021-04-20 04:30:00+00:00": 151.0,
+    "2021-09-29 09:00:00+00:00": 121.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "STRKUSDT": {
+   "code": "STRK",
+   "rows": 454260,
+   "span": [
+    "2024-02-20 13:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 1.0,
+   "months_below_99pct": {},
+   "gaps_over_60min": 0,
+   "largest_gaps_min": {},
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "STXUSDT": {
+   "code": "STX",
+   "rows": 2725971,
+   "span": [
+    "2019-10-25 04:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.99,
+   "months_below_99pct": {
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 17,
+   "largest_gaps_min": {
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0,
+    "2020-06-28 05:30:00+00:00": 211.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "SUIUSDT": {
+   "code": "SUI",
+   "rows": 876240,
+   "span": [
+    "2023-05-03 12:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 1.0,
+   "months_below_99pct": {},
+   "gaps_over_60min": 0,
+   "largest_gaps_min": {},
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "TUSDT": {
+   "code": "T",
+   "rows": 1498720,
+   "span": [
+    "2022-02-25 04:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9982,
+   "months_below_99pct": {},
+   "gaps_over_60min": 1,
+   "largest_gaps_min": {
+    "2023-03-24 14:00:00+00:00": 81.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "TAOUSDT": {
+   "code": "TAO",
+   "rows": 380880,
+   "span": [
+    "2024-04-11 12:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 1.0,
+   "months_below_99pct": {},
+   "gaps_over_60min": 0,
+   "largest_gaps_min": {},
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "THETAUSDT": {
+   "code": "THETA",
+   "rows": 2892772,
+   "span": [
+    "2019-07-01 00:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9892,
+   "months_below_99pct": {
+    "2019-08": 0.9892,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 18,
+   "largest_gaps_min": {
+    "2019-08-15 10:00:00+00:00": 481.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 284.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "TIAUSDT": {
+   "code": "TIA",
+   "rows": 615360,
+   "span": [
+    "2023-10-31 16:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 1.0,
+   "months_below_99pct": {},
+   "gaps_over_60min": 0,
+   "largest_gaps_min": {},
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "TONUSDT": {
+   "code": "TON",
+   "rows": 209640,
+   "span": [
+    "2024-08-08 10:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 1.0,
+   "months_below_99pct": {},
+   "gaps_over_60min": 0,
+   "largest_gaps_min": {},
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "TRXUSDT": {
+   "code": "TRX",
+   "rows": 2892771,
+   "span": [
+    "2019-07-01 00:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9892,
+   "months_below_99pct": {
+    "2019-08": 0.9892,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 18,
+   "largest_gaps_min": {
+    "2019-08-15 10:00:00+00:00": 481.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "UNIUSDT": {
+   "code": "UNI",
+   "rows": 2254876,
+   "span": [
+    "2020-09-17 03:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.99,
+   "months_below_99pct": {
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 10,
+   "largest_gaps_min": {
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0,
+    "2021-04-20 04:30:00+00:00": 151.0,
+    "2021-09-29 09:00:00+00:00": 121.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "VETUSDT": {
+   "code": "VET",
+   "rows": 2892771,
+   "span": [
+    "2019-07-01 00:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9892,
+   "months_below_99pct": {
+    "2019-08": 0.9892,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 18,
+   "largest_gaps_min": {
+    "2019-08-15 10:00:00+00:00": 481.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "VTHOUSDT": {
+   "code": "VTHO",
+   "rows": 2343796,
+   "span": [
+    "2020-07-17 09:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.99,
+   "months_below_99pct": {
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 10,
+   "largest_gaps_min": {
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0,
+    "2021-04-20 04:30:00+00:00": 151.0,
+    "2021-09-29 09:00:00+00:00": 121.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "WBTCUSDT": {
+   "code": "WBTC",
+   "rows": 883560,
+   "span": [
+    "2023-04-28 10:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 1.0,
+   "months_below_99pct": {},
+   "gaps_over_60min": 0,
+   "largest_gaps_min": {},
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "WIFUSDT": {
+   "code": "WIF",
+   "rows": 434040,
+   "span": [
+    "2024-03-05 14:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 1.0,
+   "months_below_99pct": {},
+   "gaps_over_60min": 0,
+   "largest_gaps_min": {},
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "XECUSDT": {
+   "code": "XEC",
+   "rows": 1750239,
+   "span": [
+    "2021-09-03 10:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.997,
+   "months_below_99pct": {},
+   "gaps_over_60min": 2,
+   "largest_gaps_min": {
+    "2021-09-29 09:00:00+00:00": 121.0,
+    "2023-03-24 14:00:00+00:00": 81.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "XLMUSDT": {
+   "code": "XLM",
+   "rows": 2892772,
+   "span": [
+    "2019-07-01 00:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9892,
+   "months_below_99pct": {
+    "2019-08": 0.9892,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 18,
+   "largest_gaps_min": {
+    "2019-08-15 10:00:00+00:00": 481.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 284.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "XMRUSDT": {
+   "code": "XMR",
+   "rows": 2437912,
+   "span": [
+    "2019-07-01 00:00:00+00:00",
+    "2024-02-20 02:59:00+00:00"
+   ],
+   "coverage_min": 0.9892,
+   "months_below_99pct": {
+    "2019-08": 0.9892,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 18,
+   "largest_gaps_min": {
+    "2019-08-15 10:00:00+00:00": 481.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 284.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "XRPUSDT": {
+   "code": "XRP",
+   "rows": 2892772,
+   "span": [
+    "2019-07-01 00:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9892,
+   "months_below_99pct": {
+    "2019-08": 0.9892,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 18,
+   "largest_gaps_min": {
+    "2019-08-15 10:00:00+00:00": 481.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 284.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "XTZUSDT": {
+   "code": "XTZ",
+   "rows": 2770191,
+   "span": [
+    "2019-09-24 11:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.99,
+   "months_below_99pct": {
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 17,
+   "largest_gaps_min": {
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0,
+    "2020-06-28 05:30:00+00:00": 211.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "ZILUSDT": {
+   "code": "ZIL",
+   "rows": 2892772,
+   "span": [
+    "2019-07-01 00:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9892,
+   "months_below_99pct": {
+    "2019-08": 0.9892,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 18,
+   "largest_gaps_min": {
+    "2019-08-15 10:00:00+00:00": 481.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 284.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 232.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "ZKUSDT": {
+   "code": "ZK",
+   "rows": 284520,
+   "span": [
+    "2024-06-17 10:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 1.0,
+   "months_below_99pct": {},
+   "gaps_over_60min": 0,
+   "largest_gaps_min": {},
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  },
+  "ZRXUSDT": {
+   "code": "ZRX",
+   "rows": 2892772,
+   "span": [
+    "2019-07-01 00:00:00+00:00",
+    "2024-12-31 23:59:00+00:00"
+   ],
+   "coverage_min": 0.9892,
+   "months_below_99pct": {
+    "2019-08": 0.9892,
+    "2021-04": 0.99
+   },
+   "gaps_over_60min": 18,
+   "largest_gaps_min": {
+    "2019-08-15 10:00:00+00:00": 481.0,
+    "2020-02-19 17:30:00+00:00": 355.0,
+    "2021-04-25 08:45:00+00:00": 285.0,
+    "2021-08-13 06:30:00+00:00": 271.0,
+    "2020-12-21 18:00:00+00:00": 231.0
+   },
+   "faults": {
+    "off_grid": 0,
+    "conflicting_duplicates": 0,
+    "high_below_body": 0,
+    "low_above_body": 0,
+    "nonpositive_price": 0,
+    "taker_gt_volume": 0
+   },
+   "unreadable": [],
+   "listed_gaps": []
+  }
+ },
+ "failures": []
+}

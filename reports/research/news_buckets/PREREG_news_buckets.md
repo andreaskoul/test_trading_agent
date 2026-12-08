@@ -273,7 +273,17 @@ large effect.
 
 ## 14. Next, separately: altcoins
 
-The 1-minute spot klines of 90 coins that the news tags often are being fetched now:
-`research/news_buckets/fetch_binance_alts.py`, 2019-07 – 2024-12, Binance checksums, delisted coins included. A
-per-coin or pooled version of this design gets its own plan, with a dated alias table for reused tickers (LUNA before
-and after 2022-05, LUNC, MATIC to POL, BTT).
+The 1-minute spot klines of 90 coins that the news tags often: `research/news_buckets/fetch_binance_alts.py`,
+2019-07 – 2024-12, Binance checksums, delisted coins included. Checked 2026-12-08 by `alts_check.py`
+(`ALTS_CHECK.md`): 3,808 of 3,808 zips, 165,268,352 bars, no failure (grid, duplicates, bar consistency, prices,
+taker volume). Records the altcoin plan must handle:
+
+* **Reused tickers.** LUNAUSDT has no bars from 2022-05-13 00:39 to 2022-05-31 06:00; the bars after the gap are taken
+  to be the new Terra token (from memory of Binance's renaming, not checked here; the alias table confirms it).
+  FTTUSDT has no bars from 2022-11-15 04:29 to 2023-09-22 08:00 (311 days). A dated alias table is needed for these
+  and for LUNC, MATIC to POL, and BTT.
+* **Exchange-wide outages.** The same gaps appear across most symbols: 2021-08-13 (54 symbols), 2021-04-25, 285
+  minutes (48), 2020-12-21 (46), 2021-09-29 (28). Months 2019-08 and 2021-04 are at 98.9% for 22 and 48 symbols.
+  Decision times that fall in a gap have no entry bar.
+
+A per-coin or pooled version of this design gets its own plan.
