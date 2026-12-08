@@ -935,3 +935,15 @@ was stopped, and before any lock-2 score exists.** Nothing else in A6 §4, A8 or
 7. **The lock.** `LOCK2_A10.json` replaces `LOCK2.json` for the read. It names the new code commit, the plan with
    this amendment, the same store revisions and the choice files, with the new `EXPECTED_ROWS_lock2.json`.
    `LOCK2.json` stays in the repository as the record of the first lock. No read under it produced a score.
+
+**A11 (2026-12-08): a correction to A10 item 5, written after the lock-2 read.** No rule, code, lock or record
+changes.
+1. **What A10 says.** A10 item 5 says: "Condition 3 asks for a positive gain in each of 2022, 2023 and 2024." That
+   misstates the rule. §5's condition 3 is "the gain has the right sign in at least 2 of 2022, 2023 and 2024", and
+   A6 §2 applies §5's conditions to every secondary family. The locked code implements §5 (`read.py`, `3_periods`:
+   at least two of the three years with a gain above zero), and the lock-2 read used that code.
+2. **How it was found.** While reading the outcome, after the read. Three of the four M+-against-M cells that meet
+   all conditions have a negative 2022 gain (`READ2_validation.json`, `gain_by_period`).
+3. **What A10 item 5 should say.** For the two M+ families, the 2022 gain rests on 4,475 rows at 1 h, mostly June and
+   December, so 2022 carries little weight. A cell in these families can meet condition 3 on 2023 and 2024 alone. The
+   rest of item 5 stands.
