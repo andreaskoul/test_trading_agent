@@ -66,6 +66,22 @@ pooled annual refit. Secondary (measurement; Holm within each): ETH scored by th
 arms (pooled annual refit); the 52-week placebo (pooled refit models); and **fit-once BTC-only** (the R1/R2 design,
 development models frozen, its rules as run in the R2 development pass). N is unchanged (95).
 
+**Mechanics of the read under R3 (written before the lock, before any validation row is read).**
+* Each test year is scored by its own models, so d̄ (§7) is the mean position over that year's scored rows. The
+  three yearly series are joined, and the p-value, the Holm step and conditions 1–6 use the joined 2022–24 series.
+  The fit-once family keeps d̄ over the whole window, as in R1/R2.
+* A refit that finds no admissible K holds no position that year: its periods enter the joined series with zero
+  position (z = 0 for returns, no adjustment for volatility). They count towards n and are not a positive year
+  under condition 4.
+* Condition 2 compares a primary cell with the market-only arm of the same algorithm and window, pooled and refitted
+  the same way. Power (condition 6) is the pooled development pass's (`DEV_POOLED.json`, BTC record months, N = 95).
+* Placebo: the BTC news columns (and n24) are taken from 364 days earlier; the market columns, the targets and the
+  model of that test year are kept.
+* The refitted models of 2023 and 2024 are saved, and their sha256 is in the records.
+* Integrity: the development rows of the build through 2024 must equal the development build, states and the grid
+  targets (y, rv, h) of each window, to 1e-6, with the same missing pattern. A failure fails the gate.
+* The dry run (`read_buckets.py --dry`) uses development data only: it refits on 2020-04 – 2020-12 and scores 2021.
+
 ## 1. Question
 
 **Idea 1 (owner, 2026-12-08).** Describe each moment by the state of the news about a coin. Group past moments into
