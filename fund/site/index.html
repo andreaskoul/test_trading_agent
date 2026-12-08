@@ -10,6 +10,9 @@
 <style>
   #board td.wrap { min-width:160px; max-width:300px; } #board td.q { min-width:220px; }
   #board tr.pick td:first-child b { color:var(--accent); }
+  .intro p.what { font-size:13px; line-height:1.55; margin:0 0 4px; }
+  details.method { margin:2px 0 10px; } details.method > summary span { font-size:12px; color:var(--muted); }
+  details.method[open] { margin-bottom:12px; } details.method.top { margin:-10px 0 14px; }
 </style>
 </head>
 <body>
@@ -20,7 +23,8 @@
     <nav class="site"><a class="on" href="./">Models under assessment</a><a href="account/">Paper account</a><a href="ledger/">Position ledger</a><a href="report.html">Performance report</a></nav>
   </header>
   <details class="ops" id="ops"><summary><b>Operations</b> · checking the runner and its jobs…</summary></details>
-  <p class="lead">Six things are being tested. The live fund trades a paper account at Alpaca; everything else is paper only and never sent to the broker. Each test compares a model only with what it must beat, over the same dates, and says when and by what rule it will be decided. Live results are weeks old, so differences are still mostly noise: <b>no verdict before mid-April 2027</b>. Returns are cumulative over the dates shown; % per year appears from 26 weeks. Backtests are labelled and never mixed with live weeks. Models retired on 5 Nov 2026 are listed at the bottom.</p>
+  <p class="lead">Six live trading-model tests, each compared over the same dates with what it must beat, under a decision rule written down before its results. <b>No verdict before mid-April 2027.</b></p>
+  <details class="fold method top"><summary><span>About this page</span></summary><p class="lead">Six things are being tested. The live fund trades a paper account at Alpaca; everything else is paper only and never sent to the broker. Each test compares a model only with what it must beat, over the same dates, and says when and by what rule it will be decided. Live results are weeks old, so differences are still mostly noise: <b>no verdict before mid-April 2027</b>. Returns are cumulative over the dates shown; % per year appears from 26 weeks. Backtests are labelled and never mixed with live weeks. Models retired on 5 Nov 2026 are listed at the bottom.</p></details>
 
   <section><h2>Where each test stands</h2>
     <div class="muted" style="margin-bottom:6px">One row per question. The bar runs from the start of the live test to its final decision, filled to today; each tick is a registered check. Click a row for its section.</div>
@@ -29,7 +33,7 @@
 
   <section id="s1" hidden>
     <h2>1 · The live fund: an AI that reads company news, trading paper money at Alpaca</h2>
-    <dl class="about" id="s1about"></dl>
+    <div class="intro" id="s1about"></div>
     <div class="bar"><select id="s1win"><option value="eval">From 27 Oct, when the evaluation clock restarted</option><option value="start">From 14 Oct, when the live fund started</option></select><span class="muted" id="s1upd"></span></div>
     <div class="chartbox"><canvas id="s1chart"></canvas></div>
     <div class="scroll" id="s1tab"></div>
@@ -43,15 +47,15 @@
 
   <section id="s2" hidden>
     <h2>2 · The account: an S&amp;P 500 core with a third of the live fund on top (from 16 Nov 2026)</h2>
-    <dl class="about" id="s2about"></dl>
+    <div class="intro" id="s2about"></div>
     <div class="kpis" id="s2kpis"></div>
     <div class="muted">The account's positions, fills and costs are on the <a href="account/">paper account</a> page.</div>
   </section>
 
   <section id="s3" hidden>
     <h2>3 · Can AI forecasting models rank the 500 stocks of the S&amp;P 500? (paper only)</h2>
-    <dl class="about" id="s3about"></dl>
-    <div class="muted" id="s3state" style="line-height:1.6"></div>
+    <div class="intro" id="s3about"></div>
+    <details class="fold method"><summary><span>Data and chart notes</span></summary><div class="muted" id="s3state" style="line-height:1.6"></div></details>
     <div id="s3body">
       <div class="chartbox" id="s3box"><canvas id="s3chart"></canvas></div>
       <div class="scroll" id="s3tab"></div>
@@ -64,7 +68,7 @@
 
   <section id="s4" hidden>
     <h2>4 · Does a company's news add to price signals? (31 large caps, paper only)</h2>
-    <dl class="about" id="s4about"></dl>
+    <div class="intro" id="s4about"></div>
     <div class="bar"><select id="s4view"><option value="books">The two books (long/short)</option><option value="spx">The two books on top of the S&amp;P 500</option></select><select id="s4span"><option value="live">Live weeks only</option><option value="all">Backtest 2018–25, then live (backtest is not evidence)</option></select></div>
     <div class="muted" id="s4note"></div>
     <div class="chartbox"><canvas id="s4chart"></canvas></div>
@@ -74,7 +78,7 @@
 
   <section id="s5" hidden>
     <h2>5 · When does momentum crash? A market-regime switch (research, paper only)</h2>
-    <dl class="about" id="s5about"></dl>
+    <div class="intro" id="s5about"></div>
     <div class="kpis" id="s5kpis"></div>
     <h3>The evidence, read once on samples the switch was not designed on</h3><div class="scroll" id="s5ev"></div>
     <h3>Forward paper books (from 12 Nov 2026)</h3><div class="scroll" id="s5tab"></div>
@@ -83,7 +87,7 @@
 
   <section id="s6" hidden>
     <h2>6 · A better beta: hedging the books with intraday data (research, paper only)</h2>
-    <dl class="about" id="s6about"></dl>
+    <div class="intro" id="s6about"></div>
     <div class="kpis" id="s6kpis"></div>
     <h3>Forward record: each week's betas, scored 21 sessions later (from 12 Nov 2026)</h3><div class="scroll" id="s6tab"></div>
   </section>
@@ -112,9 +116,16 @@
       <tr><td>Risk-matched S&amp;P</td><td></td><td>SPY held at the span's mean sleeve weight, borrowing above 1× at DTB3 + 2.43%</td></tr>
     </tbody></table></div>
   </details></section>
-  <p class="muted">How the lines are marked. The live fund and its control are the model's own value, marked at each close after 5 bp per side. The weekly news fund, the price-factor model and random picks are marked as the scorer scores them: a week's weights enter at the execution day's official close and are held to the next execution day's close, 5 bp per side on the change in weights, idle cash earning nothing; the running week is marked at the latest close, or at Alpaca's latest trades during market hours. S&amp;P 500 buy &amp; hold is 100% SPY with dividends. The scorer's weekly results in <code>fund-data</code> stay the record; the research books' records are on <code>research-data</code>.</p>
+  <details class="fold method"><summary><span>How the lines are marked</span></summary><p class="muted">How the lines are marked. The live fund and its control are the model's own value, marked at each close after 5 bp per side. The weekly news fund, the price-factor model and random picks are marked as the scorer scores them: a week's weights enter at the execution day's official close and are held to the next execution day's close, 5 bp per side on the change in weights, idle cash earning nothing; the running week is marked at the latest close, or at Alpaca's latest trades during market hours. S&amp;P 500 buy &amp; hold is 100% SPY with dividends. The scorer's weekly results in <code>fund-data</code> stay the record; the research books' records are on <code>research-data</code>.</p></details>
 </main>
 <script>
+const aboutFold = (el, rows) => {      // one visible line (what is tested), the method and decision rule folded
+  const r = rows.filter(x => x[1]), i = Math.max(0, r.findIndex(x => /^What/.test(x[0])));
+  const rest = r.filter((_, k) => k !== i);
+  document.getElementById(el).innerHTML = (r[i] ? `<p class="what">${r[i][1]}</p>` : "") + (rest.length ?
+    `<details class="fold method"><summary><span>Method and decision rule</span></summary><dl class="about">` +
+    rest.map(([h, t]) => `<dt>${h}</dt><dd>${t}</dd>`).join("") + `</dl></details>` : "");
+};
 // ---- shared by the sections ----------------------------------------------------------------------------------------
 const T7B = "2026-10-28";                         // first session of the live fund's rules, and its evaluation clock
 const LOOKS = [13, 26, 39, 52].map(w => addDays(T7B, 7 * w));   // the registered checks on that clock
@@ -173,7 +184,7 @@ fetch("shadow.json", { cache: "no-store" }).then(r => r.json()).then(d => {
   if (!L || !L.nav.length) return;
   document.getElementById("s1").hidden = false;
   const nav = L.nav, cnav = C && C.nav ? C.nav : [];
-  about("s1about", [
+  aboutFold("s1about", [
     ["What is tested", "Whether an AI that reads company news picks stocks well enough to beat cash, a simple price-factor model and random picks, after costs. Two tests sit inside: whether the three fixes of 28 Oct improve it (against a control fund run without them), and whether the original weekly news fund it replaced on 15 Oct would do better."],
     ["How it works", "Every Wednesday after the close, AI analysts (large language models) read about 13 weeks of news on about 45 S&amp;P 500 stocks and score each from −2 (strong sell) to +2 (strong buy); a second model challenges each score. A position opens at a following close and gets its own holding period from its thesis (a one-off event: days to weeks; a long-term thesis: to the next earnings report, at most 63 trading days), a stop-loss and a profit target scaled to the stock's expected move, and a daily news check against the events that would end its thesis. The <b>28 Oct fixes</b>: no adding to losing positions; long-term theses held to the next earnings report and checked every 20 trading days; winning positions keep their place when new ideas arrive. Since 5 Nov, ideas resting on soft news (a product launch, partnership, leadership change or rumour, without hard numbers such as results, guidance figures or a deal value) open no position. At most 10 longs and 10 shorts, hedged against the market with SPY; decided 3 minutes before each close; 5 bp per side."],
     ["How it is judged", `On the evaluation clock that restarted on 28 Oct, with checks at 13, 26, 39 and 52 weeks (${LOOKS.map(dlong).join(", ")}) and a stricter bar at the early ones. The fund stops if it is clearly worse than cash or the price-factor model (t-stat ≤ −2), or if the analysts' scores clearly predict the wrong way. At the 26-week check its stock positions are switched off, leaving the account with the S&amp;P core alone, if their return over cash is below zero on average or not above random picks'. The weekly news fund takes the account back if it is clearly better at a check. The fixes are compared with the control from mid-April 2027.`]]);
@@ -256,7 +267,7 @@ fetch("dashboard.json", { cache: "no-store" }).then(r => r.json()).then(dd => {
   const Q = dd.p9;
   if (!Q || Q.error) return;
   document.getElementById("s2").hidden = false;
-  about("s2about", [
+  aboutFold("s2about", [
     ["What is tested", "That the account follows its rule. This is a test of implementation, not of skill."],
     ["Hedge (Protocol 10, from 16 Nov 2026)", "The live fund's positions are hedged against the S&amp;P 500 with the intraday beta of section 6 (how much each stock moves with the market, measured from 30-minute prices), which forecast next month's beta a third better out of sample than the old rule. Stops and targets are unchanged."],
     ["Earnings width (Protocol 11, shadow only from 16 Nov 2026)", "Beside every new position the fund records, without trading on it, a wider stop width and a smaller size when the company reports earnings during the holding period (a report day moves a stock about 15–20 times as much as a normal day, in variance). Out of sample (2020–25) this forecast the realised variance of report windows within about 20%, where today's width understates it about fourfold. Whether it is adopted is decided on 28 Nov 2026."],
@@ -287,7 +298,7 @@ fetch("spx.json", { cache: "no-store" }).then(r => r.json()).then(X => {
   const p2 = v => v == null ? "" : pct(v), num = (v, dg) => v == null ? "" : Number(v).toFixed(dg);
   const pv = v => v == null ? "" : v < 0.001 ? "&lt; 0.001" : v.toFixed(3);    // a p-value never reads as exactly 0
   const FIRST = X.first || "2026-10-29", STOP = addDays(FIRST, 7 * (R.stop_weeks ?? 26)), REVIEW = addDays(FIRST, 7 * (R.review_weeks ?? 52));
-  about("s3about", [
+  aboutFold("s3about", [
     ["What is tested", "Whether recent AI forecasting models, trained on 2013–2026 prices, can rank the S&amp;P 500's stocks by their next weeks' returns better than chance and better than a simple price-factor model. One model–horizon, MASTER at 5 days, passed a test on 2013–25 set before its results were seen; the others are exploratory."],
     ["How it works", `Each Thursday the models score about 500 stocks. Each book buys the stocks ranked highest and sells short the lowest, hedged against the market, and sits on top of a holding of the S&amp;P 500 (${P.up ?? 1.3}× when the index is above its 200-day average, ${P.down ?? 0.7}× otherwise). Held from Friday's close to the next Friday's close; broker costs (${((P.cost_side ?? 5e-4) * 1e4).toFixed(0)} bp per side, borrowing at the T-bill rate + ${((P.margin_spread ?? 0.0243) * 100).toFixed(2)}%). Never traded.`],
     ["How it is judged", `On ranking accuracy, not profit: each week, the rank correlation between a model's scores and the stocks' actual returns over its horizon (0 = no skill). A book is stopped if it is clearly negative after ${R.stop_weeks ?? 26} weeks (about ${dlong(STOP)}). After ${R.review_weeks ?? 52} weeks (about ${dlong(REVIEW)}) a book is supported only if it is clearly positive, allowing for four books tested at once, and better than the price-factor model. A year of profit cannot confirm an edge of a few % a year; the fair profit comparison is the <b>risk-matched S&amp;P</b>, the index held at the same average size.`]]);
@@ -383,7 +394,7 @@ fetch("research.json", { cache: "no-store" }).then(r => r.json()).then(R => {
   const PRIM = (R.primary || []).filter(k => R.books[k]), Pol = R.policy || {};
   const liveRows = k => R.books[k].filter(x => x.kind === "live");
   const firstLive = PRIM.length ? (liveRows(PRIM[0])[0] || {}).asof : null;
-  about("s4about", [
+  aboutFold("s4about", [
     ["What is tested", "Whether adding a summary of each company's recent news headlines to five price signals improves weekly long/short stock picks. It runs on 31 large caps because they are the only names with a stored headline history from 2016 to fit and test the model on. Two books are judged, chosen on 17 Oct before any live week: <b>" + PRIM.map(rlabel).join("</b> and <b>") + "</b>."],
     ["How it works", "A regression model, refit every quarter, scores each stock. <b>Price factors</b> = 12-1 month momentum, 1-month and 1-week reversal, low volatility and nearness to the 52-week high; <b>+ news</b> = the same plus the headline summary. Each week: buy the 5 best and sell short the 5 worst at 10% each, hedged against the market, held for the stated number of trading days; decided after Wednesday's close, 5 bp per side. Never traded."],
     ["How it is judged", "On ranking accuracy (the rank correlation between the model's scores and the stocks' actual returns over the holding period; 0 = no skill), from mid-April 2027. With 5 longs and 5 shorts among 31 names a few big moves dominate returns, so profit is the weaker measure. The 2018–25 history is a backtest, partly seen during the research; January–September 2026 is kept unseen for a later test."]]);
@@ -448,7 +459,7 @@ fetch("regime.json", { cache: "no-store" }).then(r => r.json()).then(G => {
   document.getElementById("s5").hidden = false;
   const E = G.evidence || {}, us = E.us_2000_2025 || {}, it = E.intl_1992_2025 || {}, Lt = G.latest, B = G.books || {};
   const n2 = v => v == null ? "" : Number(v).toFixed(2);
-  about("s5about", [
+  aboutFold("s5about", [
     ["What is tested", "Whether a market regime that can be seen in advance predicts when stock momentum (buying the past year's winners and selling the losers) crashes. Out of 17 regime ideas tested on sectors, correlations, earnings news, news embeddings and factor timing, this is the one that held up on data it was not designed on."],
     ["How it works", "<b>Panic state</b>: the S&amp;P 500 is below where it was a year ago (252 sessions) <b>and</b> its volatility over the last month is above its median of the last three years. In panic, momentum is switched off; otherwise it is held. The same rule, unchanged, was checked on the US 2000–2025 and on Europe, Japan and Asia Pacific 1992–2025."],
     ["How it is judged", "It is a risk regime, not a return source: it matters only in panic weeks, which are rare (about one week in six since 2000), so the forward books report the loss avoided in each panic episode; no return verdict. The S&amp;P AI books in section 3 are largely momentum bets (see their exposure below), so the switch is also measured on a copy of their average book. Nothing traded or registered changes."]]);
@@ -484,7 +495,7 @@ fetch("beta.json", { cache: "no-store" }).then(r => r.json()).then(G => {
   document.getElementById("s6").hidden = false;
   const E = G.evidence || {}, Lt = G.latest, rows = G.rows || [];
   const n3 = v => v == null ? "—" : Number(v).toFixed(3);
-  about("s6about", [
+  aboutFold("s6about", [
     ["What is tested", "Whether a stock's beta (how much it moves with the S&amp;P 500, the number that sets each book's SPY hedge) is forecast better from 30-minute prices than by the fund's current rule. Of 24 risk and return ideas tested (peer effects through 10-K text and co-movement, news shocks spreading between similar firms, local stationarity, regime switching, jumps, skewness), this risk measure held up most strongly out of sample. One return effect also held up: when a firm's 10-K neighbours report earnings before the open, it keeps drifting their way from 10:00 to the close. It is about 8 bp, too small to trade on its own, and is reported in research/riskfield/REPORT.md."],
     ["How it works", "<b>Fund's beta</b>: 2/3 of the past year's daily beta + 1/3. <b>Intraday beta</b>: 0.33 × the beta from the last 21 sessions' 30-minute returns + 0.27 × the same over 63 sessions + 0.39 × the daily beta, weights fixed from 2016–2025. Each Thursday both are recorded for every S&amp;P 500 member; 21 sessions later they are scored against the beta that actually happened."],
     ["How it is judged", `Out of sample (2020–2025, read once) the intraday beta's error was ${E.oos_mse_B0 ? Math.round((1 - E.oos_mse_B1 / E.oos_mse_B0) * 100) : "—"}% lower (t ${E.oos_t || "—"}), better in every year, and hedging with it made weekly books steadier. The forward record checks this live; no verdict before 26 scored weeks. Using it in any book needs a protocol.`]]);
