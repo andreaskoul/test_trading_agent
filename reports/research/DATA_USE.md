@@ -46,3 +46,14 @@ not re-run. See `p8/DATA_DEFECT_2026-10-31.md`. Family E uses SEC's live-API tim
 | E-soft-fit | Finnhub 2025-11 – 2026-04 | S&P 500 (today's list) | E3 pipeline check | fit, open (2026-11-01) | — | `p8/E_SOFT_CHECK.md`: 444 soft shocks, mean −29.5 bp, t −1.06 (descriptive). Holdout labels exist; no holdout return joined |
 | E-soft (result) | 8-K 2022–2025 + Finnhub 2026-05 – 2026-10 | S&P 500 | E3 / rule A | locked (2026-11-01T18:42:56Z, commit d6a4059) | `p8/E_SOFT_READ.lock` | `p8/E_SOFT_READ.md`: **STOP**. Pooled +11.4 bp, p 0.0895 against 4 bp (return leg passes); desk agreement 7/12 = 58% < 60%. Post-read diagnostics in `p8/E_SOFT_DIAG.md`: all E3 rows +3.7 ± 4.1 bp gross, about zero net |
 | hard-news precision | 8-K 2.02 and hard items 2016–2025; Finnhub hard 2025-11 – 2026-10 | S&P 500 | hard news at the fund's entry (precision estimate, DESIGN_RULES rule 6; N unchanged) | locked (2026-11-02T13:36:51Z, commit b4ff0dc) | `p8/HARD_NEWS.lock` | `p8/HARD_NEWS.md`: **MEASURE**. Pooled H 10 +3.8 bp [−8.0, +15.5]; earnings +5.1 [−4.0, +14.1], n 15,438; tail 16–20 −4.5 [−11.4, +2.5] |
+
+## Crypto news (`crypto_news/PREREG_crypto_news.md`; rows added 2026-12-08, after both reads)
+
+Added late: neither row was written with its lock, as this ledger requires. The ledger copy on branch
+`research/volforecast-20261128` also holds rows vol-1, sent-1, text-1, bench-text and clust-2, which are not on this
+branch. The two copies are to be combined when they are merged.
+
+| # | window | universe | hypotheses | kind | lock | result |
+|---|---|---|---|---|---|---|
+| cn-1 | 2022-01-01 – 2024-12-31 | BTCUSDT, ETHUSDT (Binance spot, 1 min); CryptoCompare, CryptoVision and CryptoPanic headlines | primary A4 family, 28 cells (decides; survivors to a sealed 2025 read); registered table, 16 cells (record); 8 secondary families, 144 tests (measurement) | locked (lock commit a0b45dd9, 2026-12-06; code 8501731c); counts in N | `crypto_news/LOCK.json` | `crypto_news/READ_validation.md`, `RESULTS_lock1.md`: **no primary cell passes** (smallest Holm p 0.117); no secondary cell meets all its conditions. No sealed read follows |
+| cn-2 | 2022-01-01 – 2024-12-31 | as cn-1; M+ adds Binance USD-M futures metrics and funding | lock 2 (PREREG A6 §4): 7 secondary families, 124 tests (measurement only: no sealed read; N unchanged, as for the hard-news row) | locked (lock commit b4fb6957, 2026-12-07; code 4f319393) | `crypto_news/LOCK2_A10.json` | `crypto_news/READ2_validation.md`, `RESULTS_lock2.md`: **news: 0 of 116 cells with Holm p ≤ 0.05**. M+ against M: 8 of 8 with Holm p ≤ 0.05, 4 meet every condition; on the same rows, always long earns most of their trading result |

@@ -255,17 +255,12 @@ large effect.
 * **O4:** coin-tagged headlines. For the altcoin plan, the owner adds information flow from other coins: BTC's and
   ETH's news and price states as inputs to each altcoin's state.
 
-**Open:**
-
-* **O2, admission.**
-  * DESIGN_RULES rule 2 (α = 0.10/N, Holm within the family; recommended, as signed). With N = 45 and 6 tests, the
-    smallest p must be ≤ 0.00037 (z 3.37).
-  * Or the crypto_news convention: Holm at 0.05 within the family, with the programme Bonferroni as a diagnostic.
-    The smallest p must be ≤ 0.0083 (z 2.39).
-  * N is about 43–45, to be fixed from the ledger at the lock.
-* **O5, ledger.** The crypto_news lock-1 and lock-2 reads are not in `DATA_USE.md` on
-  `research/volforecast-20261128` (the branch that holds the ledger). They should be added before this lock, so that
-  N is right.
+* **O2 and O5 (owner, 2026-12-08: "seems like you know what to do", read as accepting both recommendations):**
+  * **O2:** DESIGN_RULES rule 2. α = 0.10/N, with Holm within the family. With N = 45 and 6 tests, the smallest p
+    must be ≤ 0.00037 (z 3.37). N is fixed from the combined ledger at the lock.
+  * **O5:** the crypto_news reads are now in `DATA_USE.md` on this branch, as rows cn-1 (counts in N) and cn-2
+    (measurement only; N unchanged). The rows from `research/volforecast-20261128` (vol-1, sent-1, text-1) are
+    combined when the branches are merged, before the lock.
 
 ## 13. Not claimed
 
