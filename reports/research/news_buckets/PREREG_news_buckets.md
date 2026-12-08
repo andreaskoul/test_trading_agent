@@ -1,9 +1,28 @@
 # News-state buckets for BTC and ETH: pre-registration — DRAFT (2026-12-08)
 
-Status: draft for the owner. Nothing in it is locked. No outcome of this design has been computed on any window.
-What has been read for it so far:
+Status: draft, revised 2026-12-08 (revision R1, §0). Nothing in it is locked. No outcome of this design has been
+computed on any window. What has been read for it so far:
 * development-window (2020-04-01 – 2021-12-31) BTC return standard deviations, for the rough power figures in §8;
 * counts of coin-tagged headlines per coin and year (news only; no price), from the archives' own coin fields.
+
+## 0. Revision R1 (2026-12-08, before any outcome of this design was computed)
+
+The owner, 2026-12-08: "start the traininng of the regime clustering of coins buckets of price+newsembeddings given
+future regime and test it . search for the top 3 diff ml algorithms to approach it , design the experiment and run
+it"; then "i would thik of gaussiann kernels, contrastive learning and non linear dim reduction , but feel free to
+explore the best from the web".
+
+* §4: the supervised arm S is now **four algorithms**, three new families chosen from that search (Appendix A) and
+  the owner's three directions, plus the drafted PLS map as the reference:
+  * GMM-J (Gaussian kernels);
+  * SupCon (contrastive learning);
+  * sUMAP (non-linear dimension reduction);
+  * PLS (reference).
+* §7: the primary family is the C arm × 4 algorithms × 3 windows × {return, volatility}, **m = 24**, Holm within.
+  The owner asked for the algorithms to be tested, so none is pre-selected on development.
+* §9: the secondary families are cut to what is run (listed there).
+* §12: the owner's instruction is read as authority to run the locked 2022–24 read once the development pass, the
+  tests and the inspection are committed, without a further sign-off. A 2025 confirmation is not run without one.
 
 ## 1. Question
 
@@ -58,11 +77,27 @@ two blocks carry equal total variance.
 
 ## 4. Buckets (fitted once on the development window, then frozen)
 
-**Arms.** A state source (N: news only, Mk: market only, C: combined), crossed with a fitting method:
-* **U (unsupervised):** k-means (k-means++, 50 starts, seed 20261208) on the standardised state.
-* **S (supervised, idea 2's "train given future targets"):** partial least squares with 2 components, from the
-  standardised state to the horizon's target vector, (y_H − ȳ_dev, e_H) (§5). Then k-means on the two scores. The
-  projection is fitted per horizon.
+**Arms.** A state source (N: news only, Mk: market only, C: combined), crossed with a fitting method. Every method
+is fitted on the development rows only, per window H, on the standardised state x and the development targets
+ỹ = (y_H − ȳ_dev)/sd and ẽ = e_H/sd (§5; development sds). The future-regime class is the development tercile of ỹ
+crossed with the tercile of ẽ (9 classes).
+* **U (unsupervised):** k-means (k-means++, 50 starts, seed 20261208) on x.
+* **S, four supervised algorithms:**
+  * **GMM-J, Gaussian kernels.** A Gaussian mixture on the joint vector [x, w·(ỹ, ẽ)], with w chosen so that the
+    target block carries the same total variance as the state block. Diagonal covariances, 10 starts, seed
+    20261208. A new state is assigned by its posterior over components given x alone: the mixture's x-marginal,
+    which needs no target. This is cluster-weighted modelling: each bucket is a joint regime of state and outcome.
+  * **SupCon, contrastive learning.** An encoder (x → 64 → 64 → 8, ReLU, output on the unit sphere) trained with the
+    supervised contrastive loss of Khosla et al. (2020) on the 9 future-regime classes. Temperature 0.1, batches
+    of 512, Adam (learning rate 10⁻³, weight decay 10⁻⁴), 3,000 steps, seed 20261208, CPU, deterministic. Then
+    k-means on the embedding.
+  * **sUMAP, non-linear dimension reduction.** UMAP fitted with the 9 classes as its target (umap-learn
+    `fit(X, y)`: categorical target metric, target weight 0.5), 5 components, 30 neighbours, min_dist 0,
+    random_state 20261208. New states are placed with the frozen map's `transform`. Then k-means on the embedding.
+  * **PLS, the drafted reference.** Partial least squares with 2 components from x to (ỹ, ẽ), then k-means on the
+    two scores.
+
+  Each algorithm's hyper-parameters are fixed here and not tuned. Only K is chosen, by the rule below.
 
 **Number of buckets (outcome-free rule).** K is the largest value in {3, …, 12} for which every bucket has:
 * at least 10 episodes in the development window, where an episode is a maximal run of consecutive days whose
@@ -72,7 +107,9 @@ two blocks carry equal total variance.
 This rule guards against the main risk: a bucket that is one historical episode in disguise.
 
 **Abstaining.** A state farther from its nearest centroid than that bucket's development 95th percentile of
-distances is assigned to no bucket. No bet is made, and the volatility forecast stays at HAR.
+distances is assigned to no bucket. For GMM-J, a state whose x-marginal log density under its assigned component is
+below that component's development 5th percentile is assigned to no bucket. No bet is made, and the volatility
+forecast stays at HAR.
 
 ## 5. Decision times and targets (the three windows)
 
@@ -134,12 +171,14 @@ If nothing is chosen for a cell, that cell makes no bet. It is reported as "no b
 * the one-sided Newey–West p (lag 5 periods);
 * a stationary bootstrap p (mean block 10 periods, 100,000 draws, seed 20261208).
 
-**Primary family (m = 6):** arm C-S (idea 2), BTC, the three windows × {return, volatility}. Holm within the family.
-The admission level comes from DESIGN_RULES rule 2: α = 0.10 / N, with N fixed at the lock (§12, O2).
+**Primary family (m = 24):** arm C, BTC, the four S algorithms × the three windows × {return, volatility}. Holm
+within the family. The admission level comes from DESIGN_RULES rule 2: α = 0.10 / N, with N fixed at the lock (§12,
+O2).
 
 **A cell passes if all of these hold:**
 1. Its Holm-adjusted p is at or below the admission level.
-2. **News adds:** μ of C-S is above μ of Mk-S (the same pipeline on price state alone), as a point estimate.
+2. **News adds:** μ of the C arm is above μ of the Mk arm with the same algorithm (the same pipeline on price
+   state alone), as a point estimate.
 3. Return cells: the absolute net per period of the bets is above 0 at 5 bp and at least 0 at 10 bp.
    Volatility cells: the economic record is reported, but it is not a condition.
 4. μ is above 0 in at least 2 of 2022, 2023 and 2024.
@@ -162,11 +201,13 @@ window, so fit and holdout are not exchangeable.
 **Rough scale, before the development pass.** Validation σ equal to development σ (BTC: 80.4 bp per hour, 160.5 bp
 per 4 hours, 376.9 bp per day), bets in 40% of periods and D = 1. Smallest net timing edge detectable at 80% power:
 
-| window | periods (2022–24) | bet periods | SE | at α = 0.10/45, Holm 6 (z 3.37) | at 0.10/45 alone (z 2.85) |
+| window | periods (2022–24) | bet periods | SE | at α = 0.10/45, Holm 24 (z 3.74) | Holm 6 (z 3.37) |
 |---|---:|---:|---:|---:|---:|
-| 1 hour | 26,304 | ~10,500 | ~0.8 bp | ~3.3 bp per hour | ~2.9 bp |
-| 4 hours | 6,576 | ~2,630 | ~3.1 bp | ~13 bp per 4 hours | ~11.5 bp |
-| 1 day | 1,096 | ~440 | ~18 bp | ~76 bp per day | ~66 bp |
+| 1 hour | 26,304 | ~10,500 | ~0.8 bp | ~3.7 bp per hour | ~3.4 bp |
+| 4 hours | 6,576 | ~2,630 | ~3.1 bp | ~14 bp per 4 hours | ~13 bp |
+| 1 day | 1,096 | ~440 | ~18 bp | ~82 bp per day | ~76 bp |
+
+Testing four algorithms instead of one raises the detectable edge by about 9%.
 
 So the 1-day cells will very likely be precision estimates, not pass/fail reads, unless development shows a very
 large effect.
@@ -178,18 +219,18 @@ large effect.
 
 ## 9. Controls, placebos and secondary families (measurement; Holm within each family)
 
-* **News alone (idea 1):** N-S and N-U.
-* **Combined, unsupervised:** C-U.
-* **Market alone:** Mk-S and Mk-U, absolute results (Mk-S is also condition 2's comparator).
-* **ETH:** the four arms with ETH-tagged news and ETH's market block. Targets: the ETH return, ETH − β·BTC (β over
-  the trailing 30 days), and ETH log RV.
-* **All-news state:** C-S with the news block built from all kept headlines instead of coin-tagged ones.
-* **Placebo:** C-S with the news block shifted back 52 weeks. It should fail.
-* **Risk state:** the hit rate of the chosen volatility buckets' implied tercile against the base rate.
-* **Annual refit:** buckets and records refit each 1 January on all data to date.
+* **Market alone:** the Mk arm with each S algorithm (24 cells; also condition 2's comparator).
+* **News alone (idea 1):** the N arm with each S algorithm (24 cells).
+* **Combined, unsupervised:** C-U (6 cells).
+* **Placebo:** the frozen C buckets with the news block taken from t − 52 weeks in the validation window (24 cells).
+  It should fail.
+* **ETH:** the C arm with ETH-tagged news and ETH's market block, each S algorithm; ETH return and ETH log RV
+  (24 cells).
 * **Records for every arm:**
   * K, the share of periods bet, turnover and the abstain share by year;
-  * each bucket's validation mean next to its development record (calibration).
+  * each bucket's validation mean next to its development record (calibration);
+  * the risk-tercile hit rate of the chosen volatility buckets.
+* **Dropped in R1, before any outcome:** the all-news state, the annual refit and the ETH − β·BTC target.
 
 ## 10. Samples and earlier reads (disclosed)
 
@@ -220,13 +261,16 @@ large effect.
   * episode counting;
   * the shrinkage formula;
   * the cost on position changes (identity: always long at zero cost equals the mean of exp(y) − 1);
-  * d̄ is computed over the scored window and nothing else.
-* **Inspection before the lock (rule 11),** for each C-S and N-S bucket:
+  * d̄ is computed over the scored window and nothing else;
+  * each S algorithm assigns a validation state from x alone (mutation: a target leaks into the assignment);
+  * refitting with the same seed gives the same buckets (determinism);
+  * the bootstrap p of a series with mean 0 is near 0.5, and of a series shifted by 5 standard errors is near 0.
+* **Inspection before the lock (rule 11),** for each C-arm bucket of each S algorithm:
   * its episode dates;
   * the 10 most-weighted headlines on its 3 most central days;
   * its mean market state.
 
-  The owner reads whether the buckets are describable.
+  Written to `INSPECT_BUCKETS.md` and read before the lock.
 * **Development pass:** K, centroids, thresholds, projections, records, choices and the power table, all on
   2020–21 → `DEV_BUCKETS.json` / `.md`. No validation target is computed.
 * **Quality gate:**
@@ -287,3 +331,21 @@ taker volume). Records the altcoin plan must handle:
   Decision times that fall in a gap have no entry bar.
 
 A per-coin or pooled version of this design gets its own plan.
+
+## Appendix A. Search record for the algorithms (R1, 2026-12-08)
+
+Access is `search-summary` for every row: only the search engine's summaries were read; no page was opened.
+
+| Query | What the summaries pointed to | Used for |
+|---|---|---|
+| "statistical jump model market regime detection features Nystrup Mulvey" | Shu, Yu and Mulvey (arXiv 2402.05272): jump models in place of HMMs, penalty chosen on validation Sharpe; sparse jump models | considered; not used (its states are unsupervised; noted for the altcoin plan) |
+| "supervised clustering SHAP values gradient boosting regimes" | arXiv 2510.08737 (SHAP-based supervised clustering); Lundberg et al. 2019 credited with the idea | considered; not used |
+| "market regime clustering … hidden Markov model k-means Wasserstein" | Horvath, Issa and Muguruza (arXiv 2110.11848): Wasserstein k-means against moment k-means and an HMM | considered; not used (clusters return distributions, not a news state) |
+| "cryptocurrency regime classification news embeddings price features …" | fragmentary; nothing on this exact design | none |
+| "supervised contrastive learning financial time series market regime embedding clustering" | theses applying supervised contrastive learning to market states; contrastive embeddings then clustering | SupCon |
+| "UMAP supervised dimension reduction target labels transform new data documentation" | umap-learn docs: `fit(X, y)`, `transform` for new data, categorical target metric, target weight 0.5; a 2026 study finds it weaker for continuous targets | sUMAP, with 9 classes instead of a continuous target |
+| "Gaussian mixture model market regimes cluster-weighted modeling joint input output mixture regression finance" | arXiv 2205.00605 (Gaussian clusters with local linear maps, for regimes); GMM regime papers | GMM-J |
+
+* The supervised contrastive loss is Khosla et al. (2020, arXiv 2004.11362), cited from memory and not re-read.
+* The umap-learn arguments were checked against the installed package (0.6.0), not the web page.
+* Searches stopped at these seven queries. Nothing here claims these algorithms are the best for this question.

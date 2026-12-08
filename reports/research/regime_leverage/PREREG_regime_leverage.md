@@ -1,8 +1,10 @@
-# Regime-conditional leverage on the BTC 4-hour market forecast: pre-registration — DRAFT (2026-12-07)
+# Regime-conditional leverage on the BTC 4-hour market forecast: pre-registration — SHELVED (2026-12-08)
 
-**Status: draft, not locked, not run on any data after 2024-12-31. The in-sample replay (§6) shows that the rule as
-drafted loses money after costs on the window that suggested it, so this draft recommends *not* spending the sealed
-window on it (§8). The owner decides.**
+**Status: shelved by the owner on 2026-12-08 ("d0 shelve"), as §8 recommended. Not locked, and never run on any data
+after 2024-12-31. D1 and D2 lapse with it. The sealed 2025 window is not spent here.**
+
+Earlier status (draft, 2026-12-07): the in-sample replay (§6) showed that the rule as drafted loses money after costs
+on the window that suggested it, so the draft recommended *not* spending the sealed window on it (§8).
 
 * Research only. Nothing under `fund/` changes and no desk reads this. If a rule of this kind were ever proposed for
   the traded fund, it would be a new protocol (CLAUDE.md rule 13). Leverage and net exposure are the owner's strategic
