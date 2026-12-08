@@ -20,11 +20,10 @@
   <header>
     <div><h1>Models under assessment</h1>
     <div class="muted">A research project: every model here is tested live against a rule written down before its results · updated <span id="upd">…</span></div></div>
-    <nav class="site"><a class="on" href="./">Models under assessment</a><a href="account/">Paper account</a><a href="ledger/">Position ledger</a><a href="report.html">Performance report</a></nav>
   </header>
   <details class="ops" id="ops"><summary><b>Operations</b> · checking the runner and its jobs…</summary></details>
-  <p class="lead">Six live trading-model tests, each compared over the same dates with what it must beat, under a decision rule written down before its results. <b>No verdict before mid-April 2027.</b></p>
-  <details class="fold method top"><summary><span>About this page</span></summary><p class="lead">Six things are being tested. The live fund trades a paper account at Alpaca; everything else is paper only and never sent to the broker. Each test compares a model only with what it must beat, over the same dates, and says when and by what rule it will be decided. Live results are weeks old, so differences are still mostly noise: <b>no verdict before mid-April 2027</b>. Returns are cumulative over the dates shown; % per year appears from 26 weeks. Backtests are labelled and never mixed with live weeks. Models retired on 5 Nov 2026 are listed at the bottom.</p></details>
+  <p class="lead">Five live trading-model tests, each compared over the same dates with what it must beat, under a decision rule written down before its results. <b>No verdict before mid-April 2027.</b></p>
+  <details class="fold method top"><summary><span>About this page</span></summary><p class="lead">Five tests are shown here. The live fund trades a paper account at Alpaca; everything else is paper only and never sent to the broker. Each test compares a model only with what it must beat, over the same dates, and says when and by what rule it will be decided. Live results are weeks old, so differences are still mostly noise: <b>no verdict before mid-April 2027</b>. Returns are cumulative over the dates shown; % per year appears from 26 weeks. Backtests are labelled and never mixed with live weeks. Models retired on 5 Nov 2026 are listed at the bottom.</p></details>
 
   <section id="s1" hidden>
     <h2>1 · The live fund: an AI that reads company news, trading paper money at Alpaca</h2>
@@ -53,7 +52,7 @@
   </section>
 
   <section id="s3" hidden>
-    <h2>3 · Can AI forecasting models rank the 500 stocks of the S&amp;P 500? (paper only)</h2>
+    <h2>2 · Can AI forecasting models rank the 500 stocks of the S&amp;P 500? (paper only)</h2>
     <div class="intro" id="s3about"></div>
     <details class="fold method"><summary><span>Data and chart notes</span></summary><div class="muted" id="s3state" style="line-height:1.6"></div></details>
     <div id="s3body">
@@ -67,7 +66,7 @@
   </section>
 
   <section id="s4" hidden>
-    <h2>4 · Does a company's news add to price signals? (31 large caps, paper only)</h2>
+    <h2>3 · Does a company's news add to price signals? (31 large caps, paper only)</h2>
     <div class="intro" id="s4about"></div>
     <div class="bar"><select id="s4view"><option value="books">The two books (long/short)</option><option value="spx">The two books on top of the S&amp;P 500</option></select><select id="s4span"><option value="live">Live weeks only</option><option value="all">Backtest 2018–25, then live (backtest is not evidence)</option></select></div>
     <div class="muted" id="s4note"></div>
@@ -77,7 +76,7 @@
   </section>
 
   <section id="s5" hidden>
-    <h2>5 · When does momentum crash? A market-regime switch (research, paper only)</h2>
+    <h2>4 · When does momentum crash? A market-regime switch (research, paper only)</h2>
     <div class="intro" id="s5about"></div>
     <div class="kpis" id="s5kpis"></div>
     <h3>The evidence, read once on samples the switch was not designed on</h3><div class="scroll" id="s5ev"></div>
@@ -86,7 +85,7 @@
   </section>
 
   <section id="s6" hidden>
-    <h2>6 · A better beta: hedging the books with intraday data (research, paper only)</h2>
+    <h2>5 · A better beta: hedging the books with intraday data (research, paper only)</h2>
     <div class="intro" id="s6about"></div>
     <div class="kpis" id="s6kpis"></div>
     <h3>Forward record: each week's betas, scored 21 sessions later (from 12 Nov 2026)</h3><div class="scroll" id="s6tab"></div>
@@ -119,6 +118,7 @@
   <details class="fold method"><summary><span>How the lines are marked</span></summary><p class="muted">How the lines are marked. The live fund and its control are the model's own value, marked at each close after 5 bp per side. The weekly news fund, the price-factor model and random picks are marked as the scorer scores them: a week's weights enter at the execution day's official close and are held to the next execution day's close, 5 bp per side on the change in weights, idle cash earning nothing; the running week is marked at the latest close, or at Alpaca's latest trades during market hours. S&amp;P 500 buy &amp; hold is 100% SPY with dividends. The scorer's weekly results in <code>fund-data</code> stay the record; the research books' records are on <code>research-data</code>.</p></details>
 </main>
 <script>
+const SHOW_ACCOUNT = false;            // the paper account section and its scorecard row are not on the public page
 const aboutFold = (el, rows) => {      // one visible line (what is tested), the method and decision rule folded
   const r = rows.filter(x => x[1]), i = Math.max(0, r.findIndex(x => /^What/.test(x[0])));
   const rest = r.filter((_, k) => k !== i);
@@ -266,7 +266,7 @@ fetch("gate.md", { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(t =
 fetch("dashboard.json", { cache: "no-store" }).then(r => r.json()).then(dd => {
   const Q = dd.p9;
   if (!Q || Q.error) return;
-  document.getElementById("s2").hidden = false;
+  if (SHOW_ACCOUNT) document.getElementById("s2").hidden = false;
   aboutFold("s2about", [
     ["What is tested", "That the account follows its rule. This is a test of implementation, not of skill."],
     ["Hedge (Protocol 10, from 16 Nov 2026)", "The live fund's positions are hedged against the S&amp;P 500 with the intraday beta of section 6 (how much each stock moves with the market, measured from 30-minute prices), which forecast next month's beta a third better out of sample than the old rule. Stops and targets are unchanged."],
@@ -283,7 +283,7 @@ fetch("dashboard.json", { cache: "no-store" }).then(r => r.json()).then(dd => {
   if (Q.margin && Q.margin.gross != null) k.push([`Positions ÷ account <span class="muted">${Q.margin.day}</span>`, `${Q.margin.gross.toFixed(2)}× <span class="muted">limit ${Q.gross_cap}×</span>`]);
   document.getElementById("s2kpis").innerHTML = k.map(([a, b]) => `<div class="kpi"><div class="muted">${a}</div><div class="v">${b}</div></div>`).join("");
   const started = today() >= Q.start;
-  qset("account", { sec: "s2", q: "Does the account follow its rule: the S&amp;P core plus a third of the fund?", books: "Account vs the rule on paper; SPY and a risk-matched SPY as context",
+  if (SHOW_ACCOUNT) qset("account", { sec: "s2", q: "Does the account follow its rule: the S&amp;P core plus a third of the fund?", books: "Account vs the rule on paper; SPY and a risk-matched SPY as context",
     bar: "", ev: started ? `${wk(weeksSince(Q.start))} since ${dlong(Q.start)} · checked monthly` : `logged from 9 Nov · trades from ${dlong(Q.start)}`,
     res: n ? `account ${tot(n.account)} · SPY ${tot(n.spy)} · risk-matched ${tot(n.risk_matched)}` : "not trading yet",
     rule: "Within 0.3% of the rule every month; positions ≤ 1.95× the account at every close. A breach is an operational fault, not a verdict." });
@@ -462,7 +462,7 @@ fetch("regime.json", { cache: "no-store" }).then(r => r.json()).then(G => {
   aboutFold("s5about", [
     ["What is tested", "Whether a market regime that can be seen in advance predicts when stock momentum (buying the past year's winners and selling the losers) crashes. Out of 17 regime ideas tested on sectors, correlations, earnings news, news embeddings and factor timing, this is the one that held up on data it was not designed on."],
     ["How it works", "<b>Panic state</b>: the S&amp;P 500 is below where it was a year ago (252 sessions) <b>and</b> its volatility over the last month is above its median of the last three years. In panic, momentum is switched off; otherwise it is held. The same rule, unchanged, was checked on the US 2000–2025 and on Europe, Japan and Asia Pacific 1992–2025."],
-    ["How it is judged", "It is a risk regime, not a return source: it matters only in panic weeks, which are rare (about one week in six since 2000), so the forward books report the loss avoided in each panic episode; no return verdict. The S&amp;P AI books in section 3 are largely momentum bets (see their exposure below), so the switch is also measured on a copy of their average book. Nothing traded or registered changes."]]);
+    ["How it is judged", "It is a risk regime, not a return source: it matters only in panic weeks, which are rare (about one week in six since 2000), so the forward books report the loss avoided in each panic episode; no return verdict. The S&amp;P AI books in section 2 are largely momentum bets (see their exposure below), so the switch is also measured on a copy of their average book. Nothing traded or registered changes."]]);
   if (Lt) {
     const st = Lt.state;
     document.getElementById("s5kpis").innerHTML = [
@@ -478,7 +478,7 @@ fetch("regime.json", { cache: "no-store" }).then(r => r.json()).then(G => {
     [{ k: "US 2000–2025 (out of sample, with 3 other ideas)", t: us.t_dir, p: us.p_one_sided, ph: us.p_holm, c: us.cond_net_pct_yr, u: us.unc_net_pct_yr, cs: us.cond_sharpe, us: us.unc_sharpe },
      { k: "Europe, Japan, Asia Pacific 1992–2025 (independent replication, with 1 other idea)", t: it.t_dir, p: it.p_one_sided, ph: it.p_holm, c: it.cond_net_pct_yr, u: it.unc_net_pct_yr, cs: it.cond_sharpe, us: it.unc_sharpe, cd: it.cond_max_dd_pct, ud: it.unc_max_dd_pct }]
       .filter(r => r.t != null));
-  const LAB = { mom: "S&P 500 momentum, always on", mom_panic: "S&P 500 momentum, switched off in panic", ens: "AI average book (copy of section 3's)", ens_panic: "AI average book, switched off in panic" };
+  const LAB = { mom: "S&P 500 momentum, always on", mom_panic: "S&P 500 momentum, switched off in panic", ens: "AI average book (copy of section 2's)", ens_panic: "AI average book, switched off in panic" };
   table("s5tab", [["Book", k => `<b>${LAB[k]}</b>`], ["Weeks booked", k => B[k].weeks, "n"], ["Cumulative", k => pct(B[k].cum), "n"], ["% per year", k => pct(B[k].ann), "n"],
     ["Panic weeks", k => (B[k].weekly || []).filter(w => w.panic).length, "n"]], Object.keys(LAB).filter(k => B[k]), null, "The first forward record is Thursday 12 Nov 2026 (written Friday 03:45 UTC); weeks are booked after their last close.");
   table("s5states", [["Decided", s => s.asof], ["Regime", s => s.panic ? '<span class="neg">panic</span>' : "normal"], ["S&amp;P 1-year return", s => pct(s.ret252), "n"],
