@@ -4,6 +4,9 @@ Operational changes during the protocol window that cannot change a decision
 (crashes, retries, logging) are recorded here. Anything that could change a
 decision restarts the clock under a new protocol number (PROTOCOL_fund.md).
 
+- 2026-12-09: **Visitor analytics on the dashboard pages.** GoatCounter and Umami scripts added before `</body>` on
+  `fund/site/index.html`, `account/` and `ledger/`. Page-only: nothing reads them and no job, desk or record changes,
+  so this cannot change a decision.
 - 2026-12-07: **Broker equity history dated by New York session; the fidelity composite holds what was traded.**
   * Defect 1, `execute.py` → `nav.csv`: dates were the UTC date of Alpaca's stamps. Alpaca stamps a session at 20:00
     New York time, which is 01:00 UTC the next day, and at 17:00 on an early close. So most sessions were labelled
