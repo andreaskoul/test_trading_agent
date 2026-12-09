@@ -434,7 +434,7 @@ Access is `search-summary` for every row: only the search engine's summaries wer
 # Amendment H1 (2026-12-09): the same study rerun on informative headlines only
 
 This file is the original plan, carried over verbatim (sha256 in `CARRY_OVER.json`), with this amendment appended.
-The amendment is `reports/research/headline_quality/PLAN_H1_reruns.md`, including its Clarification C1. It was
+The amendment is `reports/research/headline_quality/PLAN_H1_reruns.md`, including its Clarifications C1 and C2 (C2: where the admission rule is computed). It was
 committed (88d01a48) before any H1 code change or output, and is binding here in full. In short:
 
 * **Input:** `news_load.load_all` keeps only the titles that the frozen hq-1 filter marks informative. The switch is

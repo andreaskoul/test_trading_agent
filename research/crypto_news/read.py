@@ -70,6 +70,9 @@ UNIQUE_TITLES = {"2021": 34972, "2022": 52252, "2023": 79334, "2024": 164994}
 if NL.HQ:                                   # H1 §3: the informative kept counts of APPLY.json; the 80% bar stays
     UNIQUE_TITLES = dict(NL.HQ["unique_titles"])
 ALPHA = 0.05
+# H1 §5 and Clarification C2 (PLAN_H1_reruns.md): admission of the primary cells when HQ.json is present.
+N_STAR = 147                                                # 95 + 28 + 24: the most cells H1 could spend
+VAL_ROWS = {"15m": 105190, "1h": 105187, "4h": 105163, "1d": 105003}   # cn-1 validation scored rows per horizon
 WORKERS = int(os.environ.get("CRYPTO_READ_WORKERS", "4"))
 TRAILER = ("\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
            "Claude-Session: https://claude.ai/code/session_019mcjbNHQt3p4897tt71xnJ")
@@ -377,6 +380,37 @@ def verdicts(cells, conditions5, sign=True):
         c["conditions"], c["pass"] = cond, all(cond.values())
 
 
+def h1_power(c, H, n_star=N_STAR):
+    """Rule-3 power of one A4 cell from its dry-run record (C2): P = Φ(δ/SE_val − z), δ = gain/2,
+    SE_val = |gain/cw_t| × √(n_dry/n_val), z = Φ⁻¹(1 − 0.10/N*). cw_t = 0 gives SE_val = ∞ and P = Φ(−z)."""
+    from scipy.stats import norm
+    z = float(norm.isf(0.10 / n_star))
+    g, t, n = float(c["gain"]), float(c["cw_t"]), float(c["n"])
+    if not (np.isfinite(g) and np.isfinite(t)):
+        return 0.0
+    if t == 0 or g == 0:
+        return float(norm.cdf(-z))
+    se = abs(g / t) * np.sqrt(n / VAL_ROWS[H])
+    return float(norm.cdf(0.5 * g / se - z))
+
+
+def h1_admission(cells, mode, L):
+    """Condition 6 of H1 (C2): P >= 0.5 and one-sided p <= 0.10/N. Dry: P computed here, N = N*. Validation: P and N
+    from the lock, which must hold a power entry for every cell."""
+    if mode == "validation":
+        if not L or "N" not in L or set(L.get("power", {})) != set(cells):
+            raise SystemExit("refused: an H1 lock needs N and a power entry for each of the primary cells")
+        N, power = int(L["N"]), {k: float(L["power"][k]) for k in cells}
+    else:
+        N, power = N_STAR, {k: h1_power(c, k.split("|")[0]) for k, c in cells.items()}
+    for k, c in cells.items():
+        c["power_P"] = power[k]
+        c["conditions"]["6_admission"] = bool(power[k] >= 0.5 and c["p"] <= 0.10 / N)
+        c["pass"] = all(c["conditions"].values())
+    return {"N": N, "alpha": 0.10 / N, "N_star": N_STAR, "val_rows": VAL_ROWS, "power": power,
+            "spent": sorted(k for k, v in power.items() if v >= 0.5)}
+
+
 def table(title, cells, cfg, loss="mse"):
     per = [lab for lab, _, _ in cfg["periods"]]
     if loss == "contrast":
@@ -546,6 +580,8 @@ def run_read(mode, cfg, L, fc, FAM, M, E, kept, out_dir, t0):
                                                          hedge=E["beta"] if fam.get("hedge") else None)
         print(H, "scored", round(time.time() - t0), "s", flush=True)
     verdicts(res["a4"], True)
+    if NL.HQ:                                                               # H1 §5, C2
+        res["h1_admission"] = h1_admission(res["a4"], mode, L)
     verdicts(res["registered"], False)
     for f in SECONDARY:
         if FAM[f]["loss"] == "contrast":
@@ -580,6 +616,14 @@ def run_read(mode, cfg, L, fc, FAM, M, E, kept, out_dir, t0):
     out += [""]
     out += table("Primary family (A4: 28 cells, Holm over 28, conditions 1–5). Gain: out-of-sample R² of M + A_k "
                  "minus that of M, same model", res["a4"], cfg)
+    if "h1_admission" in res:
+        ad = res["h1_admission"]
+        out += [f"## H1 admission (PLAN_H1 §5, C2): power at N* = {ad['N_star']}; N = {ad['N']}, α = {ad['alpha']:.6f}",
+                "", "| cell | gain | CW t | one-sided p | power P | P ≥ 0.5 | p ≤ α |", "|---|---:|---:|---:|---:|---|---|"]
+        for k, c in res["a4"].items():
+            out.append(f"| {k} | {c['gain']:.5f} | {c['cw_t']:.2f} | {c['p']:.4f} | {c['power_P']:.3f} | "
+                       f"{'yes' if c['power_P'] >= 0.5 else 'no'} | {'yes' if c['p'] <= ad['alpha'] else 'no'} |")
+        out += ["", f"Cells with P ≥ 0.5 (spent): {', '.join(ad['spent']) or 'none'}.", ""]
     out += table("As registered on 2026-12-05 (16 cells, Holm over 16, conditions 1–4; a record, not the decision)",
                  res["registered"], cfg)
     titles = {

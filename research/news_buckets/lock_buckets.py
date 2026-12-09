@@ -29,9 +29,10 @@ def main():
     fs = RB.sha256(os.path.join(bk.CACHE, "dev_models.pkl"))
     if ps != pooled["models_sha256"] or fs != once["models_sha256"]:
         raise SystemExit("refused: a frozen model file differs from its development record")
+    n_dev = 147 if bk.NL.HQ else N        # H1 §5, C2: power at N* = 147; the lock's N is the actual N
     for nm, d in (("pooled", pooled), ("fit-once", once)):
-        if d["N"] != N:
-            raise SystemExit(f"refused: the {nm} development pass used N = {d['N']}, not {N}")
+        if d["N"] != n_dev:
+            raise SystemExit(f"refused: the {nm} development pass used N = {d['N']}, not {n_dev}")
         if d["gate_failures"]:
             raise SystemExit(f"refused: the {nm} development gate failed: {d['gate_failures']}")
     power = {}
@@ -47,7 +48,7 @@ def main():
          "pooled_models_sha256": ps, "fit_once_models_sha256": fs,
          "dev_pooled_sha256": RB.sha256(os.path.join(RB.ROOT, recs[0])),
          "dev_buckets_sha256": RB.sha256(os.path.join(RB.ROOT, recs[1])),
-         "N": N, "alpha": 0.10 / N, "holm_m": 24, "start": str(bk.VAL0), "end": "2024-12-31T23:59:59",
+         "N": N, "alpha": 0.10 / N, "N_power": n_dev, "holm_m": 24, "start": str(bk.VAL0), "end": "2024-12-31T23:59:59",
          "power": power}
     json.dump(L, open(os.path.join(RB.ROOT, RB.LOCK), "w"), indent=1)
     print(json.dumps({k: v for k, v in L.items() if k != "power"}, indent=1))

@@ -163,3 +163,25 @@ leaves N unchanged.
 * In H1 that gate uses the informative unique titles per year of each subset. They are computed as
   `dev_lock2.title_counts` computes them (L = 30, unique by key within the subset), on the hq-1-filtered loader, by
   `make_root.py`, and stored in `HQ.json` as `subset_titles`. The 80% bar stays.
+
+## Clarification C2 (2026-12-09, written before any H1 power figure or development outcome)
+
+§5 states the admission rule but not where it is computed. The only H1 output seen when this was written was the
+count of kept tagged headlines in the nb-1h state build (BTC 2020-04 – 2021-12: 9,614). No gain, p-value or power
+figure had been computed. The cn-1h dry run started earlier was stopped before it scored anything, so that it can be
+run again on the code below.
+
+* **cn-1h, in `read.py`, only when `HQ.json` is present.** For each of the 28 A4 cells:
+  * Dry run: P = Φ(δ / SE_val − z), with δ = ½ × gain, SE_val = |gain / cw_t| × √(n_dry / n_val) and
+    z = Φ⁻¹(1 − 0.10/147). n_val is cn-1's scored rows per horizon in its validation read (15 min 105,190; 1 h
+    105,187; 4 h 105,163; 1 day 105,003). cw_t = 0 gives SE_val = ∞ and P = Φ(−z). The table is written into
+    `READ_dry.json`.
+  * Validation: P is read from `LOCK_hq.json` (`power`, 28 entries, copied from the dry run), and N from its `N`. A
+    lock without them is refused.
+  * The verdict gains condition 6: P ≥ 0.5 and one-sided p ≤ 0.10/N. A cell passes only on conditions 1–6.
+* **nb-1h, in `lock_buckets.py`, only when `HQ.json` is present.** The development passes are run with N\* = 147,
+  and the lock checks that they were. The lock's `N` is the actual N (95 + spent cells). Its power table is the
+  development pass's P at N\*, as §5 says. `read_buckets.py` reads both from the lock, unchanged.
+* **The actual N.** N = 95 + (cn-1h cells with P ≥ 0.5) + (nb-1h cells with P ≥ 0.5). It is computed by
+  `research/headline_quality/power_h1.py` from the two committed development records. That script writes
+  `POWER_H1.json` and `.md`, and both locks take N from it.
