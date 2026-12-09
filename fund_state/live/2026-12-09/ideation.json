@@ -1,0 +1,407 @@
+{
+ "asof": "2026-12-09",
+ "status": "ok",
+ "error": null,
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "provider": "River",
+  "usage": {
+   "prompt_tokens": 42483,
+   "completion_tokens": 46394,
+   "total_tokens": 88877,
+   "cost": 0.02736708,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.02736708,
+    "upstream_inference_prompt_cost": 0.00509796,
+    "upstream_inference_completions_cost": 0.02226912
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 45593,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "raw": "{\"long_ideas\":[{\"ticker\":\"ULTA\",\"hypothesis\":\"New wellness and skincare launches plus Raymond James conference could sustain attention and drive upside.\"},{\"ticker\":\"AZO\",\"hypothesis\":\"Q1 earnings beat with DIY/commercial growth despite cost concerns; oversold after weekly drop may reverse.\"},{\"ticker\":\"LULU\",\"hypothesis\":\"Michael Burry interest and footwear-exit clarity may catalyze oversold reversal after 54% drawdown from high.\"},{\"ticker\":\"COO\",\"hypothesis\":\"Citi medtech reset and value-stock screen highlight Cooper; potential 2027 top pick catalyst.\"},{\"ticker\":\"HRL\",\"hypothesis\":\"Dividend raise then 17% crash; 6% yield and oversold dividend-king status may attract reversal buyers.\"},{\"ticker\":\"FFIV\",\"hypothesis\":\"CNBC final trade mention and Barclays conference after 21% weekly surge; momentum may continue.\"},{\"ticker\":\"EW\",\"hypothesis\":\"TD Cowen 2027 MedTech top pick and money-manager accumulation support Edwards near 52-week high.\"},{\"ticker\":\"BIIB\",\"hypothesis\":\"Biogen conference appearance and 16% weekly surge; sector payer news may sustain momentum.\"},{\"ticker\":\"CASY\",\"hypothesis\":\"Q2 earnings call and next catalysts highlight Casey's growth; post-earnings momentum may continue.\"},{\"ticker\":\"DXCM\",\"hypothesis\":\"Asia Pacific product launches contrast with 8.5% weekly drop; oversold reversal potential.\"},{\"ticker\":\"SNPS\",\"hypothesis\":\"Strong Q4, record AI backlog; post-earnings momentum and ETF interest may drive upside.\"},{\"ticker\":\"GPC\",\"hypothesis\":\"Motion spin-off timeline and UBS support; separation catalyst may unlock value.\"}],\"short_ideas\":[{\"ticker\":\"BF.B\",\"hypothesis\":\"Jim Beam pausing distilling signals whiskey oversupply; Brown-Forman faces industry-wide demand risk.\"},{\"ticker\":\"ARE\",\"hypothesis\":\"Alexandria down 11% in week; high-yield REIT warning signs and lab/office weakness persist.\"},{\"ticker\":\"CRWD\",\"hypothesis\":\"Michael Burry's disclosed CrowdStrike short and stretched valuation create near-term pressure.\"},{\"ticker\":\"PANW\",\"hypothesis\":\"Burry short disclosure and parabolic AI-driven run make Palo Alto vulnerable to profit-taking.\"},{\"ticker\":\"ADBE\",\"hypothesis\":\"Weak 2027 forecast despite Q4 beat; post-earnings pressure likely continues.\"},{\"ticker\":\"CRM\",\"hypothesis\":\"Salesforce's Braze takeover offer raises integration and dilution concerns; stock down 9% weekly.\"},{\"ticker\":\"NKE\",\"hypothesis\":\"BofA sell rating ahead of Q2 earnings; weak demand and Lululemon footwear exit read-across.\"},{\"ticker\":\"NVDA\",\"hypothesis\":\"Delayed 10-Q and securities lawsuits add governance overhang to AI selloff.\"},{\"ticker\":\"FIS\",\"hypothesis\":\"JPMorgan downgrade to Underweight and 18% monthly drop; negative momentum persists.\"},{\"ticker\":\"ALB\",\"hypothesis\":\"Tesla's battery-grade lithium production threatens Albemarle's pricing power and demand outlook.\"},{\"ticker\":\"FSLR\",\"hypothesis\":\"Tesla's 100GW US solar ambition threatens First Solar demand and pricing.\"},{\"ticker\":\"CEG\",\"hypothesis\":\"Nuclear/SMR sentiment hit by Romania scrapping NuScale deal; Constellation down 7% weekly.\"}],\"themes\":[\"AI selloff pressures software and cybersecurity; Burry shorts CRWD/PANW.\",\"Medtech product launches and 2027 top picks drive healthcare attention.\",\"Tesla lithium/solar expansion threatens ALB and FSLR.\",\"Consumer retail earnings and product catalysts drive idiosyncratic moves.\",\"Spin-off and separation timelines create event-driven catalysts.\"]}"
+ },
+ "llm": {
+  "long_ideas": [
+   {
+    "ticker": "ULTA",
+    "hypothesis": "New wellness and skincare launches plus Raymond James conference could sustain attention and drive upside."
+   },
+   {
+    "ticker": "AZO",
+    "hypothesis": "Q1 earnings beat with DIY/commercial growth despite cost concerns; oversold after weekly drop may reverse."
+   },
+   {
+    "ticker": "LULU",
+    "hypothesis": "Michael Burry interest and footwear-exit clarity may catalyze oversold reversal after 54% drawdown from high."
+   },
+   {
+    "ticker": "COO",
+    "hypothesis": "Citi medtech reset and value-stock screen highlight Cooper; potential 2027 top pick catalyst."
+   },
+   {
+    "ticker": "HRL",
+    "hypothesis": "Dividend raise then 17% crash; 6% yield and oversold dividend-king status may attract reversal buyers."
+   },
+   {
+    "ticker": "FFIV",
+    "hypothesis": "CNBC final trade mention and Barclays conference after 21% weekly surge; momentum may continue."
+   },
+   {
+    "ticker": "EW",
+    "hypothesis": "TD Cowen 2027 MedTech top pick and money-manager accumulation support Edwards near 52-week high."
+   },
+   {
+    "ticker": "BIIB",
+    "hypothesis": "Biogen conference appearance and 16% weekly surge; sector payer news may sustain momentum."
+   },
+   {
+    "ticker": "CASY",
+    "hypothesis": "Q2 earnings call and next catalysts highlight Casey's growth; post-earnings momentum may continue."
+   },
+   {
+    "ticker": "DXCM",
+    "hypothesis": "Asia Pacific product launches contrast with 8.5% weekly drop; oversold reversal potential."
+   },
+   {
+    "ticker": "SNPS",
+    "hypothesis": "Strong Q4, record AI backlog; post-earnings momentum and ETF interest may drive upside."
+   },
+   {
+    "ticker": "GPC",
+    "hypothesis": "Motion spin-off timeline and UBS support; separation catalyst may unlock value."
+   }
+  ],
+  "short_ideas": [
+   {
+    "ticker": "BF.B",
+    "hypothesis": "Jim Beam pausing distilling signals whiskey oversupply; Brown-Forman faces industry-wide demand risk."
+   },
+   {
+    "ticker": "ARE",
+    "hypothesis": "Alexandria down 11% in week; high-yield REIT warning signs and lab/office weakness persist."
+   },
+   {
+    "ticker": "CRWD",
+    "hypothesis": "Michael Burry's disclosed CrowdStrike short and stretched valuation create near-term pressure."
+   },
+   {
+    "ticker": "PANW",
+    "hypothesis": "Burry short disclosure and parabolic AI-driven run make Palo Alto vulnerable to profit-taking."
+   },
+   {
+    "ticker": "ADBE",
+    "hypothesis": "Weak 2027 forecast despite Q4 beat; post-earnings pressure likely continues."
+   },
+   {
+    "ticker": "CRM",
+    "hypothesis": "Salesforce's Braze takeover offer raises integration and dilution concerns; stock down 9% weekly."
+   },
+   {
+    "ticker": "NKE",
+    "hypothesis": "BofA sell rating ahead of Q2 earnings; weak demand and Lululemon footwear exit read-across."
+   },
+   {
+    "ticker": "NVDA",
+    "hypothesis": "Delayed 10-Q and securities lawsuits add governance overhang to AI selloff."
+   },
+   {
+    "ticker": "FIS",
+    "hypothesis": "JPMorgan downgrade to Underweight and 18% monthly drop; negative momentum persists."
+   },
+   {
+    "ticker": "ALB",
+    "hypothesis": "Tesla's battery-grade lithium production threatens Albemarle's pricing power and demand outlook."
+   },
+   {
+    "ticker": "FSLR",
+    "hypothesis": "Tesla's 100GW US solar ambition threatens First Solar demand and pricing."
+   },
+   {
+    "ticker": "CEG",
+    "hypothesis": "Nuclear/SMR sentiment hit by Romania scrapping NuScale deal; Constellation down 7% weekly."
+   }
+  ],
+  "themes": [
+   "AI selloff pressures software and cybersecurity; Burry shorts CRWD/PANW.",
+   "Medtech product launches and 2027 top picks drive healthcare attention.",
+   "Tesla lithium/solar expansion threatens ALB and FSLR.",
+   "Consumer retail earnings and product catalysts drive idiosyncratic moves.",
+   "Spin-off and separation timelines create event-driven catalysts."
+  ]
+ },
+ "core": [
+  "NVDA",
+  "AAPL",
+  "MSFT",
+  "GOOGL",
+  "AMZN",
+  "META",
+  "AVGO",
+  "TSLA",
+  "AMD",
+  "INTC",
+  "TSM",
+  "JPM",
+  "LLY",
+  "WMT",
+  "BRK.B",
+  "ORCL",
+  "CRM",
+  "NFLX",
+  "BA",
+  "XOM"
+ ],
+ "nominated": [
+  "ULTA",
+  "AZO",
+  "LULU",
+  "COO",
+  "HRL",
+  "FFIV",
+  "EW",
+  "BIIB",
+  "CASY",
+  "DXCM",
+  "SNPS",
+  "GPC",
+  "BF.B",
+  "ARE",
+  "CRWD",
+  "PANW",
+  "ADBE",
+  "CRM",
+  "NKE",
+  "NVDA",
+  "FIS",
+  "ALB",
+  "FSLR",
+  "CEG"
+ ],
+ "rule_based": [
+  "NVDA",
+  "TSLA",
+  "CIEN",
+  "COHR",
+  "SMCI",
+  "FLEX",
+  "CSCO",
+  "AKAM",
+  "CHTR",
+  "BIIB",
+  "FFIV",
+  "FTNT",
+  "BRK.B",
+  "BF.B",
+  "ULTA",
+  "AZO",
+  "LULU",
+  "COO"
+ ],
+ "coverage": [
+  "NVDA",
+  "AAPL",
+  "MSFT",
+  "GOOGL",
+  "AMZN",
+  "META",
+  "AVGO",
+  "TSLA",
+  "AMD",
+  "INTC",
+  "TSM",
+  "JPM",
+  "LLY",
+  "WMT",
+  "BRK.B",
+  "ORCL",
+  "CRM",
+  "NFLX",
+  "BA",
+  "XOM",
+  "ULTA",
+  "AZO",
+  "LULU",
+  "COO",
+  "HRL",
+  "FFIV",
+  "EW",
+  "BIIB",
+  "CASY",
+  "DXCM",
+  "SNPS",
+  "GPC",
+  "BF.B",
+  "ARE",
+  "CRWD",
+  "PANW",
+  "ADBE",
+  "NKE",
+  "FIS",
+  "ALB",
+  "FSLR",
+  "CEG",
+  "CIEN",
+  "COHR",
+  "SMCI"
+ ],
+ "why": {
+  "NVDA": [
+   "core",
+   "nominated",
+   "rule"
+  ],
+  "AAPL": [
+   "core"
+  ],
+  "MSFT": [
+   "core"
+  ],
+  "GOOGL": [
+   "core"
+  ],
+  "AMZN": [
+   "core"
+  ],
+  "META": [
+   "core"
+  ],
+  "AVGO": [
+   "core"
+  ],
+  "TSLA": [
+   "core",
+   "rule"
+  ],
+  "AMD": [
+   "core"
+  ],
+  "INTC": [
+   "core"
+  ],
+  "TSM": [
+   "core"
+  ],
+  "JPM": [
+   "core"
+  ],
+  "LLY": [
+   "core"
+  ],
+  "WMT": [
+   "core"
+  ],
+  "BRK.B": [
+   "core",
+   "rule"
+  ],
+  "ORCL": [
+   "core"
+  ],
+  "CRM": [
+   "core",
+   "nominated"
+  ],
+  "NFLX": [
+   "core"
+  ],
+  "BA": [
+   "core"
+  ],
+  "XOM": [
+   "core"
+  ],
+  "ULTA": [
+   "nominated",
+   "rule"
+  ],
+  "AZO": [
+   "nominated",
+   "rule"
+  ],
+  "LULU": [
+   "nominated",
+   "rule"
+  ],
+  "COO": [
+   "nominated",
+   "rule"
+  ],
+  "HRL": [
+   "nominated"
+  ],
+  "FFIV": [
+   "nominated",
+   "rule"
+  ],
+  "EW": [
+   "nominated"
+  ],
+  "BIIB": [
+   "nominated",
+   "rule"
+  ],
+  "CASY": [
+   "nominated"
+  ],
+  "DXCM": [
+   "nominated"
+  ],
+  "SNPS": [
+   "nominated"
+  ],
+  "GPC": [
+   "nominated"
+  ],
+  "BF.B": [
+   "nominated",
+   "rule"
+  ],
+  "ARE": [
+   "nominated"
+  ],
+  "CRWD": [
+   "nominated"
+  ],
+  "PANW": [
+   "nominated"
+  ],
+  "ADBE": [
+   "nominated"
+  ],
+  "NKE": [
+   "nominated"
+  ],
+  "FIS": [
+   "nominated"
+  ],
+  "ALB": [
+   "nominated"
+  ],
+  "FSLR": [
+   "nominated"
+  ],
+  "CEG": [
+   "nominated"
+  ],
+  "CIEN": [
+   "rule"
+  ],
+  "COHR": [
+   "rule"
+  ],
+  "SMCI": [
+   "rule"
+  ]
+ },
+ "prompt_chars": 120147
+}
