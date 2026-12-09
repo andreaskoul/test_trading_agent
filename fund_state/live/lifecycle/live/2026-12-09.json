@@ -1,0 +1,2551 @@
+{
+ "day": "2026-12-09",
+ "asof": "2026-12-02",
+ "close_et": "16:00",
+ "news_ts": 1796848800,
+ "decided_at": "2026-12-09T20:57:07+00:00",
+ "style": "preclose",
+ "nav_model": 100527.65162811968,
+ "hedge_w": 0.14703355057713435,
+ "actions": [
+  {
+   "day": "2026-12-09",
+   "id": "2026-11-25|NVDA",
+   "ticker": "NVDA",
+   "action": "horizon_extend",
+   "from": -2705.32,
+   "to": -2705.32,
+   "R": 0.117547,
+   "W": 0.075998,
+   "days_held": 8,
+   "stop_R": -0.0344487438864991,
+   "target_R": 0.34554030355904064,
+   "new_H": 12
+  },
+  {
+   "day": "2026-12-09",
+   "id": "2026-12-02|SMCI",
+   "ticker": "SMCI",
+   "action": "news_reduce",
+   "from": -4367.51,
+   "to": -2183.76,
+   "R": 0.039047,
+   "W": 0.209617,
+   "days_held": 4
+  }
+ ],
+ "cool": {
+  "BA|1": {
+   "until": "2026-10-27",
+   "kind": "stop",
+   "score": 1,
+   "first_reported": "2026-10-20"
+  }
+ },
+ "lots_after": [
+  {
+   "id": "2026-10-28|EQIX",
+   "ticker": "EQIX",
+   "side": 1,
+   "w0": 0.06359506993989697,
+   "beta": 0.7932288333,
+   "sigma_e": 0.014876331742039213,
+   "H": 33,
+   "W": 0.06977618085122227,
+   "kill_conditions": [
+    "Equinix cuts FY 2026 guidance or withdraws outlook",
+    "Q3 FFO beat is revised lower or restated",
+    "Major AI data center customer cancels or delays leases"
+   ],
+   "first_reported": "2026-10-28",
+   "score": 2,
+   "cohort": "2026-10-28",
+   "entry_day": "2026-10-29",
+   "entry_close_ts": 1793302800,
+   "driving_event": "Q3 2026 FFO beat, EPS beat, record bookings, raised 2026 guidance",
+   "news_session": "2026-10-28",
+   "R": 0.03588360907359353,
+   "days": 28,
+   "e": [
+    -0.00809431,
+    -0.0159399,
+    0.01846847,
+    0.02602439,
+    -0.01885357,
+    0.01292265,
+    0.02249444,
+    -0.00134824,
+    0.00673884,
+    0.00721818,
+    -0.01481136,
+    0.0049805,
+    0.0001605,
+    0.0090591,
+    -0.00223336,
+    -0.0200704,
+    -0.0051461,
+    -0.01278525,
+    -0.00233433,
+    -0.00606272,
+    -0.00660408,
+    0.02043769,
+    0.00041187,
+    0.00629916,
+    0.00963005,
+    0.00098646,
+    -0.01772058,
+    0.0220555
+   ],
+   "news_until": 1796848800,
+   "increased": true,
+   "H0": 22,
+   "ext": 1,
+   "stop_R": -0.08102294905822789,
+   "target_R": 0.15816563722695942,
+   "ext_pnl": 39.8791774986978,
+   "w": 0.09022491348161019
+  },
+  {
+   "id": "2026-10-28|BIIB",
+   "ticker": "BIIB",
+   "side": 1,
+   "w0": 0.054510059948483104,
+   "beta": 0.6102588062,
+   "sigma_e": 0.02079515211660678,
+   "H": 37,
+   "W": 0.12649197210674742,
+   "kill_conditions": [
+    "Biogen cuts or withdraws its FY2026 EPS guidance",
+    "Leqembi quarterly sales decline or growth-product growth stalls",
+    "Q4 results miss estimates, reversing the post-earnings drift"
+   ],
+   "first_reported": "2026-10-28",
+   "score": 2,
+   "cohort": "2026-10-28",
+   "entry_day": "2026-10-29",
+   "entry_close_ts": 1793302800,
+   "driving_event": "Q3 2026 earnings beat, revenue +10.6%, FY profit guidance floor raised",
+   "report_session": "2027-02-05",
+   "news_session": "2026-10-28",
+   "R": 0.2464732034340882,
+   "days": 28,
+   "e": [
+    0.02672155,
+    -0.01525358,
+    -0.00214694,
+    0.01213511,
+    -0.01447437,
+    0.01621341,
+    0.01181203,
+    -0.00411035,
+    -0.00745584,
+    -0.00936275,
+    0.01387419,
+    0.0047592,
+    0.00277628,
+    0.00433852,
+    -0.0050478,
+    0.03216968,
+    -0.00020751,
+    0.05126911,
+    -0.02673539,
+    0.00066267,
+    -0.01638272,
+    -0.02541916,
+    0.01611996,
+    0.1868193,
+    -0.01260401,
+    -0.01590489,
+    0.01446212,
+    0.00744537
+   ],
+   "news_until": 1796848800,
+   "increased": true,
+   "w": 0.09453103998771675
+  },
+  {
+   "id": "2026-10-28|BSX",
+   "ticker": "BSX",
+   "side": -1,
+   "w0": -0.06,
+   "beta": 0.4237163959,
+   "sigma_e": 0.02276843865272232,
+   "H": 63,
+   "W": 0.18071887924900135,
+   "kill_conditions": [
+    "Boston Scientific raises or restores its FY2026 guidance",
+    "Company reports cyberattack impact resolved with no Q4 revenue hit",
+    "Q4 organic revenue grows instead of declining 1% to 3%"
+   ],
+   "first_reported": "2026-10-28",
+   "score": -2,
+   "cohort": "2026-10-28",
+   "entry_day": "2026-10-29",
+   "entry_close_ts": 1793302800,
+   "driving_event": "Boston Scientific cuts FY26 guidance a third time after cyberattack, Q4 outlook below consensus",
+   "structural": true,
+   "report_session": "2027-02-03",
+   "news_session": "2026-10-28",
+   "R": -0.058189895062539645,
+   "days": 28,
+   "e": [
+    0.00911945,
+    -0.05777049,
+    0.0197694,
+    -0.04633458,
+    0.00707055,
+    0.04366246,
+    -0.01968072,
+    -0.01700686,
+    -0.00403168,
+    0.01910703,
+    -0.00470644,
+    0.00655999,
+    0.01080599,
+    -0.015472,
+    0.00657926,
+    0.00806918,
+    0.01161356,
+    -0.04481834,
+    -0.02342823,
+    0.00398859,
+    0.0126209,
+    0.01425817,
+    0.0050806,
+    -4.33e-05,
+    -0.02609069,
+    0.0130837,
+    0.00483313,
+    0.00497146
+   ],
+   "news_until": 1796848800,
+   "increased": true,
+   "w": -0.09174494788490371
+  },
+  {
+   "id": "2026-11-04|ORCL",
+   "ticker": "ORCL",
+   "side": -1,
+   "w0": -0.06,
+   "beta": 1.60431049,
+   "sigma_e": 0.037097818230356024,
+   "H": 25,
+   "W": 0.16170564069196283,
+   "kill_conditions": [
+    "Oracle CDS spreads tighten back to pre-selloff levels",
+    "Oracle raises debt at a yield well below 8.65%",
+    "Microsoft reaffirms or expands its Oracle cloud partnership"
+   ],
+   "first_reported": "2026-11-24",
+   "score": -1,
+   "cohort": "2026-11-04",
+   "entry_day": "2026-11-05",
+   "entry_close_ts": 1793911200,
+   "driving_event": "Oracle cancels $7B Tencent AI chip deal under US pressure, removing revenue amid $20B financing overhang",
+   "structural": true,
+   "report_session": "2026-12-08",
+   "news_session": "2026-11-04",
+   "R": 0.10809638236041572,
+   "days": 23,
+   "e": [
+    -0.00315045,
+    0.00618167,
+    0.0092057,
+    -0.06699277,
+    0.00421267,
+    0.00801912,
+    0.01927331,
+    0.01806109,
+    0.00474576,
+    -0.00233327,
+    0.02643101,
+    -0.04789152,
+    0.02897366,
+    0.04668166,
+    -0.00527509,
+    -0.02076437,
+    0.02437432,
+    0.01826374,
+    -0.00396979,
+    0.07034638,
+    0.01259956,
+    -0.01794199,
+    -0.020954
+   ],
+   "news_until": 1796848800,
+   "increased": true,
+   "reduced": true,
+   "w": -0.01909137143655467
+  },
+  {
+   "id": "2026-11-04|FIS",
+   "ticker": "FIS",
+   "side": -1,
+   "w0": -0.031,
+   "beta": 0.5104780509,
+   "sigma_e": 0.05048146623249938,
+   "H": 40,
+   "W": 0.3192728258391544,
+   "kill_conditions": [
+    "FIS raises FY2026 EPS and sales guidance or issues FY2027 outlook above current expectations",
+    "CFO Kehoe remains in role or FIS appoints a permanent CFO without disruption",
+    "FIS reports 2027 revenue softness smaller than feared, with nonrecurring decline offset by banking growth"
+   ],
+   "first_reported": "2026-11-04",
+   "score": -1,
+   "cohort": "2026-11-04",
+   "entry_day": "2026-11-05",
+   "entry_close_ts": 1793911200,
+   "driving_event": "FIS cut FY26 EPS and sales guidance after Q3 beat, with CFO exit compounding the selloff.",
+   "structural": true,
+   "news_session": "2026-11-04",
+   "R": 0.15703837306328208,
+   "days": 23,
+   "e": [
+    0.02405143,
+    0.02565468,
+    -0.00082005,
+    -0.06038187,
+    0.05943073,
+    -0.04346205,
+    0.03221905,
+    0.02414761,
+    0.0253773,
+    0.0195368,
+    -0.01434251,
+    -0.01080713,
+    -0.01744515,
+    -0.0202756,
+    -0.0123458,
+    0.02484767,
+    0.03651592,
+    -0.00761907,
+    0.0292066,
+    -0.01761591,
+    0.01824898,
+    0.02516532,
+    0.01775145
+   ],
+   "news_until": 1796848800,
+   "increased": true,
+   "w": -0.03843826643714879
+  },
+  {
+   "id": "2026-11-11|FOX",
+   "ticker": "FOX",
+   "side": 1,
+   "w0": 0.0425,
+   "beta": 0.5518797876,
+   "sigma_e": 0.021407948557162323,
+   "H": 55,
+   "W": 0.158765595701449,
+   "kill_conditions": [
+    "Fox announces Roku acquisition integration failure or write-down",
+    "Fox reports Q1 miss or cuts FY guidance",
+    "Fox advertising revenue declines"
+   ],
+   "first_reported": "2026-11-06",
+   "score": 1,
+   "cohort": "2026-11-11",
+   "entry_day": "2026-11-12",
+   "entry_close_ts": 1794516000,
+   "driving_event": "Completion of $22B Roku acquisition and Q1 earnings beat",
+   "structural": true,
+   "report_session": "2027-02-02",
+   "news_session": "2026-11-06",
+   "R": 0.10905027758535321,
+   "days": 18,
+   "e": [
+    0.04288343,
+    0.00465833,
+    -0.01151813,
+    -0.01556224,
+    -0.01814018,
+    0.00534821,
+    -0.00478849,
+    0.02274119,
+    -0.00678191,
+    0.00622729,
+    0.00857485,
+    0.01955337,
+    -0.00166081,
+    -0.01288062,
+    0.02774199,
+    0.02320208,
+    0.01868623,
+    0.0007657
+   ],
+   "news_until": 1796848800,
+   "w": 0.04426151739547984
+  },
+  {
+   "id": "2026-11-18|PANW",
+   "ticker": "PANW",
+   "side": 1,
+   "w0": 0.0490598060867183,
+   "beta": 1.2127581344,
+   "sigma_e": 0.03660209621368321,
+   "H": 37,
+   "W": 0.22264185937896255,
+   "kill_conditions": [
+    "Palo Alto Networks cuts FY27 guidance or lowers its 2027 outlook",
+    "Applied Compute acquisition is terminated or blocked by regulators",
+    "PANW Q1 FY27 revenue, billings or EPS reported below estimates"
+   ],
+   "first_reported": "2026-11-15",
+   "score": 2,
+   "cohort": "2026-11-18",
+   "entry_day": "2026-11-19",
+   "entry_close_ts": 1795120800,
+   "driving_event": "Q1 FY27 earnings beat with raised FY27 guidance and higher 2027 outlook; $4.5B Applied Compute acquisition",
+   "structural": true,
+   "report_session": "2027-02-16",
+   "news_session": "2026-11-16",
+   "R": 0.2313354813511428,
+   "days": 13,
+   "e": [
+    -0.00674597,
+    -0.02765549,
+    0.00464851,
+    0.01243324,
+    0.01015704,
+    0.09376906,
+    -0.02596167,
+    0.0179439,
+    0.14117726,
+    0.02838669,
+    -0.01302164,
+    0.02967295,
+    -0.03346841
+   ],
+   "news_until": 1796848800,
+   "increased": true,
+   "w": 0.08107065028594236
+  },
+  {
+   "id": "2026-11-18|DIS",
+   "ticker": "DIS",
+   "side": 1,
+   "w0": 0.020756071805919277,
+   "beta": 0.7333008756,
+   "sigma_e": 0.016170770296214953,
+   "H": 49,
+   "W": 0.11319539207350467,
+   "kill_conditions": [
+    "Disney cuts or withdraws its double-digit FY27 EPS guidance",
+    "Disney cancels or reduces its $9B buyback plan",
+    "Disney streaming segment returns to a loss"
+   ],
+   "first_reported": "2026-11-17",
+   "score": 1,
+   "cohort": "2026-11-18",
+   "entry_day": "2026-11-19",
+   "entry_close_ts": 1795120800,
+   "driving_event": "Disney Q4 FY26 earnings beat with dividend hike, $9B buybacks, $3B cost savings, double-digit FY27 EPS guidance",
+   "structural": true,
+   "report_session": "2027-02-01",
+   "news_session": "2026-11-17",
+   "R": 0.09467624388336744,
+   "days": 13,
+   "e": [
+    0.0078172,
+    -0.01511772,
+    0.02218827,
+    0.02734445,
+    0.00116817,
+    0.00597841,
+    0.01245302,
+    0.00301338,
+    -0.01097614,
+    0.01162734,
+    0.02936922,
+    -0.00229642,
+    0.00210706
+   ],
+   "news_until": 1796848800,
+   "increased": true,
+   "w": 0.033865948877704936
+  },
+  {
+   "id": "2026-11-18|CVS",
+   "ticker": "CVS",
+   "side": -1,
+   "w0": -0.04692011166987975,
+   "beta": 0.4306498342,
+   "sigma_e": 0.029164590082087907,
+   "H": 55,
+   "W": 0.2162903888435455,
+   "kill_conditions": [
+    "CMS withdraws or significantly softens the $107B Medicare Advantage bonus cut proposal",
+    "CMS finalizes Medicare Advantage audit rules without the proposed expansion",
+    "CVS raises FY guidance on Aetna Medicare Advantage strength"
+   ],
+   "first_reported": "2026-11-23",
+   "score": -1,
+   "cohort": "2026-11-18",
+   "entry_day": "2026-11-19",
+   "entry_close_ts": 1795120800,
+   "driving_event": "CMS proposed Medicare Advantage audit rule with retroactive overpayment clawbacks to 2018",
+   "structural": true,
+   "report_session": "2027-02-09",
+   "news_session": "2026-11-17",
+   "R": -0.0426388443080158,
+   "days": 13,
+   "e": [
+    -0.02567206,
+    0.03499777,
+    -0.01514989,
+    -0.00583166,
+    -0.01213943,
+    0.00344625,
+    0.02237837,
+    -0.03961689,
+    -0.01299638,
+    -0.01514116,
+    0.0223913,
+    0.00741414,
+    -0.00671921
+   ],
+   "news_until": 1796848800,
+   "increased": true,
+   "reduced": true,
+   "w": -0.022550007436334837
+  },
+  {
+   "id": "2026-11-25|BA",
+   "ticker": "BA",
+   "side": 1,
+   "w0": 0.04355658307924984,
+   "beta": 0.9996795403,
+   "sigma_e": 0.021183259193836068,
+   "H": 40,
+   "W": 0.13397469463644848,
+   "kill_conditions": [
+    "Qantas awards its 20-jet long-range order to Airbus instead of Boeing",
+    "FedEx cancels or reduces its order for 16 Boeing 777 freighters",
+    "Boeing reports a material decline in commercial backlog or cuts delivery guidance"
+   ],
+   "first_reported": "2026-12-01",
+   "score": 1,
+   "cohort": "2026-11-25",
+   "entry_day": "2026-11-27",
+   "entry_close_ts": 1795801200,
+   "driving_event": "Xiamen Airlines orders 50 Boeing 737-8 jets in $7.4B deal",
+   "structural": true,
+   "report_session": "2027-01-26",
+   "news_session": "2026-11-24",
+   "R": -0.023809111399158086,
+   "days": 8,
+   "e": [
+    0.01628837,
+    0.00654941,
+    -0.00360311,
+    0.00344211,
+    -0.00849454,
+    -0.01702137,
+    -0.01094896,
+    -0.01002102
+   ],
+   "news_until": 1796848800,
+   "increased": true,
+   "w": 0.04048232057027679
+  },
+  {
+   "id": "2026-11-25|NVDA",
+   "ticker": "NVDA",
+   "side": -1,
+   "w0": -0.0325,
+   "beta": 1.7165153522,
+   "sigma_e": 0.050036820160179664,
+   "H": 12,
+   "W": 0.14152549937709918,
+   "kill_conditions": [
+    "SEC drops accounting probe without enforcement action",
+    "California AG withdraws subpoena or clears Nvidia",
+    "Congressional China-chip scrutiny ends with no new restrictions"
+   ],
+   "first_reported": "2026-11-20",
+   "score": -1,
+   "cohort": "2026-11-25",
+   "entry_day": "2026-11-27",
+   "entry_close_ts": 1795801200,
+   "driving_event": "SEC accounting probe, California AG subpoena, congressional China-chip scrutiny create governance overhang",
+   "news_session": "2026-11-20",
+   "R": 0.1175468750917168,
+   "days": 8,
+   "e": [
+    -0.00284727,
+    -0.01265094,
+    0.02960602,
+    0.00832317,
+    0.05232691,
+    0.0408388,
+    0.01538208,
+    -0.01343191
+   ],
+   "news_until": 1796848800,
+   "H0": 8,
+   "ext": 1,
+   "stop_R": -0.0344487438864991,
+   "target_R": 0.34554030355904064,
+   "ext_pnl": 0.0,
+   "w": -0.02691119354885497
+  },
+  {
+   "id": "2026-12-02|WMT",
+   "ticker": "WMT",
+   "side": 1,
+   "w0": 0.02897935757936488,
+   "beta": 0.3587414672,
+   "sigma_e": 0.016574182493055003,
+   "H": 41,
+   "W": 0.10612654963691569,
+   "kill_conditions": [
+    "Walmart cuts FY27 outlook or withdraws guidance",
+    "Walmart reports weak holiday comparable sales or Q4 miss",
+    "Meta AI shopping deal with Walmart terminated or Amazon wins exclusive"
+   ],
+   "first_reported": "2026-11-19",
+   "score": 1,
+   "cohort": "2026-12-02",
+   "entry_day": "2026-12-03",
+   "entry_close_ts": 1796330400,
+   "driving_event": "Walmart Q3 beat and raised FY27 outlook",
+   "structural": true,
+   "report_session": "2027-02-19",
+   "news_session": "2026-11-19",
+   "R": 0.007726256950376377,
+   "days": 4,
+   "e": [
+    0.01109956,
+    -0.00478499,
+    0.00309113,
+    -0.00167945
+   ],
+   "news_until": 1796848800,
+   "w": 0.02879662943005006
+  },
+  {
+   "id": "2026-12-02|TTWO",
+   "ticker": "TTWO",
+   "side": 1,
+   "w0": 0.02570749462685594,
+   "beta": 0.6547390932,
+   "sigma_e": 0.030267810924787107,
+   "H": 5,
+   "W": 0.052425386355619594,
+   "kill_conditions": [
+    "Take-Two cuts FY guidance or reports GTA VI bookings materially below consensus",
+    "Analysts downgrade TTWO or cut estimates on GTA VI sales data",
+    "Industry data (Circana/NPD) shows GTA VI first-week units well below the 53M figure"
+   ],
+   "first_reported": "2026-11-23",
+   "score": 1,
+   "cohort": "2026-12-02",
+   "entry_day": "2026-12-03",
+   "entry_close_ts": 1796330400,
+   "driving_event": "GTA VI record debut, $3.79B day one, driving positive sales datapoints and estimate revisions",
+   "news_session": "2026-11-23",
+   "R": 0.06219982732603699,
+   "days": 4,
+   "e": [
+    0.02370633,
+    0.00473477,
+    0.01953048,
+    0.01422825
+   ],
+   "news_until": 1796848800,
+   "H0": 3,
+   "ext": 1,
+   "stop_R": -0.032526330903617916,
+   "target_R": 0.16925687718724214,
+   "ext_pnl": 35.40288813640349,
+   "w": 0.02679171632574328
+  },
+  {
+   "id": "2026-12-02|TGT",
+   "ticker": "TGT",
+   "side": -1,
+   "w0": -0.0315,
+   "beta": 0.6068494981,
+   "sigma_e": 0.020957886756466756,
+   "H": 24,
+   "W": 0.10267225728075345,
+   "kill_conditions": [
+    "Roth upgrades Target or removes Sell rating",
+    "Target raises FY guidance or reports strong holiday sales",
+    "NY AG settlement is overturned or penalty reduced"
+   ],
+   "first_reported": "2026-12-02",
+   "score": -1,
+   "cohort": "2026-12-02",
+   "entry_day": "2026-12-03",
+   "entry_close_ts": 1796330400,
+   "driving_event": "Roth downgrades Target to Sell, says tariff refunds overstate earnings",
+   "news_session": "2026-12-02",
+   "R": 0.010310473408303104,
+   "days": 4,
+   "e": [
+    -0.0141711,
+    -0.01630242,
+    0.03080145,
+    0.00998254
+   ],
+   "news_until": 1796848800,
+   "w": -0.030564308522299972
+  },
+  {
+   "id": "2026-12-02|LITE",
+   "ticker": "LITE",
+   "side": -1,
+   "w0": -0.031,
+   "beta": 1.9424026354,
+   "sigma_e": 0.05844690990913277,
+   "H": 25,
+   "W": 0.29223454954566386,
+   "kill_conditions": [
+    "Marvell announces financing that eliminates dilution concerns from the Lumentum deal",
+    "Regulators approve Marvell-Lumentum deal without conditions",
+    "Lumentum reports an earnings beat and raises guidance"
+   ],
+   "first_reported": "2026-12-01",
+   "score": -1,
+   "cohort": "2026-12-02",
+   "entry_day": "2026-12-03",
+   "entry_close_ts": 1796330400,
+   "driving_event": "Marvell Q3 earnings beat overshadowed by dilution and regulatory concerns from $115B all-stock Lumentum bid",
+   "news_session": "2026-12-01",
+   "R": 0.010386748503521483,
+   "days": 4,
+   "e": [
+    0.02758601,
+    0.02575119,
+    -0.00025335,
+    -0.0426971
+   ],
+   "news_until": 1796848800,
+   "increased": true,
+   "w": -0.0464414400457314
+  },
+  {
+   "id": "2026-12-02|SMCI",
+   "ticker": "SMCI",
+   "side": -1,
+   "w0": -0.03,
+   "beta": 1.9403077823,
+   "sigma_e": 0.044690411217620206,
+   "H": 22,
+   "W": 0.2096166090881156,
+   "kill_conditions": [
+    "DOJ closes the China chip-smuggling probe without charging Supermicro",
+    "Nvidia resumes AI server shipments to Southeast Asia",
+    "Supermicro cleared of export-control or smuggling violations"
+   ],
+   "first_reported": "2026-11-26",
+   "score": -1,
+   "cohort": "2026-12-02",
+   "entry_day": "2026-12-03",
+   "entry_close_ts": 1796330400,
+   "driving_event": "DOJ China chip-smuggling probe; Nvidia halts SE Asia server shipments naming Supermicro",
+   "news_session": "2026-11-27",
+   "R": 0.039046793156975707,
+   "days": 4,
+   "e": [
+    0.02485461,
+    0.04061643,
+    0.04072616,
+    -0.06715042
+   ],
+   "news_until": 1796848800,
+   "increased": true,
+   "reduced": true,
+   "w": -0.021722947834766304
+  },
+  {
+   "id": "2026-12-02|AAPL",
+   "ticker": "AAPL",
+   "side": -1,
+   "w0": -0.026,
+   "beta": 0.7330522776,
+   "sigma_e": 0.013409304421652883,
+   "H": 25,
+   "W": 0.06704652210826442,
+   "kill_conditions": [
+    "OpenAI drops or settles its trade-secret dispute with Apple",
+    "Berkshire Hathaway publicly commits to holding its Apple stake",
+    "Michael Burry closes his Apple short position"
+   ],
+   "first_reported": "2026-12-02",
+   "score": -1,
+   "cohort": "2026-12-02",
+   "entry_day": "2026-12-03",
+   "entry_close_ts": 1796330400,
+   "driving_event": "OpenAI countersues Apple over trade secrets, adding to Burry short and Buffett death",
+   "news_session": "2026-12-02",
+   "R": -0.03049662571945664,
+   "days": 4,
+   "e": [
+    -0.00818255,
+    -0.01736702,
+    -0.00986136,
+    0.00491431
+   ],
+   "news_until": 1796848800,
+   "w": -0.026216985354002232
+  }
+ ],
+ "prices": {
+  "EQIX": 1014.38,
+  "BIIB": 302.04,
+  "BSX": 43.825,
+  "ORCL": 99.0,
+  "FIS": 24.725,
+  "FOX": 63.73,
+  "PANW": 454.55,
+  "DIS": 133.215,
+  "CVS": 83.82,
+  "BA": 162.05,
+  "NVDA": 131.295,
+  "WMT": 126.035,
+  "TTWO": 240.4,
+  "TGT": 171.8,
+  "LITE": 579.51,
+  "SMCI": 23.78,
+  "AAPL": 351.95,
+  "SPY": 723.355
+ },
+ "equity": 87423.38,
+ "current_qty": {
+  "AAPL": -2.0,
+  "BA": 7.0,
+  "BIIB": 9.0,
+  "BSX": -61.0,
+  "CVS": -8.0,
+  "DIS": 7.0,
+  "EQIX": 3.0,
+  "FIS": -45.0,
+  "FOX": 20.0,
+  "LITE": -2.0,
+  "NVDA": -6.0,
+  "ORCL": -6.0,
+  "PANW": 5.0,
+  "SMCI": -53.0,
+  "SPY": 91.0,
+  "TGT": -5.0,
+  "TTWO": 3.0,
+  "WMT": 7.0
+ },
+ "target_weights": {
+  "EQIX": 0.03007497116053673,
+  "BIIB": 0.03151034666257225,
+  "BSX": -0.030581649294967903,
+  "ORCL": -0.006363790478851557,
+  "FIS": -0.012812755479049595,
+  "FOX": 0.014753839131826612,
+  "PANW": 0.027023550095314118,
+  "DIS": 0.011288649625901644,
+  "CVS": -0.007516669145444945,
+  "BA": 0.01349410685675893,
+  "NVDA": -0.008970397849618322,
+  "WMT": 0.009598876476683352,
+  "TTWO": 0.008930572108581093,
+  "TGT": -0.010188102840766657,
+  "LITE": -0.015480480015243799,
+  "SMCI": -0.0072409826115887675,
+  "AAPL": -0.008738995118000744,
+  "SPY": 0.7490111835257114
+ },
+ "orders": [
+  {
+   "symbol": "SMCI",
+   "leg": "rebalance",
+   "side": "buy",
+   "qty": 26,
+   "target_weight": -0.00724,
+   "price_ref": 23.78,
+   "client_order_id": "fund-lc-2026-12-09-SMCI-rebalance",
+   "attempts": [
+    "fund-lc-2026-12-09-SMCI-rebalance-a1"
+   ],
+   "ids": [
+    "54ba686d-7ad5-4582-86af-435b5c679b97"
+   ],
+   "id": "54ba686d-7ad5-4582-86af-435b5c679b97",
+   "filled_qty": 26.0,
+   "fill_price": 23.87,
+   "status": "filled",
+   "quote_at_send": {
+    "px": 23.865,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:59:01.006618384Z",
+    "bid": 23.86,
+    "ask": 23.87,
+    "quote_ts": "2026-12-09T20:59:01.063832075Z"
+   }
+  }
+ ],
+ "problems": [],
+ "status": "submitted",
+ "reviews": [
+  {
+   "id": "2026-11-25|NVDA",
+   "ticker": "NVDA",
+   "day": "2026-12-09",
+   "decision": "extend",
+   "rule": 5,
+   "z": 1.093691950378564,
+   "id_disc": -0.25,
+   "to": 2.285515760711646,
+   "label": "CONFIRMING",
+   "kill_hit": false,
+   "catalyst": [
+    "2027-02-23",
+    "amc"
+   ],
+   "catalyst_sessions": 51,
+   "sigma": 0.037998904744553974,
+   "H0": 8,
+   "held": 8,
+   "h_ext": 4,
+   "ext_no": 1,
+   "R": 0.1175468750917168,
+   "n": -2705.319089976194,
+   "W_new": 0.07599780948910795,
+   "guard": 0.07599780948910795,
+   "median_new": null,
+   "hold_cap": 32,
+   "report_within_cap": false,
+   "after_report": false,
+   "stop_R": -0.0344487438864991,
+   "target_R": 0.34554030355904064
+  }
+ ],
+ "prices_meta": {
+  "news": {
+   "TJX": {
+    "px": 137.09,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:56.377187539Z",
+    "bid": 136.74,
+    "ask": 139.99,
+    "quote_ts": "2026-12-09T20:39:57.913563295Z"
+   },
+   "EQIX": {
+    "px": 1001.7,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:00.001261677Z",
+    "bid": 957.16,
+    "ask": 1029,
+    "quote_ts": "2026-12-09T20:39:54.453431612Z"
+   },
+   "TTWO": {
+    "px": 240.72,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.218042799Z",
+    "bid": 232.68,
+    "ask": 245,
+    "quote_ts": "2026-12-09T20:40:01.321938134Z"
+   },
+   "TPL": {
+    "px": 272.85,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:58.721708741Z",
+    "bid": 272.42,
+    "ask": 273.02,
+    "quote_ts": "2026-12-09T20:39:58.722706259Z"
+   },
+   "SMCI": {
+    "px": 22.97,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:56.541968223Z",
+    "bid": 22.98,
+    "ask": 23,
+    "quote_ts": "2026-12-09T20:40:01.90130256Z"
+   },
+   "LITE": {
+    "px": 563.0,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:38:40.116809941Z",
+    "bid": 536.65,
+    "ask": 595.65,
+    "quote_ts": "2026-12-09T20:39:57.408626898Z"
+   },
+   "COIN": {
+    "px": 106.34,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:56.691853624Z",
+    "bid": 100.37,
+    "ask": 106.42,
+    "quote_ts": "2026-12-09T20:40:01.87823173Z"
+   },
+   "FOXA": {
+    "px": 70.755,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:00.503728579Z",
+    "bid": 70.76,
+    "ask": 74.46,
+    "quote_ts": "2026-12-09T20:40:01.445764295Z"
+   },
+   "QCOM": {
+    "px": 155.205,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:00.171290124Z",
+    "bid": 155.13,
+    "ask": 161.41,
+    "quote_ts": "2026-12-09T20:40:01.184065Z"
+   },
+   "VLO": {
+    "px": 344.83,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.636814406Z",
+    "bid": 344.49,
+    "ask": 345.25,
+    "quote_ts": "2026-12-09T20:40:01.638142687Z"
+   },
+   "MCD": {
+    "px": 282.285,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:07.102212704Z",
+    "bid": 282.25,
+    "ask": 290,
+    "quote_ts": "2026-12-09T20:40:01.379134598Z"
+   },
+   "PSX": {
+    "px": 247.03,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.794517027Z",
+    "bid": 246.65,
+    "ask": 247.56,
+    "quote_ts": "2026-12-09T20:40:01.821196697Z"
+   },
+   "DAL": {
+    "px": 81.235,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:43.487678319Z",
+    "bid": 81.08,
+    "ask": 83.88,
+    "quote_ts": "2026-12-09T20:40:01.466229318Z"
+   },
+   "SPY": {
+    "px": 718.44,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.442700355Z",
+    "bid": 718.4,
+    "ask": 718.43,
+    "quote_ts": "2026-12-09T20:40:01.902769424Z"
+   },
+   "AVGO": {
+    "px": 309.69,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.139624501Z",
+    "bid": 308.56,
+    "ask": 315.2,
+    "quote_ts": "2026-12-09T20:40:01.300805697Z"
+   },
+   "HUM": {
+    "px": 422.61,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:50.983506367Z",
+    "bid": 402.89,
+    "ask": 423.34,
+    "quote_ts": "2026-12-09T20:39:42.454940918Z"
+   },
+   "AME": {
+    "px": 233.91,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:37:35.101395495Z",
+    "bid": 234.12,
+    "ask": 234.9,
+    "quote_ts": "2026-12-09T20:40:01.468097377Z"
+   },
+   "CPRT": {
+    "px": 30.395,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:58.857172791Z",
+    "bid": 30.38,
+    "ask": 30.4,
+    "quote_ts": "2026-12-09T20:40:01.823510311Z"
+   },
+   "AEP": {
+    "px": 126.61,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:47.985779896Z",
+    "bid": 126.58,
+    "ask": 131.86,
+    "quote_ts": "2026-12-09T20:40:00.004439544Z"
+   },
+   "VRT": {
+    "px": 181.67,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:46.49296783Z",
+    "bid": 181.57,
+    "ask": 188.2,
+    "quote_ts": "2026-12-09T20:40:01.768427877Z"
+   },
+   "IDXX": {
+    "px": 716.43,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:38:26.698375904Z",
+    "bid": 716.11,
+    "ask": 752.55,
+    "quote_ts": "2026-12-09T20:40:01.262266943Z"
+   },
+   "KHC": {
+    "px": 24.63,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:43.052808807Z",
+    "bid": 24.62,
+    "ask": 24.63,
+    "quote_ts": "2026-12-09T20:40:01.656776813Z"
+   },
+   "VEEV": {
+    "px": 274.69,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:17.017630946Z",
+    "bid": 274.7,
+    "ask": 275.39,
+    "quote_ts": "2026-12-09T20:39:59.074179974Z"
+   },
+   "SNDK": {
+    "px": 90.49,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:00.684292835Z",
+    "bid": 89.51,
+    "ask": 90.63,
+    "quote_ts": "2026-12-09T20:40:01.884939073Z"
+   },
+   "MSFT": {
+    "px": 455.55,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.218557465Z",
+    "bid": 455.2,
+    "ask": 455.91,
+    "quote_ts": "2026-12-09T20:40:01.327685729Z"
+   },
+   "STX": {
+    "px": 523.07,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:38:27.25863031Z",
+    "bid": 522.73,
+    "ask": 524.1,
+    "quote_ts": "2026-12-09T20:40:01.223852609Z"
+   },
+   "ZBRA": {
+    "px": 316.57,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:01.956565278Z",
+    "bid": 299.45,
+    "ask": 316.97,
+    "quote_ts": "2026-12-09T20:39:55.14248169Z"
+   },
+   "BSX": {
+    "px": 43.445,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.47672087Z",
+    "bid": 43.44,
+    "ask": 43.45,
+    "quote_ts": "2026-12-09T20:40:01.525168222Z"
+   },
+   "CTVA": {
+    "px": 8.045,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:46.859730946Z",
+    "bid": 8.04,
+    "ask": 8.05,
+    "quote_ts": "2026-12-09T20:39:51.563543933Z"
+   },
+   "PANW": {
+    "px": 452.64,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:56.553967142Z",
+    "bid": 452.4,
+    "ask": 467.67,
+    "quote_ts": "2026-12-09T20:40:00.046882203Z"
+   },
+   "WDC": {
+    "px": 305.1,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:00.709738316Z",
+    "bid": 304.51,
+    "ask": 309,
+    "quote_ts": "2026-12-09T20:40:01.464703489Z"
+   },
+   "LLY": {
+    "px": 1412.37,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:00.589056522Z",
+    "bid": 1410.63,
+    "ask": 1430,
+    "quote_ts": "2026-12-09T20:40:01.859244227Z"
+   },
+   "DIS": {
+    "px": 132.5,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.226862173Z",
+    "bid": 132.48,
+    "ask": 133.5,
+    "quote_ts": "2026-12-09T20:40:01.385196654Z"
+   },
+   "CRL": {
+    "px": 338.55,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.395855947Z",
+    "bid": 338.33,
+    "ask": 359.34,
+    "quote_ts": "2026-12-09T20:40:01.773347853Z"
+   },
+   "HAS": {
+    "px": 120.19,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.206294314Z",
+    "bid": 120.06,
+    "ask": 126.88,
+    "quote_ts": "2026-12-09T20:40:01.320755745Z"
+   },
+   "AMD": {
+    "px": 423.995,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.465334461Z",
+    "bid": 423.55,
+    "ask": 424.23,
+    "quote_ts": "2026-12-09T20:40:01.264549254Z"
+   },
+   "GOOGL": {
+    "px": 280.17,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.431483207Z",
+    "bid": 279.97,
+    "ask": 282.39,
+    "quote_ts": "2026-12-09T20:40:01.895130358Z"
+   },
+   "MCHP": {
+    "px": 58.69,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:09.451642394Z",
+    "bid": 56.33,
+    "ask": 58.81,
+    "quote_ts": "2026-12-09T20:39:55.086063841Z"
+   },
+   "TAP": {
+    "px": 38.085,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:52.432144862Z",
+    "bid": 38.08,
+    "ask": 38.1,
+    "quote_ts": "2026-12-09T20:39:59.057097871Z"
+   },
+   "LH": {
+    "px": 384.58,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.247516849Z",
+    "bid": 384.41,
+    "ask": 405.01,
+    "quote_ts": "2026-12-09T20:40:01.290378964Z"
+   },
+   "CMG": {
+    "px": 40.655,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.572132753Z",
+    "bid": 40.65,
+    "ask": 40.66,
+    "quote_ts": "2026-12-09T20:40:01.892090624Z"
+   },
+   "ETN": {
+    "px": 332.01,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.772060066Z",
+    "bid": 315.45,
+    "ask": 336,
+    "quote_ts": "2026-12-09T20:40:01.480204296Z"
+   },
+   "XOM": {
+    "px": 162.26,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:56.512187993Z",
+    "bid": 162.24,
+    "ask": 163.81,
+    "quote_ts": "2026-12-09T20:40:01.342609204Z"
+   },
+   "CTSH": {
+    "px": 63.385,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:35.334273419Z",
+    "bid": 63.4,
+    "ask": 63.47,
+    "quote_ts": "2026-12-09T20:40:01.491916512Z"
+   },
+   "INTU": {
+    "px": 283.19,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:44.005211077Z",
+    "bid": 283.17,
+    "ask": 295.58,
+    "quote_ts": "2026-12-09T20:40:00.055455313Z"
+   },
+   "FCX": {
+    "px": 53.07,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.433866779Z",
+    "bid": 53.06,
+    "ask": 53.09,
+    "quote_ts": "2026-12-09T20:40:01.823559023Z"
+   },
+   "AMZN": {
+    "px": 255.5,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.220059368Z",
+    "bid": 255.28,
+    "ask": 255.88,
+    "quote_ts": "2026-12-09T20:40:01.613307418Z"
+   },
+   "BAC": {
+    "px": 46.09,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.443347417Z",
+    "bid": 46.09,
+    "ask": 46.1,
+    "quote_ts": "2026-12-09T20:40:01.87691059Z"
+   },
+   "WMT": {
+    "px": 125.495,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:56.839736706Z",
+    "bid": 125.51,
+    "ask": 125.53,
+    "quote_ts": "2026-12-09T20:40:01.77059562Z"
+   },
+   "NRG": {
+    "px": 99.355,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:17.481263358Z",
+    "bid": 99.32,
+    "ask": 99.95,
+    "quote_ts": "2026-12-09T20:40:01.356374433Z"
+   },
+   "CRM": {
+    "px": 174.73,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:58.55269084Z",
+    "bid": 174.56,
+    "ask": 174.94,
+    "quote_ts": "2026-12-09T20:40:01.479052042Z"
+   },
+   "STT": {
+    "px": 156.86,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:51.367876653Z",
+    "bid": 156.79,
+    "ask": 157.53,
+    "quote_ts": "2026-12-09T20:40:01.494329836Z"
+   },
+   "WMB": {
+    "px": 72.66,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:55.817681945Z",
+    "bid": 69.44,
+    "ask": 72.72,
+    "quote_ts": "2026-12-09T20:40:01.314056256Z"
+   },
+   "HPE": {
+    "px": 46.73,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.32959406Z",
+    "bid": 46.73,
+    "ask": 46.75,
+    "quote_ts": "2026-12-09T20:40:01.826276632Z"
+   },
+   "EL": {
+    "px": 111.5,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:56.518516248Z",
+    "bid": 111.38,
+    "ask": 118.28,
+    "quote_ts": "2026-12-09T20:39:59.308378627Z"
+   },
+   "ON": {
+    "px": 62.34,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:00.70821535Z",
+    "bid": 61.96,
+    "ask": 62.39,
+    "quote_ts": "2026-12-09T20:40:01.770800035Z"
+   },
+   "BRK.B": {
+    "px": 570.37,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:45.460195008Z",
+    "bid": 569.75,
+    "ask": 570.43,
+    "quote_ts": "2026-12-09T20:40:01.570315731Z"
+   },
+   "BRO": {
+    "px": 74.945,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:40.824931727Z",
+    "bid": 74.93,
+    "ask": 79.08,
+    "quote_ts": "2026-12-09T20:40:00.121246537Z"
+   },
+   "JPM": {
+    "px": 310.12,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:00.684570043Z",
+    "bid": 309.54,
+    "ask": 329.34,
+    "quote_ts": "2026-12-09T20:40:01.61933756Z"
+   },
+   "PWR": {
+    "px": 630.53,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:36:32.479512288Z",
+    "bid": 607.12,
+    "ask": 632.81,
+    "quote_ts": "2026-12-09T20:40:01.720151584Z"
+   },
+   "UNH": {
+    "px": 359.55,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:57.005107675Z",
+    "bid": 359.48,
+    "ask": 364,
+    "quote_ts": "2026-12-09T20:40:00.697997682Z"
+   },
+   "CVS": {
+    "px": 83.77,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.439554843Z",
+    "bid": 83.76,
+    "ask": 83.79,
+    "quote_ts": "2026-12-09T20:40:01.752229384Z"
+   },
+   "ORCL": {
+    "px": 98.26,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.085154696Z",
+    "bid": 98.27,
+    "ask": 99.94,
+    "quote_ts": "2026-12-09T20:40:01.758050409Z"
+   },
+   "BIIB": {
+    "px": 299.22,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:38:51.080569363Z",
+    "bid": 299.08,
+    "ask": 318.15,
+    "quote_ts": "2026-12-09T20:40:01.120112955Z"
+   },
+   "TT": {
+    "px": 409.235,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:16.081975098Z",
+    "bid": 389.57,
+    "ask": 428.11,
+    "quote_ts": "2026-12-09T20:39:44.352507132Z"
+   },
+   "NOW": {
+    "px": 83.72,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:50.077241152Z",
+    "bid": 83.77,
+    "ask": 83.8,
+    "quote_ts": "2026-12-09T20:40:01.806264191Z"
+   },
+   "ROL": {
+    "px": 37.225,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:59.1137543Z",
+    "bid": 37.23,
+    "ask": 37.24,
+    "quote_ts": "2026-12-09T20:40:01.806992892Z"
+   },
+   "NKE": {
+    "px": 34.89,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.209074535Z",
+    "bid": 34.88,
+    "ask": 34.89,
+    "quote_ts": "2026-12-09T20:40:01.375526Z"
+   },
+   "LEN": {
+    "px": 77.895,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:33.691374957Z",
+    "bid": 77.92,
+    "ask": 77.97,
+    "quote_ts": "2026-12-09T20:40:01.198936367Z"
+   },
+   "TGT": {
+    "px": 170.99,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.227059235Z",
+    "bid": 170.86,
+    "ask": 171.07,
+    "quote_ts": "2026-12-09T20:40:01.537518288Z"
+   },
+   "TSLA": {
+    "px": 348.875,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.509212737Z",
+    "bid": 348.5,
+    "ask": 355.28,
+    "quote_ts": "2026-12-09T20:40:01.644284832Z"
+   },
+   "LOW": {
+    "px": 233.735,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:38:47.242660916Z",
+    "bid": 222.18,
+    "ask": 234.34,
+    "quote_ts": "2026-12-09T20:40:01.594002251Z"
+   },
+   "NVDA": {
+    "px": 129.74,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.656419378Z",
+    "bid": 129.73,
+    "ask": 130.09,
+    "quote_ts": "2026-12-09T20:40:01.896137789Z"
+   },
+   "MMM": {
+    "px": 191.19,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:38:53.9727039Z",
+    "bid": 183.87,
+    "ask": 193.5,
+    "quote_ts": "2026-12-09T20:39:49.355503883Z"
+   },
+   "LULU": {
+    "px": 97.52,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:52.523713472Z",
+    "bid": 92.12,
+    "ask": 102.16,
+    "quote_ts": "2026-12-09T20:39:56.670796185Z"
+   },
+   "MRVL": {
+    "px": 148.44,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:35.438783125Z",
+    "bid": 146.5,
+    "ask": 152,
+    "quote_ts": "2026-12-09T20:39:58.312936014Z"
+   },
+   "LRCX": {
+    "px": 186.44,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:52.973774665Z",
+    "bid": 186.55,
+    "ask": 196.35,
+    "quote_ts": "2026-12-09T20:40:01.231306671Z"
+   },
+   "CSX": {
+    "px": 49.735,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:28.917235086Z",
+    "bid": 49.76,
+    "ask": 49.77,
+    "quote_ts": "2026-12-09T20:40:01.74656357Z"
+   },
+   "TRGP": {
+    "px": 310.15,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:39.27610725Z",
+    "bid": 296.81,
+    "ask": 310.57,
+    "quote_ts": "2026-12-09T20:40:01.789478653Z"
+   },
+   "FOX": {
+    "px": 63.09,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:28:50.590445603Z",
+    "bid": 63.32,
+    "ask": 63.38,
+    "quote_ts": "2026-12-09T20:40:01.369382353Z"
+   },
+   "COP": {
+    "px": 135.52,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:18.771364381Z",
+    "bid": 135.47,
+    "ask": 139,
+    "quote_ts": "2026-12-09T20:40:01.712262477Z"
+   },
+   "INTC": {
+    "px": 55.44,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.339916196Z",
+    "bid": 55.44,
+    "ask": 55.45,
+    "quote_ts": "2026-12-09T20:40:01.901965681Z"
+   },
+   "BA": {
+    "px": 160.59,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:57.161422244Z",
+    "bid": 160.56,
+    "ask": 160.8,
+    "quote_ts": "2026-12-09T20:40:01.633035023Z"
+   },
+   "SBAC": {
+    "px": 182.69,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:37:44.248192533Z",
+    "bid": 182.51,
+    "ask": 182.98,
+    "quote_ts": "2026-12-09T20:40:01.233913726Z"
+   },
+   "PLTR": {
+    "px": 186.7,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:52.078637668Z",
+    "bid": 186.73,
+    "ask": 190,
+    "quote_ts": "2026-12-09T20:40:01.458649147Z"
+   },
+   "NFLX": {
+    "px": 59.57,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:00.310356746Z",
+    "bid": 59.57,
+    "ask": 59.59,
+    "quote_ts": "2026-12-09T20:40:01.823200204Z"
+   },
+   "EQT": {
+    "px": 50.685,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:50.080950663Z",
+    "bid": 50.7,
+    "ask": 50.72,
+    "quote_ts": "2026-12-09T20:40:01.296756494Z"
+   },
+   "PEP": {
+    "px": 135.54,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:59.070969216Z",
+    "bid": 135.52,
+    "ask": 136.58,
+    "quote_ts": "2026-12-09T20:40:01.826962176Z"
+   },
+   "AAPL": {
+    "px": 349.59,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.719710083Z",
+    "bid": 349.57,
+    "ask": 349.63,
+    "quote_ts": "2026-12-09T20:40:01.894518333Z"
+   },
+   "TTD": {
+    "px": 15.515,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:35.405013318Z",
+    "bid": 15.53,
+    "ask": 15.54,
+    "quote_ts": "2026-12-09T20:40:01.262512667Z"
+   },
+   "HCA": {
+    "px": 473.6,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:55.017463646Z",
+    "bid": 448.78,
+    "ask": 495.45,
+    "quote_ts": "2026-12-09T20:40:01.256891055Z"
+   },
+   "MRNA": {
+    "px": 249.15,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:00.365503558Z",
+    "bid": 248.6,
+    "ask": 249.68,
+    "quote_ts": "2026-12-09T20:40:01.232478174Z"
+   },
+   "META": {
+    "px": 645.8,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.205313241Z",
+    "bid": 645.59,
+    "ask": 650.74,
+    "quote_ts": "2026-12-09T20:40:01.599117974Z"
+   },
+   "JBL": {
+    "px": 235.11,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:14.134604836Z",
+    "bid": 235.21,
+    "ask": 247.21,
+    "quote_ts": "2026-12-09T20:40:01.215300154Z"
+   },
+   "CDNS": {
+    "px": 309.53,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:39:45.119046838Z",
+    "bid": 309.42,
+    "ask": 318,
+    "quote_ts": "2026-12-09T20:40:01.411257146Z"
+   },
+   "FIS": {
+    "px": 24.53,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:00.973798807Z",
+    "bid": 24.53,
+    "ask": 24.54,
+    "quote_ts": "2026-12-09T20:40:01.901339669Z"
+   },
+   "CEG": {
+    "px": 237.96,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:40:01.220131399Z",
+    "bid": 237.25,
+    "ask": 252,
+    "quote_ts": "2026-12-09T20:40:01.265207688Z"
+   }
+  },
+  "decision": {
+   "LRCX": {
+    "px": 190.0,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:00.323274569Z",
+    "bid": 179.76,
+    "ask": 200.21,
+    "quote_ts": "2026-12-09T20:57:00.498269995Z"
+   },
+   "VRT": {
+    "px": 184.735,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:00.608731206Z",
+    "bid": 184.69,
+    "ask": 189,
+    "quote_ts": "2026-12-09T20:57:01.220738912Z"
+   },
+   "COP": {
+    "px": 136.12,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:52.575354562Z",
+    "bid": 136.08,
+    "ask": 138.99,
+    "quote_ts": "2026-12-09T20:57:01.650100741Z"
+   },
+   "INTU": {
+    "px": 284.365,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:51.122908352Z",
+    "bid": 284.31,
+    "ask": 295.58,
+    "quote_ts": "2026-12-09T20:57:00.283544551Z"
+   },
+   "AVGO": {
+    "px": 312.57,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.213073949Z",
+    "bid": 312.52,
+    "ask": 312.83,
+    "quote_ts": "2026-12-09T20:57:01.722252986Z"
+   },
+   "FOXA": {
+    "px": 71.095,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.688985168Z",
+    "bid": 71.08,
+    "ask": 71.1,
+    "quote_ts": "2026-12-09T20:57:01.674402476Z"
+   },
+   "UNH": {
+    "px": 360.31,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.603902811Z",
+    "bid": 359.99,
+    "ask": 360.42,
+    "quote_ts": "2026-12-09T20:57:01.699216191Z"
+   },
+   "JBL": {
+    "px": 239.48,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:59.211928619Z",
+    "bid": 225.53,
+    "ask": 247.21,
+    "quote_ts": "2026-12-09T20:56:59.217090111Z"
+   },
+   "MCHP": {
+    "px": 60.265,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:59.567013239Z",
+    "bid": 60.23,
+    "ask": 60.34,
+    "quote_ts": "2026-12-09T20:57:01.553288217Z"
+   },
+   "BRK.B": {
+    "px": 571.41,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.394195857Z",
+    "bid": 569.75,
+    "ask": 598,
+    "quote_ts": "2026-12-09T20:57:01.667820261Z"
+   },
+   "TT": {
+    "px": 412.915,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.646697797Z",
+    "bid": 389.57,
+    "ask": 413.01,
+    "quote_ts": "2026-12-09T20:56:59.974652201Z"
+   },
+   "TSLA": {
+    "px": 349.015,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.867560692Z",
+    "bid": 348.81,
+    "ask": 349.68,
+    "quote_ts": "2026-12-09T20:57:00.794687253Z"
+   },
+   "CPRT": {
+    "px": 30.595,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.259173573Z",
+    "bid": 30.59,
+    "ask": 30.6,
+    "quote_ts": "2026-12-09T20:57:01.870455467Z"
+   },
+   "TAP": {
+    "px": 38.185,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:00.675762298Z",
+    "bid": 38,
+    "ask": 38.21,
+    "quote_ts": "2026-12-09T20:57:01.710097329Z"
+   },
+   "NRG": {
+    "px": 101.415,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:49.588520468Z",
+    "bid": 101.35,
+    "ask": 101.48,
+    "quote_ts": "2026-12-09T20:57:01.839324965Z"
+   },
+   "DAL": {
+    "px": 82.27,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.644710868Z",
+    "bid": 82.25,
+    "ask": 82.28,
+    "quote_ts": "2026-12-09T20:57:01.468411604Z"
+   },
+   "STT": {
+    "px": 158.73,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:39.848377934Z",
+    "bid": 149.02,
+    "ask": 165.73,
+    "quote_ts": "2026-12-09T20:56:51.242679001Z"
+   },
+   "SPY": {
+    "px": 723.355,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.86482913Z",
+    "bid": 723.3,
+    "ask": 723.42,
+    "quote_ts": "2026-12-09T20:57:01.825914745Z"
+   },
+   "CTSH": {
+    "px": 63.585,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.202933005Z",
+    "bid": 63.58,
+    "ask": 63.59,
+    "quote_ts": "2026-12-09T20:57:01.294605131Z"
+   },
+   "AMD": {
+    "px": 433.18,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:54.827239275Z",
+    "bid": 432.67,
+    "ask": 432.92,
+    "quote_ts": "2026-12-09T20:57:01.873906536Z"
+   },
+   "CEG": {
+    "px": 241.72,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:57.72382715Z",
+    "bid": 241.57,
+    "ask": 252,
+    "quote_ts": "2026-12-09T20:57:01.838224198Z"
+   },
+   "FCX": {
+    "px": 53.915,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:58.80199258Z",
+    "bid": 53.92,
+    "ask": 53.93,
+    "quote_ts": "2026-12-09T20:57:01.755996632Z"
+   },
+   "KHC": {
+    "px": 24.63,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:50.424632165Z",
+    "bid": 24.64,
+    "ask": 24.65,
+    "quote_ts": "2026-12-09T20:57:01.587300784Z"
+   },
+   "MCD": {
+    "px": 282.6,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:54.60434856Z",
+    "bid": 282.57,
+    "ask": 282.74,
+    "quote_ts": "2026-12-09T20:57:01.875014463Z"
+   },
+   "AMZN": {
+    "px": 257.39,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.603385229Z",
+    "bid": 257.31,
+    "ask": 257.4,
+    "quote_ts": "2026-12-09T20:57:01.703785415Z"
+   },
+   "WMT": {
+    "px": 126.035,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.092794593Z",
+    "bid": 126.03,
+    "ask": 126.09,
+    "quote_ts": "2026-12-09T20:57:01.743638764Z"
+   },
+   "AEP": {
+    "px": 127.79,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:00.083062136Z",
+    "bid": 127.8,
+    "ask": 127.86,
+    "quote_ts": "2026-12-09T20:57:01.075403213Z"
+   },
+   "STX": {
+    "px": 534.355,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:44.787569201Z",
+    "bid": 500,
+    "ask": 540,
+    "quote_ts": "2026-12-09T20:56:59.485453012Z"
+   },
+   "MMM": {
+    "px": 192.44,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:55.264160833Z",
+    "bid": 183.87,
+    "ask": 192.64,
+    "quote_ts": "2026-12-09T20:57:00.969443482Z"
+   },
+   "LULU": {
+    "px": 98.435,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.33618839Z",
+    "bid": 92.12,
+    "ask": 98.44,
+    "quote_ts": "2026-12-09T20:57:01.394025992Z"
+   },
+   "WMB": {
+    "px": 73.225,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.593981238Z",
+    "bid": 73.22,
+    "ask": 73.24,
+    "quote_ts": "2026-12-09T20:57:01.647800446Z"
+   },
+   "SNDK": {
+    "px": 92.49,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.736950599Z",
+    "bid": 92.44,
+    "ask": 93,
+    "quote_ts": "2026-12-09T20:57:01.658788617Z"
+   },
+   "AME": {
+    "px": 237.19,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.476703007Z",
+    "bid": 236.92,
+    "ask": 249.76,
+    "quote_ts": "2026-12-09T20:57:01.490888977Z"
+   },
+   "PWR": {
+    "px": 640.29,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:00.589654441Z",
+    "bid": 607.12,
+    "ask": 640.56,
+    "quote_ts": "2026-12-09T20:57:00.909176862Z"
+   },
+   "MRVL": {
+    "px": 152.23,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:58.148591784Z",
+    "bid": 151.52,
+    "ask": 154,
+    "quote_ts": "2026-12-09T20:57:00.131908259Z"
+   },
+   "FIS": {
+    "px": 24.725,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.176445235Z",
+    "bid": 24.72,
+    "ask": 24.73,
+    "quote_ts": "2026-12-09T20:57:01.580056691Z"
+   },
+   "ON": {
+    "px": 63.9,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:00.069971007Z",
+    "bid": 61.14,
+    "ask": 63.99,
+    "quote_ts": "2026-12-09T20:57:01.497773245Z"
+   },
+   "CMG": {
+    "px": 40.69,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.646187312Z",
+    "bid": 40.68,
+    "ask": 40.69,
+    "quote_ts": "2026-12-09T20:57:01.800388592Z"
+   },
+   "MSFT": {
+    "px": 457.1,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.815805574Z",
+    "bid": 457.06,
+    "ask": 457.23,
+    "quote_ts": "2026-12-09T20:57:01.507382939Z"
+   },
+   "LITE": {
+    "px": 579.51,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.072427876Z",
+    "bid": 579.05,
+    "ask": 580.88,
+    "quote_ts": "2026-12-09T20:57:01.068152789Z"
+   },
+   "ORCL": {
+    "px": 99.0,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:59.798859182Z",
+    "bid": 98.98,
+    "ask": 99.07,
+    "quote_ts": "2026-12-09T20:57:01.644486259Z"
+   },
+   "TRGP": {
+    "px": 312.22,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:59.195359049Z",
+    "bid": 296.81,
+    "ask": 312.36,
+    "quote_ts": "2026-12-09T20:57:01.553087996Z"
+   },
+   "ZBRA": {
+    "px": 323.05,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:56.964128393Z",
+    "bid": 322.9,
+    "ask": 323.2,
+    "quote_ts": "2026-12-09T20:57:01.879346096Z"
+   },
+   "JPM": {
+    "px": 312.87,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.612026442Z",
+    "bid": 308.25,
+    "ask": 313.51,
+    "quote_ts": "2026-12-09T20:57:01.378428269Z"
+   },
+   "HCA": {
+    "px": 475.5,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:46.665489528Z",
+    "bid": 475.56,
+    "ask": 475.88,
+    "quote_ts": "2026-12-09T20:57:01.678569839Z"
+   },
+   "MRNA": {
+    "px": 250.3,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:42.678178139Z",
+    "bid": 235.69,
+    "ask": 261.86,
+    "quote_ts": "2026-12-09T20:56:55.703447463Z"
+   },
+   "HUM": {
+    "px": 423.79,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:52.651225786Z",
+    "bid": 423.4,
+    "ask": 444.78,
+    "quote_ts": "2026-12-09T20:57:00.060201648Z"
+   },
+   "CRL": {
+    "px": 341.38,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:59.353533823Z",
+    "bid": 340.7,
+    "ask": 359.34,
+    "quote_ts": "2026-12-09T20:56:54.131742613Z"
+   },
+   "GOOGL": {
+    "px": 282.405,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.273948225Z",
+    "bid": 282.32,
+    "ask": 282.4,
+    "quote_ts": "2026-12-09T20:57:01.882172208Z"
+   },
+   "TGT": {
+    "px": 171.8,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.643311694Z",
+    "bid": 163.87,
+    "ask": 171.87,
+    "quote_ts": "2026-12-09T20:57:01.780078847Z"
+   },
+   "DIS": {
+    "px": 133.215,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:00.26414925Z",
+    "bid": 132.94,
+    "ask": 133.27,
+    "quote_ts": "2026-12-09T20:57:00.622004128Z"
+   },
+   "ETN": {
+    "px": 336.34,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:59.80700035Z",
+    "bid": 336.27,
+    "ask": 336.4,
+    "quote_ts": "2026-12-09T20:57:00.0853689Z"
+   },
+   "LOW": {
+    "px": 235.29,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:49.241710611Z",
+    "bid": 235.02,
+    "ask": 235.36,
+    "quote_ts": "2026-12-09T20:57:01.730331469Z"
+   },
+   "TPL": {
+    "px": 275.2,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:21.390987943Z",
+    "bid": 275.18,
+    "ask": 289.57,
+    "quote_ts": "2026-12-09T20:56:54.13899796Z"
+   },
+   "SMCI": {
+    "px": 23.78,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.767594958Z",
+    "bid": 23.78,
+    "ask": 23.8,
+    "quote_ts": "2026-12-09T20:57:01.783866927Z"
+   },
+   "IDXX": {
+    "px": 719.125,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:52.105771144Z",
+    "bid": 718.31,
+    "ask": 752.55,
+    "quote_ts": "2026-12-09T20:56:56.231129241Z"
+   },
+   "VEEV": {
+    "px": 276.54,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:55.485957188Z",
+    "bid": 276.55,
+    "ask": 285.96,
+    "quote_ts": "2026-12-09T20:57:01.442852612Z"
+   },
+   "NVDA": {
+    "px": 131.295,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.37708024Z",
+    "bid": 131.11,
+    "ask": 131.3,
+    "quote_ts": "2026-12-09T20:57:01.814841618Z"
+   },
+   "AAPL": {
+    "px": 351.95,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.746963464Z",
+    "bid": 351.93,
+    "ask": 351.97,
+    "quote_ts": "2026-12-09T20:57:01.661041379Z"
+   },
+   "INTC": {
+    "px": 56.83,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.759157866Z",
+    "bid": 56.83,
+    "ask": 56.84,
+    "quote_ts": "2026-12-09T20:57:01.877714628Z"
+   },
+   "XOM": {
+    "px": 163.32,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:52.870226366Z",
+    "bid": 153.95,
+    "ask": 171.91,
+    "quote_ts": "2026-12-09T20:56:59.582204023Z"
+   },
+   "EQT": {
+    "px": 51.16,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:50.427219453Z",
+    "bid": 51.13,
+    "ask": 51.15,
+    "quote_ts": "2026-12-09T20:57:01.648159254Z"
+   },
+   "HAS": {
+    "px": 120.255,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:58.674960927Z",
+    "bid": 120.24,
+    "ask": 120.42,
+    "quote_ts": "2026-12-09T20:57:01.658750428Z"
+   },
+   "COIN": {
+    "px": 107.35,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:59.232164155Z",
+    "bid": 100.37,
+    "ask": 107.43,
+    "quote_ts": "2026-12-09T20:57:00.804654466Z"
+   },
+   "LLY": {
+    "px": 1410.37,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:00.191686329Z",
+    "bid": 1409.45,
+    "ask": 1410.72,
+    "quote_ts": "2026-12-09T20:57:01.014591532Z"
+   },
+   "BIIB": {
+    "px": 302.04,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:57.7606309Z",
+    "bid": 283.44,
+    "ask": 318.15,
+    "quote_ts": "2026-12-09T20:56:50.555747808Z"
+   },
+   "CSX": {
+    "px": 49.935,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.887383327Z",
+    "bid": 49.94,
+    "ask": 49.95,
+    "quote_ts": "2026-12-09T20:57:01.889794507Z"
+   },
+   "CDNS": {
+    "px": 311.465,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:30.744196842Z",
+    "bid": 295.65,
+    "ask": 311.77,
+    "quote_ts": "2026-12-09T20:57:00.33330896Z"
+   },
+   "PEP": {
+    "px": 136.42,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:59.079601338Z",
+    "bid": 136.42,
+    "ask": 136.45,
+    "quote_ts": "2026-12-09T20:57:01.55101603Z"
+   },
+   "CTVA": {
+    "px": 8.115,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.480294913Z",
+    "bid": 8.11,
+    "ask": 8.12,
+    "quote_ts": "2026-12-09T20:57:01.093319779Z"
+   },
+   "NKE": {
+    "px": 35.325,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.745348179Z",
+    "bid": 35.32,
+    "ask": 35.33,
+    "quote_ts": "2026-12-09T20:57:01.758557934Z"
+   },
+   "META": {
+    "px": 650.645,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:00.030686845Z",
+    "bid": 650.52,
+    "ask": 650.89,
+    "quote_ts": "2026-12-09T20:57:01.293105Z"
+   },
+   "TTWO": {
+    "px": 240.4,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:00.607086233Z",
+    "bid": 232.68,
+    "ask": 251.84,
+    "quote_ts": "2026-12-09T20:56:54.220980704Z"
+   },
+   "BRO": {
+    "px": 74.87,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.337937972Z",
+    "bid": 74.86,
+    "ask": 75.03,
+    "quote_ts": "2026-12-09T20:57:01.843523457Z"
+   },
+   "BAC": {
+    "px": 46.315,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.693651592Z",
+    "bid": 46.31,
+    "ask": 46.32,
+    "quote_ts": "2026-12-09T20:57:01.799378449Z"
+   },
+   "NFLX": {
+    "px": 59.86,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:56.230672083Z",
+    "bid": 59.86,
+    "ask": 59.87,
+    "quote_ts": "2026-12-09T20:57:01.759689671Z"
+   },
+   "VLO": {
+    "px": 347.38,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:57.40345315Z",
+    "bid": 324.48,
+    "ask": 347.66,
+    "quote_ts": "2026-12-09T20:56:50.379455021Z"
+   },
+   "EQIX": {
+    "px": 1014.38,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.652782515Z",
+    "bid": 957.16,
+    "ask": 1014.45,
+    "quote_ts": "2026-12-09T20:57:01.591388305Z"
+   },
+   "WDC": {
+    "px": 313.38,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:58.052498854Z",
+    "bid": 298,
+    "ask": 313.39,
+    "quote_ts": "2026-12-09T20:57:00.074920787Z"
+   },
+   "LEN": {
+    "px": 79.15,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.65442444Z",
+    "bid": 79.14,
+    "ask": 79.24,
+    "quote_ts": "2026-12-09T20:57:01.655102308Z"
+   },
+   "SBAC": {
+    "px": 185.1,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:48.004890618Z",
+    "bid": 175.5,
+    "ask": 185.22,
+    "quote_ts": "2026-12-09T20:57:01.01515043Z"
+   },
+   "FOX": {
+    "px": 63.73,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:19.871169154Z",
+    "bid": 63.71,
+    "ask": 63.74,
+    "quote_ts": "2026-12-09T20:57:01.818573454Z"
+   },
+   "PSX": {
+    "px": 249.51,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:53.950954609Z",
+    "bid": 249.44,
+    "ask": 258.4,
+    "quote_ts": "2026-12-09T20:56:53.961800901Z"
+   },
+   "PANW": {
+    "px": 454.55,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:56.195505128Z",
+    "bid": 454.32,
+    "ask": 455.17,
+    "quote_ts": "2026-12-09T20:57:01.72279273Z"
+   },
+   "CRM": {
+    "px": 175.1,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.186609008Z",
+    "bid": 175.04,
+    "ask": 175.12,
+    "quote_ts": "2026-12-09T20:57:01.670188731Z"
+   },
+   "ROL": {
+    "px": 37.5,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.267314863Z",
+    "bid": 37.5,
+    "ask": 37.51,
+    "quote_ts": "2026-12-09T20:57:01.511934277Z"
+   },
+   "NOW": {
+    "px": 84.095,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.708297177Z",
+    "bid": 84.09,
+    "ask": 84.1,
+    "quote_ts": "2026-12-09T20:57:01.708759562Z"
+   },
+   "BA": {
+    "px": 162.05,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:59.610851838Z",
+    "bid": 162.04,
+    "ask": 163.94,
+    "quote_ts": "2026-12-09T20:57:00.328020991Z"
+   },
+   "EL": {
+    "px": 112.615,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:00.176043319Z",
+    "bid": 112.6,
+    "ask": 112.71,
+    "quote_ts": "2026-12-09T20:57:01.284118414Z"
+   },
+   "HPE": {
+    "px": 47.09,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.259455045Z",
+    "bid": 47.07,
+    "ask": 47.09,
+    "quote_ts": "2026-12-09T20:57:01.767155762Z"
+   },
+   "CVS": {
+    "px": 83.82,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:00.016212919Z",
+    "bid": 83.01,
+    "ask": 85.01,
+    "quote_ts": "2026-12-09T20:57:01.755574538Z"
+   },
+   "PLTR": {
+    "px": 188.18,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:59.889797402Z",
+    "bid": 177.5,
+    "ask": 188.24,
+    "quote_ts": "2026-12-09T20:57:01.697880377Z"
+   },
+   "BSX": {
+    "px": 43.825,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:00.376224649Z",
+    "bid": 43.82,
+    "ask": 43.83,
+    "quote_ts": "2026-12-09T20:57:01.107721944Z"
+   },
+   "LH": {
+    "px": 386.47,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:47.936617006Z",
+    "bid": 386.3,
+    "ask": 405.01,
+    "quote_ts": "2026-12-09T20:56:46.56633745Z"
+   },
+   "TJX": {
+    "px": 137.655,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:58.422391264Z",
+    "bid": 137.62,
+    "ask": 139.99,
+    "quote_ts": "2026-12-09T20:57:00.034103816Z"
+   },
+   "TTD": {
+    "px": 15.565,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:57:01.455839468Z",
+    "bid": 15.56,
+    "ask": 15.57,
+    "quote_ts": "2026-12-09T20:57:01.502015277Z"
+   },
+   "QCOM": {
+    "px": 159.29,
+    "src": "latestTrade",
+    "trade_ts": "2026-12-09T20:56:49.258420739Z",
+    "bid": 150.98,
+    "ask": 159.27,
+    "quote_ts": "2026-12-09T20:57:01.397934985Z"
+   }
+  }
+ },
+ "entry_check": {},
+ "a2": null,
+ "a3": null,
+ "halt": null,
+ "valuation_hold": null,
+ "margin": {
+  "gross": 1.0036,
+  "multiplier": 4.0,
+  "shorting_enabled": true,
+  "regt_buying_power": 86214.38,
+  "problems": []
+ },
+ "p9": {
+  "day": "2026-12-09",
+  "state": {
+   "spy": 724.36,
+   "ma": 732.8391,
+   "up": false,
+   "sleeve": 0.7,
+   "session": "2026-12-08"
+  },
+  "core_w": 0.7,
+  "overlay_k": 0.3333333333333333,
+  "lambda": 0.3333333333333333,
+  "model_target": {
+   "EQIX": 0.09022491348161019,
+   "BIIB": 0.09453103998771675,
+   "BSX": -0.09174494788490371,
+   "ORCL": -0.01909137143655467,
+   "FIS": -0.03843826643714879,
+   "FOX": 0.04426151739547984,
+   "PANW": 0.08107065028594236,
+   "DIS": 0.033865948877704936,
+   "CVS": -0.022550007436334837,
+   "BA": 0.04048232057027679,
+   "NVDA": -0.02691119354885497,
+   "WMT": 0.02879662943005006,
+   "TTWO": 0.02679171632574328,
+   "TGT": -0.030564308522299972,
+   "LITE": -0.0464414400457314,
+   "SMCI": -0.021722947834766304,
+   "AAPL": -0.026216985354002232,
+   "SPY": 0.14703355057713435
+  },
+  "account_target": {
+   "EQIX": 0.03007497116053673,
+   "BIIB": 0.03151034666257225,
+   "BSX": -0.030581649294967903,
+   "ORCL": -0.006363790478851557,
+   "FIS": -0.012812755479049595,
+   "FOX": 0.014753839131826612,
+   "PANW": 0.027023550095314118,
+   "DIS": 0.011288649625901644,
+   "CVS": -0.007516669145444945,
+   "BA": 0.01349410685675893,
+   "NVDA": -0.008970397849618322,
+   "WMT": 0.009598876476683352,
+   "TTWO": 0.008930572108581093,
+   "TGT": -0.010188102840766657,
+   "LITE": -0.015480480015243799,
+   "SMCI": -0.0072409826115887675,
+   "AAPL": -0.008738995118000744,
+   "SPY": 0.7490111835257114
+  },
+  "gross": 1.0035799184774183,
+  "problems": [],
+  "halted": false
+ },
+ "submitted_at": "2026-12-09T21:00:09+00:00",
+ "control_early": "9 own lots checked at the live time"
+}
