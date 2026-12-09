@@ -1,0 +1,64 @@
+{
+ "plan": "reports/research/headline_quality/PREREG_headline_quality.md",
+ "threshold": 0.61,
+ "model_sha256": "8910225a02814f2a91432841d53cbb70628fb2fae9f4f187a27c38ca81ca5fb9",
+ "scores_sha256": "79dd51d26741da8b2719aea4690bbb728b860961caa98046695816fdec4f5964",
+ "scores_path": "$CRYPTO_DATA/hq/scores.parquet",
+ "code_sha256": {
+  "hq.py": "ff5b85ecd143a764134b73143a2b8ac6dbc04c64cdf6be943da6891f2ac88e6c",
+  "apply.py": "725fdf77889838bc9517b30e1aca88e0cead1d2c5010c2fcfc1661fe89aec4f2",
+  "sample.py": "a6c98f2dbd7fcd89e0ba8e610416191ba8651adb593a1422f520e1f9694bdedf"
+ },
+ "unique_keys_scored": 430736,
+ "informative_keys": 102451,
+ "kept_2020_2024": 343114,
+ "kept_unique_keys": 343114,
+ "missing_keys": 0,
+ "coverage_ok": true,
+ "by_year": {
+  "2020": {
+   "kept": 15850,
+   "informative": 4170
+  },
+  "2021": {
+   "kept": 34561,
+   "informative": 10150
+  },
+  "2022": {
+   "kept": 51584,
+   "informative": 13861
+  },
+  "2023": {
+   "kept": 78710,
+   "informative": 17914
+  },
+  "2024": {
+   "kept": 162409,
+   "informative": 33263
+  }
+ },
+ "by_archive": {
+  "cryptocompare": {
+   "kept": 187937,
+   "informative": 31881
+  },
+  "cryptopanic": {
+   "kept": 82821,
+   "informative": 19874
+  },
+  "cryptovision": {
+   "kept": 72356,
+   "informative": 27603
+  }
+ },
+ "by_coin_2020_2021": {
+  "btc": {
+   "kept": 14089,
+   "informative": 2369
+  },
+  "eth": {
+   "kept": 16447,
+   "informative": 2677
+  }
+ }
+}
