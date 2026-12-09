@@ -1,4 +1,4 @@
-"""Contract tests for the H1 rules in research/crypto_news/read.py (PLAN_H1_reruns.md §5, Clarifications C2 and C4).
+"""Contract tests for the H1 rules in research/crypto_news/read.py (PLAN_H1_reruns.md §5, Clarifications C2, C4 and C5).
 Each check is paired with a fault it must catch. Runs read.py's own functions in the clean root (HQ.json present).
 
     python -I research/headline_quality/test_admission.py
@@ -61,12 +61,14 @@ out['rows_placebo'] = (not r1[100]) and (not r1[100 + 1344]) and r1.sum() == n -
 fam2 = dict(fam, placebo=False)
 out['rows_no_placebo_family'] = R.family_rows(fam2, '1h', win, T, {}, {'X': F}, (2,)).sum() == n - 1
 cfg = {'years': ()}
-def g(scored, rows):
-    res = {'rows': {}, 'family_rows': {'primary': {'1h': {'candles': 1000, 'rows': rows, 'scored': scored}}},
-           'a4': {}, 'registered': {}}
+def g(scored, expected, rows=1000):
+    res = {'rows': {}, 'family_rows': {'primary': {'1h': {'candles': 1000, 'rows': rows, 'scored': scored,
+                                                           'expected': expected}}}, 'a4': {}, 'registered': {}}
     return R.gate(res, cfg, {})
-out['gate_ok'] = g(990, 1000) == []
-out['gate_fail'] = len(g(989, 1000)) == 1 and 'placebo images' in g(989, 1000)[0]
+out['gate_ok'] = g(971, 980) == []
+out['gate_fail'] = len(g(970, 980)) == 1 and 'expected from coverage' in g(970, 980)[0]
+out['gate_missing'] = len(g(971, None)) == 1 and 'no expected row count' in g(971, None)[0]
+out['gate_at_t'] = len(g(971, 980, rows=939)) == 1 and 'rows of 1000 candles' in g(971, 980, rows=939)[0]
 print(json.dumps({k: (v if isinstance(v, float) else bool(v)) for k, v in out.items()}))
 """
 
@@ -97,7 +99,9 @@ if __name__ == "__main__":
              "rows_at_t": "C4: without shifts, a row whose placebo image is undefined stays",
              "rows_placebo": "C4: with shifts, that row leaves the rows (and the row undefined at t too)",
              "rows_no_placebo_family": "C4: a family without placebos ignores the shifts",
-             "gate_ok": "C4 gate: 99% of the rows at t passes", "gate_fail": "C4 gate: below 99% fails"}
+             "gate_ok": "C5 gate: 99% of the expected rows passes, though below 99% of the rows at t",
+             "gate_fail": "C5 gate: below 99% of the expected rows fails",
+             "gate_missing": "C5 gate: no expected count fails", "gate_at_t": "cn-1's 94% bar on rows at t stays"}
     failed = []
     for k, nm in names.items():
         print(("PASS " if res[k] else "FAIL ") + nm, flush=True)

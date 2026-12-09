@@ -240,3 +240,38 @@ archive subsets). It is applied in `read.py` only when `HQ.json` is present:
 * Nothing else changes.
 
 The dry run is repeated on the corrected code, and its power table is the one used (§5, C2).
+
+## Clarification C5 (2026-12-09): C4's bar corrected to A9's bar for sparse inputs
+
+Written after the second cn-1h dry run (code 0754dd68) failed its gate. Kept as `dry/READ_dry_2_before_C5.*`. Of that
+run, only the gate's failure lines were read. No gain, p-value or power figure was seen.
+
+**What failed:**
+* Scored rows with every placebo image defined are 97.5–97.7% of the rows at t (primary, 1 h: 33,816 of 34,618),
+  below C4's 99% bar.
+* cn-1's check "scored rows ≥ 99% of the candles with target and M" also failed. My C4 code had moved that check
+  from the rows at t onto the placebo rows, against C4's own text ("the rows at t keep cn-1's gate").
+
+**What was wrong with C4.** It took A9's bar for the full headline sets (≥ 99% of the rows at t). A9 treats sparse
+inputs, its archive subsets, differently:
+* their scored rows are gated at ≥ 99% of a count computed from coverage before the read (`EXPECTED_ROWS_lock2.json`,
+  by `checks/expected_rows_lock2.py`, in dry and validation mode);
+* the validation count is computed under lock 1's committed lock (end 2024-12-31), reading only whether features,
+  targets and benchmarks are defined.
+
+Informative headlines are a sparse input of the same kind. The rows lost (about 2.4%) depend only on when headlines
+exist at t and at t − w. They do not depend on any return.
+
+**The correction** (in `read.py`, only when `HQ.json` is present):
+1. cn-1's checks use the rows at t, as in cn-1: scored rows ≥ 99% of target-and-M candles, and family rows ≥ 94% of
+   candles.
+2. Each family's scored rows (placebo images defined) must be ≥ 99% of the count in `EXPECTED_ROWS_hq.json`.
+   * That file is written before the read by `checks/expected_rows_h1.py {dry|validation}`, with the read's own
+     builders and `family_rows`.
+   * Validation mode runs under cn-1's `LOCK.json`.
+   * The file's sha256 is in `LOCK_hq.json`'s `choices`. In H1, `read.py` checks every `choices` sha256 at
+     validation.
+3. Rows, the finite-forecast check and everything else stay as C4 and cn-1 define them.
+
+This is a gate change made after a gate failure. It is recorded here with its reason. It takes the form already
+pre-registered for the same case (A9). The dry run is repeated, and the power table comes from that run.

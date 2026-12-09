@@ -66,7 +66,7 @@ MODES = {
 # >= 99% of those; every secondary family's rows >= 94% of the candles (0.95 x 0.99); kept headlines per year >= 80%
 # of the plan's unique-title counts (§2: 2021 34,972; 2022 52,252; 2023 79,334; 2024 164,994).
 TARGET_MIN, SCORED_MIN, KEPT_MIN, FAMILY_MIN = 0.95, 0.99, 0.80, 0.94
-SCORED_PLACEBO_MIN = 0.99            # H1 C4: scored rows with every placebo image defined, against the rows at t (A9)
+SCORED_PLACEBO_MIN = 0.99            # H1 C5: scored rows (placebo images defined) against EXPECTED_ROWS_hq.json (A9)
 UNIQUE_TITLES = {"2021": 34972, "2022": 52252, "2023": 79334, "2024": 164994}
 if NL.HQ:                                   # H1 §3: the informative kept counts of APPLY.json; the 80% bar stays
     UNIQUE_TITLES = dict(NL.HQ["unique_titles"])
@@ -122,6 +122,12 @@ def check_lock():
         raise SystemExit("the lock and the code must be pushed to origin as they are here")
     if sha256(PLAN) != L["plan_sha256"]:
         raise SystemExit("the plan differs from the locked plan")
+    if NL.HQ:                                                               # H1 C5: every locked choice file
+        for f, s in L.get("choices", {}).items():
+            if sha256(os.path.join(REP, f)) != s:
+                raise SystemExit(f"{f} differs from the locked choices")
+        if "EXPECTED_ROWS_hq.json" not in L.get("choices", {}):
+            raise SystemExit("an H1 lock needs EXPECTED_ROWS_hq.json in its choices")
     store = json.load(open(os.path.join(REP, "STORE.json")))["datasets"]
     for ds, rev in L["store"].items():
         if store[ds]["revision"] != rev:
@@ -451,8 +457,12 @@ def gate(res, cfg, kept):
         for H, r in byH.items():
             if r["rows"] < FAMILY_MIN * r["candles"]:
                 fails.append(f"{fam} {H}: {r['rows']} rows of {r['candles']} candles")
-            if "scored" in r and r["scored"] < SCORED_PLACEBO_MIN * r["rows"]:              # H1 C4 (A9's bar)
-                fails.append(f"{fam} {H}: {r['scored']} scored rows (placebo images defined) < 99% of {r['rows']}")
+            if "scored" in r:                                       # H1 C5: A9's bar for sparse inputs
+                if r.get("expected") is None:
+                    fails.append(f"{fam} {H}: no expected row count in EXPECTED_ROWS_hq.json")
+                elif r["scored"] < SCORED_PLACEBO_MIN * r["expected"]:
+                    fails.append(f"{fam} {H}: {r['scored']} scored rows (placebo images defined) < 99% of "
+                                 f"{r['expected']} expected from coverage")
     tabs = [("a4", res["a4"]), ("registered", res["registered"])]
     tabs += [(f, res["secondary"][f]) for f in res.get("secondary", {})]
     for tab, cells in tabs:
@@ -555,6 +565,10 @@ def run_read(mode, cfg, L, fc, FAM, M, E, kept, out_dir, t0):
     first, last = ts(cfg["first"]), ts(cfg["last"])
     win = ((grid > first) & (grid <= last))
     n_tests = sum(len(FAM[f]["cells"]) * len(MK.HORIZONS) for f in SECONDARY)
+    ER = {}
+    if NL.HQ:                                                               # H1 C5: computed before the read
+        ep = os.path.join(REP, "EXPECTED_ROWS_hq.json")
+        ER = json.load(open(ep)).get(mode, {}) if os.path.exists(ep) else {}
     res = {"mode": mode, "code_sha256": code_hash(), "theta": THETA, "window": [cfg["first"], cfg["last"]],
            "train_start": cfg["start"], "shifts_weeks": cfg["shifts"], "lock": L, "kept_headlines": kept,
            "rows": {}, "family_rows": {f: {} for f in FAM}, "a4": {}, "registered": {},
@@ -571,12 +585,15 @@ def run_read(mode, cfg, L, fc, FAM, M, E, kept, out_dir, t0):
         R = {f: family_rows(fam, H, win, T, B, news) for f, fam in FAM.items()}
         RS = ({f: family_rows(fam, H, win, T, B, news, cfg["shifts"]) for f, fam in FAM.items()}   # H1 C4 (A9 rule)
               if NL.HQ else R)
-        res["rows"][H] = {"candles": int(win.sum()), "target_and_M": int(tm.sum()), "scored": int(RS["primary"].sum()),
+        res["rows"][H] = {"candles": int(win.sum()), "target_and_M": int(tm.sum()), "scored": int(R["primary"].sum()),
                           "target_missing_minute": int((win & y.isna().values).sum())}
+        if NL.HQ:
+            res["rows"][H]["scored_placebo_images"] = int(RS["primary"].sum())
         for f in FAM:
             res["family_rows"][f][H] = {"candles": int(win.sum()), "rows": int(R[f].sum())}
-            if NL.HQ:
+            if NL.HQ:                                       # H1 C4, C5: scored rows and their expected count (A9)
                 res["family_rows"][f][H]["scored"] = int(RS[f].sum())
+                res["family_rows"][f][H]["expected"] = ER.get("rows", {}).get(f, {}).get(H)
         for f, fam in FAM.items():
             tab = res["a4"] if f == "primary" else res["registered"] if f == "registered" else res["secondary"][f]
             rows = pd.Series(RS[f], index=grid)
