@@ -1,4 +1,4 @@
-"""Contract tests for the H1 admission rule in research/crypto_news/read.py (PLAN_H1_reruns.md §5, Clarification C2).
+"""Contract tests for the H1 rules in research/crypto_news/read.py (PLAN_H1_reruns.md §5, Clarifications C2 and C4).
 Each check is paired with a fault it must catch. Runs read.py's own functions in the clean root (HQ.json present).
 
     python -I research/headline_quality/test_admission.py
@@ -46,6 +46,27 @@ for bad in ({'power': L['power']}, {'N': 100}, {'N': 100, 'power': {'15m|A1|ridg
     except SystemExit:
         out.setdefault('refuse', []).append(True)
 out['refuse'] = all(out['refuse'])
+# C4: placebo images enter the row rule (synthetic grid of 10 weeks; shift 2 weeks = 1,344 rows)
+import pandas as pd
+n = 672 * 10
+grid = pd.date_range('2021-01-01', periods=n, freq='15min', tz='UTC')
+F = pd.DataFrame({'a': np.ones(n)}, index=grid); F.iloc[100, 0] = np.nan
+T = {'btc': {'1h': pd.Series(np.zeros(n), index=grid)}}
+fam = {'target': 'btc', 'bench': None, 'reps': ['X'], 'placebo': True}
+win = np.ones(n, dtype=bool)
+r0 = R.family_rows(fam, '1h', win, T, {}, {'X': F})
+r1 = R.family_rows(fam, '1h', win, T, {}, {'X': F}, (2,))
+out['rows_at_t'] = (not r0[100]) and r0[100 + 1344] and r0.sum() == n - 1
+out['rows_placebo'] = (not r1[100]) and (not r1[100 + 1344]) and r1.sum() == n - 2
+fam2 = dict(fam, placebo=False)
+out['rows_no_placebo_family'] = R.family_rows(fam2, '1h', win, T, {}, {'X': F}, (2,)).sum() == n - 1
+cfg = {'years': ()}
+def g(scored, rows):
+    res = {'rows': {}, 'family_rows': {'primary': {'1h': {'candles': 1000, 'rows': rows, 'scored': scored}}},
+           'a4': {}, 'registered': {}}
+    return R.gate(res, cfg, {})
+out['gate_ok'] = g(990, 1000) == []
+out['gate_fail'] = len(g(989, 1000)) == 1 and 'placebo images' in g(989, 1000)[0]
 print(json.dumps({k: (v if isinstance(v, float) else bool(v)) for k, v in out.items()}))
 """
 
@@ -72,7 +93,11 @@ if __name__ == "__main__":
              "nan": "a non-finite gain gives power 0", "admit": "P ≥ 0.5 and p ≤ 0.10/N: admitted",
              "low_power": "P < 0.5 with a tiny p: not admitted", "alpha": "P ≥ 0.5 with p above 0.10/N: not admitted",
              "boundary": "P = 0.5 exactly: admitted", "spent": "the spent list is the cells with P ≥ 0.5",
-             "refuse": "a validation lock without N or a full power table is refused"}
+             "refuse": "a validation lock without N or a full power table is refused",
+             "rows_at_t": "C4: without shifts, a row whose placebo image is undefined stays",
+             "rows_placebo": "C4: with shifts, that row leaves the rows (and the row undefined at t too)",
+             "rows_no_placebo_family": "C4: a family without placebos ignores the shifts",
+             "gate_ok": "C4 gate: 99% of the rows at t passes", "gate_fail": "C4 gate: below 99% fails"}
     failed = []
     for k, nm in names.items():
         print(("PASS " if res[k] else "FAIL ") + nm, flush=True)

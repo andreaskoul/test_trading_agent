@@ -66,6 +66,7 @@ MODES = {
 # >= 99% of those; every secondary family's rows >= 94% of the candles (0.95 x 0.99); kept headlines per year >= 80%
 # of the plan's unique-title counts (§2: 2021 34,972; 2022 52,252; 2023 79,334; 2024 164,994).
 TARGET_MIN, SCORED_MIN, KEPT_MIN, FAMILY_MIN = 0.95, 0.99, 0.80, 0.94
+SCORED_PLACEBO_MIN = 0.99            # H1 C4: scored rows with every placebo image defined, against the rows at t (A9)
 UNIQUE_TITLES = {"2021": 34972, "2022": 52252, "2023": 79334, "2024": 164994}
 if NL.HQ:                                   # H1 §3: the informative kept counts of APPLY.json; the 80% bar stays
     UNIQUE_TITLES = dict(NL.HQ["unique_titles"])
@@ -450,6 +451,8 @@ def gate(res, cfg, kept):
         for H, r in byH.items():
             if r["rows"] < FAMILY_MIN * r["candles"]:
                 fails.append(f"{fam} {H}: {r['rows']} rows of {r['candles']} candles")
+            if "scored" in r and r["scored"] < SCORED_PLACEBO_MIN * r["rows"]:              # H1 C4 (A9's bar)
+                fails.append(f"{fam} {H}: {r['scored']} scored rows (placebo images defined) < 99% of {r['rows']}")
     tabs = [("a4", res["a4"]), ("registered", res["registered"])]
     tabs += [(f, res["secondary"][f]) for f in res.get("secondary", {})]
     for tab, cells in tabs:
@@ -487,15 +490,20 @@ def contrast_verdicts(cells):
         c["direction"] = "UMAP-10 better" if c["dm_t"] > 0 else "PCA-10 better"
 
 
-def family_rows(fam, H, win, T, B, news):
-    """A6 §2: candles where the family's target, its benchmark features and every representation are defined."""
+def family_rows(fam, H, win, T, B, news, shifts=()):
+    """A6 §2: candles where the family's target, its benchmark features and every representation are defined. With
+    `shifts` (H1 C4, lock 2's A9 rule; a family with placebos only), also where each representation's placebo image at
+    every shift is defined (EV.placebo_index, the map the placebo forecasts use)."""
     r = win & T[fam["target"]][H].notna().values
     if fam["bench"]:
         for b in B[fam["bench"]]:
             r &= b.notna().all(axis=1).values
     for rep in fam["reps"]:
         F = news[rep]
-        r &= F.notna if isinstance(F, EV.Cols) else F.notna().all(axis=1).values
+        m = F.notna if isinstance(F, EV.Cols) else F.notna().all(axis=1).values
+        r &= m
+        for w in (shifts if fam["placebo"] else ()):
+            r &= m[EV.placebo_index(len(m), w)]
     return r
 
 
@@ -561,13 +569,17 @@ def run_read(mode, cfg, L, fc, FAM, M, E, kept, out_dir, t0):
         y = T["btc"][H]
         tm = win & y.notna().values & M.notna().all(axis=1).values
         R = {f: family_rows(fam, H, win, T, B, news) for f, fam in FAM.items()}
-        res["rows"][H] = {"candles": int(win.sum()), "target_and_M": int(tm.sum()), "scored": int(R["primary"].sum()),
+        RS = ({f: family_rows(fam, H, win, T, B, news, cfg["shifts"]) for f, fam in FAM.items()}   # H1 C4 (A9 rule)
+              if NL.HQ else R)
+        res["rows"][H] = {"candles": int(win.sum()), "target_and_M": int(tm.sum()), "scored": int(RS["primary"].sum()),
                           "target_missing_minute": int((win & y.isna().values).sum())}
         for f in FAM:
             res["family_rows"][f][H] = {"candles": int(win.sum()), "rows": int(R[f].sum())}
+            if NL.HQ:
+                res["family_rows"][f][H]["scored"] = int(RS[f].sum())
         for f, fam in FAM.items():
             tab = res["a4"] if f == "primary" else res["registered"] if f == "registered" else res["secondary"][f]
-            rows = pd.Series(R[f], index=grid)
+            rows = pd.Series(RS[f], index=grid)
             for rep, kind in fam["cells"]:
                 if fam["loss"] == "contrast":
                     tab[f"{H}|{kind}"] = score_contrast(fc, fam, H, rows, kind, cfg)

@@ -204,3 +204,39 @@ d87cc725) and before any cn-1h dry-run output. The cn-1h dry run was still compu
 * **What would change this.** Lowering the count threshold or the 99% bar would be a new design, chosen after the
   development pass has been seen. It is the owner's decision. It needs its own amendment and its own development
   pass.
+
+## Clarification C4 (2026-12-09): cn-1h scores placebo families on rows where the placebo images are defined
+
+Written after the first cn-1h dry run failed its quality gate. That run was on the development window, 2021 scored,
+and wrote `crypto_news_hq/READ_dry.*` (code 145c4afd). No validation data has been read.
+
+**What failed.** Every cell of a family with placebos (A4, S1, S2, S3, S4 ×3, S5) reported "a forecast is missing on
+a scored row". The registered table and S4c have no placebos, and they passed.
+
+The cause, checked on the forecast cache:
+* On informative headlines, the news features are sometimes undefined.
+* A placebo forecast takes its features from 26, 52 or 78 weeks earlier (in validation, 52–208 weeks). Those can be
+  undefined at a candle where the real features are defined.
+* At 1 h, the A1 ridge forecast is non-finite on 421 of 35,039 candles. Its placebos are non-finite on 544–736.
+* Lock 1's row rule (A6 §2) checks the features at t only. On all headlines, the features were always defined, so
+  the case never arose.
+
+**What was seen of that run before this was written:**
+* the gate's failure list;
+* the row counts (1 h: 34,618 scored of 34,674 with target and M);
+* the kept headlines (2021: 10,153; expected 10,150);
+* the line "Cells passing the primary family: none";
+* S5's summary line (0 of 28).
+
+No gain, p-value or power figure was read. The power table is taken only from the corrected dry run.
+
+**The fix.** It is lock 2's rule A9 for the same failure class (PREREG_crypto_news.md A9, written 2026-12-07 for the
+archive subsets). It is applied in `read.py` only when `HQ.json` is present:
+* **Rows.** A family with placebos is scored on the candles where its target, its benchmark features and every
+  representation are defined at t **and** at each placebo image (`EV.placebo_index`, the map the placebo forecasts
+  use). The real cell, its benchmark and its placebos are scored on the same rows.
+* **Gate.** As A9: each family's scored rows must be ≥ 99% of its rows at t. The rows at t keep cn-1's gate (≥ 94%
+  of the candles). The finite-forecast check stays.
+* Nothing else changes.
+
+The dry run is repeated on the corrected code, and its power table is the one used (§5, C2).
