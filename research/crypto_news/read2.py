@@ -256,7 +256,7 @@ def expected_titles(d2):
     """Expected unique titles per year: §2's table for the union streams, DEV_LOCK2.json for the subsets."""
     e = {v: dict(RD.UNIQUE_TITLES) for v in ("L30", "L15", "L60", "W30")}
     for v in SUBSETS:
-        e[v] = d2["titles"][v]
+        e[v] = RD.NL.HQ["subset_titles"][v] if RD.NL.HQ else d2["titles"][v]     # H1: informative counts
     return e
 
 

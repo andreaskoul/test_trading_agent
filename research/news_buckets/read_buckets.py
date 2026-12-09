@@ -34,9 +34,9 @@ import dev_buckets as DB  # noqa: E402
 import pool  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
-REP = os.path.join(ROOT, "reports", "research", "news_buckets")
-LOCK = "reports/research/news_buckets/LOCK.json"
-PLAN = "reports/research/news_buckets/PREREG_news_buckets.md"
+REP = os.path.join(ROOT, "reports", "research", "news_buckets" + bk.NL.SUFFIX)     # H1: news_buckets_hq
+LOCK = f"reports/research/news_buckets{bk.NL.SUFFIX}/LOCK.json"
+PLAN = f"reports/research/news_buckets{bk.NL.SUFFIX}/PREREG_news_buckets.md"
 YEARS = (2022, 2023, 2024)
 ARMS = [("C", a) for a in bk.ALGS] + [("Mk", a) for a in bk.ALGS] + [("N", a) for a in bk.ALGS] + [("C", "U")]
 
@@ -198,6 +198,8 @@ def integrity_checks(S, Sdev):
         out[f"{coin}|states_nan_pattern"] = int((np.isfinite(a) != np.isfinite(b)).sum())
         for H in bk.WINDOWS:
             ga, gb = bk.grid(S[coin], H, bk.DEV0, bk.DEV1), bk.grid(Sdev[coin], H, bk.DEV0, bk.DEV1)
+            if bk.NL.HQ:                    # H1 §4: the last development row of each window is excluded
+                ga, gb = ga.iloc[:-1], gb.iloc[:-1]
             x, y = ga[["y", "rv", "h"]].values, gb[["y", "rv", "h"]].values
             ok = np.isfinite(x) & np.isfinite(y)
             out[f"{coin}|{H}|targets"] = float(np.abs(x - y)[ok].max()) if len(ga) == len(gb) and ok.any() else np.inf

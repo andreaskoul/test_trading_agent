@@ -44,7 +44,7 @@ import news_load as NL  # noqa: E402
 import secondary as SE  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
-REP = os.path.join(ROOT, "reports", "research", "crypto_news")
+REP = os.path.join(ROOT, "reports", "research", "crypto_news" + NL.SUFFIX)   # H1: crypto_news_hq
 PLAN = os.path.join(REP, "PREREG_crypto_news.md")
 THETA = 0.94
 PRIMARY = ("A1", "A2:umap10", "A3:loose", "A3:tight")
@@ -67,6 +67,8 @@ MODES = {
 # of the plan's unique-title counts (§2: 2021 34,972; 2022 52,252; 2023 79,334; 2024 164,994).
 TARGET_MIN, SCORED_MIN, KEPT_MIN, FAMILY_MIN = 0.95, 0.99, 0.80, 0.94
 UNIQUE_TITLES = {"2021": 34972, "2022": 52252, "2023": 79334, "2024": 164994}
+if NL.HQ:                                   # H1 §3: the informative kept counts of APPLY.json; the 80% bar stays
+    UNIQUE_TITLES = dict(NL.HQ["unique_titles"])
 ALPHA = 0.05
 WORKERS = int(os.environ.get("CRYPTO_READ_WORKERS", "4"))
 TRAILER = ("\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"

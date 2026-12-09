@@ -155,3 +155,11 @@ leaves N unchanged.
   on it does not prove that news has no effect.
 * **Frozen choices** (UMAP maps, thresholds, hyper-parameters) were tuned on all headlines. They may suit the
   informative subset less well. That favours a null, and the results will say so.
+
+## Clarification C1 (2026-12-09, written before any H1 output)
+
+* §3 named only the union's expected counts. cn-2h's two archive subsets (noCC, CV) also have a kept-headline gate,
+  which uses `DEV_LOCK2.json`'s full-set title counts.
+* In H1 that gate uses the informative unique titles per year of each subset. They are computed as
+  `dev_lock2.title_counts` computes them (L = 30, unique by key within the subset), on the hq-1-filtered loader, by
+  `make_root.py`, and stored in `HQ.json` as `subset_titles`. The 80% bar stays.

@@ -18,7 +18,8 @@ import read_buckets as RB  # noqa: E402
 
 def main():
     N = int(sys.argv[1])
-    recs = ["reports/research/news_buckets/DEV_POOLED.json", "reports/research/news_buckets/DEV_BUCKETS.json"]
+    d = f"reports/research/news_buckets{bk.NL.SUFFIX}"                      # H1: news_buckets_hq
+    recs = [f"{d}/DEV_POOLED.json", f"{d}/DEV_BUCKETS.json"]
     dirty = RB.git("status", "--porcelain", "--", "research/news_buckets", RB.PLAN, *recs).stdout.strip()
     if dirty:
         raise SystemExit(f"refused: uncommitted changes:\n{dirty}")

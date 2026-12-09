@@ -23,7 +23,7 @@ sys.path.insert(0, HERE)
 import bk  # noqa: E402
 import build_states as BS  # noqa: E402
 
-REP = os.path.join(os.path.dirname(os.path.dirname(HERE)), "reports", "research", "news_buckets")
+REP = os.path.join(os.path.dirname(os.path.dirname(HERE)), "reports", "research", "news_buckets" + bk.NL.SUFFIX)  # H1
 END = bk.DEV1
 
 
