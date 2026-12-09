@@ -1,4 +1,4 @@
-# Minute-scale price reaction to crypto headlines (BTC, ETH, 2020–21): pre-registration — DRAFT (2026-12-09)
+# Minute-scale price reaction to crypto headlines (BTC, ETH, 2020–21): pre-registration (2026-12-09)
 
 **Status: locked 2026-12-09 (LOCK.json), with amendment E1.** It is locked after the implementation, the contract tests, the classifier reading
 (§4) and a dry run on 2020-Q1 (§9), before any price of the 2020-04 – 2021-12 events is joined.
