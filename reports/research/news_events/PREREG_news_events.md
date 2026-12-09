@@ -1,6 +1,6 @@
 # Minute-scale price reaction to crypto headlines (BTC, ETH, 2020–21): pre-registration — DRAFT (2026-12-09)
 
-**Status: draft, not locked.** It is locked after the implementation, the contract tests, the classifier reading
+**Status: locked 2026-12-09 (LOCK.json), with amendment E1.** It is locked after the implementation, the contract tests, the classifier reading
 (§4) and a dry run on 2020-Q1 (§9), before any price of the 2020-04 – 2021-12 events is joined.
 * What has been read so far: headline counts, tags, isolation and timestamp rounding for 2020–21 (§3). **No price,
   return or volatility has been joined to any headline for this study.**
@@ -82,6 +82,36 @@ counted. Coverage is checked against the expected count of minutes, not against 
 
 **Uncertainty.** Means over events, with 95% intervals from a bootstrap that resamples **calendar days** (all events
 of a day together), 10,000 draws, seed 20261209.
+
+### Amendment E1 (2026-12-09, after the 2020-Q1 dry run, before the lock; no 2020-04 – 2021-12 price joined)
+
+**Defect.** In the dry run, 83 of 201 primary events (41%) had fewer than three admissible controls, because few
+same-minute-of-day minutes on the seven previous days have no headline in the 30 minutes before them. Counted from
+headlines alone, the share of *other* BTC events with at least three such controls is 47% in 2020 and 31% in 2021:
+the rule would drop most events, and mostly those in busy periods.
+
+**Fix (mechanical).**
+* **Controls:** every minute c = m₀ − k·1440 + δ, with k = 1 … 7 and δ ∈ {−60, −45, …, +60} (63 candidates), that
+  meets the same quiet and missing-minute conditions. Their mean is the baseline, and at least three are required.
+  From headlines alone, at least three controls exist for 100% of 2020 events and 97% of 2021 events (median 22 and
+  16).
+* **Pseudo-events (§5):** the first admissible minute of m₀ − 8·1440 + δ, with δ tried in the order 0, +15, −15, +30,
+  −30, +45, −45, +60, −60. Their controls follow the same rule, from the pseudo minute.
+* Nothing else changes. The dry run's 2020-Q1 numbers stay excluded from the results.
+
+**Dry-run pipeline check (record; no change).** With E1, the 2020-Q1 dry run scored 192 of 201 primary events (9
+dropped for missing minutes), but its pipeline check failed: pseudo-events −0.104 [−0.194, −0.011]. A diagnostic on
+the same 2020-Q1 window only:
+* pseudo-events at day shifts 8 … 21 average +0.028 (sd 0.069 across shifts), and 1 of the 14 intervals excludes 0;
+* 1,332 random quiet minutes give +0.026 [−0.051, +0.110];
+* the day bootstrap's implied standard error, averaged over the shifts, is 0.064, against 0.059 with week clusters.
+
+So the failure is read as chance, and the day bootstrap is kept. **The locked run keeps the rule of §5 unchanged:**
+if its pipeline check fails, Q1 is not decided.
+
+**Reading the speed shares (§6.1).** A share is the fraction of the cumulative abnormal activity over [0, 60)
+reached by a given minute. It means something only if that total is above 0 with its interval above 0. Otherwise it
+is reported, but it is not read.
 
 ## 3. Facts read before this plan (headlines only, 2020-01-01 – 2021-12-31)
 
