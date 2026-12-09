@@ -185,3 +185,22 @@ run again on the code below.
 * **The actual N.** N = 95 + (cn-1h cells with P ≥ 0.5) + (nb-1h cells with P ≥ 0.5). It is computed by
   `research/headline_quality/power_h1.py` from the two committed development records. That script writes
   `POWER_H1.json` and `.md`, and both locks take N from it.
+
+## Clarification C3 (2026-12-09): nb-1h stops at its development gate
+
+Written after nb-1h's fit-once development pass failed its gate (`news_buckets_hq/DEV_BUCKETS.json`, commit
+d87cc725) and before any cn-1h dry-run output. The cn-1h dry run was still computing forecasts.
+
+* **What failed.** The bucket study's gate requires the news state to be defined at ≥ 99% of decision times. On
+  informative headlines it is defined at 91.5–93.4% (BTC and ETH; 1 h, 4 h and 1 day). The original pass had
+  99.5–99.7%. The row counts equal the expected counts.
+* **Why.** The state is undefined when the 24-hour weighted headline count is below 5 (PREREG_news_buckets §3). The
+  filter keeps about a quarter to a third of the tagged headlines (BTC 2020-04 – 2021-12: 9,614 of 33,393), so
+  quiet periods fall under 5 more often.
+* **What follows.** The gate is not changed (CLAUDE.md rule 9; research-integrity rule 7).
+  * nb-1h is **not locked and not read**. It reads no 2022–24 data and spends no cells.
+  * In `power_h1.py`, its cells are recorded as not run, and N counts none of them.
+  * The pooled development pass is allowed to finish, so its record exists. It fails the same gate.
+* **What would change this.** Lowering the count threshold or the 99% bar would be a new design, chosen after the
+  development pass has been seen. It is the owner's decision. It needs its own amendment and its own development
+  pass.

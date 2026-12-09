@@ -55,8 +55,9 @@ def main():
     ad = dry.get("h1_admission")
     if not ad or ad["N_star"] != N_STAR or len(ad["power"]) != 28:
         fails.append("cn-1h dry run has no 28-cell H1 power table at N* = 147")
-    if pooled["N"] != N_STAR or pooled["gate_failures"]:
-        fails.append(f"nb-1h development pass: N {pooled['N']}, gate failures {pooled['gate_failures']}")
+    if pooled["N"] != N_STAR:
+        fails.append(f"nb-1h development pass: N {pooled['N']}, not {N_STAR}")
+    nb_stopped = bool(pooled["gate_failures"])        # C3: a failed development gate stops nb-1h; it spends nothing
     sys.path.insert(0, os.path.join(REPO, "research", "news_buckets"))
     import bk                                                                 # the study's own list of algorithms
     algs = tuple(bk.ALGS)
@@ -65,12 +66,15 @@ def main():
     if len(nb) != 24:
         fails.append(f"nb-1h: {len(nb)} primary power entries, expected 24")
     cn_spent = sorted(k for k, v in cn.items() if v >= 0.5)
-    nb_spent = sorted(k for k, v in nb.items() if v >= 0.5)
+    nb_spent = [] if nb_stopped else sorted(k for k, v in nb.items() if v >= 0.5)
     N = N_BEFORE + len(cn_spent) + len(nb_spent)
     doc = {"plan": "reports/research/headline_quality/PLAN_H1_reruns.md (§5, C2)", "N_before": N_BEFORE,
            "N_star": N_STAR, "N": N, "alpha": 0.10 / N,
            "inputs": {"READ_dry.json": sha256(dry_p), "DEV_POOLED.json": sha256(pooled_p)},
-           "cn1h": {"power": cn, "spent": cn_spent}, "nb1h": {"power": nb, "spent": nb_spent},
+           "cn1h": {"power": cn, "spent": cn_spent}, "nb1h": {"power": nb, "spent": nb_spent,
+                                                       "status": ("stopped at its development gate (C3): not locked, "
+                                                                  "not read" if nb_stopped else "admitted to the lock"),
+                                                       "gate_failures": pooled["gate_failures"]},
            "checks_failed": fails}
     out = os.path.join(REP, "headline_quality", "POWER_H1")
     json.dump(doc, open(out + ".json", "w"), indent=1)
@@ -83,8 +87,9 @@ def main():
          "| cell | P | spent |", "|---|---:|---|"]
     L += [f"| {k} | {v:.3f} | {'yes' if v >= 0.5 else 'no'} |" for k, v in cn.items()]
     L += ["", "## nb-1h primary (C arm, 24 cells; from DEV_POOLED.json, BTC record months)", "",
+          f"Status: {doc['nb1h']['status']}." + (" Its P values are a record; none is spent." if nb_stopped else ""), "",
           "| cell (algorithm, window, R return / V volatility) | P | spent |", "|---|---:|---|"]
-    L += [f"| {k} | {v:.3f} | {'yes' if v >= 0.5 else 'no'} |" for k, v in nb.items()]
+    L += [f"| {k} | {v:.3f} | {'yes' if k in nb_spent else 'no'} |" for k, v in nb.items()]
     L += ["", "Cells with P < 0.5 are precision estimates or measurement only (DESIGN_RULES rule 6) and leave N "
           "unchanged."]
     open(out + ".md", "w").write("\n".join(L) + "\n")
