@@ -19,7 +19,8 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 REP = os.path.join(REPO, "reports", "research", "crypto_news_hq")
 PLAN = "reports/research/crypto_news_hq/PREREG_crypto_news.md"
 POWER = "reports/research/headline_quality/POWER_H1.json"
-CHOICES = {"cn1": ("DEV_MODELS.json", "DEV_MODELS_A4.json", "DEV_SECONDARY.json", "DEV_STATE.json"),
+CHOICES = {"cn1": ("DEV_MODELS.json", "DEV_MODELS_A4.json", "DEV_SECONDARY.json", "DEV_STATE.json",
+                   "EXPECTED_ROWS_hq.json"),                                  # C5
            "cn2": ("DEV_MODELS.json", "DEV_MODELS_A4.json", "DEV_SECONDARY.json", "DEV_STATE.json", "DEV_LOCK2.json",
                    "EXPECTED_ROWS_lock2.json")}
 
