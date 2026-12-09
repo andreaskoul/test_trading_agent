@@ -1,0 +1,1557 @@
+{
+ "records": {
+  "ADBE": {
+   "ticker": "ADBE",
+   "index": "SP500",
+   "sector": "Information Technology",
+   "sub_industry": "Application Software",
+   "last_release": "2026-09-10 20:06:14+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000147/adbeex991q326.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Total revenue growth",
+      "last_report": "Q3 revenue $6.76B, up 13% y/y; subscription revenue $6.56B, up 14% y/y.",
+      "guidance": "Q4 revenue $6.80-$6.85B; FY26 $26.576-$26.626B."
+     },
+     {
+      "id": "D2",
+      "name": "Business Professionals & Consumers",
+      "last_report": "Q3 subscription revenue $1.91B, up 16% y/y, or 15% constant currency.",
+      "guidance": "Q4 $1.93-$1.95B; FY26 $7.470-$7.490B."
+     },
+     {
+      "id": "D3",
+      "name": "Creative & Marketing Professionals",
+      "last_report": "Q3 subscription revenue $4.65B, up 13% y/y, or 12% constant currency.",
+      "guidance": "Q4 $4.665-$4.695B; FY26 $18.242-$18.272B."
+     },
+     {
+      "id": "D4",
+      "name": "Non-GAAP operating margin and EPS",
+      "last_report": "Q3 non-GAAP operating income $2.974B; non-GAAP EPS $6.13; GAAP EPS $4.62.",
+      "guidance": "Q4 non-GAAP EPS $6.30-$6.35, margin ~44.0%; FY26 non-GAAP EPS $24.45-$24.50, margin ~45.0%."
+     },
+     {
+      "id": "D5",
+      "name": "ARR and AI-first momentum",
+      "last_report": "Total ARR $27.50B; AI-first ARR grew >150% y/y; 1B monthly active users.",
+      "guidance": "FY26 ending ARR growth 10.2% y/y; no Q4 ARR target."
+     }
+    ],
+    "guidance": "Q4: revenue $6.80-$6.85B; BPC subscription $1.93-$1.95B; CMP subscription $4.665-$4.695B; GAAP EPS $4.65-$4.70; non-GAAP EPS $6.30-$6.35; non-GAAP operating margin ~44.0%. FY26: revenue $26.576-$26.626B; ending ARR growth 10.2%; GAAP EPS $18.12-$18.17; non-GAAP EPS $24.45-$24.50; non-GAAP operating margin ~45.0%.",
+    "kill_conditions": [
+     "Q4 revenue below $6.80B, or BPC/CMP subscription revenue misses targets.",
+     "Non-GAAP operating margin below 44% or Q4 non-GAAP EPS below $6.30.",
+     "FY26 ending ARR growth below 10.2% or AI-first ARR growth decelerates."
+    ]
+   },
+   "card_provider": "River",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 36,
+    "found": 35,
+    "share": 0.9722222222222222,
+    "missing": [
+     "2.974"
+    ]
+   },
+   "peer_defects": {},
+   "news_raw": 707,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Adobe Analytics: record $15.6B Cyber Monday online spend, up 9.5% y/y",
+        "date": "2026-12-07",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.8
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Salesforce guides Q4 soft, cRPO growth slowing",
+        "date": "2026-12-03",
+        "driver": "D3",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "DocuSign beats Q3, raises FY outlook on AI demand",
+        "date": "2026-12-04",
+        "driver": "D2",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Adobe Analytics reports record $15.6B Cyber Monday online spend",
+        "date": "2026-12-07",
+        "driver": "D3",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "DeepInfra",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [],
+      "overall": "inline",
+      "confidence": 0.95
+     },
+     "error": null,
+     "provider": "Fireworks",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    }
+   ],
+   "peers": [
+    "SNPS",
+    "GWRE",
+    "DOCU",
+    "CRM",
+    "OKTA"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "SNPS",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Semiconductor/AI engineering demand, not directly relevant to Adobe's creative/document software."
+       },
+       {
+        "peer": "GWRE",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Insurance software ARR growth, not directly relevant to Adobe's digital media or document cloud."
+       },
+       {
+        "peer": "DOCU",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D2",
+        "why": "Strong document management demand and ARR growth, positive for Adobe's Business Professionals & Consumers segment."
+       },
+       {
+        "peer": "CRM",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D3",
+        "why": "Strong enterprise marketing/CRM demand, positive for Adobe's Creative & Marketing Professionals segment."
+       },
+       {
+        "peer": "OKTA",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Identity software performance, not directly relevant to Adobe's creative, document, or marketing drivers."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Ionstream",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "SNPS",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D5",
+        "why": "AI-driven demand and record backlog signal strong AI spending, positive for Adobe's AI-first ARR momentum."
+       },
+       {
+        "peer": "GWRE",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D5",
+        "why": "Strong ARR and subscription growth signal healthy enterprise software demand, positive for Adobe's ARR."
+       },
+       {
+        "peer": "DOCU",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Docusign's strong IAM/AI and raised ARR guidance suggests share gains in document workflow vs Adobe."
+       },
+       {
+        "peer": "CRM",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D5",
+        "why": "Strong AI adoption and subscription growth signal healthy enterprise software demand, positive for Adobe's AI momentum."
+       },
+       {
+        "peer": "OKTA",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D4",
+        "why": "Strong cRPO and margin expansion signal healthy enterprise software demand and profitability, positive for Adobe margins."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "DigitalOcean",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "OKTA",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "Healthy enterprise software demand and AI agentic momentum support Adobe's subscription revenue growth."
+       },
+       {
+        "peer": "CRM",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Strong CRM/marketing software demand and AI adoption support Adobe's marketing/creative subscription growth."
+       },
+       {
+        "peer": "DOCU",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Docusign's PDF Editor and IAM momentum may take share from Adobe's Document Cloud."
+       },
+       {
+        "peer": "GWRE",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Insurance software demand not relevant to Adobe's creative, document, or marketing segments."
+       },
+       {
+        "peer": "SNPS",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Semiconductor design demand not relevant to Adobe's creative, document, or marketing segments."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 0.0,
+   "score_peer": 1.1547005383792517,
+   "score_combined": 0.5773502691896258,
+   "overall_votes": [
+    "inline",
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "amc",
+   "eps_estimate": 6.4551,
+   "revenue_estimate": 6965492239,
+   "fiscal": "2026Q4",
+   "report_date": "2026-12-09",
+   "cutoff": "2026-12-08 22:00:00+00:00",
+   "decided_at": "2026-12-09T02:34:20.484348+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "cafde2771e25b032cb63b4d1e9914ae1838857a2",
+   "sha256": "a68c5c4b75c5dcde9a6d94ecf6f871c3b46cb49d5f0d82ecfec12fbc2204f606"
+  },
+  "AVGO": {
+   "ticker": "AVGO",
+   "index": "SP500",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductors",
+   "last_release": "2026-09-02 20:26:04+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "AI semiconductor revenue",
+      "last_report": "Q3 AI semiconductor revenue $16.7B, up 221% y/y and 54% q/q; demand for custom AI accelerators and networking very strong.",
+      "guidance": "Q4 AI semiconductor revenue expected $21.7B, up 236% y/y."
+     },
+     {
+      "id": "D2",
+      "name": "Semiconductor solutions revenue",
+      "last_report": "Q3 semiconductor solutions revenue $20.839B, up 127% y/y, 70% of total revenue.",
+      "guidance": null
+     },
+     {
+      "id": "D3",
+      "name": "Infrastructure software revenue",
+      "last_report": "Q3 infrastructure software revenue $8.752B, up 29% y/y, 30% of total revenue.",
+      "guidance": null
+     },
+     {
+      "id": "D4",
+      "name": "Non-GAAP operating margin",
+      "last_report": "Q3 non-GAAP operating income $20.095B, 67.9% of revenue, up 92% y/y.",
+      "guidance": "Q4 non-GAAP operating income guided at ~66% of projected revenue, flat from year ago."
+     }
+    ],
+    "guidance": "Q4 FY26 revenue ~$34.8B (+93% y/y); non-GAAP operating income ~66% of revenue; AI semiconductor revenue expected $21.7B (+236% y/y).",
+    "kill_conditions": [
+     "Q4 AI semiconductor revenue below $21.7B or growth decelerates.",
+     "Q4 total revenue misses $34.8B guidance.",
+     "Non-GAAP operating margin falls below 66% of revenue."
+    ]
+   },
+   "card_provider": "Cohere",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 17,
+    "found": 13,
+    "share": 0.7647058823529411,
+    "missing": [
+     "20.095",
+     "20.839",
+     "67.9",
+     "8.752"
+    ]
+   },
+   "peer_defects": {},
+   "news_raw": 949,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Report: OpenAI revenue stalled, hitting AI chip demand sentiment",
+        "date": "2026-12-07",
+        "driver": "D1",
+        "direction": -1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "DeepInfra",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "OpenAI revenue shortfall hits AI chip names",
+        "date": "2026-12-07",
+        "driver": "D1",
+        "direction": -1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Anthropic to pay SpaceX up to $3.1B/month for compute from December",
+        "date": "2026-12-08",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "SemiAnalysis says Amazon Trainium3 beats Nvidia on cost per performance",
+        "date": "2026-12-08",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "WSTS projects global chip sales grow 44.1% in 2027 to $2.6T",
+        "date": "2026-12-01",
+        "driver": "D2",
+        "direction": 1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Intel data center and AI unit grew 78% last quarter",
+        "date": "2026-12-07",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "AI-Driven Network Operations market forecast to grow to $42.08B by 2030",
+        "date": "2026-12-08",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Industrial Power over Ethernet market forecast to grow to $8.2B by 2032",
+        "date": "2026-12-08",
+        "driver": "D2",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Broadcom Q4 earnings scheduled for Dec 9; analysts expect nearly doubled sales/profit",
+        "date": "2026-12-08",
+        "driver": "other",
+        "direction": 0,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Q4 AI revenue test at $21.7B highlighted ahead of Wednesday results",
+        "date": "2026-12-07",
+        "driver": "D1",
+        "direction": 0,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Analyst notes margin pressure and stretched valuation warrant caution for Q4",
+        "date": "2026-12-08",
+        "driver": "D4",
+        "direction": -1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Cantor sees hidden catalyst from single customer ramp in 2027",
+        "date": "2026-12-08",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "StoneX cuts Broadcom price target to $425 from $545 on AI funding concerns",
+        "date": "2026-12-08",
+        "driver": "other",
+        "direction": -1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Broadcom stock falls 3.75% two days before $21.7B AI revenue test",
+        "date": "2026-12-07",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Broadcom among chip stocks in focus as AI spending doubts pressure sector",
+        "date": "2026-12-08",
+        "driver": "other",
+        "direction": -1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Broadcom cited as top AI stock for 2027 on custom AI chip demand",
+        "date": "2026-12-08",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Broadcom Q4 preview notes robust AI accelerator and networking demand",
+        "date": "2026-12-08",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Broadcom Q4 preview flags margin pressure and stretched valuation",
+        "date": "2026-12-08",
+        "driver": "D4",
+        "direction": -1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Broadcom included in cloud infrastructure earnings test with strong fundamentals",
+        "date": "2026-12-08",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Broadcom highlighted as dividend tech stock to buy for next decade",
+        "date": "2026-12-08",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Broadcom stock down 35% from peak ahead of Q4 results",
+        "date": "2026-12-08",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Broadcom Q4 earnings preview: analysts expect nearly double sales and profit",
+        "date": "2026-12-08",
+        "driver": "other",
+        "direction": 0,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Broadcom Q4 results due Wednesday; AI demand and monetization in focus",
+        "date": "2026-12-08",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.55
+     },
+     "error": null,
+     "provider": "Ionstream",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "MRVL",
+    "ADI",
+    "SMTC",
+    "NVDA",
+    "SLAB"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "MRVL",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "Record data center/AI demand and raised outlook signal strong industry AI capex, supporting AVGO's AI semiconductor guidance."
+       },
+       {
+        "peer": "ADI",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Record revenue with data center and industrial growth signals broad semiconductor demand recovery, modestly positive for AVGO's semiconductor solutions."
+       },
+       {
+        "peer": "SMTC",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Record AI data center networking backlog and strong Q4 outlook indicate robust demand for AI networking, supporting AVGO's AI semiconductor revenue."
+       },
+       {
+        "peer": "NVDA",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "Massive data center growth and strong Q4 outlook confirm exceptional AI infrastructure demand, strongly supporting AVGO's AI semiconductor guidance."
+       },
+       {
+        "peer": "SLAB",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Wireless IoT results and TI acquisition are not relevant to AVGO's AI/data center semiconductor or infrastructure software drivers."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Fireworks",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "MRVL",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "Record data center/AI bookings and accelerating growth signal strong AI infrastructure demand, supporting AVGO's Q4 AI semiconductor guidance."
+       },
+       {
+        "peer": "ADI",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "Data center and industrial growth, with AI infrastructure strength, supports broad semiconductor demand though less direct for AVGO's custom AI accelerators."
+       },
+       {
+        "peer": "SMTC",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Record data center networking backlog and strong AI infrastructure demand support AVGO's AI networking/custom accelerator outlook."
+       },
+       {
+        "peer": "NVDA",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "Massive data center growth and Vera Rubin ramp confirm robust AI infrastructure demand, strongly supporting AVGO's AI semiconductor revenue guidance."
+       },
+       {
+        "peer": "SLAB",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Wireless IoT and industrial demand trends are unrelated to AVGO's AI semiconductor, software, or margin drivers; pending TI acquisition adds no read-through."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "SLAB",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D2",
+        "why": "Healthy broad semiconductor bookings and low channel inventory modestly support Broadcom's non-AI semiconductor demand."
+       },
+       {
+        "peer": "NVDA",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "Blowout AI data center growth and Q4 outlook signal strong shared AI infrastructure demand for Broadcom."
+       },
+       {
+        "peer": "SMTC",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Record data center networking and AI backlog point to strong AI infrastructure demand, supporting Broadcom networking."
+       },
+       {
+        "peer": "ADI",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Data center and AI infrastructure growth supports shared AI semiconductor demand, though ADI is less direct."
+       },
+       {
+        "peer": "MRVL",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "Exceptionally strong AI data center bookings and raised outlook signal robust shared AI demand for Broadcom."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "InferenceNet",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 0.0,
+   "score_peer": 4.47213595499958,
+   "score_combined": 2.23606797749979,
+   "overall_votes": [
+    "inline",
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "amc",
+   "eps_estimate": 3.8908,
+   "revenue_estimate": 35587977826,
+   "fiscal": "2026Q4",
+   "report_date": "2026-12-09",
+   "cutoff": "2026-12-08 22:00:00+00:00",
+   "decided_at": "2026-12-09T02:33:52.815293+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "cafde2771e25b032cb63b4d1e9914ae1838857a2",
+   "sha256": "1306d75ac788e4871dd5378b3b8fd36fe257f1d71cace2c58b09083e759ecc7e"
+  },
+  "CHWY": {
+   "ticker": "CHWY",
+   "index": "SP400",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Other Specialty Retail",
+   "last_release": "2026-09-09 11:04:35+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/1766502/000162828026061011/chwyq22026exhibit991.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Net sales growth",
+      "last_report": "Net sales $3.33B, +7.3% YoY; +5.7% excluding SmartPak and Modern Animal; at high end of guidance.",
+      "guidance": "Full-year revenue outlook raised; no specific figures provided."
+     },
+     {
+      "id": "D2",
+      "name": "Gross margin",
+      "last_report": "Gross margin 30.4%, consistent YoY; gross profit $1.01B, up from $942.2M.",
+      "guidance": null
+     },
+     {
+      "id": "D3",
+      "name": "Adjusted EBITDA margin",
+      "last_report": "Adjusted EBITDA $226.7M, +$43.4M YoY; margin 6.8%, up 90 bps; exceeded expectations.",
+      "guidance": "Full-year profitability outlook raised; no numeric guidance in release."
+     },
+     {
+      "id": "D4",
+      "name": "Customer growth and recurring revenue",
+      "last_report": "Durability of recurring revenue base and continued customer growth cited; no specific customer metrics in release.",
+      "guidance": null
+     },
+     {
+      "id": "D5",
+      "name": "Acquisition integration",
+      "last_report": "Net sales growth includes SmartPak and Modern Animal contributions; acquisitions added goodwill, intangibles, and debt.",
+      "guidance": null
+     }
+    ],
+    "guidance": null,
+    "kill_conditions": [
+     "Q3 net sales growth decelerates below 5.7% organic or misses high end of guidance.",
+     "Gross margin falls below 30.4% or adjusted EBITDA margin declines below 6.8%.",
+     "Full-year revenue or profitability outlook is cut, or customer growth stalls."
+    ]
+   },
+   "card_provider": "Fireworks",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 10,
+    "found": 9,
+    "share": 0.9,
+    "missing": [
+     "1.01"
+    ]
+   },
+   "peer_defects": {},
+   "news_raw": 191,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [],
+      "overall": "inline",
+      "confidence": 0.95
+     },
+     "error": null,
+     "provider": "Ionstream",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [],
+      "overall": "inline",
+      "confidence": 0.9
+     },
+     "error": null,
+     "provider": "Ionstream",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Chewy files shelf registration for potential future offerings",
+        "date": "2026-09-14",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Chewy eyes pet health, AI, clinics to drive next growth phase",
+        "date": "2026-09-15",
+        "driver": "D4",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Chewy CEO discusses plans to lower vet ER bills via pet insurance",
+        "date": "2026-11-16",
+        "driver": "D4",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Chewy launches stop-motion holiday ad campaign",
+        "date": "2026-11-24",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "River",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "ULTA",
+    "BBWI"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "ULTA",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "ULTA's strong sales and healthy consumer demand signal resilient discretionary spending, supporting CHWY's net sales growth."
+       },
+       {
+        "peer": "BBWI",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "BBWI's different category and mixed results do not clearly indicate CHWY's pet demand."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Ionstream",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "ULTA",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "Strong beauty retail sales and healthy consumer demand suggest resilient discretionary spending, modestly positive for Chewy's sales."
+       },
+       {
+        "peer": "BBWI",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Home fragrance/body care trends and Amazon/Ulta wholesale momentum do not reveal pet e-commerce conditions."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Fireworks",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "BBWI",
+        "channel": "contagion",
+        "direction": 0,
+        "size": 1,
+        "driver": "D1",
+        "why": "Mixed retail read: sales declined but guidance raised; limited read-through to pet demand."
+       },
+       {
+        "peer": "ULTA",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Strong beauty retail sales and comps signal healthy consumer demand, supporting Chewy's net sales growth."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 0.0,
+   "score_peer": 1.1547005383792517,
+   "score_combined": 0.5773502691896258,
+   "overall_votes": [
+    "inline",
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "bmo",
+   "eps_estimate": 0.1893,
+   "revenue_estimate": 3408179529,
+   "fiscal": "2027Q3",
+   "report_date": "2026-12-09",
+   "cutoff": "2026-12-08 22:00:00+00:00",
+   "decided_at": "2026-12-09T02:34:08.090700+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "cafde2771e25b032cb63b4d1e9914ae1838857a2",
+   "sha256": "301cc4d5c25e2844a6b002bd49fdaeb0f76a7f468dc4161c1e11b8f097f443e6"
+  },
+  "LULU": {
+   "ticker": "LULU",
+   "index": "SP500",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Apparel, Accessories & Luxury Goods",
+   "status": "already_reported",
+   "last_release": "2026-12-08 21:08:38+00:00",
+   "hour": "amc",
+   "eps_estimate": 1.1296,
+   "revenue_estimate": 2361046836,
+   "fiscal": "2027Q3",
+   "report_date": "2026-12-09",
+   "cutoff": "2026-12-08 22:00:00+00:00",
+   "decided_at": "2026-12-09T02:31:35.001465+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "cafde2771e25b032cb63b4d1e9914ae1838857a2",
+   "sha256": "5ba59a0caf8fe58d96a5f093fb3ab001326a395bc42c7f453a480e56624aa7e4"
+  },
+  "MTN": {
+   "ticker": "MTN",
+   "index": "SP400",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Hotels, Resorts & Cruise Lines",
+   "last_release": "2026-09-28 20:06:47+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/812011/000081201126000048/a20260731pressrelease.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Season pass unit sales",
+      "last_report": "Through Sept 18, 2026, pass units -12%, days -10%, sales dollars -6% vs prior year; weakness concentrated in Destination frequency products.",
+      "guidance": "FY27 assumes lower pass demand trends; recapture possible via remainder of selling season and lift tickets."
+     },
+     {
+      "id": "D2",
+      "name": "Weather and snowfall",
+      "last_report": "FY26 Rockies snowfall at/near historic lows; Q4 Australia snowfall ~57% below 10-year average, pressuring visitation and revenue.",
+      "guidance": "FY27 assumes normal weather for 2026/27 North American/European and 2027 Australian ski seasons."
+     },
+     {
+      "id": "D3",
+      "name": "Lift ticket visitation and pricing",
+      "last_report": "FY26 total lift revenue -3.5% despite visitation -13.4%; pass revenue +3.9%. FY27 assumes increased lift ticket visitation and pricing growth.",
+      "guidance": "FY27 lift revenue flat from pricing/product optimization; visitation modestly lower vs original FY26 expectations."
+     },
+     {
+      "id": "D4",
+      "name": "Ancillary guest spending",
+      "last_report": "FY27 guidance supported by increased guest spending across ancillary businesses; Epic Experience strategy targets visitation, spending and loyalty.",
+      "guidance": "FY27 includes ancillary revenue growth, partly offset by inflation and strategic investments."
+     },
+     {
+      "id": "D5",
+      "name": "Resource efficiency savings",
+      "last_report": "FY26 delivered $45M savings; incurred $11M one-time costs. Expects ~$25M incremental FY27, ~$110M annualized by FY27 end.",
+      "guidance": "FY27 includes ~$14M one-time costs; ~$25M incremental efficiencies; additional $25M in FY28."
+     }
+    ],
+    "guidance": "FY2027: net income $158-233M; Resort Reported EBITDA $805-865M, including ~$14M one-time costs; Mountain EBITDA $789-843M; Lodging EBITDA $14-24M; Real Estate EBITDA -$10M to -$4M.",
+    "kill_conditions": [
+     "Pass product unit sales decline worsens beyond ~12% or sales dollars fall further at next deadline.",
+     "Australian ski season snowfall or visitation remains well below average, pressuring Q1 revenue.",
+     "FY27 Resort EBITDA guidance is cut or one-time transformation costs exceed ~$14M."
+    ]
+   },
+   "card_provider": "Reka",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 20,
+    "found": 17,
+    "share": 0.85,
+    "missing": [
+     "24",
+     "789",
+     "843"
+    ]
+   },
+   "peer_defects": {},
+   "news_raw": 177,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Epic Pass 20% discount for ages 13-30 announced",
+        "date": "2026-12-02",
+        "driver": "D1",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Epic Pass and Telluride extend multi-year partnership",
+        "date": "2026-12-07",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Oasis Management proxy contest for Vail Resorts board seats",
+        "date": "2026-11-20",
+        "driver": "other",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Epic Pass and Telluride extend long-term partnership",
+        "date": "2026-12-07",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Epic Pass offers 20% discount for ages 13-30",
+        "date": "2026-12-02",
+        "driver": "D1",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.75
+     },
+     "error": null,
+     "provider": "River",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Epic Pass offers 20% discount for ages 13-30",
+        "date": "2026-12-02",
+        "driver": "D1",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Telluride Ski Resort extends long-term Epic Pass partnership",
+        "date": "2026-12-07",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "ABNB",
+    "EXPE",
+    "BKNG",
+    "CHH",
+    "MAR"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "ABNB",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 1,
+        "driver": "D4",
+        "why": "Airbnb expanding into ski gear rentals could capture ancillary spending from Vail."
+       },
+       {
+        "peer": "EXPE",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Resilient travel demand and raised guidance suggest healthy industry visitation trends for Vail."
+       },
+       {
+        "peer": "BKNG",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Double-digit bookings growth and resilient demand indicate positive industry conditions for Vail's visitation."
+       },
+       {
+        "peer": "CHH",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D3",
+        "why": "Raised RevPAR outlook and stronger demand trends modestly support Vail's visitation outlook."
+       },
+       {
+        "peer": "MAR",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Strong RevPAR growth and raised outlook signal healthy travel demand, supporting Vail's visitation."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "ABNB",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Product updates and services expansion, no demand or pricing read for ski resorts."
+       },
+       {
+        "peer": "EXPE",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Resilient travel demand and 11% bookings growth suggest visitation trends better than MTN's cautious setup."
+       },
+       {
+        "peer": "BKNG",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Room nights +7%, gross bookings +10%, resilient travel demand support lift-ticket visitation and ancillary spending."
+       },
+       {
+        "peer": "CHH",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D3",
+        "why": "U.S. RevPAR +3.8% and raised outlook indicate improving lodging demand, positive for MTN visitation."
+       },
+       {
+        "peer": "MAR",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Global RevPAR +6.5%, U.S. +7.4%, raised outlook signal strong travel demand, supporting MTN visitation."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "MAR",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Strong global RevPAR and raised outlook signal resilient travel demand and pricing, supporting MTN lift visitation and pricing."
+       },
+       {
+        "peer": "CHH",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D3",
+        "why": "US RevPAR growth and raised outlook indicate healthy lodging demand, modestly positive for MTN visitation."
+       },
+       {
+        "peer": "BKNG",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Room nights +7%, bookings +10%, resilient travel demand supports MTN lift ticket visitation and pricing."
+       },
+       {
+        "peer": "EXPE",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Bookings +11%, raised guidance show resilient travel demand, positive for MTN visitation and ancillary spending."
+       },
+       {
+        "peer": "ABNB",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 1,
+        "driver": "D4",
+        "why": "Expanding ski gear rentals and services could take share of MTN ancillary spending."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "River",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 0.8660254037844387,
+   "score_peer": 2.4494897427831783,
+   "score_combined": 2.0907702751760278,
+   "overall_votes": [
+    "inline",
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "amc",
+   "eps_estimate": -5.5998,
+   "revenue_estimate": 278257272,
+   "fiscal": "2027Q1",
+   "report_date": "2026-12-09",
+   "cutoff": "2026-12-08 22:00:00+00:00",
+   "decided_at": "2026-12-09T02:33:47.407791+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "cafde2771e25b032cb63b4d1e9914ae1838857a2",
+   "sha256": "e442f616347e244806d2f6d27f31c09f57b4d81f3697e35e8e6ad1ff06ec93a1"
+  },
+  "RH": {
+   "ticker": "RH",
+   "index": "SP400",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Homefurnishing Retail",
+   "last_release": "2026-09-10 20:50:01+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/1528849/000110465926106743/rh-20260910xex99d1.htm",
+   "release_doc": "type EX-99.1",
+   "status": "input_defect",
+   "error": "too short for a press release (1265 characters)",
+   "hour": "",
+   "eps_estimate": 0.7237,
+   "revenue_estimate": 960758322,
+   "fiscal": "2027Q3",
+   "report_date": "2026-12-09",
+   "cutoff": "2026-12-08 22:00:00+00:00",
+   "decided_at": "2026-12-09T02:31:37.906164+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "cafde2771e25b032cb63b4d1e9914ae1838857a2",
+   "sha256": "2aa63f9dfe33c9768314cc9922d8f8e3459553dfef29a327a7098b426604174b"
+  },
+  "THO": {
+   "ticker": "THO",
+   "index": "SP400",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Leisure Products",
+   "status": "already_reported",
+   "last_release": "2026-12-08 11:32:38+00:00",
+   "hour": "",
+   "eps_estimate": 0.158,
+   "revenue_estimate": 2281696211,
+   "fiscal": "2027Q1",
+   "report_date": "2026-12-09",
+   "cutoff": "2026-12-08 22:00:00+00:00",
+   "decided_at": "2026-12-09T02:31:35.002377+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "cafde2771e25b032cb63b4d1e9914ae1838857a2",
+   "sha256": "f2b29e7545b0d38d8b0b033fcc9b5e02a2d6deedbed75dc6b31d5fcfb7fa6777"
+  }
+ },
+ "report_date": "2026-12-09",
+ "cutoff": "2026-12-08 22:00:00+00:00",
+ "version": "r5-v2",
+ "batch_sha256": "18391ab923895f9a5a57f60a24f6b5588dc9b281ce44f6947a436f3805e6953b",
+ "runs": [
+  {
+   "at": "2026-12-09T02:34:20.510328+00:00",
+   "version": "r5-v2",
+   "code": "cafde2771e25b032cb63b4d1e9914ae1838857a2",
+   "quality": {
+    "counts": {
+     "ok": 4,
+     "already_reported": 2,
+     "input_defect": 1
+    },
+    "attempted": 5,
+    "bad": 1,
+    "bad_share": 0.2,
+    "threshold": 0.25
+   }
+  }
+ ]
+}
