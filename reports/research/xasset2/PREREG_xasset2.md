@@ -1,0 +1,359 @@
+# xa-2: the cross-asset network on long history, with the programme's news representations; one test on 2025-01 – 2026-11
+
+Pre-registration, written 2026-12-10, before any outcome of this study is computed. **Status: draft.** It becomes
+binding at the lock (§8). Every change before the lock is a dated amendment in §10, written before the outcome it
+could affect. Development uses only data up to 2024-12-31. The guard (`research/xasset2/window.py`) refuses anything
+later until a committed lock exists.
+
+## 0. Origin, sign-off, delegation and what this study is not
+
+**Owner messages (2026-12-10, verbatim):**
+1. "we have long data or if not we can get much longer data totrain on, why are we just playing aroud with 2020,2021?
+   also these are covid years so we have to have some more variety of market states"
+2. "yes, use 2025 to now as the test window. also news should be preprocessed before entering the model, also in the
+   daily cadles how do we aggregate news? also for each t how do we aggregate news to have some kind of memory ?"
+3. "how can Memory is a set of fixed windows: 1 hour, 24 hours, 7 days, the 30-day baseline,  but he meaninng of nnews
+   be remembered for only 24h . also for i.e. the longer windows that a lot of headlinens are includedd do we
+   aggregate by median? by mean?"
+4. "opaaa, you are way out of bounds, we shuold icorporate our nnews through the embeddings ad all the researchv we
+   have done o nthem till now!!!!!"
+
+An earlier owner message in this programme, which the news memory here follows (verbatim): "Sentiment memory is very
+short for crypto, maybe giving it too long memory might conflict with the natural mechanism of belief propagation .."
+
+**Sign-off for the test window.** The first sentence of message 2 answers Claude's question "Do you approve using
+January 2025 to now as the follow-up study's one-time test window?" It is the owner's sign-off for one read of
+2025-01-01 – 2026-11-30 by this study.
+* **[decision] The test ends 2026-11-30 23:59:59 UTC,** the last complete month when this was written, so that
+  Binance's monthly files are complete for every test day.
+
+**Delegation.** xa-1's delegation ("decide on my behalf", `xasset/PREREG_xasset.md` §0) covers every other choice
+here. Each is marked **[decision]** with its reason.
+
+**Correction recorded (message 4).**
+* Claude's first proposal for xa-2's news is withdrawn. It used an outside sentiment model, a new topic clustering
+  and new half-lives, which departed from the programme's news research. It was never written to a file.
+* xa-1's news inputs were also Claude's own simplification: counts, and a 16-component PCA of the last 24 hours'
+  mean embedding. They are not the programme's representations. xa-1 is locked and is not changed. Its
+  with-news against without-news result speaks only for that simplification.
+* xa-2 uses only the established representations, unchanged (§2.4).
+
+**Earlier reads of the test window** (`DATA_USE.md` here and on branch `research/volforecast-20261128`):
+* vol-1 and sent-1 read crypto volatility for 8 coins through 2026-11-27.
+* Neither ledger shows a crypto read of 2025+ returns.
+* xa-2's volatility cells are therefore not the first look at this window's crypto volatility. Its return cells are.
+
+**Data already on disk for the test window, unread by this line:**
+* BTCUSDT and ETHUSDT 1-minute files through 2026-10, fetched for the crypto-news study, whose locked reads ended at
+  2024-12-31;
+* the four news archives, whose rows run into 2025–26;
+* hq-1's informative flag for every title, every date (`PLAN_H1_reruns.md`), and the FinLang embedding of every
+  title.
+
+No news representation and no price quantity for 2025–26 has been computed. xa-2 reads them only under its lock.
+
+**xa-1's sealed read.** xa-1 §6 sends its survivors to a sealed 2025+ read, with the owner's sign-off. The sign-off
+above names xa-2's test.
+* If xa-1 has a survivor, its sealed read needs its own sign-off.
+* If that sign-off is given, the read runs under xa-2's lock, on the same window, with xa-1's locked code, and is
+  listed in the same ledger row.
+
+**Not claimed.** A result here is a research finding, not a trading rule. Nothing here changes the fund (CLAUDE.md
+rule 13).
+
+## 1. Questions
+
+xa-1's questions, asked again with two changes. The training history is long: decisions from 2018, against xa-1's
+2020-02. The test is on data no xa model has seen.
+
+* **P, prices only.** Does the deep cross-asset network on prices alone (D-P) forecast the following better than the
+  benchmarks?
+  * each coin's realised variance;
+  * each coin's return relative to the other coins, well enough to trade a long-short book after costs.
+* **B, the market-state buckets.** Does a cluster label of the cross-asset price state predict volatility or the
+  market's return beyond the benchmark?
+* **N, the news add-on.** Does adding the programme's news representations to the same network (D-PN) improve on
+  D-P?
+
+**Secondary questions (measurement only, §7.4):**
+* depth;
+* cross-coin attention;
+* the non-linearity of the news map;
+* the archive mix;
+* volatility sizing;
+* breakdowns;
+* the 1 h book;
+* whether the long history helps (message 1).
+
+## 2. Data
+
+### 2.1 Symbols: Binance's registry, typed fields only (CLAUDE.md rule 1)
+
+* **Registry.** Binance's `exchangeInfo` from `data-api.binance.vision` (`api.binance.com` refuses this location).
+  * Fetched 2026-12-10, frozen at first use. sha256 `aaffffa65fde…` (the full value is in the manifest).
+  * It has 3,766 symbols: 1,391 trading, and 2,375 with status BREAK (delisted). Each has a typed `baseAsset` and
+    `quoteAsset`.
+  * It lists 2025–26 listings by name only. No price after 2024 is fetched before the lock.
+* **USDT pairs** are the symbols with `quoteAsset` = USDT that have a folder in Binance's archive. There are 793.
+  25 archive folders are not registry symbols. They are recorded and not used.
+* **Daily klines, for the universe only.**
+  * Monthly 1d files from 2017-08 to 2024-12: 19,073 files of 538 pairs, each checked against Binance's checksum.
+  * Script: `research/xasset2/fetch_daily.py`. Manifest: `<ROOT>/xasset2/daily_manifest_2024-12.json`.
+* **Minute klines, for the bars.** For every symbol in the universe in any month, plus the 60 days before its first
+  such month (feature history), as in xa-1 §2.1. The checksums and the manifest are as in xa-1.
+* **Funding and the shorting venue are not modelled,** as in xa-1. This is a disclosed limit.
+  * **[decision]** No typed registry covers delisted perpetuals. The futures registry
+    (`www.binance.com/fapi/v1/exchangeInfo`) lacks LUNAUSDT, MATICUSDT and SRMUSDT, for example.
+  * Perpetual names differ from spot names (1000SHIBUSDT for SHIB).
+
+### 2.2 Hourly aggregation
+
+As xa-1 §2.2, with the same code (`research/xasset/hourly.py`). It is extended to the new symbols and months. Hourly
+files are written once and never recomputed.
+
+### 2.3 Universe, point in time
+
+At the start of each month m, a symbol is eligible if all of the following hold:
+1. Its registry `quoteAsset` is USDT.
+2. Its first daily bar is at least 60 days before m, and it has daily bars on at least 27 of the 30 days before m.
+3. **[decision] It is not pegged.** The standard deviation of its daily log returns over the 60 days before m is at
+   least 0.25 × BTC's over the same days.
+   * This excludes stablecoins and fiat pairs by their behaviour, not their names.
+4. **[decision] It is not a duplicate exposure.** The absolute correlation of its daily log returns with every
+   higher-volume symbol that meets 1–3 is below ρ\* = 0.97, over the 60 days before m.
+   * This excludes wrapped and leveraged tokens (for example WBTC, BETH and the UP/DOWN tokens) by behaviour.
+   * Distinct large coins rarely exceed 0.95.
+   * The rule is checked on development before any model is fitted (§6.1). The pairs it excludes are listed.
+     A wrong exclusion is fixed by an amendment before the lock.
+5. **[decision] Ticker reuse.** A gap of 7 days or more in its daily bars restarts its history: rule 2 counts from
+   the restart. This handles LUNA's reuse in 2022-05 without a name.
+6. It ranks in the top 30 by median daily quote volume over the 30 days before m, among the symbols meeting 1–5.
+
+* The universe is fixed for the month.
+* Months with fewer than 10 eligible symbols have no decisions.
+* The registry includes delisted pairs, so xa-1's hindsight-selection limit (its §2.3) does not apply.
+
+### 2.4 News: the programme's representations, unchanged
+
+**Source.** The crypto-news headline stream (`research/crypto_news/stream.py`), as in cn-1, cn-1h and xa-1:
+* the union of the four archives (the owner's primary choice, 2026-12-05);
+* availability is publication + 30 minutes (katelabs: its own `ingested_at`);
+* exact duplicates are kept once;
+* near duplicates are removed at θ = 0.94 (PREREG_crypto_news amendment A1, accepted by the owner).
+
+**Informative headlines only.** The hq-1 flag, through the H1 input switch (`news_load` with `HQ.json`): scores
+sha256 `79dd51d2…`, threshold 0.61. The owner asked for this in every news test from 2026-12-09.
+
+**Embedding.** FinLang/finance-embeddings-investopedia, 768 dimensions, title only, L2-normalised. It is the embedder
+chosen on fresh data (`research/sentiment/BENCH_RESULT.md`).
+
+**Representations.** Code: `research/crypto_news/features.py` and `state.py`. The fitted models in `<ROOT>/models/`
+are reused unchanged, and their sha256 are recorded in the lock.
+* **Market A2-umap10** (PREREG_crypto_news §3, A2). On the frozen UMAP-10 map (`umap10.pkl`):
+  * the recency-weighted mean and variance per dimension, and the intensity, at half-lives of 1 h, 6 h and 24 h;
+  * the echo share at 1 h and 6 h.
+* **Market A3-loose** (§3, A3; the owner's design of 2026-12-05).
+  * The Leiden cluster state is built over 7 days at 48 h recency weights. It is refit at 00, 06, 12 and 18 UTC, with
+    RBConfiguration resolution 1 on the 15-nearest-neighbour cosine graph, seed 20261205.
+  * Its features are G1–G11, plus the flow features at 1 h and 6 h. Each is standardised by its trailing 90 days.
+* **Per coin, A2-umap10. This is the only extension.**
+  * It is the same computation (`features.mean_memory` with variances, and `features.echo`), over the informative
+    headlines tagged with the coin.
+  * Tags come from the archives' coin-only typed fields, as in the H1 identification (`headline_quality/coins.py`).
+  * They are matched to universe symbols through the registry's typed `baseAsset`.
+* **Grid.** Every representation is computed on the crypto-news study's 15-minute candle grid and read at each hourly
+  decision time t, which is a candle close. Every value is therefore the established representation at t.
+* **[decision] A1 and A3-tight are not used.**
+  * A1 is the linear representation (768 dimensions per half-life). It entered only ridge in cn-1 and is too wide for
+    the network's context.
+  * A3-tight costs about 50 times A3-loose (PREREG_crypto_news §3).
+
+**Memory and aggregation, as the owner asked (messages 2 and 3).** This is the established design:
+* **The memory at t.** Each headline available by t has weight 2^(−age/h), with h = 1 h, 6 h and 24 h. The memory is
+  short, as in the owner's earlier message. The slow memory is the A3 state over 7 days, at 48 h weights.
+* **Aggregation within a memory.** The recency-weighted mean (and variance) of the embedding coordinates, and the
+  intensity, which is the sum of the weights. No median is used.
+* **With no headline,** the mean keeps its last value, and the intensity decays towards 0.
+* **The 24 h horizon** is decided at 00:00 UTC and reads the same memories at 00:00. There are no daily candles.
+
+**News coverage in the test window.** Taken from the archives' date ranges only:
+* CryptoCompare ends 2025-02-01, CryptoVision 2025-08-27 and CryptoPanic 2025-12-03;
+* katelabs covers 2026-02-01 – 2026-04-30 and has no development rows;
+* no archive covers 2025-12-04 – 2026-01-31 or 2026-05-01 – 2026-11-30.
+
+**[decision] The N cells are scored only at news-covered decision times.** A decision time t is covered if at least
+one archive was live on each of the 7 days before t. An archive is live on a day if it has at least one headline that
+day.
+* The rule uses archive presence, not content.
+* The 7 days match the A3 state's window.
+
+## 3. Features at decision time t
+
+* **Prices.** xa-1 §3 without its news items:
+  * 23 features per coin;
+  * a 24 × 4 sequence per coin (xa-1's sequence without the n_inf channel);
+  * market state S_t: xa-1's 12 items less item 11 (11 items);
+  * context m_t: S_t plus hour-of-day and day-of-week as sine and cosine.
+* **News (D-PN only).**
+  * Per coin, appended to each coin's features: the A2 block of 65 values (10 means, 10 variances and 1 intensity at
+    each of 3 half-lives, plus 2 echo shares).
+  * Market, appended to m_t: the market A2 block (65) and the A3-loose block.
+* **Coverage rule:** as xa-1 §3.
+
+## 4. Targets
+
+As xa-1 §4: the variance and the residual return for H ∈ {1, 4, 24} h.
+
+## 5. Models
+
+As xa-1 §5 and its amendment A2, unless stated:
+* **V0, R-lin, R-gbm.** Price inputs only.
+* **B.** k-means with k = 6 on the 11-item S_t.
+* **D-P.** xa-1's D on price inputs only.
+  * Development grid: d ∈ {32, 64} × L ∈ {1, 2}. The choice is the lowest mean stop-span loss over 3 seeds on the
+    inner span (§6.2).
+  * An ensemble of 5 seeds.
+* **D-PN.** D-P with the news blocks of §3.
+  * **[decision] It uses D-P's chosen configuration,** with no search of its own, so the news comparison holds the
+    architecture fixed. 5 seeds.
+* **Secondary arms, 3 seeds each:**
+  * D-PnoX: D-P with L = 0.
+  * D-PN-pca: D-PN with the frozen PCA-10 (`pca10.pkl`) in place of UMAP-10 everywhere. This is the established
+    linear control.
+  * D-PN-noCC: D-PN on the union without CryptoCompare (CryptoPanic and CryptoVision). This is the established
+    archive-mix check.
+  * D-P-2020: D-P trained only on decisions from 2020-02-01 (xa-1's start). This tests message 1.
+
+## 6. Windows
+
+* **Development (open).** Decisions from the first month with at least 10 eligible symbols to 2024-12-31.
+  * **6.1 Universe check, before any model is fitted.** `DEV_UNIVERSE.md` records:
+    * eligible counts per month;
+    * the pairs excluded by rules 3–5, with their correlations;
+    * a sample of excluded and kept symbols, inspected (CLAUDE.md rule 11).
+  * **6.2 Inner evaluation.** Decisions 2022-01-01 – 2024-12-31, with annual refits on 2022-01-01, 2023-01-01 and
+    2024-01-01. Each refit is fitted on all decisions from the start to the refit time less 24 h.
+    * Every selection is made here. The power inputs (§7.3) come from here.
+    * **It starts only after xa-1's read record is committed.** xa-1 is reading 2022–24 under its lock now.
+* **Dry run.** The test's code on 2024-01-01 – 2024-12-31, with quarterly refits. It checks the pipeline and the gate
+  only. Its content is inspected (CLAUDE.md rule 11).
+* **Test (locked, once).** Decisions 2025-01-01 – 2026-11-30; the 24 h targets end 2026-11-30 23:59:59.
+  * Quarterly refits on 2025-01-01, 04-01, 07-01 and 10-01, and 2026-01-01, 04-01, 07-01 and 10-01: 8 refits.
+  * Each refit is fitted on all decisions from the start to the refit time less 24 h.
+* **Order after the lock,** all by the locked code:
+  1. Fetch the 2025-01 – 2026-11 daily klines.
+  2. Compute the universe by the locked rule.
+  3. Fetch the minute klines of the locked universe.
+  4. Compute the news representations with the frozen fits.
+  5. Check the content contracts and coverage.
+  6. Run the read.
+
+## 7. Evaluation
+
+### 7.1 Statistics
+
+As xa-1 §7.1: QLIKE and its Newey–West statistic; rank IC; the E1 long-short book with hysteresis; costs h_L = 7 bp
+and h_R = 10 bp per side; the B-ret timing book. Funding is not modelled (§2.1).
+
+### 7.2 Primary cells (deciding, subject to the power gate)
+
+Fifteen cells. Holm over the fifteen. The programme bar is α = 0.10 / N\*, with N\* = 97 + 15 = 112: one-sided
+p ≤ 0.000893 (z ≥ 3.124).
+
+| cell | comparison | test (one-sided) | further conditions |
+|---|---|---|---|
+| P-vol-1, P-vol-4, P-vol-24 | D-P against V0 | QLIKE statistic > 0 | (a) QLIKE ratio ≤ 0.99; (b) statistic > 0 in both 2025 and 2026 |
+| B-vol-1, B-vol-4, B-vol-24 | B-vol against V0 | QLIKE statistic > 0 | as above |
+| P-ret-4, P-ret-24 | E1 on D-P's forecasts | net at h_L > 0 | (a) net at h_R ≥ 0; (b) net at h_L > 0 in both years; (c) mean rank IC > 0 |
+| B-ret-4, B-ret-24 | B-ret against the training mean | Clark–West t > 0 | (a) timing-book net at h_R > the EW basket held long; (b) R² gain > 0 in both years |
+| N-vol-1, N-vol-4, N-vol-24 | D-PN against D-P, at covered times | QLIKE statistic > 0 | (a) QLIKE ratio ≤ 0.99; (b) statistic > 0 in both years' covered times |
+| N-ret-4, N-ret-24 | E1 on D-PN minus E1 on D-P, per period, at covered times | difference of nets at h_L > 0 | (a) D-PN's own net at h_R ≥ 0; (b) difference > 0 in both years |
+
+A cell passes if all of the following hold:
+* its Holm-adjusted p ≤ 0.05;
+* its raw p meets the programme bar;
+* every further condition holds.
+
+2026 means 2026-01 – 2026-11.
+
+### 7.3 Power gate (DESIGN_RULES §3)
+
+As xa-1 §7.3, from the inner evaluation (§6.2):
+* SE_test = SE_inner × √(n_inner / n_test);
+* P = Φ(δ / SE_test − 3.124), where δ = ½ × the inner estimate.
+
+**Cells with P ≥ 0.5 are confirmatory and count in N.** The others are precision estimates, with xa-1's decision
+rules (its §7.3, and A2 item 11 for B-ret).
+
+The N cells' n_test counts covered times only. That count is known only after the lock. So their SE_test uses the
+covered share of 2025-01 – 2026-11 computed from the archives' date ranges (§2.4), which is known now.
+
+### 7.4 Secondary families (measurement only; Holm within each; nothing admitted)
+
+* **S1, depth.** D-P against R-lin and R-gbm: volatility at 3 horizons, and returns.
+* **S2, cross-coin attention.** D-P against D-PnoX.
+* **S3, the non-linearity of the news map.** D-PN against D-PN-pca. This is the contrast of PREREG_crypto_news S4c.
+* **S4, the archive mix.** D-PN-noCC against D-P on 2025-01-01 – 2025-08-27. Over this span, CryptoPanic and
+  CryptoVision are both live, as in development.
+* **S5, does volatility pay?** As xa-1 S4, with D-P, V0 and unscaled.
+* **S6, breakdowns:**
+  * BTC/ETH against altcoins;
+  * by year;
+  * by bucket;
+  * by archive-mix period: 2025-01; 2025-02 – 08-27; 08-28 – 12-03; katelabs 2026-02 – 04.
+* **S7, the 1 h book.** As xa-1 S6.
+* **S8, the long history.** D-P against D-P-2020: volatility at 3 horizons, and E1 at 4 h and 24 h.
+
+## 8. Gates, contracts and records
+
+* **Quality gate.** The read saves, commits and pushes its records first. It then exits non-zero (CLAUDE.md rule 9) if
+  any of the following holds:
+  * in any year, scored rows are < 98% of the eligible coin-hours for any horizon;
+  * any test month has fewer than 25 eligible symbols;
+  * any refit has a non-finite forecast, or any model's forecasts are constant within a refit;
+  * the frozen hourly files differ from their manifest;
+  * a frozen news model file differs from the lock's sha256;
+  * a loaded title has no hq-1 flag (the H1 rule);
+  * an informative test-window headline lacks a UMAP coordinate or an A3 assignment.
+* **Contract tests** (`research/xasset2/test_xasset2.py`). Each has a planted fault that it must catch, and the catches
+  are recorded:
+  * **universe point in time:** eligibility for month m is unchanged when every daily bar from m on is altered;
+  * **peg and duplicate rules:** on synthetic series (a stablecoin, a wrapped copy, a ±3× leveraged copy, two
+    distinct coins at correlation 0.9);
+  * **ticker reuse:** the gap rule;
+  * **per-coin memory:**
+    * it equals `mean_memory` run on the coin's headline subset;
+    * it is unchanged at t when headlines available after t are altered (the planted fault moves availability
+      earlier);
+  * **hourly read:** the value read at hour t equals the 15-minute candle value at t;
+  * **carried over:** xa-1's tests for the shared code (future invariance, purge, costs, hysteresis, Newey–West and
+    Holm).
+* **Lock (`LOCK.json`).** It records:
+  * the code sha256;
+  * the registry and manifest sha256;
+  * ρ\* and the development choices;
+  * the B centroids;
+  * the sha256 of `umap10.pkl`, `pca10.pkl` and `g11_axes.npy`, and of the hq-1 scores;
+  * the power table and the confirmatory cells;
+  * the end, 2026-11-30 23:59:59.
+
+  A `DATA_USE.md` row is added with the lock. It names the owner's sign-off.
+
+## 9. What would and would not count
+
+* **An edge is a passing P-ret or B-ret cell:** a book that earns more than 7 bp per side on 2025–26 at the
+  programme's bar, is not negative at 10 bp, and is positive in both years. Funding is not modelled, so a pass goes
+  to a forward paper record that includes funding before any other use.
+* **A passing N cell** is evidence that the programme's news representations add to prices in this network.
+* **A passing volatility cell** is a better risk forecast, not profit by itself. S5 shows whether it pays as sizing.
+* **Development numbers are leads, not evidence.** The power gate halves them before use.
+
+**Expectation, stated before any outcome.**
+* Volatility cells: a small gain over V0 at 1 h and 4 h, as in xa-1's development.
+* Return cells: a precision estimate near zero after costs.
+* N cells: near zero. No news cell passed on 2022–24 in cn-1, cn-2, cn-1h, cn-2h or nb-1.
+* S8 tests the owner's view that more history and more market states help. It is reported either way.
+
+## 10. Amendments (dated; before the lock)
+
+None yet.
