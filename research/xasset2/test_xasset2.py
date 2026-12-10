@@ -48,6 +48,8 @@ def check(name, fn, real, mutations):
 # ---------------------------------------------------------------- universe fixture (synthetic daily bars, 2018)
 
 M1, M2 = "2018-09", "2018-10"
+MONTHS = [str(p) for p in pd.period_range("2018-02", M2, freq="M")]
+LEV = frozenset({"LEVTYPEDUSDT"})                                 # typed LEVERAGED in the (synthetic) registry
 
 
 def universe_fixture(seed=11):
@@ -56,21 +58,33 @@ def universe_fixture(seed=11):
     n = len(idx)
     btc = rng.normal(0, 0.03, n)
     r = {"BTCUSDT": btc}
-    for k in range(12):                                          # distinct coins, corr with BTC about 0.6
+    for k in range(12):                                          # distinct coins, corr with BTC about 0.5
         r[f"ALT{k:02d}USDT"] = 0.8 * btc + rng.normal(0, 0.04, n)
     r["STABLEUSDT"] = rng.normal(0, 0.001, n)                    # pegged
-    r["WRAPUSDT"] = btc + rng.normal(0, 0.002, n)                # wrapped copy of BTC
-    r["UPUSDT"] = 3 * btc + rng.normal(0, 0.01, n)               # leveraged long
-    r["DOWNUSDT"] = -3 * btc + rng.normal(0, 0.01, n)            # leveraged short: negative correlation
+    r["UPUSDT"] = 3 * btc + rng.normal(0, 0.01, n)               # leveraged long, untyped: rule 4c
+    r["DOWNUSDT"] = -3 * btc + rng.normal(0, 0.01, n)            # inverse, untyped: rule 4b
+    r["TWINUSDT"] = btc + rng.normal(0, 0.006, n)                # distinct, corr about 0.98 with BTC: kept (A4)
     r["REUSEUSDT"] = 0.8 * btc + rng.normal(0, 0.04, n)          # ticker reuse: 14-day gap, restart 2018-07-15
     r["THINUSDT"] = 0.8 * btc + rng.normal(0, 0.04, n)           # 26 of the 30 days before M1, and present on M1's day 1
+    r["LEVTYPEDUSDT"] = 0.8 * btc + rng.normal(0, 0.04, n)       # behaves like a coin, typed LEVERAGED: rule 1'
+    lapse = rng.normal(0, 0.001, n)                              # pegged at M1; a wobble in September un-pegs the
+    sep = (idx >= "2018-09-01") & (idx < "2018-10-01")           # 60-day test at M2: rule 3' keeps it out
+    lapse[sep] = rng.normal(0, 0.03, sep.sum())
+    r["LAPSEUSDT"] = lapse
+    repeg = rng.normal(0, 0.001, n)                              # pegged before its 14-day gap, a coin after it: the
+    after = idx >= "2018-07-15"                                  # memory does not cross the restart (rule 5)
+    repeg[after] = 0.8 * btc[after] + rng.normal(0, 0.04, after.sum())
+    r["REPEGUSDT"] = repeg
     C = pd.DataFrame({s: 100 * np.exp(np.cumsum(v)) for s, v in r.items()}, index=idx)
+    C["WRAPUSDT"] = C["BTCUSDT"] * np.exp(rng.normal(0, 0.002, n))      # a claim on BTC: stationary ratio, rule 4a
+    C["TIGHTUSDT"] = C["BTCUSDT"] * np.exp(rng.normal(0, 0.002, n))     # tracks BTC as tightly, but trades half BTC's
     vol = {"BTCUSDT": 1e9, "STABLEUSDT": 5e9, "WRAPUSDT": 1e7, "UPUSDT": 3e8, "DOWNUSDT": 2e8, "REUSEUSDT": 5e7,
-           "THINUSDT": 4e7}
+           "THINUSDT": 4e7, "TWINUSDT": 3e7, "TIGHTUSDT": 5e8, "LEVTYPEDUSDT": 7e8, "LAPSEUSDT": 3e9,
+           "REPEGUSDT": 4.5e7}                                    # volume: the 4a volume test keeps TIGHT
     vol.update({f"ALT{k:02d}USDT": 1e8 * (0.9 ** k) for k in range(12)})
     Q = pd.DataFrame({s: v * np.exp(rng.normal(0, 0.2, n)) for s, v in vol.items()}, index=idx)
     gap = (idx >= "2018-07-01") & (idx < "2018-07-15")
-    C.loc[gap, "REUSEUSDT"] = np.nan
+    C.loc[gap, ["REUSEUSDT", "REPEGUSDT"]] = np.nan
     start = pd.Timestamp(M1 + "-01", tz="UTC")
     miss = [start - pd.Timedelta(days=d) for d in (3, 9, 17, 25)]
     C.loc[miss, "THINUSDT"] = np.nan
@@ -83,17 +97,16 @@ def returns(C):
     return lc - lc.shift(1)
 
 
-EXPECT_M1 = {"BTCUSDT"} | {f"ALT{k:02d}USDT" for k in range(12)}
-EXPECT_M2 = EXPECT_M1 | {"REUSEUSDT", "THINUSDT"}
+EXPECT_M1 = {"BTCUSDT", "TWINUSDT", "TIGHTUSDT"} | {f"ALT{k:02d}USDT" for k in range(12)}
+EXPECT_M2 = EXPECT_M1 | {"REUSEUSDT", "THINUSDT", "REPEGUSDT"}
 
 
 def t_universe_rules(U):
-    """Pegged, wrapped, leveraged (both signs), re-used and thin symbols are excluded; the distinct ones kept."""
+    """Typed-leveraged, pegged (by the test and by its 12-month memory), claim, inverse and leveraged products, re-used
+    and thin symbols are excluded; distinct coins are kept, including one at corr 0.98 and a large one tracking BTC."""
     C, Q = universe_fixture()
-    R = returns(C)
-    _, a = U.month_universe(C, Q, R, M1)
-    _, b = U.month_universe(C, Q, R, M2)
-    return set(a) == EXPECT_M1 and set(b) == EXPECT_M2
+    out, _ = U.universe_months(C, Q, returns(C), MONTHS, LEV)
+    return set(out.get(M1, [])) == EXPECT_M1 and set(out.get(M2, [])) == EXPECT_M2
 
 
 def t_universe_pit(U):
@@ -108,9 +121,40 @@ def t_universe_pit(U):
     C2.loc[later, "THINUSDT"] = np.nan                                  # a deletion from m on
     Q2.loc[later] = Q2.loc[later].values[:, ::-1]
     Q2 = Q2.where(C2.notna())
-    _, a = U.month_universe(C, Q, returns(C), M1)
-    _, b = U.month_universe(C2, Q2, returns(C2), M1)
-    return a == b and set(a) == EXPECT_M1
+    upto = MONTHS[:MONTHS.index(M1) + 1]
+    a, _ = U.universe_months(C, Q, returns(C), upto, LEV)
+    b, _ = U.universe_months(C2, Q2, returns(C2), upto, LEV)
+    return a == b and set(a[M1]) == EXPECT_M1
+
+
+def t_typed_registry(U):
+    """Rule 1' reads the registry's typed permissionSets, refuses a registry the manifest did not record, and refuses a
+    pair without the typed field (CLAUDE.md rule 1). Names are not read: an UP-named coin that is not typed stays."""
+    import hashlib
+    import json
+    import tempfile
+    tmp = tempfile.mkdtemp(dir=os.environ.get("TMPDIR"))
+    os.makedirs(os.path.join(tmp, "xasset2", "registry"))
+    syms = [{"symbol": "BTCUSDT", "permissionSets": [["SPOT", "MARGIN"]]},
+            {"symbol": "LEVXUSDT", "permissionSets": [["LEVERAGED"]]},      # typed, a name without UP/DOWN
+            {"symbol": "JUPUSDT", "permissionSets": [["SPOT"]]},            # a coin whose name ends in UP
+            {"symbol": "OLDDOWNUSDT", "permissionSets": [["SPOT"]]}]        # a name ending in DOWN, not typed
+
+    def run(entries, sha_ok=True):
+        raw = json.dumps({"symbols": entries}).encode()
+        open(os.path.join(tmp, "xasset2", "registry", "exchangeInfo.json"), "wb").write(raw)
+        man = {"registry_sha256": hashlib.sha256(raw).hexdigest() if sha_ok else "0" * 64,
+               "usdt_pairs": {e["symbol"]: {"months": ["2020-01"]} for e in entries}}
+        return U.typed_leveraged(tmp, man)
+
+    ok = run(syms) == frozenset({"LEVXUSDT"})
+    for entries, sha_ok in ((syms[:3] + [{"symbol": "OLDDOWNUSDT"}], True), (syms, False)):
+        try:
+            run(entries, sha_ok)
+            ok = False                                               # a missing field or an unrecorded registry passed
+        except SystemExit as e:
+            ok = ok and str(e).startswith("input_defect")
+    return ok
 
 
 # ---------------------------------------------------------------- per-coin news fixture (synthetic stream)
@@ -248,16 +292,28 @@ def t_covered(NW):
 # ---------------------------------------------------------------- report
 
 def main():
-    check("universe rules (peg, duplicate both signs, reuse gap, coverage)", t_universe_rules, UV, [
-        ("peg rule off", mutant("universe", "elif sd[s] < PEG * btc:", "elif sd[s] < 0 * btc:")),
-        ("duplicate threshold off", mutant("universe", "corr[i, :i] >= RHO", "corr[i, :i] >= 2.0")),
-        ("signed correlation (no abs)", mutant("universe", ".corr(min_periods=MIN_COMMON).abs().values",
-                                                ".corr(min_periods=MIN_COMMON).values")),
+    check("universe rules (A4: typed leveraged, peg test and memory, claim/inverse/leveraged, reuse gap, coverage)",
+          t_universe_rules, UV, [
+        ("typed LEVERAGED ignored", mutant("universe", "        if s in lev:                                                # rule 1 (A4): typed LEVERAGED",
+                                           "        if False:")),
+        ("peg test off", mutant("universe", "elif sd[s] < PEG * btc:", "elif sd[s] < 0 * btc:")),
+        ("peg memory off", mutant("universe", "            if mem:                                                 # rule 3 (A4)",
+                                  "            if False:                                               # rule 3 (A4)")),
+        ("peg memory crosses a restart", mutant("universe", "if p > r0 and 1 <=", "if True and 1 <=")),
+        ("claim test off", mutant("universe", "(rng <= RANGE_MAX)", "(rng <= -1.0)")),
+        ("claim range 0.10 (a distinct coin read as a claim)", mutant("universe", "(rng <= RANGE_MAX)", "(rng <= 0.10)")),
+        ("claim volume test off", mutant("universe", "(vr <= VOL_GUARD)", "(vr <= np.inf)")),
+        ("inverse test off", mutant("universe", "(corr <= INV_RHO)", "(corr <= -2.0)")),
+        ("leveraged test off", mutant("universe", "(beta >= LEV_BETA)", "(beta >= 1e9)")),
+        ("beta of o on s", mutant("universe", "        beta = cov / (dy ** 2).sum(axis=0)",
+                                  "        beta = cov / (dx ** 2).sum(axis=0)")),
+        ("correlation alone excludes (the A3 rule)", mutant(
+            "universe", "hit = np.where(claim | inverse | levered)[0]",
+            "hit = np.where(claim | inverse | levered | ((n >= MIN_COMMON) & (np.abs(corr) >= 0.97)))[0]")),
+        ("compared with excluded symbols too", mutant("universe", "        cmp_idx = ki ", "        cmp_idx = list(range(i)) ")),
         ("reuse gap ignored", mutant("universe", "big = np.where(gaps >= GAP_DAYS + 1)[0]",
                                      "big = np.where(gaps >= 10 ** 6)[0]")),
-        ("coverage 20 of 30", mutant("universe", "TOP, PEG, RHO, GAP_DAYS, MIN_COMMON, MIN_ELIG = 30, 0.25, 0.97, 7, 40, 10\n"
-                                     "HIST_DAYS, COVER_DAYS, COVER_MIN, RET_DAYS = 60, 30, 27, 60",
-                                     "TOP, PEG, RHO, GAP_DAYS, MIN_COMMON, MIN_ELIG = 30, 0.25, 0.97, 7, 40, 10\n"
+        ("coverage 20 of 30", mutant("universe", "HIST_DAYS, COVER_DAYS, COVER_MIN, RET_DAYS = 60, 30, 27, 60",
                                      "HIST_DAYS, COVER_DAYS, COVER_MIN, RET_DAYS = 60, 30, 20, 60")),
     ])
     check("universe point in time (bars from m on altered)", t_universe_pit, UV, [
@@ -267,6 +323,16 @@ def main():
         ("30-day window includes day m", mutant(
             "universe", "w30 = (C.index >= start - pd.Timedelta(days=COVER_DAYS)) & (C.index < start)",
             "w30 = (C.index >= start - pd.Timedelta(days=COVER_DAYS)) & (C.index <= start)")),
+    ])
+    check("typed registry field (rule 1', CLAUDE.md rule 1)", t_typed_registry, UV, [
+        ("names instead of the typed field", mutant(
+            "universe", '        if "LEVERAGED" in {p for g in ps for p in g}:',
+            '        if s.endswith(("UPUSDT", "DOWNUSDT")):')),
+        ("missing field read as untyped", mutant(
+            "universe", '            raise SystemExit(f"input_defect: {s} has no typed permissionSets in the registry")',
+            "            continue")),
+        ("registry not checked against the manifest", mutant(
+            "universe", '    if hashlib.sha256(raw).hexdigest() != man["registry_sha256"]:', "    if False:")),
     ])
     check("daily reader (A3: zero-trade rows dropped; stamp units checked)", t_daily_reader, UV, [
         ("zero-trade rows kept", mutant("universe", "        d = d[~zero]\n", "")),
