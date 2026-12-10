@@ -5,10 +5,11 @@
 Reads the manifest of fetch_daily.py (its last month is window.last_month()), the verified 1d zips, and writes
 <ROOT>/xasset2/universe_<last>.json and reports/research/xasset2/DEV_UNIVERSE.md (§6.1). No minute data, no target.
 
-At the start of month m, a symbol is eligible if (PREREG §2.3 as amended by A4):
+At the start of month m, a symbol is eligible if (PREREG §2.3 as amended by A4 and A6):
   1. registry quoteAsset USDT (the manifest's usdt_pairs), and its typed permissionSets does not contain LEVERAGED;
   5. history restarts after any gap of >= GAP_DAYS days in its daily bars (ticker reuse);
-  2. its first daily bar since the restart is >= 60 days before m, and it has bars on >= 27 of the 30 days before m;
+  2. its first daily bar since the restart is >= 60 days before m, and it has bars on >= 27 of the 30 days before m,
+     the last of them included (A6: a symbol that stopped trading before m is not eligible);
   3. the sd of its daily log returns over the 60 days before m is >= PEG x BTC's over the same days, and this test did
      not fail at any of the PEG_MEMORY previous month starts after its restart (only failures of the test count);
   4. taken in decreasing order of median daily quote volume, it is not, against any higher-volume symbol o already
@@ -141,7 +142,7 @@ def month_universe(C, Q, R, m, lev=frozenset(), peg_hist=None):
     w30 = (C.index >= start - pd.Timedelta(days=COVER_DAYS)) & (C.index < start)
     w60 = (C.index >= start - pd.Timedelta(days=RET_DAYS)) & (C.index < start)
     rec = {"month": m, "restart": {}, "thin": [], "pegged": {}, "peg_memory": {}, "duplicate": {},
-           "typed_leveraged": []}
+           "typed_leveraged": [], "no_last_day": []}
     elig = []
     for s in C.columns:
         if s in lev:                                                # rule 1 (A4): typed LEVERAGED
@@ -156,6 +157,9 @@ def month_universe(C, Q, R, m, lev=frozenset(), peg_hist=None):
         if r0 is not None and r0 > first_any:
             rec["restart"][s] = str(r0.date())
         if r0 is None or r0 > start - pd.Timedelta(days=HIST_DAYS) or pres[w30].sum() < COVER_MIN:
+            continue
+        if not bool(pres.get(start - pd.Timedelta(days=1), False)):   # rule 2' (A6): a bar on the day before m
+            rec["no_last_day"].append(s)
             continue
         elig.append((s, r0))
     rec["eligible_1_2"] = len(elig)
@@ -251,7 +255,7 @@ def main():
                      "claim_volume_ratio": VOL_GUARD, "inverse_rho": INV_RHO, "leveraged_rho": LEV_RHO,
                      "leveraged_beta": LEV_BETA, "gap_days": GAP_DAYS, "min_common": MIN_COMMON,
                      "min_eligible": MIN_ELIG, "hist_days": HIST_DAYS, "cover": [COVER_MIN, COVER_DAYS],
-                     "ret_days": RET_DAYS, "amendment": "A4"},
+                     "ret_days": RET_DAYS, "last_day_bar": True, "amendment": "A6"},
            "typed_leveraged": sorted(lev),
            "manifest": f"daily_manifest_{last}.json", "registry_sha256": man["registry_sha256"],
            "dropped_zero_trade_rows": DROPPED,

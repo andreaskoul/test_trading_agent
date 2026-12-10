@@ -1,4 +1,4 @@
-"""xa-2 §6.1: the universe check before any model is fitted. Reads universe_<last>.json (rules as amended by A4) and
+"""xa-2 §6.1: the universe check before any model is fitted. Reads universe_<last>.json (rules as amended by A4, A6) and
 writes reports/research/xasset2/DEV_UNIVERSE.md: eligible counts per month; every exclusion by rules 1', 3', 4' and 5
 with its statistic; whether the peg memory removed a symbol from a top 30; the symbols kept; BTC and ETH in every
 decision month; the zero-trade rows dropped by A3.
@@ -34,16 +34,16 @@ def main():
     lines += [f"**Rule 1' (typed LEVERAGED):** {len(u['typed_leveraged'])} USDT pairs typed in the registry; never "
               "eligible.", "",
               "## Eligible counts per month", "",
-              "| month | rules 1–2 | rules 1–5 | universe | pegged (test) | peg memory | claim | inverse | leveraged "
-              "| thin |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+              "| month | rules 1–2 | rules 1–5 | universe | no bar on m−1 | pegged (test) | peg memory | claim | "
+              "inverse | leveraged | thin |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for m in sorted(recs):
         r = recs[m]
         if "eligible_1_2" not in r:
             continue
         kinds = Counter(v[1] for v in r["duplicate"].values())
         lines.append(f"| {m} | {r.get('eligible_1_2', 0)} | {r.get('eligible_1_5', 0)} | {len(uni.get(m, []))} | "
-                     f"{len(r['pegged'])} | {len(r['peg_memory'])} | {kinds['claim']} | {kinds['inverse']} | "
-                     f"{kinds['leveraged']} | {len(r['thin'])} |")
+                     f"{len(r.get('no_last_day', []))} | {len(r['pegged'])} | {len(r['peg_memory'])} | "
+                     f"{kinds['claim']} | {kinds['inverse']} | {kinds['leveraged']} | {len(r['thin'])} |")
     # exclusions
     peg, dup, rst, mem = Counter(), {}, {}, {}
     peg_ratio = {}
@@ -63,6 +63,11 @@ def main():
             dup.setdefault(s + "#stat", []).append(stat)
         for s, d in r["restart"].items():
             rst.setdefault(s, set()).add(d)
+    nolast = [(m, s) for m in sorted(recs) for s in recs[m].get("no_last_day", [])]
+    lines += ["", "## Rule 2' (A6): symbols meeting rule 2 without a daily bar on the day before m", "",
+              ("; ".join(f"{m} {s}" for m, s in nolast) if nolast else "none") + ".",
+              "", "These symbols had stopped trading before m. Each is listed in every month in which it meets the "
+              "other conditions of rule 2.", ""]
     lines += ["", "## Rule 3 (pegged by the 60-day test): every symbol excluded, months excluded, sd ratio to BTC "
               "(min – max)", "", "| symbol | months | sd / BTC sd |", "|---|---:|---|"]
     for s, n in sorted(peg.items(), key=lambda x: -x[1]):

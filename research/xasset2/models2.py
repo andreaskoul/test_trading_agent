@@ -10,8 +10,10 @@ batching and losses. xa-2's own here:
     PN     price inputs + the news blocks (UMAP-10) + the news flag (D-PN);
     PNpca  the same with the PCA-10 blocks (D-PN-pca);
     PNnocc the same with the blocks built without CryptoCompare (D-PN-noCC).
-  Where the flag is 0 (no news representation at t, amendment A2) the standardised news blocks are 0. The news blocks'
-  standardisation comes from training rows with the flag on.
+  Where the arm's flag is 0 (no news representation at t, or t not covered; amendment A2) its standardised news blocks
+  are 0. The news blocks' standardisation comes from training rows with that flag on. Each set has its own flag
+  (D["on_<set>"]): D-PN-noCC's coverage uses only its own archives (A2 item 5). D["news_on"] is UMAP-10's flag, the
+  covered times of the N cells.
 """
 import numpy as np
 import pandas as pd
@@ -29,8 +31,8 @@ NEWS_SETS = {"PN": "umap10", "PNpca": "pca10", "PNnocc": "nocc"}
 # ---------------------------------------------------------------- assembly
 
 def assemble(P, start, news=None):
-    """Rows = eligible coin-hours with defined features and decisions >= start. news: {set: (coin, market)} frames
-    from news_blocks(), plus "flag" (a Series of 0/1 indexed by decision time)."""
+    """Rows = eligible coin-hours with defined features and decisions >= start. news: {"sets": {set: (coin, market)}
+    frames from news_blocks(), "flags": {set: Series of 0/1 indexed by decision time}}."""
     f, dec = P["f"], P["dec"]
     start = pd.Timestamp(start, tz="UTC") if pd.Timestamp(start).tzinfo is None else pd.Timestamp(start)
     base = P["elig"] & f["feat_ok"] & (dec >= start)[:, None]
@@ -51,11 +53,14 @@ def assemble(P, start, news=None):
 def attach_news(D, P, news):
     dec = pd.DatetimeIndex(D["dec"])
     syms = np.asarray(P["syms"])[D["j"]]
-    D["news_on"] = news["flag"].reindex(dec).fillna(0).to_numpy(np.float32)
+    idx = pd.MultiIndex.from_arrays([dec, syms], names=["t", "symbol"])
+    if set(news["flags"]) != set(news["sets"]):
+        raise SystemExit("input_defect: every news set needs its own flag")
     for name, (coin, market) in news["sets"].items():
-        idx = pd.MultiIndex.from_arrays([dec, syms], names=["t", "symbol"])
+        D[f"on_{name}"] = news["flags"][name].reindex(dec).fillna(0).to_numpy(np.float32)
         D[f"XN_{name}"] = coin.reindex(idx).to_numpy(np.float32)
         D[f"MN_{name}"] = market.reindex(dec).to_numpy(np.float32)
+    D["news_on"] = D["on_umap10"]
 
 
 def news_blocks(folder, sets=("umap10", "pca10")):
@@ -68,6 +73,21 @@ def news_blocks(folder, sets=("umap10", "pca10")):
         a2 = pd.read_parquet(os.path.join(folder, f"market_A2_{m}.parquet"))
         out[m] = (coin, pd.concat([a2, a3], axis=1))
     return out
+
+
+def load_news(folder, nocc_folder=None):
+    """The news inputs of PREREG §2.4 for assemble(): the UMAP-10 and PCA-10 sets from news2.py's run on the union of
+    the archives and, if given, the UMAP-10 set of the run without CryptoCompare, as set "nocc". Each set's flag is
+    its own run's coverage (covered.parquet, indexed by decision time). A time outside a run has no representation,
+    so its flag is 0 (A2 item 2)."""
+    import os
+    sets = news_blocks(folder, ("umap10", "pca10"))
+    cov = pd.read_parquet(os.path.join(folder, "covered.parquet"))["covered"].astype(float)
+    flags = {"umap10": cov, "pca10": cov}
+    if nocc_folder is not None:
+        sets["nocc"] = news_blocks(nocc_folder, ("umap10",))["umap10"]
+        flags["nocc"] = pd.read_parquet(os.path.join(nocc_folder, "covered.parquet"))["covered"].astype(float)
+    return {"sets": sets, "flags": flags}
 
 
 # ---------------------------------------------------------------- V0: HAR-X by feature name
@@ -106,7 +126,7 @@ class Inputs:
         self.sx, self.sm = Std(D["X"][fit_rows]), Std(D["M"][fit_rows])
         self.news = NEWS_SETS.get(arm)
         if self.news:
-            on = D["news_on"][fit_rows] > 0
+            on = D[f"on_{self.news}"][fit_rows] > 0
             if not on.any():
                 raise SystemExit(f"input_defect: arm {arm} has no fit rows with news")
             self.sxn = Std(D[f"XN_{self.news}"][fit_rows[on]])
@@ -116,7 +136,7 @@ class Inputs:
         x, m = self.sx(D["X"][rows]), self.sm(D["M"][rows])
         if not self.news:
             return x, m
-        on = D["news_on"][rows][:, None]
+        on = D[f"on_{self.news}"][rows][:, None]
         xn = self.sxn(D[f"XN_{self.news}"][rows]) * on
         mn = self.smn(D[f"MN_{self.news}"][rows]) * on
         return np.concatenate([x, xn], 1), np.concatenate([m, mn, on], 1).astype(np.float32)

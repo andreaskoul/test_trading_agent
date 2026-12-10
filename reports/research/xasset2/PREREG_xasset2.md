@@ -129,7 +129,7 @@ At the start of each month m, a symbol is eligible if all of the following hold:
    the restart. This handles LUNA's reuse in 2022-05 without a name.
 6. It ranks in the top 30 by median daily quote volume over the 30 days before m, among the symbols meeting 1–5.
 
-**Rules 1, 3 and 4 are replaced by amendment A4 (§10).** A4 was written after the §6.1 check, before any model was fitted.
+**Rules 1, 3 and 4 are replaced by amendment A4 (§10), and rule 2 by amendment A6.** Both were written before any model was fitted: A4 after the §6.1 check, A6 after comparing the minute download with the universe.
 
 * The universe is fixed for the month.
 * Months with fewer than 10 eligible symbols have no decisions.
@@ -457,3 +457,65 @@ forecast has been computed. The test window's universe is computed by the same r
   enter the test universe.
 * `DEV_UNIVERSE.md` lists every exclusion by kind, for each month, so that the test universe can be read the same way
   after the read.
+
+**A5 (2026-12-10; before any xa-2 model is fitted; no xa-2 panel, target or forecast computed).** These are the
+development mechanics of §5–§7 where the text leaves a detail open, or uses two words for one thing. None changes a
+registered test, cell, window or cost.
+
+1. **The grid criterion.** §5 says "the lowest mean stop-span loss over 3 seeds on the inner span (§6.2)". "Stop-span"
+   is a slip. §5 adopts xa-1 §5, whose criterion is the validation loss on the inner evaluation span. A stop span lies
+   inside its refit's training span, not on the inner span. The criterion is:
+   * For each configuration, each inner refit (2022-01-01, 2023-01-01, 2024-01-01) and each of seeds 0, 1 and 2, the
+     network's loss on the decisions that refit forecasts: the calendar year that starts at the refit.
+   * The loss is xa-1's multi-task training loss (`models.eval_loss`): the weighted mean squared error of the six
+     targets, standardised by that fit's own training statistics.
+   * The choice is the configuration with the lowest mean of its nine losses. A tie goes to the first configuration in
+     the order (32, 1), (32, 2), (64, 1), (64, 2).
+2. **Ensembles in development.** For each inner refit:
+   * D-P's five-seed ensemble uses seeds 0–2 of the chosen configuration from the grid, and fits seeds 3 and 4;
+   * D-PN fits seeds 0–4 with D-P's chosen configuration;
+   * each secondary arm fits seeds 0–2.
+3. **B's centroids.** As xa-1 §5, they are fitted once and frozen.
+   * For the inner evaluation, they are fitted on the decision times of the first inner refit's training span (decisions
+     to 2022-01-01 less 24 h). They are used unchanged by all three inner refits.
+   * For the lock and the test, they are fitted on all development decision times, to 2024-12-31.
+   * The dry run uses the lock's rule. Its B cells are therefore in-sample and are not read as results (xa-1 A2 item 12).
+4. **Inner cells and the power table (§7.3).**
+   * The inner cells are computed once, on the pooled forecasts of the three refits. Each decision from 2022-01-01 to
+     2024-12-31 is forecast by the refit that starts its year.
+   * n_inner is the cell's pooled count of time points.
+   * n_test counts the hours of 2025-01-01 – 2026-11-30 as xa-1's `n_read` counts them: H-hour volatility and B-ret
+     cells use the hours less H; E1 cells use the number of H-hour periods.
+   * For the N cells, n_test is n_test of the matching P cell times the covered share.
+     * The covered share is the fraction of the test window's UTC days whose 7 previous days all lie inside an
+       archive's date range (§2.4).
+     * `dev2.py` computes the share from the dates printed in §2.4 and records it.
+   * The inner conditions are reported by year (2022, 2023 and 2024). The power gate does not use them.
+5. **Order and compute.**
+   * `dev2.py` refuses to run until xa-1's read record (`reports/research/xasset/READ_validation.json`) is committed.
+   * If the inner pass's run time requires fewer seeds or refits, that change is a further amendment before the lock,
+     decided on run time alone, as in xa-1 A2 item 13.
+
+**A6 (2026-12-10; found by comparing the minute download with the universe; before any model is fitted, and no target
+or forecast computed).** The minute archive lists no file for BCHABCUSDT in 2019-12, which is a universe month. Its
+daily bars end on 2019-11-28: 28 traded days in November and none in December. Rule 2 admitted it because rule 2
+allows 3 missing days in 30.
+* `DEV_UNIVERSE_LASTDAY.md` (`research/xasset2/universe_lastday.py`, run on the A4 universe) lists every member-month
+  whose daily bars stop before or during its month.
+  * Of the 2,194 member-months, BCHABC 2019-12 is the only one without a bar on the day before m.
+  * Six members stop trading during their month: BCC 2018-11, BCHSV 2019-04, LEND 2020-10, LUNA 2022-05, RNDR 2024-07
+    and MATIC 2024-09. These stops come after the decision, so they are data, and those members stay.
+* **Rule 2'.** As rule 2, and the symbol has a daily bar on the day before m (the last of the 30 days). A symbol that
+  stopped trading before m is not eligible.
+* In development the rule turns away 14 symbol-months; `DEV_UNIVERSE.md` lists them. Only one changes a universe: in
+  2019-12, BCHABC leaves and ICX enters. The other 13 were not in the A4 universe.
+* **Checks.**
+  * The contract test gained two fixture symbols and two planted faults: the rule turned off, and the last-day bar read
+    on day m (a look-ahead). Both are caught.
+  * The independent raw-file check (`check_universe_sample.py`) gained check 4: every member has a traded bar on the day
+    before its month.
+    * On the A4 universe it fails on exactly "2019-12 BCHABCUSDT" (the failure control).
+    * On the A6 universe it passes: 2,459 checks, 0 mismatches.
+* **Minute data.** `fetch_min.py` was rerun on the A6 universe. Every month that ICX needs was already on disk,
+  because ICX was a member in 2019-06 – 2019-11. The rerun found 3,191 needed pairs, 3,184 of them listed by
+  Binance; all 3,184 were verified, none was fetched, and 7 are not listed (the delistings above, and ERD 2020-09).

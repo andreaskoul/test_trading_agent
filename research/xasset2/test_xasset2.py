@@ -1,8 +1,8 @@
 """xa-2 §8 contract tests, each with planted faults (source mutations) that it must catch.
 
-    CRYPTO_DATA=/home/user/crypto_data python -I research/xasset2/test_xasset2.py
+    CRYPTO_DATA=/home/user/crypto_data python -I research/xasset2/test_xasset2.py [--no-panel]
 
-Writes reports/research/xasset2/TESTS.md. Exit 0 only if every test passes on the real code and every mutation makes
+Writes reports/research/xasset2/TESTS.md (not with --no-panel, which skips the tests on the real hourly bars). Exit 0 only if every test passes on the real code and every mutation makes
 its test fail. The pattern (mutant, check) is xa-1's (research/xasset/test_xasset.py).
 """
 import os
@@ -14,6 +14,7 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(1, os.path.join(os.path.dirname(HERE), "xasset"))
 import universe as UV  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -21,13 +22,16 @@ REP = os.path.join(REPO, "reports", "research", "xasset2")
 LOG = []
 
 
-def mutant(modname, old, new):
-    """A copy of module `modname` with one source replacement (the planted fault)."""
-    src = open(os.path.join(HERE, modname + ".py")).read()
+XA1 = os.path.join(os.path.dirname(HERE), "xasset")                # xa-1's shared code (evalx, models, panel)
+
+
+def mutant(modname, old, new, folder=HERE):
+    """A copy of module `modname` (in `folder`) with one source replacement (the planted fault)."""
+    src = open(os.path.join(folder, modname + ".py")).read()
     if src.count(old) != 1:
         raise RuntimeError(f"mutation anchor not unique in {modname}: {old[:60]}")
     m = types.ModuleType(modname + "_mut")
-    m.__file__ = os.path.join(HERE, modname + "_mut.py")
+    m.__file__ = os.path.join(folder, modname + "_mut.py")
     exec(compile(src.replace(old, new), m.__file__, "exec"), m.__dict__)
     return m
 
@@ -67,6 +71,8 @@ def universe_fixture(seed=11):
     r["REUSEUSDT"] = 0.8 * btc + rng.normal(0, 0.04, n)          # ticker reuse: 14-day gap, restart 2018-07-15
     r["THINUSDT"] = 0.8 * btc + rng.normal(0, 0.04, n)           # 26 of the 30 days before M1, and present on M1's day 1
     r["LEVTYPEDUSDT"] = 0.8 * btc + rng.normal(0, 0.04, n)       # behaves like a coin, typed LEVERAGED: rule 1'
+    r["STOPUSDT"] = 0.8 * btc + rng.normal(0, 0.04, n)           # a coin that stops trading 2 days before M2: rule 2'
+    r["HALTUSDT"] = 0.8 * btc + rng.normal(0, 0.04, n)           # its last bar is the day before M2: eligible at M2
     lapse = rng.normal(0, 0.001, n)                              # pegged at M1; a wobble in September un-pegs the
     sep = (idx >= "2018-09-01") & (idx < "2018-10-01")           # 60-day test at M2: rule 3' keeps it out
     lapse[sep] = rng.normal(0, 0.03, sep.sum())
@@ -80,7 +86,7 @@ def universe_fixture(seed=11):
     C["TIGHTUSDT"] = C["BTCUSDT"] * np.exp(rng.normal(0, 0.002, n))     # tracks BTC as tightly, but trades half BTC's
     vol = {"BTCUSDT": 1e9, "STABLEUSDT": 5e9, "WRAPUSDT": 1e7, "UPUSDT": 3e8, "DOWNUSDT": 2e8, "REUSEUSDT": 5e7,
            "THINUSDT": 4e7, "TWINUSDT": 3e7, "TIGHTUSDT": 5e8, "LEVTYPEDUSDT": 7e8, "LAPSEUSDT": 3e9,
-           "REPEGUSDT": 4.5e7}                                    # volume: the 4a volume test keeps TIGHT
+           "REPEGUSDT": 4.5e7, "STOPUSDT": 6e7, "HALTUSDT": 5.5e7}  # volume: the 4a volume test keeps TIGHT
     vol.update({f"ALT{k:02d}USDT": 1e8 * (0.9 ** k) for k in range(12)})
     Q = pd.DataFrame({s: v * np.exp(rng.normal(0, 0.2, n)) for s, v in vol.items()}, index=idx)
     gap = (idx >= "2018-07-01") & (idx < "2018-07-15")
@@ -88,6 +94,8 @@ def universe_fixture(seed=11):
     start = pd.Timestamp(M1 + "-01", tz="UTC")
     miss = [start - pd.Timedelta(days=d) for d in (3, 9, 17, 25)]
     C.loc[miss, "THINUSDT"] = np.nan
+    C.loc[C.index >= pd.Timestamp(M2 + "-01", tz="UTC") - pd.Timedelta(days=2), "STOPUSDT"] = np.nan   # 28 of 30 days
+    C.loc[C.index >= pd.Timestamp(M2 + "-01", tz="UTC"), "HALTUSDT"] = np.nan                         # from day M2 on
     Q = Q.where(C.notna())
     return C, Q
 
@@ -97,13 +105,14 @@ def returns(C):
     return lc - lc.shift(1)
 
 
-EXPECT_M1 = {"BTCUSDT", "TWINUSDT", "TIGHTUSDT"} | {f"ALT{k:02d}USDT" for k in range(12)}
-EXPECT_M2 = EXPECT_M1 | {"REUSEUSDT", "THINUSDT", "REPEGUSDT"}
+EXPECT_M1 = {"BTCUSDT", "TWINUSDT", "TIGHTUSDT", "STOPUSDT", "HALTUSDT"} | {f"ALT{k:02d}USDT" for k in range(12)}
+EXPECT_M2 = (EXPECT_M1 - {"STOPUSDT"}) | {"REUSEUSDT", "THINUSDT", "REPEGUSDT"}
 
 
 def t_universe_rules(U):
     """Typed-leveraged, pegged (by the test and by its 12-month memory), claim, inverse and leveraged products, re-used
-    and thin symbols are excluded; distinct coins are kept, including one at corr 0.98 and a large one tracking BTC."""
+    and thin symbols, and a symbol without a bar on the day before m (A6), are excluded; distinct coins are kept,
+    including one at corr 0.98 and a large one tracking BTC."""
     C, Q = universe_fixture()
     out, _ = U.universe_months(C, Q, returns(C), MONTHS, LEV)
     return set(out.get(M1, [])) == EXPECT_M1 and set(out.get(M2, [])) == EXPECT_M2
@@ -289,11 +298,189 @@ def t_covered(NW):
     return c == [False, False, True, True, False]
 
 
+# ---------------------------------------------------------------- panel fixture (real hourly bars, 2018-06 .. 2019-12)
+
+_PFIX = {}
+P_END = pd.Timestamp("2019-12-31 23:59:59", tz="UTC")
+
+
+def panel_fixture():
+    if not _PFIX:
+        import panel2 as P2
+        A, hours, syms = P2.load_hourly(P_END)
+        uni, starts = P2.load_universe()
+        elig, hstart, _ = P2.universe(hours, syms, uni, starts)
+        _PFIX.update(A=A, hours=hours, syms=syms, elig=elig, hstart=hstart)
+    return _PFIX
+
+
+def outage_hour(A, elig, lo=9000):
+    """First grid hour >= lo where an eligible symbol has no bars but has bars in the hours before and after: a decision
+    there depends on how missing closes are filled (xa-1's test, on eligible symbols)."""
+    m = A["minutes"]
+    c = (m[lo:-1] == 0) & (m[lo - 1:-2] > 0) & (m[lo + 1:] > 0) & elig[lo:-1]
+    if not c.any():
+        raise RuntimeError("no outage hour in the fixture")
+    return lo + int(np.argmax(c.any(1)))
+
+
+def perturb_hourly(A, k0, seed=7):
+    """Alter every hour after grid hour k0: closes, variances, volumes, trades and minute counts."""
+    rng = np.random.default_rng(seed)
+    A2 = {c: v.copy() for c, v in A.items()}
+    sl = slice(k0 + 1, None)
+    A2["close"][sl] *= np.exp(rng.normal(0, 0.05, A2["close"][sl].shape))
+    for c in ("rv", "rv_down", "qvol", "trades", "taker"):
+        A2[c][sl] *= rng.uniform(0.2, 5.0, A2[c][sl].shape)
+    A2["minutes"][sl] = rng.integers(0, 61, A2["minutes"][sl].shape)
+    A2["n_ret"][sl] = np.minimum(A2["n_ret"][sl], A2["minutes"][sl])
+    A2["n_zero"][sl] = np.minimum(A2["n_zero"][sl], A2["n_ret"][sl])
+    return A2
+
+
+def same(a, b):
+    return np.array_equal(np.asarray(a), np.asarray(b), equal_nan=True)
+
+
+def t_panel_future(P):
+    """Features, coverage flags, state, context and sequences at t_k are unchanged when every hour after k is altered."""
+    F = panel_fixture()
+    A, hours, syms, elig, hs = F["A"], F["hours"], F["syms"], F["elig"], F["hstart"]
+    k0 = outage_hour(A, elig)
+    f1 = P.features(A, hours, syms, elig, hs)
+    f2 = P.features(perturb_hourly(A, k0), hours, syms, elig, hs)
+    s = slice(0, k0 + 1)
+    ok = all(same(f1[c][s], f2[c][s]) for c in ("X", "feat_ok", "S", "M", "sig30", "qv30"))
+    k, j = np.nonzero(elig[s] & f1["feat_ok"][s])
+    near = k >= k0 - 48                                          # rows whose 24 h sequence ends at most 48 h before k0
+    ok = ok and (k[near] == k0).any() and same(P.sequences(f1, k[near], j[near]), P.sequences(f2, k[near], j[near]))
+    changed = not same(f1["X"][k0 + 30:], f2["X"][k0 + 30:])     # the perturbation is not a no-op
+    return bool(ok and changed)
+
+
+def t_panel_targets(P):
+    """Targets for horizon H at t_k use hours k+1..k+H only: R = lc[k+H] - lc[k]; RV from those hours' rv and return
+    counts; altering the hours outside the window does not move them."""
+    F = panel_fixture()
+    A, hours, elig = F["A"], F["hours"], F["elig"]
+    f = P.features(A, hours, F["syms"], elig, F["hstart"])
+    H, j, k0 = 4, 0, 9000                                        # j = 0: BTC
+    tg = P.targets(A, hours, f, elig, H, P_END)
+    want_R = f["lc"][k0 + H, j] - f["lc"][k0, j]
+    want_RV = A["rv"][k0 + 1:k0 + H + 1, j].sum() * 60 * H / A["n_ret"][k0 + 1:k0 + H + 1, j].sum()
+    A2 = {c: v.copy() for c, v in A.items()}
+    A2["rv"][k0 + H + 1:] *= 7.0
+    A2["rv"][:k0 + 1] *= 7.0
+    tg2 = P.targets(A2, hours, f, elig, H, P_END)
+    return bool(np.isfinite(want_R) and np.isclose(tg["R"][k0, j], want_R) and np.isclose(tg["RV"][k0, j], want_RV)
+                and np.isclose(tg2["RV"][k0, j], tg["RV"][k0, j]))
+
+
+# ---------------------------------------------------------------- models2: the news inputs per arm (A2 items 2, 5)
+
+def t_news_flags(M):
+    """D-PN-noCC's inputs use the noCC run's own flag: its blocks are 0 where that flag is 0, the flag is appended to the
+    context, and the blocks are standardised on fit rows where that flag is 1. The union's flag differs."""
+    rng = np.random.default_rng(4)
+    n_t, n_c = 40, 3
+    k, j = np.repeat(np.arange(n_t), n_c), np.tile(np.arange(n_c), n_t)
+    dec = pd.date_range("2022-01-01", periods=n_t, freq="h", tz="UTC")
+    D = {"k": k, "j": j, "dec": dec[k], "X": rng.normal(size=(len(k), 23)).astype(np.float32),
+         "M": rng.normal(size=(len(k), 15)).astype(np.float32)}
+    D["on_umap10"] = (np.arange(n_t) % 2 == 0).astype(np.float32)[k]       # the union's coverage
+    D["on_nocc"] = (np.arange(n_t) % 3 == 0).astype(np.float32)[k]         # the noCC run's coverage
+    D["news_on"] = D["on_umap10"]
+    for name in ("umap10", "nocc"):
+        D[f"XN_{name}"] = rng.normal(5, 2, (len(k), 65)).astype(np.float32)
+        D[f"MN_{name}"] = rng.normal(-3, 4, (len(k), 95)).astype(np.float32)
+    rows = np.arange(len(k))
+    fit = rows[:len(k) * 3 // 4]
+    inp = M.Inputs(D, fit, "PNnocc")
+    x, m = inp(D, rows)
+    off = D["on_nocc"][rows] == 0
+    on_fit = fit[D["on_nocc"][fit] > 0]
+    mu_ok = np.allclose(inp.sxn.mu, D["XN_nocc"][on_fit].mean(0), atol=1e-5) and \
+        np.allclose(inp.smn.mu, D["MN_nocc"][on_fit].mean(0), atol=1e-5)
+    return bool((x[off, 23:] == 0).all() and (m[off, 15:-1] == 0).all() and (x[~off, 23:] != 0).any()
+                and np.array_equal(m[:, -1], D["on_nocc"][rows]) and mu_ok)
+
+
+# ---------------------------------------------------------------- study2: the N-ret cell (§7.2)
+
+def t_nret(S):
+    """N-ret: D-PN's E1 net minus D-P's, per period, at covered rebalance times only; D-PN's own net at h_R likewise."""
+    t = np.arange(10)
+    pn_L = pd.DataFrame({"t": t, "net": np.linspace(0.001, 0.010, 10)})
+    pn_R = pd.DataFrame({"t": t, "net": np.linspace(-0.004, 0.005, 10)})
+    p_L = pd.DataFrame({"t": t, "net": np.full(10, 0.002)})
+    cov = pd.Series([True] * 5 + [False] * 5, index=t)
+    kdec = pd.Series(pd.date_range("2025-06-01", periods=10, freq="D", tz="UTC"), index=t)
+    out = S.n_ret_cell((pn_L, pn_R), (p_L, p_L), cov, kdec)
+    d = pn_L["net"].values[:5] - 0.002
+    return bool(np.isclose(out["mean"], d.mean()) and out["periods"] == 5 and out["n"] == 5
+                and np.isclose(out["pn_net_hR"], pn_R["net"].values[:5].mean()))
+
+
+# ---------------------------------------------------------------- dev2: power inputs, grid choice, cache (A5)
+
+def t_power(DV):
+    """A5 item 4: the covered share from §2.4's dates (hand count: 2025-01-01..2025-12-04, 338 days, and
+    2026-02-08..2026-05-01, 83 days, of 699), xa-1's n_read on the test window, N cells scaled by the share, and
+    P = Phi(delta / SE_test - z) with delta = half the inner estimate."""
+    from scipy import stats as _st
+    cs = DV.covered_share()
+    share_ok = cs["covered_days"] == 421 and cs["days"] == 699
+    n_ok = (DV.n_test("P-vol-1") == 699 * 24 - 1 and DV.n_test("B-ret-24") == 699 * 24 - 24
+            and DV.n_test("P-ret-4") == 699 * 6 and DV.n_test("P-ret-24") == 698)
+    cell = {"mean": 1e-3, "se": 4e-4, "n": 26000}
+    prim = {}
+    for c in DV.S2.PRIMARY:
+        if c.startswith("P-ret"):
+            prim[c] = {"book": {"hL": {"mean_net": 1e-3, "se": 4e-4, "n": 26000}}}
+        elif c.startswith("B-ret"):
+            prim[c] = {"cw": dict(cell)}
+        else:
+            prim[c] = dict(cell)
+    pw = DV.power_table(prim, cs["share"])
+    se_t = 4e-4 * np.sqrt(26000 / (699 * 24 - 1))
+    want = _st.norm.cdf(0.5e-3 / se_t - DV.S2.Z_PROG)
+    return bool(share_ok and n_ok and np.isclose(pw["P-vol-1"]["power"], want)
+                and pw["N-vol-1"]["n_test"] == int(round((699 * 24 - 1) * 421 / 699)))
+
+
+def t_choose(DV):
+    """A5 item 1: the lowest mean of the nine losses (not the first refit's), ties to the first in GRID order."""
+    a = [0.90] * 3 + [0.975] * 6                                 # mean 0.95
+    grid = [{"cfg": {"d": 32, "L": 1}, "inner_loss": [0.80] * 3 + [1.10] * 6},      # best in 2022, mean 1.0
+            {"cfg": {"d": 32, "L": 2}, "inner_loss": list(a)},
+            {"cfg": {"d": 64, "L": 1}, "inner_loss": list(a)},                      # tied with (32, 2)
+            {"cfg": {"d": 64, "L": 2}, "inner_loss": [1.20] * 9}]
+    return DV.choose(grid) == {"d": 32, "L": 2}
+
+
+def t_cache(DV):
+    """A cached network (weights kept, class rebuilt) gives the same outputs as the network that was fitted."""
+    import pickle
+    import models as MD
+    torch, _ = MD._torch()
+    torch.manual_seed(0)
+    net = MD.build_net(23, 15, 32, 2, seq_c=4)
+    net.eval()
+    x, seq = torch.randn(2, 5, 23), torch.randn(2, 5, 24, 4)
+    mm, pad = torch.randn(2, 15), torch.zeros(2, 5, dtype=torch.bool)
+    with torch.no_grad():
+        y0 = net(x, seq, mm, pad)
+    m2 = DV.thaw(pickle.loads(pickle.dumps(DV.freeze({"net": net, "cfg": {"d": 32, "L": 2}, "epochs": 3}))))
+    with torch.no_grad():
+        y1 = m2["net"](x, seq, mm, pad)
+    return bool(torch.equal(y0, y1) and m2["epochs"] == 3)
+
+
 # ---------------------------------------------------------------- report
 
 def main():
-    check("universe rules (A4: typed leveraged, peg test and memory, claim/inverse/leveraged, reuse gap, coverage)",
-          t_universe_rules, UV, [
+    check("universe rules (A4, A6: typed leveraged, peg test and memory, claim/inverse/leveraged, reuse gap, coverage, "
+          "last day)", t_universe_rules, UV, [
         ("typed LEVERAGED ignored", mutant("universe", "        if s in lev:                                                # rule 1 (A4): typed LEVERAGED",
                                            "        if False:")),
         ("peg test off", mutant("universe", "elif sd[s] < PEG * btc:", "elif sd[s] < 0 * btc:")),
@@ -315,6 +502,12 @@ def main():
                                      "big = np.where(gaps >= 10 ** 6)[0]")),
         ("coverage 20 of 30", mutant("universe", "HIST_DAYS, COVER_DAYS, COVER_MIN, RET_DAYS = 60, 30, 27, 60",
                                      "HIST_DAYS, COVER_DAYS, COVER_MIN, RET_DAYS = 60, 30, 20, 60")),
+        ("no bar on the day before m admitted (A6 off)", mutant(
+            "universe", "if not bool(pres.get(start - pd.Timedelta(days=1), False)):",
+            "if False:")),
+        ("last-day bar read on day m (look-ahead)", mutant(
+            "universe", "if not bool(pres.get(start - pd.Timedelta(days=1), False)):",
+            "if not bool(pres.get(start, False)):")),
     ])
     check("universe point in time (bars from m on altered)", t_universe_pit, UV, [
         ("60-day window includes day m", mutant(
@@ -374,6 +567,83 @@ def main():
         ("6 days instead of 7", mutant("news2", "    for i in range(1, 8):\n        ok &= (D - pd.Timedelta(days=i))",
                                        "    for i in range(1, 7):\n        ok &= (D - pd.Timedelta(days=i))")),
     ])
+    import models2 as M2m
+    import study2 as S2m
+    check("news inputs per arm (A2 items 2, 5: the noCC arm's own flag)", t_news_flags, M2m, [
+        ("noCC blocks gated by the union's flag", mutant("models2", 'on = D[f"on_{self.news}"][rows][:, None]',
+                                                         'on = D["news_on"][rows][:, None]')),
+        ("noCC standardised on the union's flag", mutant("models2", 'on = D[f"on_{self.news}"][fit_rows] > 0',
+                                                         'on = D["news_on"][fit_rows] > 0')),
+        ("blocks not zeroed where the flag is 0", mutant("models2", 'xn = self.sxn(D[f"XN_{self.news}"][rows]) * on',
+                                                         'xn = self.sxn(D[f"XN_{self.news}"][rows])')),
+        ("standardised on every fit row", mutant("models2", 'self.sxn = Std(D[f"XN_{self.news}"][fit_rows[on]])',
+                                                 'self.sxn = Std(D[f"XN_{self.news}"][fit_rows])')),
+    ])
+    check("N-ret cell (covered periods only)", t_nret, S2m, [
+        ("every period scored", mutant("study2", "out = EV.nw(dd[cv], 5)", "out = EV.nw(dd, 5)")),
+        ("D-PN's own net over every period", mutant("study2", 'float(pn_R["net"].values[cv].mean())',
+                                                    'float(pn_R["net"].values.mean())')),
+    ])
+    import dev2 as DV
+    check("power inputs (A5 item 4: covered share, n test, N scaling, halved delta)", t_power, DV, [
+        ("t's own day counted", mutant("dev2", "    for i in range(1, 8):\n        ok &= (days - pd.Timedelta(days=i))",
+                                       "    for i in range(0, 7):\n        ok &= (days - pd.Timedelta(days=i))")),
+        ("N cells not scaled", mutant("dev2", "        if c.startswith(\"N-\"):\n            nt = int(round(nt * share))\n",
+                                      "")),
+        ("delta not halved", mutant("dev2", "        delta = 0.5 * stat", "        delta = stat")),
+        ("E1 periods counted as hours", mutant("dev2", "    return hours // H - (1 if H == 24 else 0)",
+                                               "    return hours - H")),
+    ])
+    check("grid choice (A5 item 1: mean of nine losses, ties in GRID order)", t_choose, DV, [
+        ("the 2022 refit's losses only", mutant("dev2", 'float(np.mean(g["inner_loss"]))',
+                                                'float(np.mean(g["inner_loss"][:3]))')),
+        ("highest loss chosen", mutant("dev2", "    return min(grid, key=", "    return max(grid, key=")),
+        ("ties to the last", mutant("dev2", "    return min(grid, key=", "    return min(grid[::-1], key=")),
+    ])
+    check("cache round trip (weights kept, network rebuilt)", t_cache, DV, [
+        ("weights not restored", mutant("dev2", "    net.load_state_dict(st)\n", "")),
+    ])
+    import evalx as EV
+    import test_xasset as TX1                                    # xa-1's tests of the shared code, carried over (§8)
+    check("purge: training targets end before the forecast (xa-1, carried over)", TX1.t_purge, EV, [
+        ("no purge", mutant("evalx", "return (dec >= start) & (dec <= tau - PURGE)", "return (dec >= start) & (dec < tau)",
+                            XA1)),
+        ("no gap before the early-stopping span", mutant("evalx", "return dec_train <= t_s - PURGE, dec_train >= t_s",
+                                                         "return dec_train < t_s, dec_train >= t_s", XA1)),
+    ])
+    check("book: turnover, cost and hysteresis (xa-1, carried over)", TX1.t_book, EV, [
+        ("no hysteresis", mutant("evalx", "keep_l = {c for c in longs if c in pos and pos[c] < n / 2}", "keep_l = set()",
+                                 XA1)),
+        ("cost on half the turnover", mutant("evalx", 'df["cost"] = cost * df["turnover"]',
+                                             'df["cost"] = cost * df["turnover"] / 2', XA1)),
+    ])
+    check("Newey-West, Holm and QLIKE reference values (xa-1, carried over)", TX1.t_stats, EV, [
+        ("Holm without the running maximum", mutant("evalx", "run = max(run, min(1.0, (m - i) * p[j]))",
+                                                    "run = min(1.0, (m - i) * p[j])", XA1)),
+        ("Newey-West without the Bartlett weight", mutant("evalx", "v += 2.0 * (1.0 - l / (lag + 1.0)) * (e[l:] @ e[:-l]) / n",
+                                                          "v += 2.0 * (e[l:] @ e[:-l]) / n", XA1)),
+    ])
+    if "--no-panel" not in sys.argv:
+        import panel2 as P2m
+        check("panel future invariance (features, flags, state, context, sequences; hours after k altered)",
+              t_panel_future, P2m, [
+            ("closes filled from the future", mutant("panel2", "lc = ffill(lc_raw, 3)",
+                                                     "lc = pd.DataFrame(lc_raw).bfill(limit=3).to_numpy()")),
+            ("features read hour k+1", mutant("panel2", "a = {c: A[c][:, cols] for c in A}",
+                                              "a = {c: np.roll(A[c][:, cols], -1, axis=0) for c in A}")),
+            ("state correlation reads hour k+1", mutant("panel2", "PN.corr_stats(rh[k - 167:k + 1, cols])",
+                                                        "PN.corr_stats(rh[k - 166:k + 2, cols])")),
+            ("sequence includes hour k+1", mutant("panel2", "kk = k[:, None] + np.arange(-L + 1, 1)[None, :]",
+                                                  "kk = k[:, None] + np.arange(-L + 2, 2)[None, :]")),
+        ])
+        check("panel targets use hours k+1..k+H only", t_panel_targets, P2m, [
+            ("variance window one hour too long", mutant(
+                "panel2", "wsum(x, H)[H:], np.full((H,) + x.shape[1:], np.nan)",
+                "wsum(x, H + 1)[H + 1:], np.full((H + 1,) + x.shape[1:], np.nan)")),
+            ("return one hour late", mutant(
+                "panel2", "R = np.concatenate([lc[H:] - lc[:-H], np.full((H, lc.shape[1]), np.nan)])",
+                "R = np.concatenate([lc[H + 1:] - lc[1:-H], np.full((H + 1, lc.shape[1]), np.nan)])")),
+        ])
     n_mut = sum(len(c) for _, _, c in LOG)
     n_caught = sum(sum(1 for _, x in c if x) for _, _, c in LOG)
     all_ok = all(ok for _, ok, _ in LOG) and n_caught == n_mut
@@ -385,6 +655,9 @@ def main():
                      + "; ".join(f"{l}: {'caught' if c else 'MISSED'}" for l, c in caught) + " |")
     lines += ["", f"{len(LOG)} tests; {n_caught} of {n_mut} mutations caught.", "",
               "ALL PASS" if all_ok else "NOT ALL PASS"]
+    if "--no-panel" in sys.argv:                                 # a partial run (before the hourly bars exist):
+        print("PARTIAL (panel tests not run; TESTS.md not written):", lines[-3])   # never written as the record
+        sys.exit(0 if all_ok else 1)
     os.makedirs(REP, exist_ok=True)
     with open(os.path.join(REP, "TESTS.md"), "w") as f:
         f.write("\n".join(lines) + "\n")

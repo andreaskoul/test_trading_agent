@@ -1,13 +1,14 @@
 """xa-2 §6.1 inspection (CLAUDE.md rule 11): recompute a sample of universe_<last>.json from the raw 1d zip files with an
 independent reader (csv module, no pandas, no code from universe.py), and compare.
 
-    CRYPTO_DATA=/home/user/crypto_data python -I research/xasset2/check_universe_sample.py
+    CRYPTO_DATA=/home/user/crypto_data python -I research/xasset2/check_universe_sample.py [universe json]
 
 Checks, each printed with both values and exits non-zero on any mismatch:
   1. the median daily quote volume of every universe member in a sample of months (30 days before m);
   2. the statistic recorded for every rule-4' exclusion (log ratio range, correlation or beta), and for every rule-3'
      memory exclusion (sd ratio to BTC), recomputed on the 60 days before m;
-  3. that no member of any month's universe has a zero-trade day in the 30 days before m counted as a bar.
+  3. that no member of any month's universe has a zero-trade day in the 30 days before m counted as a bar;
+  4. that every member of every month's universe has a traded daily bar on the day before m (rule 2', A6).
 """
 import csv
 import io
@@ -84,7 +85,8 @@ def corr_beta(a, b):
 
 
 def main():
-    u = json.load(open(os.path.join(ROOT, "xasset2", "universe_2024-12.json")))
+    path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "xasset2", "universe_2024-12.json")
+    u = json.load(open(path))
     recs = {r["month"]: r for r in u["months"]}
     bad, n = [], 0
     for m in SAMPLE_MONTHS:                                          # 1. median quote volumes
@@ -119,11 +121,12 @@ def main():
                 bad.append(f"{m} {s} peg memory sd ratio {got:.5f} vs {ratio}")
     print(f"2. exclusion statistics: recomputed, {len(bad) - k} mismatches")
     k = len(bad)
-    zero = 0                                                         # 3. zero-trade rows never counted
-    for m, members in u["universe"].items():
+    zero, nolast = 0, 0                                              # 3. zero-trade rows never counted
+    for m, members in u["universe"].items():                         # 4. a traded bar on the day before m (A6)
         start = datetime.strptime(m + "-01", "%Y-%m-%d").date()
         for s in members:
             d0 = start - timedelta(days=30)
+            last_ok = False
             for mm in month_list(f"{d0.year:04d}-{d0.month:02d}", m):
                 p = os.path.join(ROOT, "binance", "spot", "monthly", "klines", s, "1d", f"{s}-1d-{mm}.zip")
                 if not os.path.exists(p):
@@ -136,7 +139,14 @@ def main():
                         if d0 <= dd < start and int(r[8]) == 0:
                             zero += 1
                             bad.append(f"{m} {s} zero-trade day {dd} inside the coverage window")
+                        if dd == start - timedelta(days=1) and int(r[8]) >= 1:
+                            last_ok = True
+            n += 1
+            if not last_ok:
+                nolast += 1
+                bad.append(f"{m} {s} no traded bar on {start - timedelta(days=1)}")
     print(f"3. zero-trade days inside a member's coverage window: {zero}")
+    print(f"4. members without a traded bar on the day before their month: {nolast}")
     for b in bad[:20]:
         print("  MISMATCH", b)
     print("RESULT", "PASS" if not bad else f"FAIL ({len(bad)})", "| checks", n)

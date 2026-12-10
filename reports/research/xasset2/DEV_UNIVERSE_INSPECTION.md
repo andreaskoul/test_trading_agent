@@ -34,3 +34,14 @@ symbols' names and the registry. Names were used for this reading only; no rule 
     exclusion statistic raised by 0.001, and one memory ratio raised by 0.001. The clean record passed.
 * **Not checked here.** The test window (2025-01 – 2026-11) is not computed before the lock. A claim whose ratio drifts by
   more than 3% in 60 days, or an inverse or leveraged product outside A4's bounds, would enter the test universe.
+
+**Addendum, A6 (2026-12-10).** Comparing the minute download with the universe found BCHABCUSDT in the 2019-12
+universe, although its daily bars end on 2019-11-28 (Binance's rename to BCH) and it has no minute file for December.
+* `DEV_UNIVERSE_LASTDAY.md` lists every member-month of the A4 universe whose bars stop before or during its month. Of
+  2,194, BCHABC 2019-12 is the only one without a bar on the day before m. Six members stop trading during their month
+  (BCC, BCHSV, LEND, LUNA, RNDR, MATIC). Those stops are delistings and swaps after the decision, so they are data.
+* Rule 2' (a bar on the day before m) removes BCHABC from 2019-12, and ICX enters. No other universe changes.
+* `check_universe_sample.py` now also checks every member's bar on the day before its month (check 4).
+  * On the A4 universe it fails on exactly 2019-12 BCHABCUSDT.
+  * On the A6 universe it passes: 2,459 checks, 0 mismatches. The total differs from 2,460 by one rule-3' ratio,
+    because GBP's 2024-01 exclusion is now recorded under rule 2'.
