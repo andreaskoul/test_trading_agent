@@ -126,6 +126,10 @@ def gate(P, D, ev_idx, preds, refit_ranges, L, mode):
                 seg = v[a:b][okH[a:b]]
                 if len(seg) and np.nanstd(seg) == 0:
                     fails.append(f"{name} {key}: constant forecasts in a refit")
+    z = np.load(P["news_path"])
+    last = pd.to_datetime(z["hours"][-1], utc=True)
+    if last < pd.Timestamp(stop, tz="UTC") + pd.Timedelta("23h"):
+        fails.append(f"news arrays {os.path.basename(P['news_path'])} end {last}, before the read window ends")
     bad = manifest_unchanged(L)
     if bad:
         fails.append(f"hourly files changed since the lock: {bad[:5]}")
@@ -177,7 +181,11 @@ def main():
             log(f"refit {tau.date()}: cached")
         else:
             log(f"refit {tau.date()}: {len(ev_idx)} forecast rows")
-            out, meta = SD.fit_predict(D, tau, ev_idx, L["cfg"], B, sub=L["sub"], log=log)
+            t1 = time.time()
+            sd_ = L.get("seeds", {"D": 5, "DnoNews": 3, "DnoX": 3})
+            out, meta = SD.fit_predict(D, tau, ev_idx, L["cfg"], B, seeds_d=sd_["D"], seeds_ab=sd_["DnoNews"],
+                                       sub=L["sub"], log=log)
+            meta["seconds"] = round(time.time() - t1)
             pickle.dump((ev_idx, out, meta), open(f + ".tmp", "wb"))
             os.replace(f + ".tmp", f)
         parts.append((ev_idx, out))
@@ -190,6 +198,7 @@ def main():
     dec_ = decide(prim, L, mode)
     rec = {"mode": mode, "window": [start, stop], "code_sha256": code_sha(), "cfg": L["cfg"], "sub": L["sub"],
            "refits": [str(t) for t in taus], "meta": metas, "coverage": cov,
+           "buckets": {k: np.asarray(v).tolist() for k, v in B.items()}, "news_file": os.path.basename(P["news_path"]),
            "universe_sizes": {m: n for m, n in months.items() if start[:7] <= m <= stop[:7]},
            "primary": strip(prim), "secondary": strip(sec), "decisions": dec_, "gate": {"passed": not fails,
                                                                                          "failures": fails},

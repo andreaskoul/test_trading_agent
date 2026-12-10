@@ -78,6 +78,23 @@ def pca(s, X):
     return mean, comp
 
 
+def frozen_overlap(out, hours, codes, n_inf, n_all, m_inf, m_emb):
+    """Arrays written by an earlier run are frozen at first use (CLAUDE.md rule 4): on their hours the new arrays must
+    be the same (counts exactly; embedding sums to 1e-4, for summation order). Otherwise an input_defect, no file."""
+    for f in sorted(os.listdir(XDIR)):
+        if not (f.startswith("news_") and f.endswith(".npz")) or "pca" in f or os.path.join(XDIR, f) == out:
+            continue
+        z = np.load(os.path.join(XDIR, f))
+        i = hours.get_indexer(pd.to_datetime(z["hours"], utc=True))
+        if (i < 0).any() or list(z["coins"]) != list(codes):
+            raise SystemExit(f"input_defect: {f} has hours or coins outside the new arrays")
+        diff = {a: int((z[a] != v[i]).sum()) for a, v in (("n_inf", n_inf), ("n_all", n_all), ("m_inf", m_inf))}
+        emb = float(np.max(np.abs(z["m_emb"].astype(np.float64) - m_emb[i]))) if len(i) else 0.0
+        if any(diff.values()) or emb > 1e-4:
+            raise SystemExit(f"input_defect: arrays frozen in {f} would change: {diff}, embedding max diff {emb:.2g}")
+        print(f"frozen overlap with {f}: {len(i)} hours unchanged (embedding max diff {emb:.2g})")
+
+
 def main():
     end = guard.allowed_end()
     s, X = headlines(end)
@@ -105,6 +122,7 @@ def main():
     m_emb = np.zeros((len(hours), K))
     np.add.at(m_emb, idx[s["informative"].values], P)
     out = os.path.join(XDIR, f"news_{end.strftime('%Y%m%d')}.npz")
+    frozen_overlap(out, hours, codes, n_inf, n_all, m_inf, m_emb)
     np.savez(out, hours=hours.values.astype("datetime64[ns]").astype(np.int64), coins=np.array(codes), n_inf=n_inf,
              n_all=n_all, m_inf=m_inf, m_emb=m_emb.astype(np.float32), pca_mean=mean, pca_comp=comp)
     summ = {"file": out, "headlines": int(len(s)), "informative": int(s["informative"].sum()),
