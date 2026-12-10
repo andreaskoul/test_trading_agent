@@ -24,7 +24,8 @@ LOG = []
 HISTORY = ("History (2026-12-10): the first run caught 8 of 10 mutations. The look-ahead fill was missed because the "
            "decision hour had no missing bar, and the universe look-ahead was missed because one extra day barely moves a "
            "30-day median. The tests were strengthened (decision hour inside an exchange outage; a perturbation that "
-           "flips every zero-return share), not the code under test.")
+           "flips every zero-return share), not the code under test. The news-array test was added later the same day, with the "
+           "guard it tests, before the dry run.")
 
 
 def mutant(modname, old, new):
@@ -182,7 +183,52 @@ def t_stats(E):
                 and np.isclose(E.qlike(2.0, 1.0), 1 - np.log(2.0)))
 
 
+def t_news(N):
+    """Arrays frozen at first use (CLAUDE.md rule 4): on the real 2020-21 news file, longer clean arrays pass; a changed
+    informative count, a changed embedding sum and a reordered coin list are each refused."""
+    import shutil
+    import tempfile
+    src = os.path.join(PN.XDIR, "news_20211231.npz")
+    tmp = tempfile.mkdtemp()
+    try:
+        shutil.copy(src, tmp)
+        N.XDIR = tmp
+        z = np.load(src)
+        h0 = pd.to_datetime(z["hours"], utc=True)
+        hours = pd.date_range(h0[0], h0[-1] + pd.Timedelta("72h"), freq="h")
+        ext = len(hours) - len(h0)
+        pad = lambda a: np.concatenate([a, np.ones((ext,) + a.shape[1:], a.dtype)])
+        base = dict(n_inf=pad(z["n_inf"]), n_all=pad(z["n_all"]), m_inf=pad(z["m_inf"]),
+                    m_emb=pad(z["m_emb"].astype(np.float64)))
+        codes = list(z["coins"])
+        out = os.path.join(tmp, "news_20241231.npz")
+
+        def refused(arr, c):
+            try:
+                N.frozen_overlap(out, hours, c, **arr)
+                return False
+            except SystemExit:
+                return True
+
+        b1 = {k: v.copy() for k, v in base.items()}
+        b1["n_inf"][100, 3] += 1
+        b2 = {k: v.copy() for k, v in base.items()}
+        b2["m_emb"][5000, 2] += 0.01
+        return bool(not refused(base, codes) and refused(b1, codes) and refused(b2, codes)
+                    and refused(base, codes[::-1]))
+    finally:
+        shutil.rmtree(tmp)
+
+
 def main():
+    import news as NW
+    check("news arrays frozen at first use", t_news, NW, [
+        ("informative counts not compared", mutant("news", '(("n_inf", n_inf), ("n_all", n_all), ("m_inf", m_inf))',
+                                                   '(("n_all", n_all), ("m_inf", m_inf))')),
+        ("embedding sums not compared", mutant("news", "if any(diff.values()) or emb > 1e-4:", "if any(diff.values()):")),
+        ("coin order not checked", mutant("news", 'if (i < 0).any() or list(z["coins"]) != list(codes):',
+                                          "if (i < 0).any():")),
+    ])
     check("future invariance (features, universe rows, state, context)", t_future, PN, [
         ("close forward-filled from the future (bfill)", mutant("panel", "return df.ffill(limit=limit).to_numpy()",
                                                                 "return df.bfill(limit=limit).to_numpy()")),
