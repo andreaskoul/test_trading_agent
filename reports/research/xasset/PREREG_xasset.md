@@ -361,3 +361,32 @@ The power table is committed with the lock.
 **Expectation, stated before any outcome.** The programme's stylised facts say that second moments are forecastable
 and returns nearly not, and that costs bind (RESEARCH_STATE §3.1). The prior for the return cells is therefore a
 precision estimate near zero. The prior for the volatility cells is a small gain over V0 at 1 h and 4 h.
+
+## Amendment A1 (2026-12-10, before any model was fitted and before any 2022–24 data was read)
+
+**What was seen.** The development panel was built for 2020-02 – 2021-12. Coverage counts only were examined; no
+model or outcome statistic was computed.
+
+**What it showed.**
+* Exchange-wide Binance outages remove whole decision days for every coin, because of §3's 24 h coverage rule. Days
+  affected: 2020-02-19/20, 2020-04-25, 2020-06-28, 2020-12-21/22, 2021-04-20, 2021-04-25 and 2021-08-13.
+* Scored rows are 97.6–99.0% of eligible coin-hours (2020 at 24 h: 97.64%). §8's 98% rule would therefore fail on
+  outages, not on defects.
+* The universe in 2020-02 – 2020-08 has 20–26 symbols, because the zero-return rule excludes tick-bound coins. Every
+  month from 2020-10 on has 30.
+
+**Changes.**
+1. **The last-hour coverage rule (§3)** "≥ 50% of its minutes" becomes **"≥ 30 valid 1-minute returns"**. This makes
+   the 1 h volatility feature always defined.
+2. **The first gate condition (§8)** "scored rows < 98% of eligible coin-hours" is replaced by three conditions, each
+   checked per year and per horizon:
+   * **(a) Unexplained loss.** Expected rows are the eligible coin-hours that the coverage rules alone admit
+     (`panel.expected`, computed from minute and return counts with no prices, by a code path separate from the
+     features and targets). The gate fails if scored rows fall short of expected rows by more than 0.1% of eligible
+     coin-hours, or if any scored row is not expected. On 2020–21 the shortfall is 0 in every year and horizon.
+   * **(b) Data sufficiency.** The gate fails if scored rows are < 95% of eligible coin-hours.
+   * **(c) Universe size.** The gate fails if the read window has a month with fewer than 25 eligible symbols. This
+     condition is unchanged, and it applies to the read window only.
+
+**Reason.** A coverage gate should catch pipeline losses, which (a) checks exactly. Exchange outages are data, and (b)
+bounds them.
