@@ -61,17 +61,33 @@ def tags_from(raw, st):
     return t, vocab
 
 
-def coin_tags(st):
-    """As headline_quality/coins.py: the rows and the vocabulary are those of all titles (the per-archive loaders,
-    before the informative filter)."""
+def raw_rows(archives=None):
+    """Every title of the per-archive loaders (before the informative filter), as headline_quality/coins.py reads
+    them; with `archives`, only those archives (the no-CryptoCompare arm uses no CryptoCompare field at all)."""
     parts = [NL.cryptocompare(), NL.cryptovision(), NL.cryptopanic(), NL.katelabs()]
-    raw = pd.concat([p[["title", "archive", "coins"]] for p in parts], ignore_index=True)
+    cols = ["title", "archive", "coins", "published_utc", "available_utc"]
+    raw = pd.concat([p[cols] for p in parts], ignore_index=True)
+    for c in ("published_utc", "available_utc"):
+        raw[c] = pd.to_datetime(raw[c], utc=True).astype("datetime64[ns, UTC]")
+    if archives is not None:
+        raw = raw[raw["archive"].isin(archives)].reset_index(drop=True)
     raw["key"] = raw["title"].map(NL.key)
-    return tags_from(raw, st)
+    return raw
 
 
 def hourly(F, hours):
     return F.reindex(hours)
+
+
+def covered(hours, raw, L_min=L_MIN):
+    """PREREG §2.4: a decision time t is covered if at least one archive has a headline (any title: archive presence,
+    not content) available on each of the 7 UTC days before t's day. Availability as in the stream."""
+    days = pd.DatetimeIndex(STR.availability(raw, L_min)).dropna().floor("D").unique()
+    D = hours.floor("D")
+    ok = np.ones(len(hours), bool)
+    for i in range(1, 8):
+        ok &= (D - pd.Timedelta(days=i)).isin(days)
+    return pd.Series(ok, index=hours, name="covered")
 
 
 def coin_frame(st, keep, Z, code, T, hrs):
@@ -91,18 +107,21 @@ def main():
         raise SystemExit("refused: xa-2's news uses the H1 clean root (CRYPTO_DATA with HQ.json)")
     start, end = sys.argv[1], sys.argv[2]
     end = guard.check(W.check(end))
+    arch = sys.argv[sys.argv.index("--archives") + 1].split(",") if "--archives" in sys.argv else None
+    if arch is not None and sorted(arch) != ["cryptopanic", "cryptovision"]:
+        raise SystemExit("refused: the registered archive subset is CryptoPanic and CryptoVision (D-PN-noCC)")
     last = W.last_month()
     uni = json.load(open(os.path.join(XA2, f"universe_{last}.json")))
     reg = {s["symbol"]: s for s in json.load(open(os.path.join(XA2, "registry", "exchangeInfo.json")))["symbols"]}
     q95 = {c: v["q95_far"] for c, v in
            json.load(open(os.path.join(REPO, "reports", "research", "crypto_news_hq", "DEV_STATE.json"))).items()}
-    out = os.path.join(XA2, "news", f"{pd.Timestamp(start):%Y%m%d}_{end:%Y%m%d}")
+    out = os.path.join(XA2, "news", f"{pd.Timestamp(start):%Y%m%d}_{end:%Y%m%d}" + ("_nocc" if arch else ""))
     os.makedirs(out, exist_ok=True)
     s0 = BD.utc(start)
     hours = pd.date_range(s0.floor("h") + pd.Timedelta("1h"), end.floor("h"), freq="h", tz="UTC")   # t > start
     files = {}
     T = BD.grid(start, end)
-    st, X = STR.stream(L_MIN, until=end)
+    st, X = STR.stream(L_MIN, until=end, archives=arch)
     st = st.reset_index(drop=True)
     keep = st[st["dup_sim"] < THETA].reset_index(drop=True)
     key = BD.tag(THETA, L_MIN, T, keep)
@@ -111,14 +130,20 @@ def main():
     if "--require-cache" in sys.argv[3:] and not os.path.exists(cache):
         raise SystemExit("refused: the A3 state must be cn-1h's cached run for this window")
     # market: the established builder, unchanged
-    news = BD.build_news(THETA, start, end, L_min=L_MIN, q95=q95, cadences=("loose",), maps=MAPS, with_a1=False)
+    news = BD.build_news(THETA, start, end, L_min=L_MIN, q95=q95, cadences=("loose",), maps=MAPS, with_a1=False,
+                         archives=arch)
     for k, F in news.items():
         name = "market_" + k.replace(":", "_") + ".parquet"
         hourly(F, hours).to_parquet(os.path.join(out, name))
         files[name] = None
     print("market written:", sorted(news), flush=True)
     # per coin: the same A2 computation on each coin's headlines
-    st["coins"], vocab = coin_tags(st)
+    raw = raw_rows(arch)
+    cov = covered(hours, raw)
+    cov.to_frame().to_parquet(os.path.join(out, "covered.parquet"))
+    files["covered.parquet"] = None
+    print("covered decision hours:", int(cov.sum()), "of", len(cov), flush=True)
+    st["coins"], vocab = tags_from(raw[["key", "archive", "coins"]], st)
     keep = st[st["dup_sim"] < THETA].reset_index(drop=True)
     sym_months = {}
     for m, syms in uni["universe"].items():
@@ -150,7 +175,7 @@ def main():
         files[name] = sha256(os.path.join(out, name))
     models = {m: sha256(os.path.join(DR.MODELS, f"{m}.pkl")) for m in MAPS}
     models["g11_axes"] = sha256(os.path.join(DR.MODELS, "g11_axes.npy"))
-    man = {"start": str(start), "end": str(end), "theta": THETA, "L_min": L_MIN, "maps": list(MAPS),
+    man = {"start": str(start), "end": str(end), "theta": THETA, "L_min": L_MIN, "maps": list(MAPS), "archives": arch,
            "hq": NL.HQ["scores_sha256"], "q95": q95, "models": models, "files": files, "coins": rec,
            "universe": f"universe_{last}.json", "headlines": int(len(st)), "kept": int(len(keep))}
     with open(os.path.join(out, "manifest.json"), "w") as f:

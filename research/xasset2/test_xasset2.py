@@ -190,6 +190,22 @@ def t_tags(NW):
             and vocab == frozenset({"AAA", "BBB", "CCC", "DDD"}))
 
 
+def t_covered(NW):
+    """Coverage (PREREG §2.4): t is covered iff some archive has a headline *available* on each of the 7 UTC days before
+    t's day. Headlines on days 1..12 of 2025-12 except day 5; one title published 23:45 on day 5 becomes available on
+    day 6 (publication + 30 min), so day 5 stays empty."""
+    pub = [pd.Timestamp(f"2025-12-{d:02d} 10:00", tz="UTC") for d in range(1, 13) if d != 5]
+    pub.append(pd.Timestamp("2025-12-05 23:45", tz="UTC"))
+    raw = pd.DataFrame({"published_utc": pd.DatetimeIndex(pub).astype("datetime64[ns, UTC]")})
+    raw["available_utc"] = pd.Series(pd.NaT, index=raw.index, dtype="datetime64[ns, UTC]")
+    hours = pd.DatetimeIndex([pd.Timestamp("2025-12-12 00:00", tz="UTC"), pd.Timestamp("2025-12-12 13:00", tz="UTC"),
+                              pd.Timestamp("2025-12-13 00:00", tz="UTC"), pd.Timestamp("2025-12-13 23:00", tz="UTC"),
+                              pd.Timestamp("2025-12-14 05:00", tz="UTC")])
+    c = NW.covered(hours, raw).tolist()
+    # day 12 needs days 5..11 (5 empty); day 13 needs 6..12; day 14 needs 7..13 (13 empty)
+    return c == [False, False, True, True, False]
+
+
 # ---------------------------------------------------------------- report
 
 def main():
@@ -236,6 +252,15 @@ def main():
                                                  "frozenset(c) if isinstance")),
         ("vocabulary includes CryptoCompare", mutant("news2", "raw.loc[raw[\"archive\"] != \"cryptocompare\", \"coins\"]",
                                                      "raw.loc[raw[\"archive\"] != \"none\", \"coins\"]")),
+    ])
+    check("news coverage (7 days before t's day, by availability)", t_covered, NW, [
+        ("t's own day counted", mutant("news2", "    for i in range(1, 8):\n        ok &= (D - pd.Timedelta(days=i))",
+                                       "    for i in range(0, 7):\n        ok &= (D - pd.Timedelta(days=i))")),
+        ("publication time instead of availability", mutant(
+            "news2", "days = pd.DatetimeIndex(STR.availability(raw, L_min)).dropna()",
+            "days = pd.DatetimeIndex(raw[\"published_utc\"]).dropna()")),
+        ("6 days instead of 7", mutant("news2", "    for i in range(1, 8):\n        ok &= (D - pd.Timedelta(days=i))",
+                                       "    for i in range(1, 7):\n        ok &= (D - pd.Timedelta(days=i))")),
     ])
     n_mut = sum(len(c) for _, _, c in LOG)
     n_caught = sum(sum(1 for _, x in c if x) for _, _, c in LOG)

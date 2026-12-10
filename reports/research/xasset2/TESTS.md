@@ -9,7 +9,8 @@ Each test runs on the real code, then on source mutations (planted faults) that 
 | per-coin news block = features.a2 on the coin's headlines | pass | echo from kept headlines only: caught; wrong coin selection: caught; intensities not standardised: caught |
 | per-coin news point in time (headlines after t altered) | pass | hourly read one candle late: caught; availability moved 1 h earlier (PREREG §8): caught |
 | coin tags (H1 rule) | pass | CryptoCompare topics admitted: caught; vocabulary includes CryptoCompare: caught |
+| news coverage (7 days before t's day, by availability) | pass | t's own day counted: caught; publication time instead of availability: caught; 6 days instead of 7: caught |
 
-5 tests; 14 of 14 mutations caught.
+6 tests; 17 of 17 mutations caught.
 
 ALL PASS
