@@ -7,9 +7,9 @@ Each test runs on the real code, then on source mutations (planted faults) that 
 | universe rules (peg, duplicate both signs, reuse gap, coverage) | pass | peg rule off: caught; duplicate threshold off: caught; signed correlation (no abs): caught; reuse gap ignored: caught; coverage 20 of 30: caught |
 | universe point in time (bars from m on altered) | pass | 60-day window includes day m: caught; 30-day window includes day m: caught |
 | per-coin news block = features.a2 on the coin's headlines | pass | echo from kept headlines only: caught; wrong coin selection: caught; intensities not standardised: caught |
-| per-coin news point in time (headlines after t altered) | pass | hourly read one candle late: caught |
+| per-coin news point in time (headlines after t altered) | pass | hourly read one candle late: caught; availability moved 1 h earlier (PREREG §8): caught |
 | coin tags (H1 rule) | pass | CryptoCompare topics admitted: caught; vocabulary includes CryptoCompare: caught |
 
-5 tests; 13 of 13 mutations caught.
+5 tests; 14 of 14 mutations caught.
 
 ALL PASS

@@ -226,6 +226,10 @@ def main():
     check("per-coin news point in time (headlines after t altered)", t_coin_future, NW, [
         ("hourly read one candle late", mutant("news2", "    return F.reindex(hours)",
                                                "    return F.shift(-1).reindex(hours)")),
+        ("availability moved 1 h earlier (PREREG §8)", mutant(
+            "news2", "A2 = FE.a2(keep[in_keep].reset_index(drop=True), Z[in_keep], T, ech)",
+            "A2 = FE.a2(keep[in_keep].assign(avail=keep['avail'][in_keep] - pd.Timedelta('1h')).reset_index(drop=True),"
+            " Z[in_keep], T, ech)")),
     ])
     check("coin tags (H1 rule)", t_tags, NW, [
         ("CryptoCompare topics admitted", mutant("news2", "frozenset(c) & vocab if isinstance",
