@@ -126,6 +126,8 @@ def month_universe(C, Q, R, m):
     top = kept[:TOP]
     rec["eligible_1_5"] = len(kept)
     rec["median_qv"] = {s: vol[s] for s in top}
+    start_of = dict(elig)
+    rec["hist_start"] = {s: str(start_of[s].date()) for s in top}     # rule 5's restart: the age feature's origin
     return rec, top
 
 
