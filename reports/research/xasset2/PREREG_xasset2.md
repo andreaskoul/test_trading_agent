@@ -309,7 +309,7 @@ covered share of 2025-01 – 2026-11 computed from the archives' date ranges (§
 ## 8. Gates, contracts and records
 
 * **Quality gate.** The read saves, commits and pushes its records first. It then exits non-zero (CLAUDE.md rule 9) if
-  any of the following holds:
+  any of the following holds. **The first condition is replaced, and the last made precise, by amendment A7 (§10).**
   * in any year, scored rows are < 98% of the eligible coin-hours for any horizon;
   * any test month has fewer than 25 eligible symbols;
   * any refit has a non-finite forecast, or any model's forecasts are constant within a refit;
@@ -519,3 +519,71 @@ allows 3 missing days in 30.
 * **Minute data.** `fetch_min.py` was rerun on the A6 universe. Every month that ICX needs was already on disk,
   because ICX was a member in 2019-06 – 2019-11. The rerun found 3,191 needed pairs, 3,184 of them listed by
   Binance; all 3,184 were verified, none was fetched, and 7 are not listed (the delistings above, and ERD 2020-09).
+
+**A7 (2026-12-10; written with `read2.py`, before any xa-2 model is fitted and before any xa-2 coverage count, target
+or forecast is computed; xa-2's hourly bars are not yet built).** The read's gate, the test window's news run and the
+precision rules of the N cells.
+1. **Coverage gate (§8, first condition).** It is replaced by xa-1's A1 item 2, conditions (a)–(c). Each is checked per
+   year of the read's window and per horizon (dry run: 2024; test: 2025 and 2026):
+   * **(a) Unexplained loss.** Scored rows fall short of expected rows by more than 0.1% of eligible coin-hours, or a
+     scored row is not expected. Expected rows come from xa-1's `panel.expected`, called by `panel2.coverage`.
+   * **(b) Data sufficiency.** Scored rows are < 95% of eligible coin-hours.
+   * **(c) Universe size.** A month of the read window has fewer than 25 eligible symbols. This is unchanged.
+
+   **Reason.** xa-2's panel applies xa-1's coverage rules through xa-1's code. xa-1 found on its development counts that
+   exchange-wide outages remove whole decision days through the 24 h coverage rule. A 98% rule therefore fails on
+   outages, not on defects (xa-1 A1). The same rules meet the same outages here. This is decided before any xa-2
+   coverage count exists. Rows outside the read window are not scored by the read, so its gate does not cover them.
+2. **The test window's news run (§2.4; §6, step 4).** After the lock, `news2.py` runs with the locked code from
+   2024-12-31 23:00 to 2026-11-30 23:59:59. It runs twice: on the union of the archives, and on CryptoPanic and
+   CryptoVision (`--archives`). The folders are `news/20241231_20261130` and `…_nocc`.
+   * A run's hours are after its start, so its first decision time is 2025-01-01 00:00.
+   * `build.grid` starts each run's 15-minute grid 120 days before its start. So the 90-day trailing z-scores and the
+     7-day A3 states have full history at the first decision time. The loose A3 refits fall at 00, 06, 12 and 18 UTC
+     in every run.
+   * The read takes each decision time's values from the run that covers it. That is the development run to
+     2024-12-31 23:00, which is frozen at first use and never recomputed, and the test run after it.
+   * The test run computes its own A3 state. `--require-cache` applies to the development run only.
+3. **Placement (§8, last condition).** `news2.py` records in its manifest the kept headlines available in the run's
+   window that have either of these defects:
+   * per map (UMAP-10 and PCA-10), no finite coordinate;
+   * no A3 assignment, although the state in force at their arrival was defined. A headline arriving in (τ, next τ]
+     belongs to the state at τ. That state is defined when at least 30 kept headlines are available in
+     [τ − 7 days, τ). This is `state.MIN_NODES`, the representation's own rule.
+
+   Headlines that arrive while the state is undefined have no assignment by design, and their A3 features are NaN.
+   They are counted for the record and do not fail the gate. As registered, the condition would fail at every archive
+   gap of §2.4, for example in the first days of 2026-02 after the 2025-12-04 – 2026-01-31 gap. That reason is known
+   now.
+   * The gate fails if any recorded count is above 0 in any news run the read uses.
+   * The hq-1 condition is enforced where titles are loaded. `news_load.hq_filter` stops with an input_defect when a
+     scoreable title has no hq-1 score, and it checks the scores' sha256 against `HQ.json`. The gate compares each
+     run's recorded hq-1 sha256, and the scores file on disk, with the lock.
+4. **Precision rules of the N cells (§7.3).** xa-1 had no N cells. Its rules apply as follows.
+   * **N-vol:** the volatility rule on the QLIKE statistic. Upper 95% bound < 0: stop. Lower bound > 0: propose a
+     powered read on new data. Otherwise: measurement only.
+   * **N-ret:** the return rule on the per-period difference of nets at covered times. Upper bound of the difference
+     at h_L < 0: stop. Lower bound of the difference at h_R > 0: propose a powered read on new data. Otherwise:
+     measurement only. `study2.n_ret_cell` records the h_R difference.
+5. **Input refusals before anything is computed (CLAUDE.md rule 2).** `read2.py` refuses to run in any of these
+   cases:
+   * a news file differs from its run's manifest;
+   * a news run has no placement counts;
+   * in the test, a development universe month differs from the lock's.
+
+   `panel2.load_hourly` already refuses on an hourly file that differs from its manifest. As in xa-1, the gate also
+   fails if a development hourly file's manifest entry differs from the lock's.
+6. **The lock (§8) also records:**
+   * the development universe (the months to 2024-12) and the development hourly manifest entries, which the test
+     compares with;
+   * the confirmatory cells from `DEV2.json`.
+7. **Checks** (`test_xasset2.py`).
+   * The new placement test has six planted faults, and each is caught by value:
+     * the window is ignored;
+     * the window's end is excluded;
+     * an arrival is read under its own τ;
+     * τ is included in the state's window;
+     * the assignment is not checked;
+     * a row with one finite coordinate passes.
+   * The N-ret test gained two planted faults for the h_R difference: taken against D-P's h_L net, and taken over
+     every period. Both are caught by value.

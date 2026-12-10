@@ -405,6 +405,29 @@ def t_news_flags(M):
                 and np.array_equal(m[:, -1], D["on_nocc"][rows]) and mu_ok)
 
 
+# ---------------------------------------------------------------- news2: placement gate inputs (§8, A7 item 3)
+
+def t_placement(NW):
+    """Kept headlines in (s0, end] without a finite coordinate, or without an A3 assignment while the state in force at
+    their arrival was defined (>= min_nodes headlines in [tau - 7 d, tau); arrivals in (tau, next tau] belong to tau);
+    those arriving under an undefined state are recorded apart. Decoys before and after the window."""
+    ts = pd.to_datetime(["2024-12-31 20:00", "2024-12-31 21:00", "2024-12-31 22:00", "2024-12-31 23:00",
+                         "2025-01-01 00:00", "2025-01-01 03:00", "2025-01-01 06:00", "2025-01-01 07:00",
+                         "2025-01-01 08:00", "2025-01-02 00:00", "2025-01-02 01:00"], utc=True)
+    keep = pd.DataFrame({"avail": ts})
+    Zu = np.zeros((len(ts), 10), np.float32)
+    Zu[2, :] = np.nan                  # before the window: not counted
+    Zu[7, 3] = np.nan                  # in the window, one coordinate missing: counted
+    Zu[10, :] = np.nan                 # after the window: not counted
+    Zs = {"umap10": Zu, "pca10": np.zeros((len(ts), 10), np.float32)}
+    S = pd.DataFrame({"n_nodes": 0}, index=pd.date_range("2025-01-01", periods=5, freq="6h", tz="UTC"))
+    Fl = pd.DataFrame({"idx": [7, 9]})  # 8 arrives under the defined 06:00 state and is missing: counted
+    out, info = NW.placement(keep, Zs, S, Fl, pd.Timestamp("2025-01-01", tz="UTC"),
+                             pd.Timestamp("2025-01-02", tz="UTC"), min_nodes=5)
+    return out == {"umap10": 1, "pca10": 0, "A3_unassigned_with_state": 1} and info == {
+        "window_kept": 5, "A3_without_state": 2, "A3_assigned_without_state": 0}
+
+
 # ---------------------------------------------------------------- study2: the N-ret cell (§7.2)
 
 def t_nret(S):
@@ -413,12 +436,15 @@ def t_nret(S):
     pn_L = pd.DataFrame({"t": t, "net": np.linspace(0.001, 0.010, 10)})
     pn_R = pd.DataFrame({"t": t, "net": np.linspace(-0.004, 0.005, 10)})
     p_L = pd.DataFrame({"t": t, "net": np.full(10, 0.002)})
+    p_R = pd.DataFrame({"t": t, "net": np.full(10, -0.001)})
     cov = pd.Series([True] * 5 + [False] * 5, index=t)
     kdec = pd.Series(pd.date_range("2025-06-01", periods=10, freq="D", tz="UTC"), index=t)
-    out = S.n_ret_cell((pn_L, pn_R), (p_L, p_L), cov, kdec)
+    out = S.n_ret_cell((pn_L, pn_R), (p_L, p_R), cov, kdec)
     d = pn_L["net"].values[:5] - 0.002
+    dR = pn_R["net"].values[:5] + 0.001
     return bool(np.isclose(out["mean"], d.mean()) and out["periods"] == 5 and out["n"] == 5
-                and np.isclose(out["pn_net_hR"], pn_R["net"].values[:5].mean()))
+                and np.isclose(out["pn_net_hR"], pn_R["net"].values[:5].mean())
+                and np.isclose(out["hR"]["mean"], dR.mean()) and out["hR"]["n"] == 5)
 
 
 # ---------------------------------------------------------------- dev2: power inputs, grid choice, cache (A5)
@@ -558,6 +584,19 @@ def main():
         ("vocabulary includes CryptoCompare", mutant("news2", "raw.loc[raw[\"archive\"] != \"cryptocompare\", \"coins\"]",
                                                      "raw.loc[raw[\"archive\"] != \"none\", \"coins\"]")),
     ])
+    check("test-window headlines placed and assigned (§8, A7 item 3)", t_placement, NW, [
+        ("window ignored", mutant("news2", "    win = (a > pd.Timestamp(s0).value) & (a <= pd.Timestamp(end).value)",
+                                  "    win = np.ones(len(a), bool)")),
+        ("window end excluded", mutant("news2", "(a <= pd.Timestamp(end).value)", "(a < pd.Timestamp(end).value)")),
+        ("arrival read under its own tau", mutant("news2", 'pos = np.searchsorted(taus, a, side="left") - 1',
+                                                  'pos = np.searchsorted(taus, a, side="right") - 1')),
+        ("state window includes tau", mutant("news2", 'hi = np.searchsorted(a, taus, "left")',
+                                             'hi = np.searchsorted(a, taus, "right")')),
+        ("assignment not checked", mutant("news2", '        assigned[Fl["idx"].values] = True',
+                                          "        assigned[:] = True")),
+        ("a row with one finite coordinate passes", mutant("news2", "~np.isfinite(Z).all(1)",
+                                                           "~np.isfinite(Z).any(1)")),
+    ])
     check("news coverage (7 days before t's day, by availability)", t_covered, NW, [
         ("t's own day counted", mutant("news2", "    for i in range(1, 8):\n        ok &= (D - pd.Timedelta(days=i))",
                                        "    for i in range(0, 7):\n        ok &= (D - pd.Timedelta(days=i))")),
@@ -583,6 +622,10 @@ def main():
         ("every period scored", mutant("study2", "out = EV.nw(dd[cv], 5)", "out = EV.nw(dd, 5)")),
         ("D-PN's own net over every period", mutant("study2", 'float(pn_R["net"].values[cv].mean())',
                                                     'float(pn_R["net"].values.mean())')),
+        ("h_R difference against D-P's h_L net", mutant("study2", 'pn_R["net"].values[cv] - p_R["net"].values[cv]',
+                                                        'pn_R["net"].values[cv] - p_L["net"].values[cv]')),
+        ("h_R difference over every period", mutant("study2", 'pn_R["net"].values[cv] - p_R["net"].values[cv]',
+                                                    'pn_R["net"].values - p_R["net"].values')),
     ])
     import dev2 as DV
     check("power inputs (A5 item 4: covered share, n test, N scaling, halved delta)", t_power, DV, [

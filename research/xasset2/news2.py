@@ -37,6 +37,7 @@ import dev_reduce as DR  # noqa: E402
 import features as FE  # noqa: E402
 import guard  # noqa: E402
 import news_load as NL  # noqa: E402
+import state as SA  # noqa: E402
 import stream as STR  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -100,6 +101,32 @@ def coin_frame(st, keep, Z, code, T, hrs):
     A2 = FE.a2(keep[in_keep].reset_index(drop=True), Z[in_keep], T, ech)
     A2 = BD.z_cols(A2, [c for c in A2.columns if c.startswith("n_")])
     return hourly(A2, hrs), int(in_st.sum()), int(in_keep.sum())
+
+
+def placement(keep, Zs, S, Fl, s0, end, W_days=7, min_nodes=SA.MIN_NODES):
+    """PREREG §8 gate inputs (A7 item 3), over the kept headlines available in (s0, end]:
+    * per map, those without a finite coordinate under the frozen map (must be 0);
+    * those without an A3 assignment although the state in force at their arrival was defined (must be 0): a
+      headline arriving in (tau, next tau] is assigned to the state at tau, which is defined when at least
+      `min_nodes` kept headlines are available in [tau - W, tau). Counted from the headlines, not from S's columns;
+    * for the record, those arriving while the state was undefined (thin news: the representation's own NaN)."""
+    a = keep["avail"].values.astype("datetime64[ns]").astype(np.int64)
+    win = (a > pd.Timestamp(s0).value) & (a <= pd.Timestamp(end).value)
+    out = {m: int((win & ~np.isfinite(Z).all(1)).sum()) for m, Z in Zs.items()}
+    taus = pd.DatetimeIndex(S.index).values.astype("datetime64[ns]").astype(np.int64)
+    pos = np.searchsorted(taus, a, side="left") - 1                     # taus[pos] < a <= taus[pos + 1]
+    lo = np.searchsorted(a, taus - np.int64(W_days * 86400 * 10 ** 9), "left")
+    hi = np.searchsorted(a, taus, "left")
+    defined_tau = (hi - lo) >= min_nodes
+    defined = np.zeros(len(a), bool)
+    defined[pos >= 0] = defined_tau[pos[pos >= 0]]
+    assigned = np.zeros(len(a), bool)
+    if len(Fl):
+        assigned[Fl["idx"].values] = True
+    out["A3_unassigned_with_state"] = int((win & defined & ~assigned).sum())
+    info = {"window_kept": int(win.sum()), "A3_without_state": int((win & ~defined).sum()),
+            "A3_assigned_without_state": int((win & ~defined & assigned).sum())}
+    return out, info
 
 
 def main():
@@ -171,13 +198,17 @@ def main():
         name = f"coin_{m}.parquet"
         pd.concat(frames[m], ignore_index=True).to_parquet(os.path.join(out, name))
         files[name] = None
+    S3, Fl3 = pd.read_pickle(cache)                                      # the A3 state build_news used (same key)
+    unplaced, a3_info = placement(keep, Zs, S3, Fl3, s0, end)
+    print("unplaced (must be 0):", unplaced, "| A3:", a3_info, flush=True)
     for name in files:
         files[name] = sha256(os.path.join(out, name))
     models = {m: sha256(os.path.join(DR.MODELS, f"{m}.pkl")) for m in MAPS}
     models["g11_axes"] = sha256(os.path.join(DR.MODELS, "g11_axes.npy"))
     man = {"start": str(start), "end": str(end), "theta": THETA, "L_min": L_MIN, "maps": list(MAPS), "archives": arch,
            "hq": NL.HQ["scores_sha256"], "q95": q95, "models": models, "files": files, "coins": rec,
-           "universe": f"universe_{last}.json", "headlines": int(len(st)), "kept": int(len(keep))}
+           "universe": f"universe_{last}.json", "headlines": int(len(st)), "kept": int(len(keep)),
+           "unplaced": unplaced, "a3_state": a3_info}
     with open(os.path.join(out, "manifest.json"), "w") as f:
         json.dump(man, f, indent=1, sort_keys=True)
     print("written", out, "| coins", len(rec["coins"]), "unmatched", len(rec["unmatched"]), "without headlines",

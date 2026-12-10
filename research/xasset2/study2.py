@@ -217,12 +217,13 @@ def evaluate(D, ev_idx, preds, B, P=None):
 
 def n_ret_cell(pn, p, cov_k, kdec):
     """§7.2 N-ret: per-period difference of the E1 nets (D-PN minus D-P) at covered rebalance times; both books run over
-    every rebalance time (their holdings carry over)."""
-    (pn_L, pn_R), (p_L, _) = pn, p
+    every rebalance time (their holdings carry over). "hR": the same difference at h_R, for the precision rule (A7)."""
+    (pn_L, pn_R), (p_L, p_R) = pn, p
     t = pn_L["t"].values
     cv = cov_k.reindex(t).fillna(False).to_numpy(bool)
     dd = pn_L["net"].values - p_L["net"].values
     out = EV.nw(dd[cv], 5)
+    out["hR"] = EV.nw(pn_R["net"].values[cv] - p_R["net"].values[cv], 5)
     out["pn_net_hR"] = float(pn_R["net"].values[cv].mean()) if cv.any() else np.nan
     out["years"] = SX.year_split(kdec.reindex(t[cv]).values, dd[cv])
     out["periods"] = int(cv.sum())
