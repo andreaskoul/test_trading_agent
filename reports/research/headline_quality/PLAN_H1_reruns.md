@@ -316,3 +316,29 @@ validation figure exists.
 
 This is a gate change made after a gate failure. It takes the form already used for the same case (A9, C5). The dry
 run is repeated on the corrected code.
+
+## Clarification C7 (2026-12-10): the H1 lock check names each read's own expected-rows file
+
+Written after the first cn-2h validation start was refused at its lock check, before any data was read.
+
+**What happened.**
+* `LOCK2_hq.json` (lock commit 2da0ac33, code 3bd7eaba) was committed and pushed.
+* `read2.py validation` stopped in `read.check_lock` with "an H1 lock needs EXPECTED_ROWS_hq.json in its choices".
+* That requirement was written for cn-1h (C5). `read2.py` calls the same function. cn-2h's expected rows are
+  `EXPECTED_ROWS_lock2.json`, which its lock names and which `read2.check_choices` requires.
+* The refusal came before any market, headline or forecast was loaded. No 2022–24 figure exists for cn-2h.
+
+**The correction.**
+1. `read.check_lock` takes the expected-rows file its read requires:
+   * `read.py` passes `EXPECTED_ROWS_hq.json`, as before;
+   * `read2.py` passes `EXPECTED_ROWS_lock2.json`.
+2. In H1, every locked `choices` sha256 is still checked, as C5 defines.
+3. Nothing else changes.
+
+**The lock.**
+* The code changes, so `LOCK2_hq.json` no longer matches it.
+* The refused lock is kept as `crypto_news_hq/LOCK2_hq_1_refused.json`, with its commit in git history. It read
+  nothing.
+* A new `LOCK2_hq.json` is written by `lock_h1.py cn2` on the corrected, pushed code. The validation read runs under
+  it once.
+* The ledger row cn-2h names both.
