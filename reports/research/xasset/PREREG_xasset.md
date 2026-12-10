@@ -390,3 +390,67 @@ model or outcome statistic was computed.
 
 **Reason.** A coverage gate should catch pipeline losses, which (a) checks exactly. Exchange outages are data, and (b)
 bounds them.
+
+## Amendment A2 (2026-12-10, before the dry run, before the lock and before any 2022–24 data was read)
+
+**What had been seen.** The development pass was running. Its log had printed the grid's mean inner losses (the
+selection criterion of §5). No cell statistic of the inner evaluation span had been read.
+
+**Implementation details fixed here.** These are the code's choices where §5–§7 leave a detail open. None changes a
+registered test, cell, window or cost.
+
+1. **D's training subsample (compute).** Each D fit trains on every second decision time of its fit span, with all
+   coins at those times. The early-stopping span is used whole. This holds for the grid, the five-seed ensemble and
+   both ablations. V0, B, R-lin and R-gbm use every training decision. Reason: CPU time; the validation refits have up
+   to 3.4 times the inner fit's rows.
+2. **D's other details.**
+   * Gradient norms are clipped at 1.0.
+   * An epoch counts as an improvement only if the stop loss falls by more than 1e-6.
+   * Inputs are standardised on the fit span, and each target by its fit-span mean and standard deviation.
+   * The ensemble forecast is the mean of the members' standardised outputs. The smearing factor comes from the
+     ensemble's residuals on the stop span.
+3. **Missing inputs.**
+   * In R-lin, R-gbm and D, a non-finite feature, state or context value becomes the training mean (0 after
+     standardisation). Standardised inputs are clipped at ±5.
+   * A bucket label goes to the nearest centroid over the finite state coordinates. The squared distance is divided by
+     the number of coordinates used.
+4. **R-lin.** The registered grid 10^k, k = −2…4, is scaled by n/100: λ = 10^k·n/100 on standardised inputs, so the
+   grid does not shrink with the sample size. The chosen penalty is refitted on the whole training span. Duan smearing
+   uses its training residuals.
+5. **R-gbm.** Early stopping has a patience of 50 rounds. The model used is the one trained on the fit span, at its
+   best round; it is not refitted on the whole span. Smearing uses its stop-span residuals.
+6. **The 15% span** (R-lin's penalty, R-gbm's rounds, D's early stopping). t_s is the 85th percentile of the training
+   rows' decision times. The fit span is t ≤ t_s − 24 h and the stop span is t ≥ t_s.
+7. **E1 book.**
+   * Only coins with a defined H-target at the rebalance time are ranked. A held coin that drops out is closed, and
+     its weight counts in the turnover.
+   * The quintile is max(1, ⌊n/5⌋) coins. Ties keep coin order.
+   * A long is kept while its rank (0 = best) is < n/2, and a short while its rank is ≥ n/2.
+   * With fewer than 5 ranked coins the book is flat for that period, and closing is charged.
+   * Turnover is Σ|w_new − w_old| over the target weights.
+8. **B-ret.**
+   * The EW return is the mean next-H log return of the coins scored at that horizon.
+   * A training mean of exactly 0 goes long.
+9. **S4.**
+   * The basket is the coins scored at 24 h at each 00:00 UTC.
+   * Its 1-day variance combines the coins' variance forecasts with the trailing 168 h correlation of hourly returns,
+     at equal weights.
+   * Leverage = min(2, 0.60/√365 ÷ basket σ). The cost is h_R × |Δleverage|, from 0 at the start.
+   * It is reported for D's forecasts, V0's forecasts and unscaled (leverage 1).
+10. **S7.**
+    * The groups are formed on the coins scored at 24 h at each 00:00 UTC.
+    * Correlation uses the trailing 720 hourly returns. The distance is 1 − correlation, with average linkage and 5
+      groups ("maxclust").
+    * The book is E1 at H = 24 h, at h_L and h_R.
+11. **Primary family and precision rule.**
+    * Holm runs over all ten primary cells, whatever their power. This is the conservative reading of "Holm within the
+      family".
+    * B-ret's registered statistic (Clark–West) carries no cost. Its precision rule is:
+      * upper 95% bound < 0: stop;
+      * lower bound > 0 and the timing book's net at h_R above the long basket's: propose a powered read on new data;
+      * otherwise: measurement only.
+12. **Dry run.** B's centroids are fitted on all development decisions (2020-02-01 – 2021-12-31), the rule the lock
+    uses. The dry run's B cells are therefore in-sample and are not read as results.
+13. **Seeds and refits** stay as registered: 5 seeds for D, 3 for each ablation, 12 quarterly refits. A change for
+    compute, if the dry run's timing requires one, would be a further amendment before the lock, decided on run time
+    alone.

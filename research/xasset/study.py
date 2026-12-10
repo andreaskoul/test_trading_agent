@@ -158,7 +158,7 @@ def year_split(series_index_dec, values):
     return {int(y): float(v.mean()) for y, v in s.groupby(s.index.year)}
 
 
-def evaluate(D, ev_idx, preds, B, n_read=None):
+def evaluate(D, ev_idx, preds, B, P=None):
     """Every cell of §7 on the forecast rows ev_idx. Returns (primary, secondary)."""
     dec_all = pd.DatetimeIndex(D["dec"])
     kdec = pd.Series(D["dec"], index=D["k"]).groupby(level=0).first()
@@ -249,7 +249,72 @@ def evaluate(D, ev_idx, preds, B, n_read=None):
             prim[f"B-ret-{H}"] = cell
         else:
             sec[f"S B-ret-{H}"] = cell
+    if P is not None:
+        sec["S4 vol-target D"] = vol_target(D, P, ev_idx, preds["D"]["vol24"])
+        sec["S4 vol-target V0"] = vol_target(D, P, ev_idx, preds["V0"]["F24"])
+        sec["S7 coin groups"] = coin_groups(D, P, ev_idx)
     return prim, sec
+
+
+# ---------------------------------------------------------------- S4 and S7 (need the panel's hourly returns)
+
+def _corr(R):
+    mu = np.nanmean(R, 0)
+    Z = np.where(np.isfinite(R), R - mu, 0.0)
+    sd = np.sqrt((Z ** 2).sum(0))
+    sd[sd <= 0] = np.inf
+    C = (Z.T @ Z) / np.outer(sd, sd)
+    np.fill_diagonal(C, 1.0)
+    return C
+
+
+def vol_target(D, P, ev_idx, F24, target=0.60, cap=2.0):
+    """§7.4 S4: the EW basket of the scored coins, scaled each day at 00:00 to `target` annualised volatility with the
+    1-day variance forecasts and the trailing 168 h correlation; cost h_R on the change of leverage."""
+    rh = P["f"]["ch"]["rh"]
+    ok = D["ok24"][ev_idx]
+    df = pd.DataFrame({"k": D["k"][ev_idx], "j": D["j"][ev_idx], "F": F24, "r": np.expm1(D["R24"][ev_idx]), "ok": ok})
+    ks = set(rebalance_k(D, ev_idx, 24))
+    df = df[df["ok"] & df["k"].isin(ks)]
+    lev, rb = [], []
+    for k, g in df.groupby("k", sort=True):
+        j = g["j"].values
+        C = _corr(rh[k - 167:k + 1, j])
+        sg = np.sqrt(g["F"].values)
+        w = np.full(len(j), 1.0 / len(j))
+        vp = w @ (sg[:, None] * C * sg[None, :]) @ w
+        lev.append(min(cap, target / np.sqrt(365.0) / np.sqrt(vp)) if vp > 0 else 1.0)
+        rb.append(g["r"].mean())
+    lev, rb = np.array(lev), np.array(rb)
+    out = {}
+    for name, L_ in (("scaled", lev), ("unscaled", np.ones_like(lev))):
+        net = L_ * rb - H_R * np.abs(np.diff(np.r_[0.0, L_]))
+        out[name] = {"ann_return": float(net.mean() * 365), "ann_vol": float(net.std() * np.sqrt(365)),
+                     "sharpe": float(net.mean() / net.std() * np.sqrt(365)), "mean_leverage": float(L_.mean()),
+                     "days": int(len(net))}
+    return out
+
+
+def coin_groups(D, P, ev_idx, n_groups=5):
+    """§7.4 S7: daily at 00:00, 5 groups by average linkage on the trailing 30-day correlation of hourly returns;
+    signal = -(coin's past 24 h return - its group's mean); the E1 book on that signal."""
+    rh, lc = P["f"]["ch"]["rh"], P["f"]["lc"]
+    ok = D["ok24"][ev_idx]
+    df = pd.DataFrame({"k": D["k"][ev_idx], "j": D["j"][ev_idx], "r": np.expm1(D["R24"][ev_idx]), "ok": ok})
+    ks = set(rebalance_k(D, ev_idx, 24))
+    df = df[df["ok"] & df["k"].isin(ks)]
+    per = []
+    for k, g in df.groupby("k", sort=True):
+        j = g["j"].values
+        C = _corr(rh[k - 719:k + 1, j])
+        dist = np.clip(1.0 - C, 0.0, 2.0)
+        np.fill_diagonal(dist, 0.0)
+        lab = fcluster(linkage(squareform(dist, checks=False), "average"), n_groups, "maxclust")
+        past = lc[k, j] - lc[k - 24, j]
+        gm = pd.Series(past).groupby(lab).transform("mean").values
+        per.append((k, j, -(past - gm), g["r"].values))
+    bs = book_stats(per)
+    return {c: {k: v for k, v in bs[c].items() if k != "series"} for c in bs}
 
 
 # ---------------------------------------------------------------- decisions on the primary cells
