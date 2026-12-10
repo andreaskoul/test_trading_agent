@@ -1,0 +1,523 @@
+{
+ "records": {
+  "CIEN": {
+   "ticker": "CIEN",
+   "index": "SP500",
+   "sector": "Information Technology",
+   "sub_industry": "Communications Equipment",
+   "last_release": "2026-09-03 11:07:42+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/936395/000162828026060245/ex9912026q3earningspressre.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Optical Networking revenue",
+      "last_report": "Q3 Optical Networking revenue $1.191B, 71.3% of total, up 46% YoY; total Q3 revenue $1.671B, up 37% YoY.",
+      "guidance": "Q4 total revenue $1.75B ±$50M; FY26 $6.42B ±$50M."
+     },
+     {
+      "id": "D2",
+      "name": "Adjusted gross margin",
+      "last_report": "Q3 adjusted gross margin 46.4%, up 4.5 pts YoY; GAAP gross margin 45.4%.",
+      "guidance": "Q4 adjusted gross margin 45% ±50 bps, implying sequential decline."
+     },
+     {
+      "id": "D3",
+      "name": "Adjusted operating expense",
+      "last_report": "Q3 adjusted operating expense $400M, up 5.2% YoY; adjusted operating margin 22.5%.",
+      "guidance": "Q4 adjusted opex $415M ±$10M; adjusted operating margin 20% ±50 bps."
+     },
+     {
+      "id": "D4",
+      "name": "Routing and Switching revenue",
+      "last_report": "Q3 Routing and Switching revenue $164.4M, 9.8% of total, up 30.6% YoY.",
+      "guidance": null
+     },
+     {
+      "id": "D5",
+      "name": "Customer concentration and supply",
+      "last_report": "Two customers were 10%-plus of revenue, totaling 41.7%; inventory turns 3.5; DSOs 76; supply capacity expanding.",
+      "guidance": null
+     }
+    ],
+    "guidance": "Fiscal Q4 2026: revenue $1.75B ±$50M; adjusted gross margin 45% ±50 bps; adjusted operating expense $415M ±$10M; adjusted operating margin 20% ±50 bps. Fiscal 2026 revenue $6.42B ±$50M.",
+    "kill_conditions": [
+     "Q4 revenue below $1.70B, the low end of $1.75B ±$50M guidance.",
+     "Adjusted gross margin below 44.5% or adjusted operating margin below 19.5%.",
+     "A top-two customer (41.7% of Q3 revenue) cuts spending or Optical Networking revenue falls sequentially."
+    ]
+   },
+   "card_provider": "Crusoe",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 24,
+    "found": 19,
+    "share": 0.7916666666666666,
+    "missing": [
+     "1.191",
+     "1.671",
+     "30.6",
+     "400",
+     "46"
+    ]
+   },
+   "peer_defects": {},
+   "news_raw": 431,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Fabrinet sees multi-hundred-million-dollar opportunity in optical circuit switching",
+        "date": "2026-11-26",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Cloud operators sharply increased optical transport equipment purchases in Q3 2026",
+        "date": "2026-11-27",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Coherent posted record revenue and big earnings beat",
+        "date": "2026-11-30",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Morgan Stanley: Ciena Q4 backlog >$10B, supply limits upside",
+        "date": "2026-12-03",
+        "driver": "D5",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "OpenAI revenue shortfall report hits AI optics",
+        "date": "2026-12-04",
+        "driver": "D1",
+        "direction": -1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Musk says Starlink V4 should beat undersea cable",
+        "date": "2026-12-07",
+        "driver": "other",
+        "direction": -1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Optical Communication and Networking Market forecast to grow to $55.13B by 2035",
+        "date": "2026-12-07",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Data Center Interconnect Platform market forecast to grow to $24.76B by 2032",
+        "date": "2026-12-08",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Dell'Oro: cloud operators sharply increased optical transport equipment purchases in Q3 2026",
+        "date": "2026-11-27",
+        "driver": "D1 Optical Networking revenue",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "above",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Ionstream",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Dell'Oro: Cloud operators sharply increased optical transport purchases in Q3 2026",
+        "date": "2026-11-27",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "OpenAI revenue shortfall report hits AI optics stocks",
+        "date": "2026-12-04",
+        "driver": "D1",
+        "direction": -1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Musk: Starlink V4 could beat undersea cable, potential competition",
+        "date": "2026-12-07",
+        "driver": "D1",
+        "direction": -1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "above",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "CSCO",
+    "VIAV",
+    "MSI",
+    "ANET",
+    "LITE"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "CSCO",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Broad networking demand and raised AI infrastructure outlook signal strong industry capex, supporting Ciena optical revenue."
+       },
+       {
+        "peer": "VIAV",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Network/service enablement up 74% on data center demand indicates robust optical network deployment, positive for Ciena."
+       },
+       {
+        "peer": "MSI",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Public safety and enterprise communications demand unrelated to Ciena's optical networking drivers."
+       },
+       {
+        "peer": "ANET",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "Record AI/data center networking growth and strong Q4 guide imply accelerating hyperscaler capex, boosting optical demand."
+       },
+       {
+        "peer": "LITE",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "Explosive optical component/system growth and strong Q2 guide signal very strong optical demand for Ciena."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "CSCO",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "Record networking demand and raised AI infrastructure outlook signal strong optical/network spending, supporting Ciena's Q4 revenue guidance."
+       },
+       {
+        "peer": "VIAV",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Viavi's network/service enablement revenue up 74% on data-center demand points to robust optical network buildouts, positive for Ciena."
+       },
+       {
+        "peer": "MSI",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Public safety/security demand and backlog are not relevant to Ciena's optical networking or routing/switching drivers."
+       },
+       {
+        "peer": "ANET",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "Explosive AI data-center networking growth and strong Q4 guide imply continued high demand for optical interconnect, benefiting Ciena."
+       },
+       {
+        "peer": "LITE",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "Lumentum's 136% optical revenue growth and huge OCS/cloud demand visibility signal strong optical market, positive for Ciena's optical networking."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "LITE",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "Strong optical components/systems demand, OCS and cloud growth signal robust industry capex, positive for CIEN optical revenue."
+       },
+       {
+        "peer": "ANET",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Record AI networking growth and raised outlook indicate strong data center capex, supporting optical interconnect demand for CIEN."
+       },
+       {
+        "peer": "MSI",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Different end market; no read-through to CIEN's optical networking, margin, opex, or supply drivers."
+       },
+       {
+        "peer": "VIAV",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Viavi's network test and data center growth signal healthy optical network buildout, positive for CIEN optical demand."
+       },
+       {
+        "peer": "CSCO",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "Cisco's record networking growth and raised AI infrastructure outlook signal strong industry demand, positive for CIEN optical."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "DeepInfra",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 2.0,
+   "score_peer": 4.47213595499958,
+   "score_combined": 4.23606797749979,
+   "overall_votes": [
+    "inline",
+    "above",
+    "above"
+   ],
+   "overall": "above",
+   "hour": "bmo",
+   "eps_estimate": 2.1299,
+   "revenue_estimate": 1794467956,
+   "fiscal": "2026Q4",
+   "report_date": "2026-12-10",
+   "cutoff": "2026-12-09 22:00:00+00:00",
+   "decided_at": "2026-12-10T02:35:26.526276+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "cafde2771e25b032cb63b4d1e9914ae1838857a2",
+   "sha256": "6dfd4d9ece79f600e9ddb5202a0ae8aa4f59d362c18f8a7aab9b8503d716e5bb"
+  },
+  "COST": {
+   "ticker": "COST",
+   "index": "SP500",
+   "sector": "Consumer Staples",
+   "sub_industry": "Consumer Staples Merchandise Retail",
+   "last_release": "2026-09-24 20:17:37+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000084/costex9918-k92426.htm",
+   "release_doc": "type EX-99.1",
+   "status": "card_ungrounded",
+   "error": "card numbers not in the release: {'numbers': 19, 'found': 11, 'share': 0.5789473684210527, 'missing': ['1.850', '11.0', '3.801', '5.323', '5.907', '7.3', '88.9', '89.0']}",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Comparable sales growth",
+      "last_report": "Q4 total comps +9.4% (adjusted +6.7%); U.S. +10.7% (adjusted +7.2%); Canada +5.0%; Other International +7.0%.",
+      "guidance": null
+     },
+     {
+      "id": "D2",
+      "name": "Membership fee revenue",
+      "last_report": "Q4 membership fees $1.850B, up 7.3% YoY; FY $5.907B, up 11.0% from $5.323B.",
+      "guidance": null
+     },
+     {
+      "id": "D3",
+      "name": "Gross margin and SG&A leverage",
+      "last_report": "Q4 merchandise costs were 89.0% of net sales vs 88.9% prior year; SG&A ratio improved, lifting operating income to $3.801B.",
+      "guidance": null
+     },
+     {
+      "id": "D4",
+      "name": "Non-recurring tariff refund benefit",
+      "last_report": "Q4 EPS included $0.15 per diluted share non-recurring IEEPA tariff refund benefit, partly reinvested in increased member values.",
+      "guidance": null
+     },
+     {
+      "id": "D5",
+      "name": "Digital sales growth",
+      "last_report": "Q4 digitally-enabled comparable sales +19.5% reported, +19.8% adjusted; FY +20.9% reported, +20.7% adjusted.",
+      "guidance": null
+     }
+    ],
+    "guidance": null,
+    "kill_conditions": [
+     "Costco reports total comparable sales growth below Q4 adjusted 6.7%.",
+     "Membership fee revenue growth falls below Q4 7.3% or renewal trends weaken.",
+     "Q1 operating margin contracts and Q4 tariff-refund EPS benefit does not repeat."
+    ]
+   },
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 19,
+    "found": 11,
+    "share": 0.5789473684210527,
+    "missing": [
+     "1.850",
+     "11.0",
+     "3.801",
+     "5.323",
+     "5.907",
+     "7.3",
+     "88.9",
+     "89.0"
+    ]
+   },
+   "hour": "amc",
+   "eps_estimate": 5.0201,
+   "revenue_estimate": 75976096176,
+   "fiscal": "2027Q1",
+   "report_date": "2026-12-10",
+   "cutoff": "2026-12-09 22:00:00+00:00",
+   "decided_at": "2026-12-10T02:31:07.215293+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "cafde2771e25b032cb63b4d1e9914ae1838857a2",
+   "sha256": "e7712ff9bb3b27501a49423de8a73ee67a7af9d737b1ae127a8b50dd39d3d9ad"
+  }
+ },
+ "report_date": "2026-12-10",
+ "cutoff": "2026-12-09 22:00:00+00:00",
+ "version": "r5-v2",
+ "batch_sha256": "4e7efef29f6cbaa210cf65118fde87533855ba13ae55b38d4ea1ee23ea06d5c5",
+ "runs": [
+  {
+   "at": "2026-12-10T02:35:26.533170+00:00",
+   "version": "r5-v2",
+   "code": "cafde2771e25b032cb63b4d1e9914ae1838857a2",
+   "quality": {
+    "counts": {
+     "ok": 1,
+     "card_ungrounded": 1
+    },
+    "attempted": 2,
+    "bad": 1,
+    "bad_share": 0.5,
+    "threshold": 0.25
+   }
+  }
+ ]
+}
