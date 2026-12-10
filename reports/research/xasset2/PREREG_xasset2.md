@@ -361,3 +361,22 @@ covered share of 2025-01 – 2026-11 computed from the archives' date ranges (§
 runs it with `CRYPTO_READ_LOCK=reports/research/xasset2/OPEN_WINDOW.json`, whose end is 2024-12-31 23:59:59: a period
 already read under committed locks (listed in the file). The file opens nothing in 2025 or later; the test read uses
 xa-2's lock. Contract tests for the per-coin news block (§2.4) were added to `TESTS.md` before any news is computed.
+
+**A2 (2026-12-10, mechanics written with the code; no model fitted, no outcome computed).**
+1. **Age feature.** xa-1 counted a coin's age from its first minute file. xa-2 counts it from the coin's history start
+   under rule 5 (its first daily bar after its last gap of 7 days or more before the month), which the universe record
+   stores per month. A reused ticker (LUNA in 2022-05) therefore starts young.
+2. **Rows without news (D-PN and its arms).** The arms train on D-P's rows. The established representations exist
+   from 2020-01-01: cn-1h's runs, reused unchanged. Recomputing the A3 state from 2017 would be a new run on another
+   archive mix, because CryptoCompare starts 2019-10-29.
+   * The news flag (appended to m_t) is 1 at a decision time t that has the representations and is covered (§2.4);
+     otherwise it is 0, and the standardised news blocks are 0.
+   * The news blocks' standardisation comes from training rows with the flag on.
+   * The flag is 0 for decisions before 2020-01-01 and at uncovered test times. It is a missing-data indicator, as
+     xa-1's no-news flag was.
+3. **Covered, exactly.** "The 7 days before t" are the 7 UTC calendar days before t's day. A day is live if any
+   archive has a title (any title: presence, not content) whose availability (as in the stream) falls on it.
+4. **Block sizes.** Per coin, 65 values (`features.a2`). Market: A2 65 values and A3-loose 29 values: 17 state
+   items, intensity and 4 flow means at 1 h and 6 h, and 2 echo shares. Plus the flag.
+5. **D-PN-noCC.** The stream, the H1 coin tags (fields and vocabulary) and the coverage use only CryptoPanic and
+   CryptoVision rows. `news2.py --archives cryptopanic,cryptovision` refuses any other subset.
