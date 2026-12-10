@@ -380,3 +380,16 @@ xa-2's lock. Contract tests for the per-coin news block (§2.4) were added to `T
    items, intensity and 4 flow means at 1 h and 6 h, and 2 echo shares. Plus the flag.
 5. **D-PN-noCC.** The stream, the H1 coin tags (fields and vocabulary) and the coverage use only CryptoPanic and
    CryptoVision rows. `news2.py --archives cryptopanic,cryptovision` refuses any other subset.
+
+**A3 (2026-12-10; the first universe run stopped on its input contract before writing anything; no universe was
+seen).** The daily reader refused `KLAYUSDT-1d-2024-10`. That file has two rows stamped in microseconds, for 2024-10-29
+and 2024-10-30, after the pair's last trading day. Both have zero trades and zero volume, and one has its close time
+before its open time.
+* A scan of all 19,073 daily files found 5 rows with any anomaly (a microsecond stamp, a close time before the open
+  time, a day outside the file's month, or zero trades). They are these 2 and one zero-trade row each in BCCUSDT
+  (2018-11-20), BCHDOWNUSDT and BCHUPUSDT (2021-04-14).
+* **Rule.** A daily row is a bar only if its number of trades (a typed column) is at least 1. Zero-trade rows are
+  dropped and listed in the universe record.
+* On the remaining rows the contract is unchanged: a microsecond stamp before 2025, or a close time before the open
+  time, is an input_defect.
+* In the test window, Binance's documented switch to microseconds (2025-01-01) is handled by the locked reader.

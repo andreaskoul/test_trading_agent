@@ -38,7 +38,7 @@ def check(name, fn, real, mutations):
     for label, mod in mutations:
         try:
             res = fn(mod)
-        except Exception:                          # a crash under mutation stops the pipeline: counted as caught
+        except (Exception, SystemExit):            # a crash or a refusal under mutation stops the pipeline: caught
             res = False
         caught.append((label, not res))
     LOG.append((name, ok_real, caught))
@@ -190,6 +190,45 @@ def t_tags(NW):
             and vocab == frozenset({"AAA", "BBB", "CCC", "DDD"}))
 
 
+def t_daily_reader(U):
+    """A3: zero-trade rows are dropped (even a post-delisting microsecond row in a 2024 file); a traded row stamped in
+    microseconds in a 2024 file is an input_defect; 2025 files may carry microseconds."""
+    import io as _io
+    import tempfile
+    import zipfile as _zf
+    root = tempfile.mkdtemp(dir=os.environ.get("TMPDIR"))
+    d0 = pd.Timestamp("2024-10-01", tz="UTC").value // 10 ** 6
+
+    def put(sym, month, rows):
+        p = os.path.join(root, "binance", "spot", "monthly", "klines", sym, "1d")
+        os.makedirs(p, exist_ok=True)
+        buf = _io.StringIO()
+        for r in rows:
+            buf.write(",".join(str(x) for x in r) + "\n")
+        with _zf.ZipFile(os.path.join(p, f"{sym}-1d-{month}.zip"), "w") as z:
+            z.writestr(f"{sym}-1d-{month}.csv", buf.getvalue())
+
+    day = 86400000
+    ok_rows = [(d0 + i * day, 1, 1, 1, 1.0 + i, 10, d0 + (i + 1) * day - 1, 100.0, 5, 1, 1, 0) for i in range(3)]
+    put("AAAUSDT", "2024-10", ok_rows + [((d0 + 4 * day) * 1000, 1, 1, 1, 1.0, 0, (d0 + 2 * day) * 1000, 0.0, 0, 0,
+                                          0, 0)])
+    put("BBBUSDT", "2024-10", ok_rows + [((d0 + 4 * day) * 1000, 1, 1, 1, 1.0, 9, (d0 + 5 * day - 1) * 1000, 5.0, 3, 1,
+                                          1, 0)])
+    j0 = pd.Timestamp("2025-01-01", tz="UTC").value // 10 ** 6
+    put("CCCUSDT", "2025-01", [((j0 + i * day) * 1000, 1, 1, 1, 2.0, 10, (j0 + (i + 1) * day - 1) * 1000, 50.0, 4, 1,
+                                1, 0) for i in range(2)])
+    U.DROPPED.clear()
+    a = U.read_daily(root, "AAAUSDT", ["2024-10"])
+    c = U.read_daily(root, "CCCUSDT", ["2025-01"])
+    try:
+        U.read_daily(root, "BBBUSDT", ["2024-10"])
+        refused = False
+    except SystemExit:
+        refused = True
+    return len(a) == 3 and len(U.DROPPED) == 1 and refused and len(c) == 2 and c.index[0] == pd.Timestamp(
+        "2025-01-01", tz="UTC")
+
+
 def t_covered(NW):
     """Coverage (PREREG §2.4): t is covered iff some archive has a headline *available* on each of the 7 UTC days before
     t's day. Headlines on days 1..12 of 2025-12 except day 5; one title published 23:45 on day 5 becomes available on
@@ -228,6 +267,13 @@ def main():
         ("30-day window includes day m", mutant(
             "universe", "w30 = (C.index >= start - pd.Timedelta(days=COVER_DAYS)) & (C.index < start)",
             "w30 = (C.index >= start - pd.Timedelta(days=COVER_DAYS)) & (C.index <= start)")),
+    ])
+    check("daily reader (A3: zero-trade rows dropped; stamp units checked)", t_daily_reader, UV, [
+        ("zero-trade rows kept", mutant("universe", "        d = d[~zero]\n", "")),
+        ("microseconds accepted before 2025", mutant(
+            "universe", 'if m < "2025-01" and (us_t.any() or us_c.any()):', 'if False and (us_t.any() or us_c.any()):')),
+        ("2025 microseconds read as milliseconds", mutant(
+            "universe", "t, ct = np.where(us_t, t // 1000, t), np.where(us_c, ct // 1000, ct)", "pass")),
     ])
     import news2 as NW                                           # imports the crypto-news modules it reuses
     check("per-coin news block = features.a2 on the coin's headlines", t_coin_subset, NW, [

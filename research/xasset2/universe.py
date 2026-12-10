@@ -34,21 +34,37 @@ TOP, PEG, RHO, GAP_DAYS, MIN_COMMON, MIN_ELIG = 30, 0.25, 0.97, 7, 40, 10
 HIST_DAYS, COVER_DAYS, COVER_MIN, RET_DAYS = 60, 30, 27, 60
 
 
+DROPPED = []                                                     # zero-trade rows (A3), recorded in the output
+
+
 def read_daily(root, sym, months):
-    rows = []
+    """Daily bars (typed columns: open_time 0, close 4, close_time 6, quote volume 7, number of trades 8).
+    A3: a row is a bar only if it has at least one trade; zero-trade rows are dropped and recorded in DROPPED.
+    Stamps are milliseconds before 2025; from the 2025-01 file on, Binance's documented microseconds are accepted
+    (told apart by magnitude). On the bars, a microsecond stamp in a pre-2025 file, a close time before the open time,
+    or a day outside the file's month is an input_defect."""
+    parts = []
     for m in months:
         p = os.path.join(root, "binance", "spot", "monthly", "klines", sym, "1d", f"{sym}-1d-{m}.zip")
         with zipfile.ZipFile(p) as z:
             raw = z.read(z.namelist()[0])
-        d = pd.read_csv(io.BytesIO(raw), header=None, usecols=[0, 4, 7])
-        rows.append(d)
-    d = pd.concat(rows, ignore_index=True)
-    t = d[0].astype(np.int64)
-    unit = np.where(t > 10 ** 14, "us", "ms")                    # Binance moved to microseconds in 2025
-    if (unit == "us").any():
-        raise SystemExit(f"input_defect: {sym} has microsecond stamps before 2025")
-    day = pd.to_datetime(t, unit="ms", utc=True).dt.floor("D")
-    out = pd.DataFrame({"close": d[4].astype(float).values, "qv": d[7].astype(float).values}, index=day)
+        d = pd.read_csv(io.BytesIO(raw), header=None, usecols=[0, 4, 6, 7, 8])
+        zero = d[8].astype(np.int64) == 0
+        for _, r in d[zero].iterrows():
+            DROPPED.append({"symbol": sym, "month": m, "open_time": int(r[0]), "quote_volume": float(r[7])})
+        d = d[~zero]
+        t, ct = d[0].astype(np.int64).to_numpy(), d[6].astype(np.int64).to_numpy()
+        us_t, us_c = t > 10 ** 14, ct > 10 ** 14
+        if m < "2025-01" and (us_t.any() or us_c.any()):
+            raise SystemExit(f"input_defect: {sym} {m} has microsecond stamps before 2025")
+        t, ct = np.where(us_t, t // 1000, t), np.where(us_c, ct // 1000, ct)
+        if (ct < t).any():
+            raise SystemExit(f"input_defect: {sym} {m} has a close time before its open time")
+        day = pd.to_datetime(t, unit="ms", utc=True).floor("D")
+        if (day.strftime("%Y-%m") != m).any():
+            raise SystemExit(f"input_defect: {sym} {m} has a row outside its file's month")
+        parts.append(pd.DataFrame({"close": d[4].astype(float).values, "qv": d[7].astype(float).values}, index=day))
+    out = pd.concat(parts)
     out = out[~out.index.duplicated(keep="last")].sort_index()
     if (out["close"] <= 0).any():
         raise SystemExit(f"input_defect: {sym} has a non-positive close")
@@ -154,6 +170,7 @@ def main():
                      "min_eligible": MIN_ELIG, "hist_days": HIST_DAYS, "cover": [COVER_MIN, COVER_DAYS],
                      "ret_days": RET_DAYS},
            "manifest": f"daily_manifest_{last}.json", "registry_sha256": man["registry_sha256"],
+           "dropped_zero_trade_rows": DROPPED,
            "universe": out, "months": recs}
     p = os.path.join(root, "xasset2", f"universe_{last}.json")
     with open(p, "w") as f:
