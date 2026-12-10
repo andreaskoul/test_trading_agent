@@ -129,6 +129,8 @@ At the start of each month m, a symbol is eligible if all of the following hold:
    the restart. This handles LUNA's reuse in 2022-05 without a name.
 6. It ranks in the top 30 by median daily quote volume over the 30 days before m, among the symbols meeting 1–5.
 
+**Rules 1, 3 and 4 are replaced by amendment A4 (§10).** A4 was written after the §6.1 check, before any model was fitted.
+
 * The universe is fixed for the month.
 * Months with fewer than 10 eligible symbols have no decisions.
 * The registry includes delisted pairs, so xa-1's hindsight-selection limit (its §2.3) does not apply.
@@ -393,3 +395,65 @@ before its open time.
 * On the remaining rows the contract is unchanged: a microsecond stamp before 2025, or a close time before the open
   time, is an input_defect.
 * In the test window, Binance's documented switch to microseconds (2025-01-01) is handled by the locked reader.
+
+**A4 (2026-12-10; the §6.1 universe check; before any model is fitted, and no target or forecast computed).** The first
+universe check (`DEV_UNIVERSE_A3.md`) read the exclusion and kept lists against the registry and the symbols' names. It
+found three faults in rules 1, 3 and 4. Names were used only for this reading; no rule reads a name.
+
+1. **Leveraged tokens kept.** BTCDOWN (2021-07), LINKDOWN (2020-10) and XRPDOWN (2021-01) entered the universe in a
+   month in which their correlation with the underlying was below 0.97. These tokens are typed: the registry's
+   `permissionSets` contains LEVERAGED for 40 USDT pairs, all of them UP/DOWN tokens, and for no other USDT pair.
+   * BEAR (2020-04) also entered the universe. It is an untyped inverse token, with ρ = −0.92 and β = −2.15 to BTC.
+2. **Pegged assets kept.** EUR (2023-09) and TUSD (2018-11) passed rule 3 in one month each, while BTC's own volatility
+   was low.
+   * Their sd ratios to BTC were 0.258 and 0.286.
+   * The month before, the same test had found them pegged.
+3. **Distinct coins excluded.** Rule 4 excluded 31 symbols that are neither leveraged nor claims, in 1 to 4 months
+   each: 29 distinct coins, plus AGIX and OCEAN in their 2024 merger. Each had a correlation of 0.970–0.990 with another
+   coin: ADA with LTC (0.973), JOE with AVAX (0.990), MANA with SAND (0.986), and others.
+   * The design's premise, "distinct large coins rarely exceed 0.95", is false. Of the 122 development pair-months at
+     ρ ≥ 0.97 (typed leveraged tokens removed), 81 are neither a claim nor two claims on one underlying.
+   * No correlation threshold separates a wrapped claim from a distinct coin. WBETH has a month at 0.981 to ETH, and
+     JOE has a month at 0.990 to AVAX.
+
+**Rules.** Rules 1, 3 and 4 of §2.3 are replaced as follows. Rules 2, 5 and 6 are unchanged.
+* **1'.** As rule 1, and the registry's typed `permissionSets` must not contain LEVERAGED. A pair without that typed
+  field is an `input_defect` (CLAUDE.md rule 1). The registry is the frozen file whose sha256 the daily manifest records.
+* **3'.** As rule 3, and the 60-day test must not have failed at any of the 12 previous month starts since the
+  symbol's current history began (rule 5).
+  * Only failures of the test count. An exclusion carried forward does not extend itself.
+* **4'.** The symbols meeting 1', 2, 3' and 5 are taken in decreasing order of median daily quote volume over the 30
+  days before m. Each symbol s is compared with every higher-volume symbol o already kept. The comparison uses the 60
+  days before m, after both restarts, and needs at least 40 common days. Symbol s is excluded in any of three cases:
+  * **a. It is a claim on o.** The range (max − min) of log(C_s / C_o) is at most 0.03, and s's median quote volume is
+    at most 0.05 × o's.
+  * **b. It is an inverse product of o.** The correlation of daily log returns is at most −0.80.
+  * **c. It is a leveraged product of o.** The correlation is at least 0.95, and the beta of s's returns on o's is at
+    least 2.
+  * Correlation alone never excludes a symbol. The comparison is with kept symbols only, so an excluded product cannot
+    exclude a coin. (BEAR has a higher volume than ADA, and ρ = −0.90 to it.)
+
+**Basis.** `DEV_UNIVERSE_PAIRS.md`, written by `research/xasset2/universe_pairs.py`, covers every pair of symbols meeting
+1', 2, 5 and the 60-day peg test, in every development month: 2,334,433 pair-months.
+* **(a)** On the claims on their underlying (WBTC on BTC; BETH and WBETH on ETH; ANT on ETH from 2024-01, Aragon's
+  redemption), the log ratio's range is at most 0.0242, and the volume ratio is at most 0.0057.
+  * Two claims on one underlying reach 0.0267. Each is also compared with the underlying itself.
+  * The smallest range among all other pairs is 0.0370: OCEAN on AGIX in the 2024-07 merger month. That is a
+    convergence to a conversion ratio, not a claim, and the rule keeps it.
+  * ETH on BTC has its smallest range, 0.0479, in 2023-09, BTC's calmest window. Its smallest volume ratio is 0.1050.
+    The volume condition keeps a large coin from being read as a claim if it tracks another tightly in a calm window.
+* **(b)** Every development pair with ρ ≤ −0.80 involves BEAR (2020-04).
+* **(c)** Among pairs with ρ ≥ 0.95, β is at most 1.736 (FET on BTC, 2020-04), except BULL on BTC (3.301).
+* **(3')** The file lists all 56 lapses (TUSD, GBP, AUD, PAXG, GHST, EUR). Each lapse is a month in which a symbol passes
+  the 60-day test within 12 months of failing it.
+  * GHST is a coin whose early bonding-curve months failed the test. It is held out until 12 months after its last
+    failure (2022-11). `DEV_UNIVERSE.md` records whether the memory removed any symbol from a top 30.
+
+The thresholds were set on this development distribution, as §2.3 provides. No model has been fitted, and no target or
+forecast has been computed. The test window's universe is computed by the same rules after the lock.
+
+**Not claimed.** The rules are checked on 2018–2024 only.
+* A claim whose ratio drifts by more than 3% in 60 days, or a leveraged or inverse product outside these bounds, would
+  enter the test universe.
+* `DEV_UNIVERSE.md` lists every exclusion by kind, for each month, so that the test universe can be read the same way
+  after the read.
