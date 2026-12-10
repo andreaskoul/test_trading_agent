@@ -275,3 +275,44 @@ exist at t and at t − w. They do not depend on any return.
 
 This is a gate change made after a gate failure. It is recorded here with its reason. It takes the form already
 pre-registered for the same case (A9). The dry run is repeated, and the power table comes from that run.
+
+## Clarification C6 (2026-12-10): C5's form applied to cn-2h's union-stream families
+
+Written after the first cn-2h dry run (`read2.py dry`, code 5e44f0abefca) failed its gate. The run is kept as
+`crypto_news_hq/dry/READ2_dry_1_before_C6.*`. No validation data has been read for cn-2h.
+
+**What failed.** Twelve gate lines, all from the union-stream families L15, L60 and W30, at every horizon. In each,
+scored rows with every placebo image defined are 97.6–97.7% of the rows at t (1h: 33,816 of 34,618), below
+`read2.py`'s 99% bar. No other check failed.
+
+**The cause** is C4/C5's failure class:
+* `read2.py` gates a family's scored rows against `EXPECTED_ROWS_lock2.json` only for the subsets and the M+ families.
+  Every other family is gated against 99% of its own rows at t.
+* On all headlines that bar held. On informative headlines, about 2.3% of placebo images fall where the union stream
+  has no features.
+* The counts equal cn-1h's dry counts under C5 (1h: 33,816). Both come from the same stream and the same shifts.
+
+**What was seen of that run before this was written.** The last 30 lines of its log were printed in this session:
+* the gate's failure list;
+* the MPplus family's directional table on the development window (2021): share of calls, hit rates, t, Holm p,
+  bp and pp columns for 22 cells;
+* MPplus's summary line: 3 of 28 at Holm p ≤ 0.05; all conditions met in 1h umap10 trees, 1h A3 loose trees and 1d
+  umap10 ridge.
+
+These are development-window figures. cn-2h is measurement only (§3), so they set no N, power or admission. No
+validation figure exists.
+
+**The correction**, applied only when `HQ.json` is present:
+1. `checks/expected_rows_lock2.py` also computes the scored rows and the rows at t of L15, L60 and W30, with
+   `read2.builder` and `read2.family_rows`, in dry and validation mode, as for the subsets.
+   * Validation mode runs under cn-1h's committed `LOCK_hq.json`, which allows 2022–24.
+   * It reads only whether features, targets and benchmarks are defined.
+2. `read2.gate` then gates those families' scored rows at ≥ 99% of that count (A9's sparse-input form, as C5).
+   * Their rows at t keep the 94%-of-candles bar.
+   * In H1, a family with no expected count fails the gate.
+3. `EXPECTED_ROWS_lock2.json` is already among `LOCK2_hq.json`'s `choices`. `read2.check_choices` checks its sha256 at
+   validation.
+4. Nothing else changes.
+
+This is a gate change made after a gate failure. It takes the form already used for the same case (A9, C5). The dry
+run is repeated on the corrected code.
