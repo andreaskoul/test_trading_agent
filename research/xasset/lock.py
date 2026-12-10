@@ -3,7 +3,8 @@
     CRYPTO_DATA=/home/user/crypto_data python -I research/xasset/lock.py
 
 Refuses unless: the contract tests pass now (last line exactly "ALL PASS"); the dry run's gate passed on the current
-code; DEV.json exists; no 2022+ hourly file or news array exists yet. The bucket centroids are fitted on all
+code; its content inspection (INSPECT_dry.md) found no difference from the raw files; DEV.json exists; no 2022+ hourly
+file or news array exists yet. The bucket centroids are fitted on all
 development decisions (§5, A2 item 12) and must equal the dry run's (same rule, same rows).
 """
 import hashlib
@@ -18,11 +19,13 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import read as RD  # noqa: E402  (first: hourly.py puts research/crypto_news, which has its own read.py, first on the path)
+if os.path.dirname(os.path.abspath(RD.__file__)) != HERE:
+    raise SystemExit(f"wrong read module: {RD.__file__}")
 import hourly as HR  # noqa: E402
 import models as MD  # noqa: E402
 import news as NW  # noqa: E402
 import panel as PN  # noqa: E402
-import read as RD  # noqa: E402
 import study as SD  # noqa: E402
 
 LOCK_PATH = os.path.join(RD.REPO, RD.LOCK)
@@ -47,6 +50,11 @@ def main():
     last = t.stdout.strip().splitlines()[-1] if t.stdout.strip() else ""
     if t.returncode != 0 or last != "ALL PASS":
         raise SystemExit(f"refused: contract tests did not pass (exit {t.returncode}, last line {last!r})")
+    insp = os.path.join(RD.REP, "INSPECT_dry.md")
+    lines = open(insp).read().splitlines() if os.path.exists(insp) else []
+    diffs = [l for l in lines if l.startswith("Rows that differ: ")]
+    if len(diffs) != 2 or not all(l.startswith("Rows that differ: 0 of ") for l in diffs):
+        raise SystemExit(f"refused: the dry run's content inspection is missing or found differences: {diffs}")
     dev = json.load(open(os.path.join(RD.REP, "DEV.json")))
     dry = json.load(open(os.path.join(RD.REP, "READ_dry.json")))
     code = RD.code_sha()

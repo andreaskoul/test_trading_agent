@@ -23,10 +23,12 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import read as RD  # noqa: E402  (first: hourly.py puts research/crypto_news, which has its own read.py, first on the path)
+if os.path.dirname(os.path.abspath(RD.__file__)) != HERE:
+    raise SystemExit(f"wrong read module: {RD.__file__}")
 import evalx as EV  # noqa: E402
 import models as MD  # noqa: E402
 import panel as PN  # noqa: E402
-import read as RD  # noqa: E402
 import study as SD  # noqa: E402
 
 ROOT = os.environ.get("CRYPTO_DATA", os.path.expanduser("~/crypto_data"))
@@ -84,7 +86,7 @@ def main():
     while len(picks) < 8:
         k = int(RNG.choice(k21))
         j = int(RNG.integers(len(syms)))
-        if np.isfinite(A["rv"][k, j]):
+        if A["minutes"][k, j] > 0:                 # hours without bars hold zeros (missing by the coverage rules)
             picks.append((k, j))
     picks.append((int(np.where(hours == pd.Timestamp("2021-04-25 04:00", tz="UTC"))[0][0]), syms.index("BTCUSDT")))
     for k, j in picks:
@@ -149,6 +151,36 @@ def main():
                    f"turnover {row['turnover']:.2f}")
     out += ["", f"Over 2021: {len(b)} rebalances; longs {b['n_long'].mean():.1f} and shorts {b['n_short'].mean():.1f} "
             f"on average; turnover {b['turnover'].mean():.2f} per rebalance.", ""]
+    # 4b. realised 24 h returns of the first rebalance, recomputed from raw minutes (close at dec + 24 h / close at dec)
+    k0, coins0, p0, r0 = per[0]
+    dec0 = P["dec"][k0]
+    out += [f"Realised 24 h returns at {dec0:%Y-%m-%d %H:%M}, panel against raw minutes (last close before the decision "
+            "and before decision + 24 h):", "", "| coin | panel | raw |", "|---|---:|---:|"]
+    mism = 0
+    for i in np.argsort(-p0)[:3].tolist() + np.argsort(-p0)[-3:].tolist():
+        sym = syms[coins0[i]]
+        m0 = raw_minutes(sym, (dec0 - pd.Timedelta("1min")).strftime("%Y-%m"))
+        m1 = raw_minutes(sym, (dec0 + pd.Timedelta("1439min")).strftime("%Y-%m"))
+        c0 = m0[m0.index < dec0]["c"].iloc[-1]
+        c1 = m1[m1.index < dec0 + pd.Timedelta("24h")]["c"].iloc[-1]
+        raw_r = c1 / c0 - 1
+        mism += not np.isclose(raw_r, r0[i], rtol=1e-6, atol=1e-9)
+        out.append(f"| {sym} | {r0[i] * 100:+.3f}% | {raw_r * 100:+.3f}% |")
+    bad += mism
+    out += ["", f"Rows that differ: {mism} of 6.", ""]
+    # 4c. where the 2021 book result comes from, and what D's 24 h forecast resembles
+    bq = b.assign(q=pd.DatetimeIndex(P["dec"][b["t"].values]).quarter)
+    out += ["D-ret-24 book by quarter of 2021 (mean net at 7 bp per day, refit at the quarter's start): " +
+            ", ".join(f"Q{q}: {g['net'].mean() * 1e4:+.1f} bp" for q, g in bq.groupby("q")), ""]
+    from scipy import stats as _st
+    rho_mom, rho_rev = [], []
+    lc = P["f"]["lc"]
+    for k, coins, p, r in per:
+        past = lc[k, coins] - lc[k - 24, coins]
+        rho_mom.append(_st.spearmanr(p, past)[0])
+        rho_rev.append(_st.spearmanr(past, r)[0])
+    out += [f"Mean rank correlation of D's 24 h forecast with the coin's past 24 h return: {np.nanmean(rho_mom):+.3f}; "
+            f"of the past 24 h return with the next 24 h return (2021 momentum if > 0): {np.nanmean(rho_rev):+.3f}.", ""]
     # 5. buckets and S4
     B = {k: np.array(v) for k, v in rec["buckets"].items()}
     kk = np.unique(D["k"][idx])
