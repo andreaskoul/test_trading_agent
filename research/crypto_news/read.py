@@ -105,8 +105,20 @@ def git(*a):
     return subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True)
 
 
-def check_lock():
-    """Validation only: the lock is committed, names this code and this plan, and the store revisions in STORE.json."""
+def h1_choices(L, required, rep=None):
+    """H1 (C5, C7): every locked choice file matches its sha256, and the lock names the read's own expected-rows file."""
+    rep = rep or REP
+    for f, s in L.get("choices", {}).items():
+        if sha256(os.path.join(rep, f)) != s:
+            raise SystemExit(f"{f} differs from the locked choices")
+    if required not in L.get("choices", {}):
+        raise SystemExit(f"an H1 lock needs {required} in its choices")
+
+
+def check_lock(required="EXPECTED_ROWS_hq.json"):
+    """Validation only: the lock is committed, names this code and this plan, and the store revisions in STORE.json.
+    In H1, `required` is the read's own expected-rows file (read.py: EXPECTED_ROWS_hq.json; read2.py:
+    EXPECTED_ROWS_lock2.json; C7)."""
     lock = os.environ.get("CRYPTO_READ_LOCK")
     if not lock:
         raise SystemExit("validation needs CRYPTO_READ_LOCK naming the committed lock file")
@@ -122,12 +134,8 @@ def check_lock():
         raise SystemExit("the lock and the code must be pushed to origin as they are here")
     if sha256(PLAN) != L["plan_sha256"]:
         raise SystemExit("the plan differs from the locked plan")
-    if NL.HQ:                                                               # H1 C5: every locked choice file
-        for f, s in L.get("choices", {}).items():
-            if sha256(os.path.join(REP, f)) != s:
-                raise SystemExit(f"{f} differs from the locked choices")
-        if "EXPECTED_ROWS_hq.json" not in L.get("choices", {}):
-            raise SystemExit("an H1 lock needs EXPECTED_ROWS_hq.json in its choices")
+    if NL.HQ:                                                               # H1 C5, C7: every locked choice file
+        h1_choices(L, required)
     store = json.load(open(os.path.join(REP, "STORE.json")))["datasets"]
     for ds, rev in L["store"].items():
         if store[ds]["revision"] != rev:

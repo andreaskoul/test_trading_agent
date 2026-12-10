@@ -1,4 +1,4 @@
-"""Contract tests for Clarification C6 in research/crypto_news/read2.py (PLAN_H1_reruns.md C6): in the clean root, the
+"""Contract tests for Clarifications C6 and C7 in research/crypto_news/read2.py and read.py (PLAN_H1_reruns.md): in the clean root, the
 union-stream families' scored rows are gated against EXPECTED_ROWS_lock2.json, and a family with no expected count
 fails. Each check is paired with a fault it must catch. Runs read2.py's own gate in the clean root, and once in the
 original root to show the original rule is unchanged there.
@@ -35,6 +35,29 @@ out['missing'] = f == ['W30 1h: no expected row count (EXPECTED_ROWS_lock2.json;
 f = g('L60', 958, at_t=939, expected=967)
 out['at_t'] = len(f) == 1 and 'rows at t of 1000 candles' in f[0]
 out['orig_rule'] = g('L15', 971, at_t=980) == [] and len(g('L15', 970, at_t=980)) == 1
+import os, tempfile
+d = tempfile.mkdtemp()
+for f, txt in (('A.json', 'a'), ('EXPECTED_ROWS_lock2.json', 'b'), ('EXPECTED_ROWS_hq.json', 'c')):
+    open(os.path.join(d, f), 'w').write(txt)
+sh = {f: R2.RD.sha256(os.path.join(d, f)) for f in ('A.json', 'EXPECTED_ROWS_lock2.json', 'EXPECTED_ROWS_hq.json')}
+def hc(choices, required):
+    try:
+        R2.RD.h1_choices({'choices': choices}, required, d)
+        return 'ok'
+    except SystemExit as e:
+        return str(e)
+L2 = {k: sh[k] for k in ('A.json', 'EXPECTED_ROWS_lock2.json')}
+L1 = {k: sh[k] for k in ('A.json', 'EXPECTED_ROWS_hq.json')}
+out['c7_lock2_ok'] = hc(L2, 'EXPECTED_ROWS_lock2.json') == 'ok'
+out['c7_lock1_ok'] = hc(L1, 'EXPECTED_ROWS_hq.json') == 'ok'
+out['c7_lock2_needs_own'] = hc(L1, 'EXPECTED_ROWS_lock2.json') == 'an H1 lock needs EXPECTED_ROWS_lock2.json in its choices'
+out['c7_lock1_needs_own'] = hc(L2, 'EXPECTED_ROWS_hq.json') == 'an H1 lock needs EXPECTED_ROWS_hq.json in its choices'
+out['c7_sha'] = hc(dict(L2, **{'A.json': '0' * 64}), 'EXPECTED_ROWS_lock2.json') == 'A.json differs from the locked choices'
+import inspect
+out['c7_defaults'] = (inspect.signature(R2.RD.check_lock).parameters['required'].default == 'EXPECTED_ROWS_hq.json'
+                      and 'RD.check_lock("EXPECTED_ROWS_lock2.json")' in inspect.getsource(R2.prepare))
+src = inspect.getsource(R2.RD.check_lock)
+out['c7_called'] = 'if NL.HQ:' in src and 'h1_choices(L, required)' in src.split('if NL.HQ:', 1)[1].split('\n')[1]
 print(json.dumps(out))
 """
 
@@ -68,6 +91,13 @@ if __name__ == "__main__":
         (not orig["hq"], "the original root has no HQ.json"),
         (orig["orig_rule"], "original root: no expected count means 99% of the rows at t, as before"),
         (orig["ok"] and orig["fail"], "original root: an expected count is used as before"),
+        (hq["c7_lock2_ok"], "C7: a cn-2h lock naming EXPECTED_ROWS_lock2.json passes read2's check"),
+        (hq["c7_lock1_ok"], "C7: a cn-1h lock naming EXPECTED_ROWS_hq.json passes read.py's check"),
+        (hq["c7_lock2_needs_own"], "C7: read2 refuses a lock without EXPECTED_ROWS_lock2.json"),
+        (hq["c7_lock1_needs_own"], "C7: read.py refuses a lock without EXPECTED_ROWS_hq.json"),
+        (hq["c7_sha"], "C5/C7: a changed choice file is refused"),
+        (hq["c7_called"], "C7: check_lock calls h1_choices with the read's own file when HQ.json is present (source check)"),
+        (hq["c7_defaults"], "C7: read.py's check requires EXPECTED_ROWS_hq.json; read2 passes EXPECTED_ROWS_lock2.json"),
     ]
     failed = [nm for ok, nm in checks if not ok]
     for ok, nm in checks:

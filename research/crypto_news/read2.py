@@ -297,7 +297,7 @@ def check_choices(L, rep=REP):
 
 def prepare(mode, t0):
     cfg = RD.MODES[mode]
-    L = RD.check_lock() if mode == "validation" else None
+    L = RD.check_lock("EXPECTED_ROWS_lock2.json") if mode == "validation" else None      # H1 C7
     if L:
         check_choices(L)
         RD.verify_inputs(L)
