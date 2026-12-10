@@ -334,6 +334,24 @@ def coverage(P):
     return rep, {m: len(v) for m, v in P["table"].items()}
 
 
+GATE = {"unexplained_max_share": 0.001, "scored_min_share": 0.95, "min_symbols": 25}     # A7 item 1: xa-1 A1 (a)-(c)
+
+
+def coverage_conditions(rep, months, gate=GATE):
+    """A7 item 1's three conditions on coverage()'s counts, from the integer fields: (a) cells where expected - scored
+    exceeds 0.1% of eligible, or a scored row is not expected; (b) cells with scored < 95% of eligible; (c) months of
+    `months` (the caller's window) with fewer than 25 eligible symbols. read2.gate fails on any; dev_coverage records
+    them for the development years."""
+    a = {k: {"short": v["expected"] - v["scored"], "eligible": v["eligible"],
+             "scored_not_expected": v["scored_not_expected"]}
+         for k, v in rep.items()
+         if v["expected"] - v["scored"] > gate["unexplained_max_share"] * v["eligible"] or v["scored_not_expected"] > 0}
+    b = {k: round(v["scored"] / max(v["eligible"], 1), 5) for k, v in rep.items()
+         if v["scored"] < gate["scored_min_share"] * v["eligible"]}
+    c = {m: n for m, n in sorted(months.items()) if n < gate["min_symbols"]}
+    return a, b, c
+
+
 def main():
     a = sys.argv
     uni, _ = load_universe()

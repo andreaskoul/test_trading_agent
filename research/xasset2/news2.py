@@ -129,6 +129,11 @@ def placement(keep, Zs, S, Fl, s0, end, W_days=7, min_nodes=SA.MIN_NODES):
     return out, info
 
 
+def unplaced_defects(out):
+    """The placement counts that must be 0 and are not (A7 item 3): the run is saved, then fails (CLAUDE.md rule 9)."""
+    return {k: v for k, v in out.items() if v != 0}
+
+
 def main():
     if not NL.HQ:
         raise SystemExit("refused: xa-2's news uses the H1 clean root (CRYPTO_DATA with HQ.json)")
@@ -213,6 +218,10 @@ def main():
         json.dump(man, f, indent=1, sort_keys=True)
     print("written", out, "| coins", len(rec["coins"]), "unmatched", len(rec["unmatched"]), "without headlines",
           len(rec["no_headlines"]), flush=True)
+    bad = unplaced_defects(unplaced)
+    if bad:
+        print("FAILED (A7 item 3): headlines not placed or not assigned", bad, flush=True)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

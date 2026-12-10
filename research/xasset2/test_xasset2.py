@@ -314,14 +314,23 @@ def panel_fixture():
     return _PFIX
 
 
-def outage_hour(A, elig, lo=9000):
-    """First grid hour >= lo where an eligible symbol has no bars but has bars in the hours before and after: a decision
-    there depends on how missing closes are filled (xa-1's test, on eligible symbols)."""
+def gap_hour(A, lo=9000):
+    """First grid hour k >= lo where some symbol has no bars, had bars at k - 1, and has bars again within k+1..k+3:
+    a fill that reads ahead (bfill, limit 3) takes its close at k from after k. The fixture has four such hours (637,
+    3366, 12722, 13010; 2026-12-10), and at each no eligible symbol has bars (an exchange-wide outage), so no row is
+    defined at k itself; t_panel_future compares sequences at an ordinary hour instead (xa-1's test, strengthened
+    the same way: TESTS.md history)."""
     m = A["minutes"]
-    c = (m[lo:-1] == 0) & (m[lo - 1:-2] > 0) & (m[lo + 1:] > 0) & elig[lo:-1]
-    if not c.any():
-        raise RuntimeError("no outage hour in the fixture")
-    return lo + int(np.argmax(c.any(1)))
+    T = len(m)
+    back = np.zeros_like(m, bool)
+    for g in (1, 2, 3):
+        back[1:T - g] |= m[1 + g:T] > 0
+    c = np.zeros_like(m, bool)
+    c[1:] = (m[1:] == 0) & (m[:-1] > 0) & back[1:]
+    ks = np.where(c[lo:].any(1))[0]
+    if not len(ks):
+        raise RuntimeError("no gap hour in the fixture")
+    return lo + int(ks[0])
 
 
 def perturb_hourly(A, k0, seed=7):
@@ -343,19 +352,24 @@ def same(a, b):
 
 
 def t_panel_future(P):
-    """Features, coverage flags, state, context and sequences at t_k are unchanged when every hour after k is altered."""
+    """Features, coverage flags, state, context and sequences at t_k are unchanged when every hour after k is altered.
+    Two anchors: k = 9000, an ordinary hour with eligible rows, where the sequences ending at k are also compared; and
+    the first gap hour >= 9000 (gap_hour), where a fill that reads ahead changes the features at k."""
     F = panel_fixture()
     A, hours, syms, elig, hs = F["A"], F["hours"], F["syms"], F["elig"], F["hstart"]
-    k0 = outage_hour(A, elig)
     f1 = P.features(A, hours, syms, elig, hs)
-    f2 = P.features(perturb_hourly(A, k0), hours, syms, elig, hs)
-    s = slice(0, k0 + 1)
-    ok = all(same(f1[c][s], f2[c][s]) for c in ("X", "feat_ok", "S", "M", "sig30", "qv30"))
-    k, j = np.nonzero(elig[s] & f1["feat_ok"][s])
-    near = k >= k0 - 48                                          # rows whose 24 h sequence ends at most 48 h before k0
-    ok = ok and (k[near] == k0).any() and same(P.sequences(f1, k[near], j[near]), P.sequences(f2, k[near], j[near]))
-    changed = not same(f1["X"][k0 + 30:], f2["X"][k0 + 30:])     # the perturbation is not a no-op
-    return bool(ok and changed)
+    ok = True
+    for k0, with_seq in ((9000, True), (gap_hour(A), False)):
+        f2 = P.features(perturb_hourly(A, k0), hours, syms, elig, hs)
+        s = slice(0, k0 + 1)
+        ok = ok and all(same(f1[c][s], f2[c][s]) for c in ("X", "feat_ok", "S", "M", "sig30", "qv30"))
+        ok = ok and not same(f1["X"][k0 + 30:], f2["X"][k0 + 30:])      # the perturbation is not a no-op
+        if with_seq:
+            k, j = np.nonzero(elig[s] & f1["feat_ok"][s])
+            near = k >= k0 - 48                                  # rows whose 24 h sequence ends at most 48 h before k0
+            ok = ok and (k[near] == k0).any() and same(P.sequences(f1, k[near], j[near]),
+                                                        P.sequences(f2, k[near], j[near]))
+    return bool(ok)
 
 
 def t_panel_targets(P):
@@ -374,6 +388,20 @@ def t_panel_targets(P):
     tg2 = P.targets(A2, hours, f, elig, H, P_END)
     return bool(np.isfinite(want_R) and np.isclose(tg["R"][k0, j], want_R) and np.isclose(tg["RV"][k0, j], want_RV)
                 and np.isclose(tg2["RV"][k0, j], tg["RV"][k0, j]))
+
+
+# ---------------------------------------------------------------- the coverage conditions (A7 item 1; read2's gate)
+
+def t_coverage_conditions(P):
+    """panel2.coverage_conditions from integer counts: (a) expected - scored above 0.1% of eligible (strictly), or any
+    scored row not expected; (b) scored below 95% of eligible; (c) months below 25 eligible symbols."""
+    rep = {"2019 H1": {"eligible": 100000, "expected": 99000, "scored": 98900, "scored_not_expected": 0},  # 0.1%: no
+           "2019 H4": {"eligible": 100000, "expected": 99000, "scored": 98899, "scored_not_expected": 0},  # (a)
+           "2020 H1": {"eligible": 100000, "expected": 94000, "scored": 94000, "scored_not_expected": 1},  # (a), (b)
+           "2020 H4": {"eligible": 100000, "expected": 95000, "scored": 95000, "scored_not_expected": 0}}  # 95%: no
+    a, b, c = P.coverage_conditions(rep, {"2019-01": 25, "2019-02": 24})
+    return bool(sorted(a) == ["2019 H4", "2020 H1"] and a["2019 H4"]["short"] == 101
+                and a["2020 H1"]["scored_not_expected"] == 1 and b == {"2020 H1": 0.94} and c == {"2019-02": 24})
 
 
 # ---------------------------------------------------------------- models2: the news inputs per arm (A2 items 2, 5)
@@ -425,7 +453,9 @@ def t_placement(NW):
     out, info = NW.placement(keep, Zs, S, Fl, pd.Timestamp("2025-01-01", tz="UTC"),
                              pd.Timestamp("2025-01-02", tz="UTC"), min_nodes=5)
     return out == {"umap10": 1, "pca10": 0, "A3_unassigned_with_state": 1} and info == {
-        "window_kept": 5, "A3_without_state": 2, "A3_assigned_without_state": 0}
+        "window_kept": 5, "A3_without_state": 2, "A3_assigned_without_state": 0} \
+        and NW.unplaced_defects(out) == {"umap10": 1, "A3_unassigned_with_state": 1} \
+        and NW.unplaced_defects({"umap10": 0, "pca10": 0, "A3_unassigned_with_state": 0}) == {}
 
 
 # ---------------------------------------------------------------- study2: the N-ret cell (§7.2)
@@ -596,6 +626,7 @@ def main():
                                           "        assigned[:] = True")),
         ("a row with one finite coordinate passes", mutant("news2", "~np.isfinite(Z).all(1)",
                                                            "~np.isfinite(Z).any(1)")),
+        ("run gate ignores a single unplaced headline", mutant("news2", "if v != 0}", "if v > 1}")),
     ])
     check("news coverage (7 days before t's day, by availability)", t_covered, NW, [
         ("t's own day counted", mutant("news2", "    for i in range(1, 8):\n        ok &= (D - pd.Timedelta(days=i))",
@@ -665,6 +696,15 @@ def main():
                                                     "run = min(1.0, (m - i) * p[j])", XA1)),
         ("Newey-West without the Bartlett weight", mutant("evalx", "v += 2.0 * (1.0 - l / (lag + 1.0)) * (e[l:] @ e[:-l]) / n",
                                                           "v += 2.0 * (e[l:] @ e[:-l]) / n", XA1)),
+    ])
+    import panel2 as P2c
+    check("coverage conditions (A7 item 1: read2's gate, and the development record)", t_coverage_conditions, P2c, [
+        ("(a) at 0.1% inclusive", mutant("panel2", '> gate["unexplained_max_share"] * v["eligible"]',
+                                         '>= gate["unexplained_max_share"] * v["eligible"]')),
+        ("(a) ignores rows not expected", mutant("panel2", 'or v["scored_not_expected"] > 0}', "or False}")),
+        ("(b) at 95% inclusive", mutant("panel2", 'if v["scored"] < gate["scored_min_share"]',
+                                        'if v["scored"] <= gate["scored_min_share"]')),
+        ("(c) at 25 inclusive", mutant("panel2", 'if n < gate["min_symbols"]', 'if n <= gate["min_symbols"]')),
     ])
     if "--no-panel" not in sys.argv:
         import panel2 as P2m

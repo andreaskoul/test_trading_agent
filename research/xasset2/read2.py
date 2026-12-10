@@ -8,7 +8,8 @@ Quarterly refits on expanding windows from the first universe month (purge 24 h)
 eight of §6 in the test. Each refit's forecasts are cached, so a restarted run resumes. The records
 (READ2_<mode>.json / .md) are written, committed and pushed first; the run then exits non-zero if the quality gate
 failed (CLAUDE.md rule 9). Input defects (a news file that differs from its run's manifest, a news run without the
-§8 placement counts, a changed development universe) refuse the run before anything is computed.
+§8 placement counts, a development universe or news run changed since the lock) refuse the run before anything is
+computed.
 
 News (§2.4, A7 item 2): the development run (2020-01-01 .. 2024-12-31) is frozen at first use; the test window's
 values come from the post-lock run started 2024-12-31 23:00 (its first decision time is 2025-01-01 00:00; build.grid
@@ -43,8 +44,9 @@ NEWS = {"dev": os.path.join(P2.XDIR, "news", "20200101_20241231"),
         "test": os.path.join(P2.XDIR, "news", "20241231_20261130")}
 MODELS = os.path.join(P2.ROOT, "models")                           # the frozen news maps (crypto-news A2/A3)
 HQ_SCORES = os.path.join(P2.ROOT, "hq", "scores.parquet")          # the frozen hq-1 scores (H1)
-# §8 quality gate as amended by A7 item 1 (xa-1 A1 (a)-(c)), per year of the read and horizon
-GATE = {"unexplained_max_share": 0.001, "scored_min_share": 0.95, "min_symbols": 25}
+# §8 quality gate as amended by A7 item 1 (xa-1 A1 (a)-(c)), per year of the read and horizon: panel2.GATE, judged by
+# panel2.coverage_conditions (the function dev_coverage.py records for the development years)
+GATE = P2.GATE
 CODE_FILES = [os.path.join(HERE, f) for f in ("universe.py", "hourly2.py", "panel2.py", "models2.py", "study2.py",
                                               "news2.py", "window.py", "dev2.py", "read2.py")] + \
              [os.path.join(os.path.dirname(HERE), "xasset", f) for f in ("evalx.py", "models.py", "study.py",
@@ -109,7 +111,7 @@ def runs(mode):
 
 def check_inputs(mode, L):
     """input_defect refusals (CLAUDE.md rule 2): every news file equals its run's manifest; every run records the §8
-    placement counts; in the test, the development universe months are unchanged since the lock."""
+    placement counts; in the test, the development universe months and news runs are unchanged since the lock."""
     bad = []
     for n, a, b in runs(mode):
         for folder in (a, b):
@@ -128,6 +130,10 @@ def check_inputs(mode, L):
         changed = sorted(m for m, s in L["dev_universe"].items() if sorted(cur.get(m, [])) != sorted(s))
         if changed:
             bad.append(f"development universe months changed since the lock: {changed[:5]}")
+        for folder in (NEWS["dev"], NEWS["dev"] + "_nocc"):              # frozen at first use (§2.4; CLAUDE.md rule 4)
+            nm = os.path.basename(folder)
+            if sha(os.path.join(folder, "manifest.json")) != L["dev_news"].get(nm):
+                bad.append(f"development news run {nm} differs from the lock's manifest")
     if bad:
         raise SystemExit("input_defect: " + "; ".join(bad))
 
@@ -159,13 +165,11 @@ def gate(P, D, ev_idx, preds, refit_ranges, L, mode):
     start, stop = MODES[mode]
     win = (P["dec"] >= pd.Timestamp(start, tz="UTC")) & (P["dec"] <= pd.Timestamp(stop, tz="UTC") + pd.Timedelta("23h"))
     rep, months = P2.coverage(dict(P, win=win))                    # the read's own years only
-    for key, v in rep.items():
-        if v["expected"] - v["scored"] > GATE["unexplained_max_share"] * v["eligible"] or v["scored_not_expected"] > 0:
-            fails.append(f"{key}: unexplained loss {v['expected'] - v['scored']} rows / not expected "
-                         f"{v['scored_not_expected']} (A7 1a)")
-        if v["scored"] < GATE["scored_min_share"] * v["eligible"]:
-            fails.append(f"{key}: scored {v['share']:.4f} of eligible < {GATE['scored_min_share']} (A7 1b)")
-    small = {m: n for m, n in months.items() if start[:7] <= m <= stop[:7] and n < GATE["min_symbols"]}
+    a, b, small = P2.coverage_conditions(rep, {m: n for m, n in months.items() if start[:7] <= m <= stop[:7]}, GATE)
+    for key, v in a.items():
+        fails.append(f"{key}: unexplained loss {v['short']} rows / not expected {v['scored_not_expected']} (A7 1a)")
+    for key, share in b.items():
+        fails.append(f"{key}: scored {share:.4f} of eligible < {GATE['scored_min_share']} (A7 1b)")
     if small:
         fails.append(f"months with < {GATE['min_symbols']} eligible symbols: {small} (A7 1c)")
     for name, d in preds.items():
