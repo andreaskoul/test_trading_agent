@@ -227,7 +227,8 @@ def features(A, hours, syms, elig, news):
         S, extra = state(A, hours, syms, elig, rh, lc, sig30, rvh, ew_r, ew_rv, ew_r24, ew_r168, qv30, news)
         M = context(S, hours, news)
         ch = channels(rh, rvh, A, qv30, ni)
-    return {"X": X, "feat_ok": feat_ok, "S": S, "M": M, "sig30": sig30, "lc": lc, "rvh": rvh, "ch": ch, **extra}
+    return {"X": X, "feat_ok": feat_ok, "S": S, "M": M, "sig30": sig30, "qv30": qv30, "lc": lc, "rvh": rvh, "ch": ch,
+            **extra}
 
 
 _FIRST = {}
