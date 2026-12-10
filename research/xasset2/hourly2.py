@@ -7,8 +7,9 @@ unchanged; only the output folder differs: <ROOT>/xasset2/hourly/<SYM>/<YYYY-MM>
 _manifest.json. Pairs: the minute manifest's needed (symbol, month) pairs whose zip was verified. Files are written
 once and verified on later runs (CLAUDE.md rule 4).
 
-Where xa-1 froze the same (symbol, month), the two sha256 are compared and reported. They can differ only at a month's
-first minute, when xa-1 did not have the previous month (its grid starts 2019-07).
+Where xa-1 froze the same (symbol, month), the two sha256 are compared and reported. They differ only in a month's first
+hour, where one of the two studies built that month without its predecessor (the return across the month boundary);
+`hourly_compare.py` checks every such file (DEV_HOURLY.md).
 
 Writes <ROOT>/xasset2/hourly_manifest_<last>.json; exits 1 if any expected file is missing or bad.
 """
