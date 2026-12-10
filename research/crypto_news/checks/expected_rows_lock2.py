@@ -10,6 +10,9 @@ leave the family's rows. This script computes the rows the read will score, with
 row rule (read2.builder, read2.mask, read2.family_rows), and writes them to EXPECTED_ROWS_lock2.json, which the lock
 names and the read's gate checks (>= 99%).
 
+H1 (PLAN_H1_reruns.md C6): with HQ.json present, the union-stream families L15, L60 and W30 are computed too; on
+informative headlines their placebo images are also sparse.
+
 A10: Binance's metrics files leave M+'s top-trader and taker ratios blank for most of 2022, so the M+ families have
 far fewer rows at t than 94% of the candles. Their rows (at t and scored) are computed here too, with the read's own
 M+ columns (mplus.extras), the L = 30 frames (builder("L30")) and the same row rule; the gate checks both counts.
@@ -54,7 +57,7 @@ def main(mode):
     win = (grid > RD.ts(cfg["first"])) & (grid <= RD.ts(cfg["last"]))
     res = {"code_sha256": RD.code_hash(), "mode": mode, "shifts_weeks": list(cfg["shifts"]), "rows": {},
            "rows_at_t": {}, "candles": int(win.sum())}
-    for v in R2.SUBSETS:
+    for v in tuple(R2.SUBSETS) + (R2.UNION_FAMILIES if RD.NL.HQ else ()):   # H1 C6: the union streams too
         frames, _ = R2.builder(v, cfg, q95, d2, grid)()
         masks = {r: R2.mask(F) for r, F in frames.items()}
         del frames

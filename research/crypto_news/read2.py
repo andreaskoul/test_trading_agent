@@ -215,6 +215,9 @@ ROWS_MIN = 0.99          # A9: scored rows (placebo images included) against the
 # scored where all ten M+ columns are defined; their rows at t are gated against a count computed from coverage
 # before the read (EXPECTED_ROWS_lock2.json), not against 94% of the candles.
 COVERAGE_FLOOR = ("MPvsM", "MPplus")
+# H1 (PLAN_H1_reruns.md C6): on informative headlines the union streams are sparse too; their scored rows are gated
+# against EXPECTED_ROWS_lock2.json, and in H1 a family with no expected count fails.
+UNION_FAMILIES = ("L15", "L60", "W30")
 
 
 def gate(res, cfg, expected, expected_rows=None, expected_at_t=None):
@@ -238,6 +241,9 @@ def gate(res, cfg, expected, expected_rows=None, expected_at_t=None):
                                  f"expected from coverage")
             elif r["rows_at_t"] < RD.FAMILY_MIN * r["candles"]:
                 fails.append(f"{f} {H}: {r['rows_at_t']} rows at t of {r['candles']} candles")
+            if RD.NL.HQ and f not in expected_rows:
+                fails.append(f"{f} {H}: no expected row count (EXPECTED_ROWS_lock2.json; H1 C6)")
+                continue
             want = expected_rows[f][H] if f in expected_rows else r["rows_at_t"]
             if r["rows"] < ROWS_MIN * want:
                 fails.append(f"{f} {H}: {r['rows']} scored rows < {ROWS_MIN:.0%} of {want} expected")
