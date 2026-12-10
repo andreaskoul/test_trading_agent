@@ -113,6 +113,83 @@ def t_universe_pit(U):
     return a == b and set(a) == EXPECT_M1
 
 
+# ---------------------------------------------------------------- per-coin news fixture (synthetic stream)
+
+def news_fixture(seed=3, n=400):
+    rng = np.random.default_rng(seed)
+    t0 = pd.Timestamp("2021-03-01", tz="UTC")
+    T = pd.date_range(t0 + pd.Timedelta(minutes=15), t0 + pd.Timedelta(days=12), freq="15min", tz="UTC")
+    avail = t0 + pd.to_timedelta(np.sort(rng.uniform(0, 12 * 86400, n)), unit="s")
+    pool = [frozenset({"AAA"}), frozenset({"BBB"}), frozenset({"AAA", "BBB"}), frozenset()]
+    st = pd.DataFrame({"avail": pd.DatetimeIndex(avail).astype("datetime64[ns, UTC]"),
+                       "key": [f"k{i}" for i in range(n)],
+                       "coins": [pool[j] for j in rng.integers(0, 4, n)],
+                       "dup_sim": np.where(rng.random(n) < 0.2, rng.uniform(0.94, 1.0, n), rng.uniform(0, 0.94, n))})
+    keep = st[st["dup_sim"] < 0.94].reset_index(drop=True)
+    Z = rng.normal(0, 1, (len(keep), 10)).astype(np.float32)
+    hrs = pd.date_range(t0 + pd.Timedelta(hours=1), t0 + pd.Timedelta(days=12), freq="h", tz="UTC")
+    return st, keep, Z, T, hrs
+
+
+def reference_coin(NW, st, keep, Z, code, T, hrs):
+    """An independent restatement of PREREG §2.4 per coin, from the crypto-news functions."""
+    FE, BD = NW.FE, NW.BD
+    sel_st = st[[code in c for c in st["coins"]]].reset_index(drop=True)
+    m = np.array([code in c for c in keep["coins"]])
+    ech = FE.echo(sel_st, 0.94, T)
+    A2 = FE.a2(keep[m].reset_index(drop=True), Z[m], T, ech)
+    A2 = BD.z_cols(A2, [c for c in A2.columns if c.startswith("n_")])
+    return A2.reindex(hrs)
+
+
+def same_frame(a, b):
+    return a.shape == b.shape and np.allclose(a.values.astype(float), b.values.astype(float), equal_nan=True,
+                                              rtol=0, atol=1e-6)
+
+
+def t_coin_subset(NW):
+    """The per-coin A2 block equals features.a2 on exactly the coin's headlines (echo with near duplicates)."""
+    st, keep, Z, T, hrs = news_fixture()
+    H, _, _ = NW.coin_frame(st, keep, Z, "AAA", T, hrs)
+    R = reference_coin(NW, st, keep, Z, "AAA", T, hrs)
+    return same_frame(H, R) and np.nanmax(H["echo_6h"].values) > 0
+
+
+def t_coin_future(NW):
+    """The block at hour t is unchanged when headlines available after t are altered or added."""
+    st, keep, Z, T, hrs = news_fixture()
+    cut = hrs[len(hrs) // 2]
+    H, _, _ = NW.coin_frame(st, keep, Z, "AAA", T, hrs)
+    st2 = st.copy()
+    late = st2["avail"] > cut
+    st2.loc[late, "dup_sim"] = 0.99                                   # every later headline becomes a near duplicate
+    extra = pd.DataFrame({"avail": [cut + pd.Timedelta(minutes=1)] * 5, "key": [f"x{i}" for i in range(5)],
+                          "coins": [frozenset({"AAA"})] * 5, "dup_sim": [0.1] * 5})
+    st2 = pd.concat([st2, extra], ignore_index=True).sort_values("avail", kind="stable").reset_index(drop=True)
+    keep2 = st2[st2["dup_sim"] < 0.94].reset_index(drop=True)
+    rng = np.random.default_rng(9)
+    Z2 = np.empty((len(keep2), 10), np.float32)
+    old = dict(zip(keep["key"], Z))
+    for i, k in enumerate(keep2["key"]):
+        Z2[i] = old[k] if k in old else rng.normal(0, 5, 10)
+    H2, _, _ = NW.coin_frame(st2, keep2, Z2, "AAA", T, hrs)
+    early = hrs <= cut
+    return same_frame(H.loc[early], H2.loc[early]) and not same_frame(H.loc[~early], H2.loc[~early])
+
+
+def t_tags(NW):
+    """Tags: union over a title's rows; a code counts only if a coin-only field (not CryptoCompare) carries it."""
+    raw = pd.DataFrame({"key": ["k1", "k1", "k2", "k3", "k3", "k4"],
+                        "archive": ["cryptocompare", "cryptopanic", "cryptocompare", "cryptovision", "cryptopanic",
+                                    "katelabs"],
+                        "coins": [frozenset({"REGULATION", "AAA"}), frozenset({"AAA"}), frozenset({"MARKET"}),
+                                  frozenset({"BBB"}), frozenset({"CCC"}), frozenset({"DDD"})]})
+    st = pd.DataFrame({"key": ["k1", "k2", "k3", "k9"]})
+    t, vocab = NW.tags_from(raw, st)
+    return (list(t) == [frozenset({"AAA"}), frozenset(), frozenset({"BBB", "CCC"}), frozenset()]
+            and vocab == frozenset({"AAA", "BBB", "CCC", "DDD"}))
+
+
 # ---------------------------------------------------------------- report
 
 def main():
@@ -135,6 +212,26 @@ def main():
         ("30-day window includes day m", mutant(
             "universe", "w30 = (C.index >= start - pd.Timedelta(days=COVER_DAYS)) & (C.index < start)",
             "w30 = (C.index >= start - pd.Timedelta(days=COVER_DAYS)) & (C.index <= start)")),
+    ])
+    import news2 as NW                                           # imports the crypto-news modules it reuses
+    check("per-coin news block = features.a2 on the coin's headlines", t_coin_subset, NW, [
+        ("echo from kept headlines only", mutant("news2", "ech = FE.echo(st[in_st].reset_index(drop=True), THETA, T)",
+                                                 "ech = FE.echo(keep[in_keep].reset_index(drop=True), THETA, T)")),
+        ("wrong coin selection", mutant("news2", "in_keep = keep[\"coins\"].map(lambda c: code in c).values",
+                                        "in_keep = keep[\"coins\"].map(lambda c: code not in c).values")),
+        ("intensities not standardised", mutant("news2", "    A2 = BD.z_cols(A2, [c for c in A2.columns if "
+                                                "c.startswith(\"n_\")])\n    return hourly",
+                                                "    return hourly")),
+    ])
+    check("per-coin news point in time (headlines after t altered)", t_coin_future, NW, [
+        ("hourly read one candle late", mutant("news2", "    return F.reindex(hours)",
+                                               "    return F.shift(-1).reindex(hours)")),
+    ])
+    check("coin tags (H1 rule)", t_tags, NW, [
+        ("CryptoCompare topics admitted", mutant("news2", "frozenset(c) & vocab if isinstance",
+                                                 "frozenset(c) if isinstance")),
+        ("vocabulary includes CryptoCompare", mutant("news2", "raw.loc[raw[\"archive\"] != \"cryptocompare\", \"coins\"]",
+                                                     "raw.loc[raw[\"archive\"] != \"none\", \"coins\"]")),
     ])
     n_mut = sum(len(c) for _, _, c in LOG)
     n_caught = sum(sum(1 for _, x in c if x) for _, _, c in LOG)

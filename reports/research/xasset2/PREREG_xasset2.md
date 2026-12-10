@@ -356,4 +356,8 @@ covered share of 2025-01 – 2026-11 computed from the archives' date ranges (§
 
 ## 10. Amendments (dated; before the lock)
 
-None yet.
+**A1 (2026-12-10, mechanism only; no outcome computed).** The crypto-news code that xa-2 reuses has its own guard
+(`research/crypto_news/guard.py`, open to 2021-12-31 unless `CRYPTO_READ_LOCK` names a committed file). Development
+runs it with `CRYPTO_READ_LOCK=reports/research/xasset2/OPEN_WINDOW.json`, whose end is 2024-12-31 23:59:59: a period
+already read under committed locks (listed in the file). The file opens nothing in 2025 or later; the test read uses
+xa-2's lock. Contract tests for the per-coin news block (§2.4) were added to `TESTS.md` before any news is computed.
