@@ -136,8 +136,9 @@ def main():
     # 3. news inputs against the files
     out += ["## 3. News inputs in the panel against the news run's files", ""]
     coin_f = pd.read_parquet(os.path.join(RD.NEWS["dev"], "coin_umap10.parquet")).set_index(["t", "symbol"])
-    mkt_f = pd.read_parquet(os.path.join(RD.NEWS["dev"], "market_A2_umap10.parquet"))
-    cols = list(coin_f.columns)
+    mkt_f = pd.concat([pd.read_parquet(os.path.join(RD.NEWS["dev"], "market_A2_umap10.parquet")),
+                       pd.read_parquet(os.path.join(RD.NEWS["dev"], "market_A3_loose.parquet"))], axis=1)  # A2, then A3
+    cols, mcols = list(coin_f.columns), list(mkt_f.columns)
     dec = pd.DatetimeIndex(D["dec"])
     ev = np.where(dec >= pd.Timestamp("2020-01-01 01:00", tz="UTC"))[0]
     bad3 = 0
@@ -149,8 +150,8 @@ def main():
         bad3 += not ok
         out.append(f"* {s} at {t:%Y-%m-%d %H:%M}: flag {D['on_umap10'][i]:.0f}; coin m24h_0 panel "
                    f"{D['XN_umap10'][i][cols.index('m24h_0')]:.5g} / file {fc[cols.index('m24h_0')]:.5g}; market "
-                   f"m24h_0 {D['MN_umap10'][i][cols.index('m24h_0')]:.5g} / {fm[cols.index('m24h_0')]:.5g}; "
-                   f"all {len(cols)} + {len(cols)} values {'equal' if ok else 'DIFFER'}")
+                   f"m24h_0 {D['MN_umap10'][i][mcols.index('m24h_0')]:.5g} / {fm[mcols.index('m24h_0')]:.5g}; "
+                   f"all {len(cols)} + {len(mcols)} values {'equal' if ok else 'DIFFER'}")
     out += ["", f"Rows that differ: {bad3} of 6. Rows with the union run's flag on: "
             f"{int((D['on_umap10'] > 0).sum()):,} of {len(dec):,}.", ""]
     if bad3:
