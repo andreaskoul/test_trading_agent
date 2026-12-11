@@ -1,7 +1,7 @@
 {
  "day": "2026-12-11",
  "close_ts": 1797021600,
- "checked_at": "2026-12-11T20:51:40+00:00",
+ "checked_at": "2026-12-11T20:47:34+00:00",
  "lots": {
   "2026-11-18|LOW": {
    "status": "checked",
@@ -70,13 +70,13 @@
        {
         "id": 0,
         "status": "not",
-        "quote": "outlined a plan to gain market share regardless of housing market conditions at its 2026 Analyst & Investor Conference",
+        "quote": "outlined a plan to gain market share regardless of housing market conditions",
         "article": 1
        },
        {
         "id": 1,
         "status": "not",
-        "quote": "The analysts see the home improvement market trough as likely behind",
+        "quote": "the home improvement market trough as likely behind",
         "article": 12
        },
        {
@@ -88,12 +88,12 @@
       ],
       "hard_news_same_direction": {
        "present": false,
-       "quote": "Lowe\u2019s to sell appliances on Walmart\u2019s marketplace",
-       "article": 10
+       "quote": "",
+       "article": null
       }
      },
      "error": null,
-     "provider": "Cohere"
+     "provider": "Relace"
     },
     {
      "status": "ok",
@@ -225,13 +225,13 @@
        }
       ],
       "hard_news_same_direction": {
-       "present": false,
-       "quote": "",
-       "article": null
+       "present": true,
+       "quote": "It now costs more than ever to insure Oracle\u2019s debt against default, with its five-year credit default swaps over 400 basis points.",
+       "article": 53
       }
      },
      "error": null,
-     "provider": "Cohere"
+     "provider": "InferenceNet"
     },
     {
      "status": "ok",
@@ -246,24 +246,24 @@
        {
         "id": 1,
         "status": "not",
-        "quote": "Jim Cramer backs swapping 20%-25% of Oracle\u2019s $135B debt for equity to cut leverage and interest as credit risks and AI spending mount.",
+        "quote": "Oracle\u2019s $135 Billion Debt Pile Sparks a Radical Idea \u2014 Jim Cramer Is on Board",
         "article": 21
        },
        {
         "id": 2,
         "status": "not",
-        "quote": "OpenAI\u2019s revenue has stalled near a $48 billion to $50 billion annualized run rate, a worry for Microsoft and Oracle.",
-        "article": 45
+        "quote": "No article mentions Microsoft reaffirming or expanding its Oracle cloud partnership.",
+        "article": null
        }
       ],
       "hard_news_same_direction": {
        "present": false,
-       "quote": "",
+       "quote": null,
        "article": null
       }
      },
      "error": null,
-     "provider": "Baidu"
+     "provider": "Ionstream"
     },
     {
      "status": "ok",
@@ -289,13 +289,13 @@
        }
       ],
       "hard_news_same_direction": {
-       "present": true,
-       "quote": "It now costs more than ever to insure Oracle\u2019s debt against default, with its five-year credit default swaps over 400 basis points.",
-       "article": 17
+       "present": false,
+       "quote": "",
+       "article": null
       }
      },
      "error": null,
-     "provider": "River"
+     "provider": "Cohere"
     }
    ],
    "max_published": 1797016734
@@ -351,20 +351,20 @@
        {
         "id": 0,
         "status": "not",
-        "quote": "",
-        "article": null
+        "quote": "Corteva Has Divided: Preferreds Now Have Different Ratings",
+        "article": 0
        },
        {
         "id": 1,
         "status": "not",
-        "quote": "after separating its seed businesses",
+        "quote": "after separating its seed businesses, leaving a smaller, crop-protection-focused company",
         "article": 0
        },
        {
         "id": 2,
         "status": "not",
-        "quote": "",
-        "article": null
+        "quote": "Corteva Has Divided: Preferreds Now Have Different Ratings",
+        "article": 0
        }
       ],
       "hard_news_same_direction": {
@@ -374,7 +374,7 @@
       }
      },
      "error": null,
-     "provider": "InferenceNet"
+     "provider": "River"
     },
     {
      "status": "ok",
@@ -406,7 +406,7 @@
       }
      },
      "error": null,
-     "provider": "River"
+     "provider": "Relace"
     }
    ],
    "max_published": 1796976000
@@ -509,24 +509,24 @@
        {
         "id": 1,
         "status": "not",
-        "quote": "No article states Lilly cut FY guidance or lowered its 2026 revenue outlook.",
+        "quote": "No article reports Lilly cutting FY guidance or lowering its 2026 revenue outlook.",
         "article": null
        },
        {
         "id": 2,
         "status": "not",
-        "quote": "No article mentions Biolojic collaboration with Lilly being terminated or delayed.",
+        "quote": "No article mentions Biolojic or termination/delay of its collaboration with Lilly.",
         "article": null
        }
       ],
       "hard_news_same_direction": {
        "present": false,
-       "quote": "",
+       "quote": "No article reports a new quantified company event (earnings, guidance change, order/deal with number, buyback/dividend change) for Lilly after the opening.",
        "article": null
       }
      },
      "error": null,
-     "provider": "River"
+     "provider": "Relace"
     },
     {
      "status": "ok",
@@ -558,7 +558,7 @@
       }
      },
      "error": null,
-     "provider": "Wafer"
+     "provider": "Relace"
     }
    ],
    "max_published": 1797013740
@@ -673,7 +673,7 @@
        {
         "id": 0,
         "status": "not",
-        "quote": "No article mentions Tesla or any denial of talks with Intel.",
+        "quote": "No article mentions Tesla or any Tesla-Intel AI chip manufacturing talks.",
         "article": null
        },
        {
@@ -696,7 +696,7 @@
       }
      },
      "error": null,
-     "provider": "Relace"
+     "provider": "Fireworks"
     },
     {
      "status": "ok",
@@ -738,7 +738,7 @@
    "verdict": "hold",
    "passes_ok": 3,
    "matched": 0,
-   "partial": 0,
+   "partial": 1,
    "hard": 0,
    "news_until": 1797021600,
    "headlines": [
@@ -796,9 +796,9 @@
       "conditions": [
        {
         "id": 0,
-        "status": "not",
-        "quote": "",
-        "article": null
+        "status": "partial",
+        "quote": "Salesforce (NYSE:CRM) expects a combination of traditional software subscriptions and consumption-based artificial intelligence products to support growth, Chief Operating and Financial Officer Robin Washington said at an investor conference... Salesforce Bets on Hybrid AI Pricing as It Targets $63 Billion in Revenue",
+        "article": 32
        },
        {
         "id": 1,
@@ -816,38 +816,6 @@
       "hard_news_same_direction": {
        "present": false,
        "quote": "",
-       "article": null
-      }
-     },
-     "error": null,
-     "provider": "Relace"
-    },
-    {
-     "status": "ok",
-     "out": {
-      "conditions": [
-       {
-        "id": 0,
-        "status": "not",
-        "quote": "Salesforce (NYSE:CRM) expects a combination of traditional software subscriptions and consumption-based artificial intelligence products to support growth ... targets $63 billion in revenue",
-        "article": 32
-       },
-       {
-        "id": 1,
-        "status": "not",
-        "quote": "Salesforce left its Agentforce ARR figure out of its third-quarter report",
-        "article": 39
-       },
-       {
-        "id": 2,
-        "status": "not",
-        "quote": "Is Salesforce's Sell-Off a Buying Opportunity Ahead of an Agentic AI Boom?",
-        "article": 18
-       }
-      ],
-      "hard_news_same_direction": {
-       "present": false,
-       "quote": "No qualifying company event in the short's favour.",
        "article": null
       }
      },
@@ -861,108 +829,20 @@
        {
         "id": 0,
         "status": "not",
-        "quote": "",
-        "article": null
+        "quote": "Salesforce Bets on Hybrid AI Pricing as It Targets $63 Billion in Revenue",
+        "article": 32
        },
        {
         "id": 1,
         "status": "not",
-        "quote": "",
-        "article": null
+        "quote": "Salesforce left its Agentforce ARR figure out of its third-quarter report",
+        "article": 39
        },
        {
         "id": 2,
         "status": "not",
-        "quote": "",
-        "article": null
-       }
-      ],
-      "hard_news_same_direction": {
-       "present": false,
-       "quote": "",
-       "article": null
-      }
-     },
-     "error": null,
-     "provider": "Relace"
-    }
-   ],
-   "max_published": 1797015764
-  },
-  "2026-12-02|LEN": {
-   "status": "checked",
-   "verdict": "hold",
-   "passes_ok": 3,
-   "matched": 0,
-   "partial": 0,
-   "hard": 1,
-   "news_until": 1797021600,
-   "headlines": [
-    "us housing market hits troubling 14year low",
-    "how investors are reacting to lennar len high mortgage rate pressure",
-    "barclays maintains underweight on lennar lowers price target to 65",
-    "lennar earnings preview the stock already prices in a margin recovery",
-    "wells fargo maintains equalweight on lennar lowers price target to 76",
-    "update mi homes q3 adj eps 413 misses 436 estimate excludes pretax inventory charge of 021",
-    "sell nvidia buy these 6 stocks for 2027 instead",
-    "jim cramer changes his tune on the feds rate hike shortterm pain longterm gain",
-    "did lennars fall catch you out what investors missed",
-    "lennar len q4 earnings preview what you should know beyond the headline estimates"
-   ],
-   "passes": [
-    {
-     "status": "ok",
-     "out": {
-      "conditions": [
-       {
-        "id": 0,
-        "status": "not",
-        "quote": "High Mortgage Rate Pressure ... these launches arrive amid high mortgage rate pressure",
-        "article": 1
-       },
-       {
-        "id": 1,
-        "status": "not",
-        "quote": "U.S. Housing Market Hits Troubling 14-Year Low",
-        "article": 0
-       },
-       {
-        "id": 2,
-        "status": "not",
-        "quote": "Lennar (LEN) Q4 Earnings Preview: What You Should Know Beyond the Headline Estimates",
-        "article": 9
-       }
-      ],
-      "hard_news_same_direction": {
-       "present": true,
-       "quote": "UPDATE: M/I Homes Q3 Adj. EPS $4.13 Misses $4.36 Estimate, (Excludes Pre-tax Inventory Charge Of $0.21)",
-       "article": 5
-      }
-     },
-     "error": null,
-     "provider": "InferenceNet"
-    },
-    {
-     "status": "ok",
-     "out": {
-      "conditions": [
-       {
-        "id": 0,
-        "status": "not",
-        "quote": "High Mortgage Rate Pressure",
-        "article": 1
-       },
-       {
-        "id": 1,
-        "status": "not",
-        "quote": "U.S. Housing Market Hits Troubling 14-Year Low",
-        "article": 0
-       },
-       {
-        "id": 2,
-        "status": "not",
-        "quote": "Lennar (LEN) Q4 Earnings Preview: What You Should Know Beyond the Headline Estimates",
-        "article": 9
+        "quote": "Salesforce stock has struggled, but the company has been making the right long-term moves.",
+        "article": 18
        }
       ],
       "hard_news_same_direction": {
@@ -1004,7 +884,127 @@
       }
      },
      "error": null,
-     "provider": "Relace"
+     "provider": "Cohere"
+    }
+   ],
+   "max_published": 1797015764
+  },
+  "2026-12-02|LEN": {
+   "status": "checked",
+   "verdict": "hold",
+   "passes_ok": 3,
+   "matched": 0,
+   "partial": 0,
+   "hard": 1,
+   "news_until": 1797021600,
+   "headlines": [
+    "us housing market hits troubling 14year low",
+    "how investors are reacting to lennar len high mortgage rate pressure",
+    "barclays maintains underweight on lennar lowers price target to 65",
+    "lennar earnings preview the stock already prices in a margin recovery",
+    "wells fargo maintains equalweight on lennar lowers price target to 76",
+    "update mi homes q3 adj eps 413 misses 436 estimate excludes pretax inventory charge of 021",
+    "sell nvidia buy these 6 stocks for 2027 instead",
+    "jim cramer changes his tune on the feds rate hike shortterm pain longterm gain",
+    "did lennars fall catch you out what investors missed",
+    "lennar len q4 earnings preview what you should know beyond the headline estimates"
+   ],
+   "passes": [
+    {
+     "status": "ok",
+     "out": {
+      "conditions": [
+       {
+        "id": 0,
+        "status": "not",
+        "quote": "",
+        "article": null
+       },
+       {
+        "id": 1,
+        "status": "not",
+        "quote": "",
+        "article": null
+       },
+       {
+        "id": 2,
+        "status": "not",
+        "quote": "",
+        "article": null
+       }
+      ],
+      "hard_news_same_direction": {
+       "present": false,
+       "quote": "",
+       "article": null
+      }
+     },
+     "error": null,
+     "provider": "Cohere"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "conditions": [
+       {
+        "id": 0,
+        "status": "not",
+        "quote": "How Investors Are Reacting To Lennar (LEN) High Mortgage Rate Pressure",
+        "article": 1
+       },
+       {
+        "id": 1,
+        "status": "not",
+        "quote": "U.S. Housing Market Hits Troubling 14-Year Low",
+        "article": 0
+       },
+       {
+        "id": 2,
+        "status": "not",
+        "quote": "Lennar (LEN) Q4 Earnings Preview: What You Should Know Beyond the Headline Estimates",
+        "article": 9
+       }
+      ],
+      "hard_news_same_direction": {
+       "present": false,
+       "quote": "",
+       "article": null
+      }
+     },
+     "error": null,
+     "provider": "InferenceNet"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "conditions": [
+       {
+        "id": 0,
+        "status": "not",
+        "quote": "",
+        "article": null
+       },
+       {
+        "id": 1,
+        "status": "not",
+        "quote": "",
+        "article": null
+       },
+       {
+        "id": 2,
+        "status": "not",
+        "quote": "",
+        "article": null
+       }
+      ],
+      "hard_news_same_direction": {
+       "present": true,
+       "quote": "M/I Homes Q3 Adj. EPS $4.13 Misses $4.36 Estimate",
+       "article": 1
+      }
+     },
+     "error": null,
+     "provider": "DeepInfra"
     }
    ],
    "max_published": 1796994912

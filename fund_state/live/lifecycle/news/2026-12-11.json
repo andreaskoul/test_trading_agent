@@ -1,7 +1,7 @@
 {
  "day": "2026-12-11",
  "close_ts": 1797021600,
- "checked_at": "2026-12-11T20:42:56+00:00",
+ "checked_at": "2026-12-11T20:42:51+00:00",
  "lots": {
   "2026-10-28|EQIX": {
    "status": "checked",
@@ -47,7 +47,7 @@
       }
      },
      "error": null,
-     "provider": "InferenceNet"
+     "provider": "Relace"
     },
     {
      "status": "ok",
@@ -56,19 +56,19 @@
        {
         "id": 0,
         "status": "not",
-        "quote": "No article mentions Equinix cutting FY 2026 guidance or withdrawing its outlook.",
+        "quote": "",
         "article": null
        },
        {
         "id": 1,
         "status": "not",
-        "quote": "No article mentions Equinix Q3 FFO being revised lower or restated.",
+        "quote": "",
         "article": null
        },
        {
         "id": 2,
         "status": "not",
-        "quote": "No article mentions a major AI data center customer cancelling or delaying leases with Equinix.",
+        "quote": "",
         "article": null
        }
       ],
@@ -111,7 +111,7 @@
       }
      },
      "error": null,
-     "provider": "River"
+     "provider": "InferenceNet"
     }
    ],
    "max_published": 1796995380
@@ -167,7 +167,7 @@
       }
      },
      "error": null,
-     "provider": "Ionstream"
+     "provider": "River"
     },
     {
      "status": "ok",
@@ -176,30 +176,30 @@
        {
         "id": 0,
         "status": "not",
-        "quote": "No article states that Biogen cut or withdrew its FY2026 EPS guidance.",
-        "article": null
+        "quote": "No article states Biogen cut or withdrew FY2026 EPS guidance; the closest is article 7: 'Biogen's sales have finally stopped shrinking, but on the profits it actually reported, the stock'",
+        "article": 7
        },
        {
         "id": 1,
         "status": "not",
-        "quote": "No article states that Leqembi quarterly sales declined or that growth-product growth stalled.",
-        "article": null
+        "quote": "No article reports Leqembi quarterly sales or growth-product growth stalling; article 7 says only 'Biogen's sales have finally stopped shrinking'",
+        "article": 7
        },
        {
         "id": 2,
         "status": "not",
-        "quote": "No article states that Q4 results missed estimates or that the post-earnings drift reversed.",
-        "article": null
+        "quote": "No article reports Q4 results or an estimate miss; article 0 is only 'HC Wainwright & Co. Maintains Buy on Biogen, Raises Price Target to $328'",
+        "article": 0
        }
       ],
       "hard_news_same_direction": {
        "present": false,
-       "quote": "No article reports a new quantified company event such as earnings, a guidance change, an order or deal with a number, or a buyback or dividend change.",
-       "article": null
+       "quote": "No new material quantified company event after 2026-10-29; article 3 says only 'JP Morgan ... Maintains Overweight on Biogen, Raises Price Target to $375', which is a price-target change, not an earnings/guidance/order/deal/buyback/dividend event.",
+       "article": 3
       }
      },
      "error": null,
-     "provider": "River"
+     "provider": "InferenceNet"
     },
     {
      "status": "ok",
@@ -231,7 +231,7 @@
       }
      },
      "error": null,
-     "provider": "River"
+     "provider": "Wafer"
     }
    ],
    "max_published": 1796983638
@@ -284,7 +284,7 @@
       }
      },
      "error": null,
-     "provider": "Relace"
+     "provider": "DeepInfra"
     },
     {
      "status": "ok",
@@ -293,30 +293,30 @@
        {
         "id": 0,
         "status": "not",
-        "quote": "No article states Boston Scientific raised or restored FY2026 guidance.",
+        "quote": "No article reports Boston Scientific raising or restoring FY2026 guidance.",
         "article": null
        },
        {
         "id": 1,
         "status": "not",
-        "quote": "No article reports cyberattack impact resolved or any Q4 revenue hit from a cyberattack.",
+        "quote": "No article mentions a cyberattack or Q4 revenue hit.",
         "article": null
        },
        {
         "id": 2,
         "status": "not",
-        "quote": "No article reports Q4 organic revenue growth; article [3] only says the company 'expects to struggle to grow sales or earnings in 2027' and that statement was from October 28.",
+        "quote": "No article reports Q4 organic revenue growth.",
         "article": null
        }
       ],
       "hard_news_same_direction": {
        "present": false,
-       "quote": "No article reports a new quantified company event after the 2026-10-29 close; articles are ratings/price-target changes, an M&A call slide deck, a stock-price move, and a board appointment.",
+       "quote": "No article reports a new quantified company event after the opening.",
        "article": null
       }
      },
      "error": null,
-     "provider": "Relace"
+     "provider": "River"
     },
     {
      "status": "ok",
@@ -454,7 +454,7 @@
       }
      },
      "error": null,
-     "provider": "River"
+     "provider": "Fireworks"
     },
     {
      "status": "ok",
@@ -486,7 +486,7 @@
       }
      },
      "error": null,
-     "provider": "DigitalOcean"
+     "provider": "DeepInfra"
     },
     {
      "status": "ok",
@@ -529,7 +529,7 @@
    "passes_ok": 3,
    "matched": 0,
    "partial": 0,
-   "hard": 1,
+   "hard": 0,
    "news_until": 1797021600,
    "headlines": [
     "is fidelity national information services stock underperforming the nasdaq",
@@ -572,7 +572,7 @@
       }
      },
      "error": null,
-     "provider": "River"
+     "provider": "Ionstream"
     },
     {
      "status": "ok",
@@ -581,20 +581,20 @@
        {
         "id": 0,
         "status": "not",
-        "quote": "weaker guidance",
-        "article": 0
+        "quote": "reduced 2026 outlook",
+        "article": 3
        },
        {
         "id": 1,
         "status": "not",
-        "quote": "No article mentions CFO Kehoe or a CFO appointment.",
+        "quote": "",
         "article": null
        },
        {
         "id": 2,
         "status": "not",
-        "quote": "reduced 2026 outlook and operational challenges flagged by management",
-        "article": 3
+        "quote": "",
+        "article": null
        }
       ],
       "hard_news_same_direction": {
@@ -604,7 +604,7 @@
       }
      },
      "error": null,
-     "provider": "Relace"
+     "provider": "River"
     },
     {
      "status": "ok",
@@ -630,13 +630,13 @@
        }
       ],
       "hard_news_same_direction": {
-       "present": true,
-       "quote": "Fidelity National Information Services (NYSE:FIS) faces a US$39.9 million legal fee award tied to a securities class action settlement.",
-       "article": 6
+       "present": false,
+       "quote": "",
+       "article": null
       }
      },
      "error": null,
-     "provider": "Relace"
+     "provider": "River"
     }
    ],
    "max_published": 1797001860
@@ -716,7 +716,7 @@
       }
      },
      "error": null,
-     "provider": "DeepInfra"
+     "provider": "Relace"
     },
     {
      "status": "ok",
@@ -725,25 +725,25 @@
        {
         "id": 0,
         "status": "not",
-        "quote": "No article states that Palo Alto Networks cut FY27 guidance or lowered its 2027 outlook.",
+        "quote": "",
         "article": null
        },
        {
         "id": 1,
         "status": "not",
-        "quote": "No article states that the Applied Compute acquisition was terminated or blocked by regulators.",
+        "quote": "",
         "article": null
        },
        {
         "id": 2,
         "status": "not",
-        "quote": "No article states that PANW Q1 FY27 revenue, billings or EPS were reported below estimates.",
+        "quote": "",
         "article": null
        }
       ],
       "hard_news_same_direction": {
        "present": false,
-       "quote": "No article reports a new quantified company event (earnings, guidance change, order/deal with a number, buyback or dividend change) in PANW's favour.",
+       "quote": "",
        "article": null
       }
      },
@@ -780,7 +780,7 @@
       }
      },
      "error": null,
-     "provider": "Relace"
+     "provider": "DigitalOcean"
     }
    ],
    "max_published": 1797018348
@@ -865,8 +865,8 @@
        {
         "id": 2,
         "status": "not",
-        "quote": "",
-        "article": null
+        "quote": "The entertainment giant's parks and streaming services are firing together, but heavy spending could keep shareholder returns modest.",
+        "article": 8
        }
       ],
       "hard_news_same_direction": {
@@ -965,7 +965,39 @@
       }
      },
      "error": null,
-     "provider": "River"
+     "provider": "Ionstream"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "conditions": [
+       {
+        "id": 0,
+        "status": "not",
+        "quote": "No article reports CMS withdrawing or significantly softening the $107B Medicare Advantage bonus cut proposal.",
+        "article": null
+       },
+       {
+        "id": 1,
+        "status": "not",
+        "quote": "No article reports CMS finalizing Medicare Advantage audit rules without the proposed expansion.",
+        "article": null
+       },
+       {
+        "id": 2,
+        "status": "not",
+        "quote": "No article reports CVS raising FY guidance on Aetna Medicare Advantage strength.",
+        "article": null
+       }
+      ],
+      "hard_news_same_direction": {
+       "present": false,
+       "quote": "",
+       "article": null
+      }
+     },
+     "error": null,
+     "provider": "Relace"
     },
     {
      "status": "ok",
@@ -997,39 +1029,7 @@
       }
      },
      "error": null,
-     "provider": "CoreWeave"
-    },
-    {
-     "status": "ok",
-     "out": {
-      "conditions": [
-       {
-        "id": 0,
-        "status": "not",
-        "quote": "",
-        "article": null
-       },
-       {
-        "id": 1,
-        "status": "not",
-        "quote": "",
-        "article": null
-       },
-       {
-        "id": 2,
-        "status": "not",
-        "quote": "",
-        "article": null
-       }
-      ],
-      "hard_news_same_direction": {
-       "present": false,
-       "quote": "",
-       "article": null
-      }
-     },
-     "error": null,
-     "provider": "River"
+     "provider": "InferenceNet"
     }
    ],
    "max_published": 1797005100
@@ -1105,7 +1105,7 @@
       }
      },
      "error": null,
-     "provider": "DeepInfra"
+     "provider": "InferenceNet"
     },
     {
      "status": "ok",
@@ -1114,30 +1114,30 @@
        {
         "id": 0,
         "status": "not",
-        "quote": "",
+        "quote": "No article mentions Qantas or a 20-jet long-range order.",
         "article": null
        },
        {
         "id": 1,
         "status": "not",
-        "quote": "",
+        "quote": "No article mentions FedEx or a cancellation/reduction of 16 Boeing 777 freighters.",
         "article": null
        },
        {
         "id": 2,
         "status": "not",
-        "quote": "backlog grew to a record $745 billion by the end of September",
+        "quote": "its backlog grew to a record $745 billion by the end of September",
         "article": 11
        }
       ],
       "hard_news_same_direction": {
        "present": false,
-       "quote": "",
+       "quote": "No article reports a new quantified Boeing order, earnings, guidance change, buyback or dividend after the opening.",
        "article": null
       }
      },
      "error": null,
-     "provider": "Reka"
+     "provider": "Relace"
     },
     {
      "status": "ok",
@@ -1169,7 +1169,7 @@
       }
      },
      "error": null,
-     "provider": "Fireworks"
+     "provider": "InferenceNet"
     }
    ],
    "max_published": 1797012000
@@ -1275,7 +1275,7 @@
       }
      },
      "error": null,
-     "provider": "Cohere"
+     "provider": "InferenceNet"
     },
     {
      "status": "ok",
@@ -1284,52 +1284,20 @@
        {
         "id": 0,
         "status": "not",
-        "quote": "",
-        "article": null
+        "quote": "NVIDIA filed a delayed 10-Q that disclosed material weaknesses in its internal financial controls and compliance processes.",
+        "article": 43
        },
        {
         "id": 1,
         "status": "not",
-        "quote": "",
+        "quote": "No article mentions California AG withdrawing a subpoena or clearing Nvidia.",
         "article": null
        },
        {
         "id": 2,
         "status": "not",
-        "quote": "Nvidia (NVDA) CEO Jensen Huang makes another appearance before Congress, this time behind closed doors.",
+        "quote": "Jensen Huang makes another appearance before Congress, this time behind closed doors.",
         "article": 48
-       }
-      ],
-      "hard_news_same_direction": {
-       "present": true,
-       "quote": "The late quarterly report discloses a grand jury subpoena, three federal investigations and eight shareholder suits tied to export compliance.",
-       "article": 36
-      }
-     },
-     "error": null,
-     "provider": "Cohere"
-    },
-    {
-     "status": "ok",
-     "out": {
-      "conditions": [
-       {
-        "id": 0,
-        "status": "not",
-        "quote": "",
-        "article": null
-       },
-       {
-        "id": 1,
-        "status": "not",
-        "quote": "",
-        "article": null
-       },
-       {
-        "id": 2,
-        "status": "not",
-        "quote": "",
-        "article": null
        }
       ],
       "hard_news_same_direction": {
@@ -1340,6 +1308,38 @@
      },
      "error": null,
      "provider": "Relace"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "conditions": [
+       {
+        "id": 0,
+        "status": "not",
+        "quote": "",
+        "article": null
+       },
+       {
+        "id": 1,
+        "status": "not",
+        "quote": "",
+        "article": null
+       },
+       {
+        "id": 2,
+        "status": "not",
+        "quote": "",
+        "article": null
+       }
+      ],
+      "hard_news_same_direction": {
+       "present": true,
+       "quote": "The late quarterly report discloses a grand jury subpoena, three federal investigations and eight shareholder suits tied to export compliance.",
+       "article": 48
+      }
+     },
+     "error": null,
+     "provider": "River"
     }
    ],
    "max_published": 1797018358
@@ -1350,7 +1350,7 @@
    "passes_ok": 3,
    "matched": 0,
    "partial": 0,
-   "hard": 2,
+   "hard": 3,
    "news_until": 1797021600,
    "headlines": [
     "cyclicals lead sectors wednesday as defensives trail",
@@ -1420,12 +1420,12 @@
       ],
       "hard_news_same_direction": {
        "present": true,
-       "quote": "Walmart (NasdaqGS: WMT) announced two new partnerships on 10 December 2026 focused on energy storage and real-time payments. The retailer plans a US$500 million tax equity investment in Base Power to support the rollout of residential energy storage systems. Walmart is working with Fiserv to introdu...",
+       "quote": "Walmart (NasdaqGS: WMT) announced two new partnerships on 10 December 2026 focused on energy storage and real-time payments. The retailer plans a US$500 million tax equity investment in Base Power to support the rollout of residential energy storage systems.",
        "article": 5
       }
      },
      "error": null,
-     "provider": "Relace"
+     "provider": "River"
     },
     {
      "status": "ok",
@@ -1440,13 +1440,13 @@
        {
         "id": 1,
         "status": "not",
-        "quote": "Both retail giants just beat earnings",
-        "article": 39
+        "quote": "No article states Walmart reported weak holiday comparable sales or a Q4 miss.",
+        "article": null
        },
        {
         "id": 2,
         "status": "not",
-        "quote": "No article states the Meta AI shopping deal with Walmart was terminated or that Amazon won an exclusive.",
+        "quote": "No article states the Meta AI shopping deal with Walmart was terminated or Amazon won exclusive.",
         "article": null
        }
       ],
@@ -1457,7 +1457,7 @@
       }
      },
      "error": null,
-     "provider": "Fireworks"
+     "provider": "River"
     },
     {
      "status": "ok",
@@ -1483,13 +1483,13 @@
        }
       ],
       "hard_news_same_direction": {
-       "present": false,
-       "quote": "",
-       "article": null
+       "present": true,
+       "quote": "Walmart (NasdaqGS: WMT) announced two new partnerships on 10 December 2026 focused on energy storage and real-time payments. The retailer plans a US$500 million tax equity investment in Base Power to support the rollout of residential energy storage systems.",
+       "article": 27
       }
      },
      "error": null,
-     "provider": "Fireworks"
+     "provider": "InferenceNet"
     }
    ],
    "max_published": 1797016633
@@ -1499,8 +1499,8 @@
    "verdict": "increase",
    "passes_ok": 3,
    "matched": 0,
-   "partial": 1,
-   "hard": 2,
+   "partial": 0,
+   "hard": 3,
    "news_until": 1797021600,
    "headlines": [
     "googles top stories searches for 2026 spacex ipo jensen huang gold top financial terms",
@@ -1548,12 +1548,12 @@
       ],
       "hard_news_same_direction": {
        "present": true,
-       "quote": "Take-Two says Grand Theft Auto VI brought in $3.79 billion of retail sales on day one, well above Citi\u2019s estimate that it cost about $1.4 billion.",
+       "quote": "Take-Two says Grand Theft Auto VI brought in $3.79 billion of retail sales on day one",
        "article": 8
       }
      },
      "error": null,
-     "provider": "Relace"
+     "provider": "Cohere"
     },
     {
      "status": "ok",
@@ -1562,26 +1562,26 @@
        {
         "id": 0,
         "status": "not",
-        "quote": "Take-Two says Grand Theft Auto VI brought in $3. 79 billion of retail sales on day one, well above Citi\u2019s estimate that it cost about $1.",
+        "quote": "No article reports Take-Two cutting FY guidance or GTA VI bookings materially below consensus. Article 8 instead says GTA VI \"brought in $3.79 billion of retail sales on day one, well above Citi\u2019s estimate that it cost about $1.4 billion,\" but gives no consensus comparison and no guidance cut.",
         "article": 8
        },
        {
         "id": 1,
-        "status": "partial",
-        "quote": "Apple And GTA 6 Maker Take-Two Are Among This Analyst\u2019s December Stocks To Sell \u2014 Here\u2019s Why",
+        "status": "not",
+        "quote": "Article 7 calls TTWO one of \"This Analyst\u2019s December Stocks To Sell\" because \"investors may have already factored GTA 6's expected success into Take-Two's share price,\" but it does not state a downgrade or an estimate cut on GTA VI sales data.",
         "article": 7
        },
        {
         "id": 2,
         "status": "not",
-        "quote": "No article mentions Circana/NPD first-week units.",
+        "quote": "No article mentions Circana/NPD or GTA VI first-week units below the 53M figure.",
         "article": null
        }
       ],
       "hard_news_same_direction": {
-       "present": false,
-       "quote": "No new, material, quantified company event after the opening in the position's favour.",
-       "article": null
+       "present": true,
+       "quote": "Take-Two says Grand Theft Auto VI brought in $3.79 billion of retail sales on day one, well above Citi\u2019s estimate that it cost about $1.4 billion.",
+       "article": 8
       }
      },
      "error": null,
@@ -1612,12 +1612,12 @@
       ],
       "hard_news_same_direction": {
        "present": true,
-       "quote": "Take-Two says Grand Theft Auto VI brought in $3. 79 billion of retail sales on day one",
+       "quote": "Take-Two says Grand Theft Auto VI brought in $3.79 billion of retail sales on day one, well above Citi\u2019s estimate that it cost about $1.4 billion to make.",
        "article": 11
       }
      },
      "error": null,
-     "provider": "InferenceNet"
+     "provider": "Relace"
     }
    ],
    "max_published": 1797018418
@@ -1694,7 +1694,7 @@
       }
      },
      "error": null,
-     "provider": "River"
+     "provider": "InferenceNet"
     },
     {
      "status": "ok",
@@ -1709,13 +1709,13 @@
        {
         "id": 1,
         "status": "not",
-        "quote": "TGT are gaining momentum as robust holiday demand, strategic promotions and inventory planning support their growth prospects heading into 2027.",
-        "article": 29
+        "quote": "on November 18 Target reported a third straight quarter of higher sales and raised its full-year sales outlook",
+        "article": 2
        },
        {
         "id": 2,
         "status": "not",
-        "quote": "",
+        "quote": "No article mentions the NY AG settlement being overturned or the penalty reduced.",
         "article": null
        }
       ],
@@ -1758,7 +1758,7 @@
       }
      },
      "error": null,
-     "provider": "Wafer"
+     "provider": "Relace"
     }
    ],
    "max_published": 1797002659
@@ -1834,20 +1834,20 @@
        {
         "id": 0,
         "status": "not",
-        "quote": "Marvell\u2019s all-stock deal for Lumentum",
+        "quote": "Marvell\u2019s all-stock deal for Lumentum (LITE:NASDAQ), which would leave Lumentum holders with about a third o...",
         "article": 9
        },
        {
         "id": 1,
         "status": "not",
-        "quote": "Marvell\u2019s pending all-stock deal for Lumentum",
+        "quote": "pending all-stock deal for Lumentum (LITE:NASDAQ)",
         "article": 6
        },
        {
         "id": 2,
         "status": "not",
-        "quote": "No article reports Lumentum earnings beat or guidance raise.",
-        "article": null
+        "quote": "Lumentum stock dips 38% in six months as robust AI-driven optical demand clashes with capacity constraints, acquisition uncertainty and stretched valuation.",
+        "article": 19
        }
       ],
       "hard_news_same_direction": {
@@ -1857,7 +1857,7 @@
       }
      },
      "error": null,
-     "provider": "Relace"
+     "provider": "DeepInfra"
     },
     {
      "status": "ok",
@@ -1889,7 +1889,7 @@
       }
      },
      "error": null,
-     "provider": "River"
+     "provider": "DigitalOcean"
     }
    ],
    "max_published": 1797018701
@@ -2009,7 +2009,7 @@
       }
      },
      "error": null,
-     "provider": "Wafer"
+     "provider": "River"
     },
     {
      "status": "ok",
@@ -2041,7 +2041,7 @@
       }
      },
      "error": null,
-     "provider": "Relace"
+     "provider": "DeepInfra"
     }
    ],
    "max_published": 1797010937
@@ -2141,9 +2141,41 @@
        }
       ],
       "hard_news_same_direction": {
-       "present": true,
-       "quote": "Tim Cook and Seven Insiders Sold $167.5 Million in Apple Stock",
-       "article": 56
+       "present": false,
+       "quote": "",
+       "article": null
+      }
+     },
+     "error": null,
+     "provider": "Wafer"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "conditions": [
+       {
+        "id": 0,
+        "status": "not",
+        "quote": "",
+        "article": null
+       },
+       {
+        "id": 1,
+        "status": "not",
+        "quote": "31% of Berkshire's Portfolio Is Invested in Apple and Alphabet.",
+        "article": 54
+       },
+       {
+        "id": 2,
+        "status": "not",
+        "quote": "Michael Burry Is Bearish on These 5 \u2018Recession-Proof\u2019 Stocks Ahead of 2027",
+        "article": 42
+       }
+      ],
+      "hard_news_same_direction": {
+       "present": false,
+       "quote": "",
+       "article": null
       }
      },
      "error": null,
@@ -2162,38 +2194,6 @@
        {
         "id": 1,
         "status": "not",
-        "quote": "31% of Berkshire's Portfolio Is Invested in Apple and Alphabet",
-        "article": 54
-       },
-       {
-        "id": 2,
-        "status": "not",
-        "quote": "Michael Burry Is Bearish on These 5 \u2018Recession-Proof\u2019 Stocks Ahead of 2027",
-        "article": 42
-       }
-      ],
-      "hard_news_same_direction": {
-       "present": false,
-       "quote": "",
-       "article": null
-      }
-     },
-     "error": null,
-     "provider": "Relace"
-    },
-    {
-     "status": "ok",
-     "out": {
-      "conditions": [
-       {
-        "id": 0,
-        "status": "not",
-        "quote": "",
-        "article": null
-       },
-       {
-        "id": 1,
-        "status": "not",
         "quote": "",
         "article": null
        },
@@ -2205,9 +2205,9 @@
        }
       ],
       "hard_news_same_direction": {
-       "present": false,
-       "quote": "",
-       "article": null
+       "present": true,
+       "quote": "Tim Cook and Seven Insiders Sold $167.5 Million in Apple Stock",
+       "article": 11
       }
      },
      "error": null,
