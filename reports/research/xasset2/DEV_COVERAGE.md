@@ -26,9 +26,10 @@ Written by `research/xasset2/dev_coverage.py` from `hourly_manifest_2024-12.json
 | 2023 H24 | 262,800 | 262,770 | 262,770 | 0.99989 | 0.0 | 0 |
 | 2024 H24 | 262,830 | 262,050 | 262,050 | 0.99703 | 0.0 | 0 |
 
-* (a) unexplained loss > 0.1% of eligible, or a scored row not expected: {'2018 H1': {'short': 1812, 'eligible': 59448, 'scored_not_expected': 0}, '2018 H4': {'short': 1812, 'eligible': 59448, 'scored_not_expected': 0}, '2018 H24': {'short': 1812, 'eligible': 59448, 'scored_not_expected': 0}}.
-* (b) scored < 95% of eligible (recorded, not failing): {'2018 H1': 0.94348, '2018 H4': 0.94163, '2018 H24': 0.93066}.
+* Market warm-up (decisions before 2018-08-08 00:00; see the script's docstring): expected but not scored {'2018 H1': 1812, '2019 H1': 0, '2020 H1': 0, '2021 H1': 0, '2022 H1': 0, '2023 H1': 0, '2024 H1': 0, '2018 H4': 1812, '2019 H4': 0, '2020 H4': 0, '2021 H4': 0, '2022 H4': 0, '2023 H4': 0, '2024 H4': 0, '2018 H24': 1812, '2019 H24': 0, '2020 H24': 0, '2021 H24': 0, '2022 H24': 0, '2023 H24': 0, '2024 H24': 0}. The conditions below are judged from that time on.
+* (a) unexplained loss > 0.1% of eligible, or a scored row not expected: none.
+* (b) scored < 95% of eligible (recorded, not failing): none.
 * (c) months with < 25 eligible symbols (recorded, not failing): {'2018-08': 12, '2018-09': 16, '2018-10': 18, '2018-11': 18, '2018-12': 17, '2019-01': 17, '2019-02': 19, '2019-03': 19, '2019-04': 22}.
 * Months: 77, 2018-08 .. 2024-12; eligible symbols per month: min 12, max 30.
 
-RESULT FAIL (a)
+RESULT PASS (a)

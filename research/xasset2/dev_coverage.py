@@ -12,12 +12,20 @@ recorded here for every development year:
   fail: outages and thin early months are not defects (A7 item 1, reason).
 The record holds counts only.
 
+Market warm-up (added 2026-12-11, after the first run failed (a) in 2018; commit 050e7ced holds that record). The
+equal-weighted market return exists only from the first universe month, so beta168/corr168 (151 of 168 joint hours)
+are undefined for every coin in the panel's first 151 hours: 1,812 coin-hours = 12 coins x 151 h, every horizon.
+`expected` does not model this. The table over the full window is kept; (a), (b) and (c) are judged from the first
+decision time + 168 h on, and the warm-up shortfall is reported on its own line.
+
 Writes reports/research/xasset2/DEV_COVERAGE.json and DEV_COVERAGE.md.
 """
 import hashlib
 import json
 import os
 import sys
+
+import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -41,14 +49,19 @@ def main():
     uni, _ = P2.load_universe()
     start, stop = min(uni) + "-01", "2024-12-31"
     P = P2.build(start, stop)
-    rep, months = P2.coverage(P)
-    a, b, c = P2.coverage_conditions(rep, months, GATE)            # the function read2's gate uses
+    rep, months = P2.coverage(P)                                   # the full window: recorded
+    warm_end = pd.Timestamp(start, tz="UTC") + pd.Timedelta("168h")
+    judged, _ = P2.coverage(dict(P, win=P["win"] & (P["dec"] >= warm_end)))
+    warm = {k: (v["expected"] - v["scored"]) - (judged[k]["expected"] - judged[k]["scored"])
+            for k, v in rep.items() if k in judged}
+    a, b, c = P2.coverage_conditions(judged, months, GATE)         # the function read2's gate uses
     last = P2.W.last_month()
     rec = {"written_by": "research/xasset2/dev_coverage.py", "window": [start, stop], "gate": GATE,
            "code_sha256": {f: sha256(os.path.join(HERE, f)) for f in CODE},
            "inputs_sha256": {f: sha256(os.path.join(P2.XDIR, f)) for f in
                              (f"hourly_manifest_{last}.json", f"universe_{last}.json")},
-           "coverage": rep, "universe_sizes": months,
+           "coverage": rep, "coverage_judged": judged, "judged_from": str(warm_end),
+           "warmup_shortfall": warm, "universe_sizes": months,
            "a_unexplained": a, "b_below_95": b, "c_months_below_25": c,
            "result": "FAIL (a)" if a else "PASS (a)"}
     os.makedirs(REP, exist_ok=True)
@@ -62,7 +75,9 @@ def main():
     for k, v in rep.items():
         L.append(f"| {k} | {v['eligible']:,} | {v['expected']:,} | {v['scored']:,} | {v['share']} | "
                  f"{v['unexplained']} | {v['scored_not_expected']} |")
-    L += ["", f"* (a) unexplained loss > {GATE['unexplained_max_share']:.1%} of eligible, or a scored row not expected:"
+    L += ["", f"* Market warm-up (decisions before {warm_end:%Y-%m-%d %H:%M}; see the script's docstring): expected "
+          f"but not scored {warm}. The conditions below are judged from that time on.",
+          f"* (a) unexplained loss > {GATE['unexplained_max_share']:.1%} of eligible, or a scored row not expected:"
           f" {a if a else 'none'}.",
           f"* (b) scored < {GATE['scored_min_share']:.0%} of eligible (recorded, not failing): {b if b else 'none'}.",
           f"* (c) months with < {GATE['min_symbols']} eligible symbols (recorded, not failing): {c if c else 'none'}.",
