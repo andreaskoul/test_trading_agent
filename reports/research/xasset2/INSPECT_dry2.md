@@ -14,10 +14,10 @@ Written by `research/xasset2/inspect_dry2.py` from the dry run's record and cach
 | FLOKIUSDT | 2024-04-16 10:00 | 60 / 60 | 0.00014017 / 0.00014017 | 0.0005628 / 0.0005628 | 60 / 60 | 4.20314e+06 / 4.20314e+06 |
 | BNBUSDT | 2019-10-14 09:00 | 60 / 60 | 18.1097 / 18.1097 | 6.804e-05 / 6.804e-05 | 60 / 60 | 857063 / 857063 |
 | ETHUSDT | 2018-10-19 19:00 | 60 / 60 | 205.38 / 205.38 | 1.646e-05 / 1.646e-05 | 60 / 60 | 1.91181e+06 / 1.91181e+06 |
-| ICXUSDT | 2019-03-16 00:00 | 60 / 59 | 0.3429 / 0.3429 | 0.0003204 / 0.0002931 | 60 / 58 | 140020 / 140020 |
+| ICXUSDT | 2019-03-16 00:00 | 60 / 60 | 0.3429 / 0.3429 | 0.0003204 / 0.0003204 | 60 / 60 | 140020 / 140020 |
 | BTCUSDT | 2019-11-13 02:00 | 0 / 0 | nan / nan | 0 / 0 | 0 / 0 | 0 / 0 |
 
-Rows that differ: 1 of 10. The last row is inside the 2019-11-13 exchange outage (no bars: minutes 0).
+Rows that differ: 0 of 10. The last row is inside the 2019-11-13 exchange outage (no bars: minutes 0).
 
 ## 2. Universe (point in time)
 
@@ -44,10 +44,12 @@ Rows that differ: 0 of 6. Rows with the union run's flag on: 1,307,784 of 1,589,
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | INJUSDT | 2024-03-08 23:00 | 0.00546 | 0.00468 | 0.00494 | 0.00483 | 0.00511 | 0.00216 | 0.00216 |
 | SUIUSDT | 2024-12-08 15:00 | 0.00579 | 0.00341 | 0.00379 | 0.00304 | 0.00316 | 0.00409 | 0.00409 |
-| BCHUSDT | 2024-04-27 22:00 | 0.00413 | 0.0016 | 0.00133 | 0.00177 | 0.00146 | 0.000565 | 0.000561 |
-| ENAUSDT | 2024-07-11 06:00 | 0.00655 | 0.00854 | 0.00728 | 0.00701 | 0.00719 | 0.00695 | 0.00686 |
+| BCHUSDT | 2024-04-27 22:00 | 0.00413 | 0.0016 | 0.00133 | 0.00177 | 0.00146 | 0.000565 | 0.000565 |
+| ENAUSDT | 2024-07-11 06:00 | 0.00655 | 0.00854 | 0.00728 | 0.00701 | 0.00719 | 0.00695 | 0.00695 |
 | WLDUSDT | 2024-10-04 14:00 | 0.00386 | 0.00504 | 0.00381 | 0.0039 | 0.00493 | 0.00365 | 0.00365 |
 | FTTUSDT | 2024-01-05 02:00 | 0.0136 | 0.0092 | 0.00923 | 0.0126 | 0.01 | 0.0153 | 0.0153 |
+
+Realised variances that differ from the raw files: 0 of 6.
 
 QLIKE means over all scored 24 h rows of 2024 (lower is better):
 
@@ -91,4 +93,4 @@ Rows that differ: 0 of 6.
 * a frozen map's sha256 changed: fails as it must (frozen news maps or hq-1 scores differ from the files; news run 20200101_20241231: frozen model files differ from the lock's sha256; news run 20200101_20241231_nocc: frozen model files differ from the)
 * one unplaced headline in the noCC run's manifest: fails as it must (news run 20200101_20241231_nocc: kept headlines without a coordinate or an A3 assignment {'A3_unassigned_with_state': 0, 'pca10': 0, 'umap10': 1} (A7 item 3))
 
-RESULT FAIL: 1 hourly rows differ from the raw files
+RESULT PASS
