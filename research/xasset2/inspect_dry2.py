@@ -55,7 +55,9 @@ def raw_minutes(sym, month):
         d = d.iloc[1:]
     d = d.iloc[:, :11].astype(float)
     d.columns = ["ot", "o", "h", "l", "c", "v", "ct", "qv", "n", "tb", "tq"]
-    d = d[d["n"] > 0]                                         # zero-trade rows are not bars (A3)
+    # Every minute row is a bar, zero-trade rows included: xa-1 §2.2, adopted unchanged by xa-2 §2.2. (A3's zero-trade
+    # drop is for daily rows. The first complete inspection, 2026-12-11, dropped them here and failed on ICXUSDT
+    # 2019-03-16 00:00, whose 00:40 row has zero trades; that record is committed.)
     d["t"] = pd.to_datetime(d["ot"].astype("int64"), unit="ms", utc=True)
     return d.drop_duplicates("t").set_index("t").sort_index()
 
@@ -169,6 +171,7 @@ def main():
     out += ["## 4. Variance forecasts at 24 h against the realised variance from raw minutes", "",
             "| coin | decision (UTC) | 24·σ30 (naive) | V0 | D-P | D-PN | ridge | realised (file) | realised (raw) |",
             "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
+    bad4 = 0
     for i in RNG.choice(np.where(ok24)[0], 6, replace=False):
         r_ = idx[i]
         k, j = D["k"][r_], D["j"][r_]
@@ -177,6 +180,10 @@ def main():
         out.append(f"| {syms[j]} | {t:%Y-%m-%d %H:%M} | {24 * D['sig30'][r_]:.3g} | {preds['V0']['F24'][i]:.3g} | "
                    f"{preds['D-P']['vol24'][i]:.3g} | {preds['D-PN']['vol24'][i]:.3g} | "
                    f"{preds['ridge']['vol24'][i]:.3g} | {D['RV24'][r_]:.3g} | {raw:.3g} |")
+        bad4 += not np.isclose(raw, D["RV24"][r_], rtol=1e-6, atol=1e-12)
+    out += ["", f"Realised variances that differ from the raw files: {bad4} of 6."]
+    if bad4:
+        fails.append(f"{bad4} realised 24 h variances differ from the raw files")
     RV = D["RV24"][idx][ok24]
     out += ["", "QLIKE means over all scored 24 h rows of 2024 (lower is better):", ""]
     for name, F in (("V0", preds["V0"]["F24"]), ("B-vol", preds["Bvol"]["F24"]), ("ridge", preds["ridge"]["vol24"]),
