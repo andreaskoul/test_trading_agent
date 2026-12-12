@@ -8,7 +8,7 @@ For every file whose sha256 differs from xa-1's (hourly_manifest_<last>.json, fi
   the study that did not build month m-1 (xa-1's build_symbol carries the previous close only from the previous month
   of the same build list).
 Before the real check, two failure controls must fail it: a value changed in hour 5 of one file (a temporary copy), and
-the explanation tested against swapped build lists. Writes reports/research/xasset2/DEV_HOURLY.md; exits 1 if a control
+the explanation tested against swapped build lists. Writes reports/research/xasset2/DEV_HOURLY.md (HOURLY_<last>.md after the lock); exits 1 if a control
 passes or the real check fails.
 """
 import json
@@ -97,7 +97,8 @@ def main():
          "month without its predecessor is the first month of a symbol's block of needed months.", "",
          "RESULT " + ("PASS" if ok else "FAIL")]
     os.makedirs(REP, exist_ok=True)
-    with open(os.path.join(REP, "DEV_HOURLY.md"), "w") as f:
+    name = "DEV_HOURLY.md" if last <= "2024-12" else f"HOURLY_{last}.md"   # the pre-lock record is kept as written
+    with open(os.path.join(REP, name), "w") as f:
         f.write("\n".join(L) + "\n")
     print(L[-1], controls, {"other": len(other), "unexplained": len(unexplained), "lacks": lacks})
     sys.exit(0 if ok else 1)
