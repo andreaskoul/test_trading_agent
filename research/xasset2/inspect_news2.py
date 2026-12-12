@@ -177,7 +177,21 @@ def main():
         fails.append(f"only {found} coin rows with news found in {tries} draws")
     # 3. market rows
     out += ["## 3. Market block (market_A2_umap10) against every kept headline", ""]
-    mk = market.dropna(subset=["m24h_0"])
+    # The EW means hold their last value when no headline arrives, so market values are finite in every hour; an hour
+    # whose 30 days hold no kept headline must be uncovered (flag 0: the model zeroes its news blocks, A2 item 2).
+    # Rows are drawn among hours with a kept headline in the 24 h before t, as for the coins. (Development coverage was
+    # complete; the first test-window inspection, 2026-12-12, drew an hour with none and stopped.)
+    av = np.sort(keep["avail"].values.astype("datetime64[ns]"))
+    tt = market.index.values.astype("datetime64[ns]")
+    n30 = np.searchsorted(av, tt, side="right") - np.searchsorted(av, tt - np.timedelta64(30, "D"), side="right")
+    n24 = np.searchsorted(av, tt, side="right") - np.searchsorted(av, tt - np.timedelta64(24, "h"), side="right")
+    cov_f = pd.read_parquet(os.path.join(folder, "covered.parquet"))["covered"].reindex(market.index).fillna(0).values
+    stale = int(((n30 == 0) & (cov_f > 0)).sum())
+    out += [f"Covered hours without a kept headline in the 30 days before t: {stale} (must be 0). Hours without one: "
+            f"{int((n30 == 0).sum()):,} of {len(tt):,}, all uncovered.", ""]
+    if stale:
+        fails.append(f"{stale} covered hours have no kept headline in their 30 days")
+    mk = market[(n24 > 0) & np.isfinite(market["m24h_0"].values)]
     for _ in range(N_MARKET):
         t = pd.Timestamp(mk.index[int(rng.integers(len(mk)))])
         r = mk.loc[t]
