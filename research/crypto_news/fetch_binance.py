@@ -58,9 +58,10 @@ def expected():
 
 
 def get(url, tries=4):
-    # Percent-encode the path: Binance lists pairs with non-ASCII names (e.g. a 2025 listing), which urllib cannot send.
-    # An ASCII URL is unchanged by this (only ":/" and unreserved characters occur in it).
-    wire = urllib.parse.quote(url, safe=":/")
+    # Percent-encode the path only: Binance lists pairs with non-ASCII names (e.g. a 2025 listing), which urllib cannot
+    # send. The query (bucket listings) is already encoded and is left as it is; an ASCII path is unchanged.
+    sp = urllib.parse.urlsplit(url)
+    wire = urllib.parse.urlunsplit(sp._replace(path=urllib.parse.quote(sp.path, safe="/%")))
     for k in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(wire, headers={"User-Agent": "research-client"}),
