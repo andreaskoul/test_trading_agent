@@ -587,3 +587,13 @@ precision rules of the N cells.
      * a row with one finite coordinate passes.
    * The N-ret test gained two planted faults for the h_R difference: taken against D-P's h_L net, and taken over
      every period. Both are caught by value.
+
+**Note N1 (2026-12-12, after the lock; recorded before any 2025–26 minute file, hourly bar, news representation,
+target or forecast was fetched or computed; changes nothing in the read).** The locked universe rule admits seven
+symbols in the test window that are not crypto-native by their names: PAXG (2025-11 – 2026-10, 12 months) and XAUT
+(2026-06 – 2026-11, 6 months), which are gold-backed; SNDKB, SPCXB and CRCLB (from 2026-09) and SOXLB (2026-11), which
+appear to be tokenized equities (SOXLB a leveraged equity fund); and 币安人生 (2026-05), a pair with a non-ASCII name.
+* Binance's registry gives them the same typed fields as BTC (status TRADING, permissions SPOT and MARGIN, no
+  LEVERAGED). Rule 1 (CLAUDE.md) forbids selecting by name, and no typed field separates them, so the locked rule's
+  result stands and the read runs on it unchanged (`TEST_UNIVERSE.md`).
+* Any result without these symbols would be computed after the lock and is labelled post-hoc wherever it is reported.
