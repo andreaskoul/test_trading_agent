@@ -22,6 +22,7 @@ import os
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 BASE = "https://data.binance.vision/data"
@@ -57,9 +58,12 @@ def expected():
 
 
 def get(url, tries=4):
+    # Percent-encode the path: Binance lists pairs with non-ASCII names (e.g. a 2025 listing), which urllib cannot send.
+    # An ASCII URL is unchanged by this (only ":/" and unreserved characters occur in it).
+    wire = urllib.parse.quote(url, safe=":/")
     for k in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "research-client"}),
+            with urllib.request.urlopen(urllib.request.Request(wire, headers={"User-Agent": "research-client"}),
                                         timeout=120) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
