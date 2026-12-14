@@ -1,0 +1,512 @@
+{
+ "records": {
+  "ORCL": {
+   "ticker": "ORCL",
+   "index": "SP500",
+   "sector": "Information Technology",
+   "sub_industry": "Application Software",
+   "last_release": "2026-09-10 20:16:50+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Cloud Infrastructure IaaS revenue",
+      "last_report": "Q1 IaaS revenue rose 121% USD and 120% constant currency to $7.4 billion.",
+      "guidance": "Q2 total cloud revenue guided +64-70% constant currency; IaaS not separately guided."
+     },
+     {
+      "id": "D2",
+      "name": "Total cloud revenue growth",
+      "last_report": "Q1 total cloud revenue rose 62% to $11.6 billion; SaaS grew 10% to $4.2 billion.",
+      "guidance": "Q2 total cloud revenue expected +64-70% constant currency and +65-71% USD."
+     },
+     {
+      "id": "D3",
+      "name": "RPO and AI cloud bookings",
+      "last_report": "RPO rose $209 billion year over year to $664 billion; booked over $30 billion AI cloud contracts.",
+      "guidance": null
+     },
+     {
+      "id": "D4",
+      "name": "Non-GAAP EPS and margin",
+      "last_report": "Q1 non-GAAP EPS $1.92, up 30%; non-GAAP operating income $8.2 billion, up 31%.",
+      "guidance": "Q2 non-GAAP EPS $1.83-$1.91 constant currency, $1.85-$1.93 USD; FY27 $8.10."
+     },
+     {
+      "id": "D5",
+      "name": "Datacenter and GPU capacity",
+      "last_report": "Delivered 850MW additional datacenter capacity and over 300,000 GPUs, nearly triple Q4 capacity.",
+      "guidance": "No specific Q2 capacity guidance; FY27 total revenue at least $90 billion."
+     }
+    ],
+    "guidance": "Q2 FY27: total revenue +30-34% constant currency and USD; total cloud revenue +64-70% constant currency, +65-71% USD; non-GAAP EPS $1.83-$1.91 constant currency, $1.85-$1.93 USD. FY27: total revenue at least $90 billion; non-GAAP EPS $8.10.",
+    "kill_conditions": [
+     "Q2 total cloud revenue growth reported below 64% constant currency or below 65% USD.",
+     "Q2 non-GAAP EPS reported below $1.83 constant currency or below $1.85 USD.",
+     "RPO declines, AI cloud bookings stall, or datacenter/GPU capacity delivery misses."
+    ]
+   },
+   "card_provider": "Relace",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 26,
+    "found": 26,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 735,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Fed raises rates 25bp to 4-4.25%, raising Oracle's debt-financed AI buildout costs",
+        "date": "2026-12-09",
+        "driver": "D4",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Nscale pauses Anthropic data center project, sparking AI financing concerns",
+        "date": "2026-12-10",
+        "driver": "D3",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "OpenAI annualized revenue reportedly stalled near $50B in November, 20% below target",
+        "date": "2026-12-11",
+        "driver": "D3",
+        "direction": -1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Oracle five-year credit default swaps hit record above 400 basis points",
+        "date": "2026-12-11",
+        "driver": "D4",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Nvidia warns AI builders face trouble securing land and power",
+        "date": "2026-12-10",
+        "driver": "D5",
+        "direction": -1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Texas data-center delays reported, potentially slowing AI capacity expansion",
+        "date": "2026-12-11",
+        "driver": "D5",
+        "direction": -1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Oracle named Leader in 2026 Gartner Magic Quadrant for CRM Customer Engagement Center",
+        "date": "2026-12-11",
+        "driver": "D2",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Larry Ellison faces Congress over troubled $27B VA health records deal",
+        "date": "2026-12-11",
+        "driver": "other",
+        "direction": -1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "below",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Fed raised rates 25bp to 4-4.25%",
+        "date": "2026-12-09",
+        "driver": "D5",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Nscale paused Anthropic data center project on funding setbacks",
+        "date": "2026-12-10",
+        "driver": "D3",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "OpenAI annualized revenue stalled near $50B, 20% below target",
+        "date": "2026-11-30",
+        "driver": "D3",
+        "direction": -1,
+        "size": 3,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Larry Ellison faced Congress over VA health records project",
+        "date": "2026-12-10",
+        "driver": "other",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Texas data-center delays reported, may slow AI capacity",
+        "date": "2026-12-11",
+        "driver": "D5",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Oracle named Leader in Gartner MQ for CRM Customer Engagement",
+        "date": "2026-12-11",
+        "driver": "D2",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "below",
+      "confidence": 0.8
+     },
+     "error": null,
+     "provider": "Fireworks",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Fed raised rates 25bp to 4%-4.25% on Dec 9",
+        "date": "2026-12-09",
+        "driver": "D4",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Nscale paused Anthropic data center project due to funding setbacks",
+        "date": "2026-12-10",
+        "driver": "D3",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "OpenAI revenue stalled at ~$50B in Nov, 20% below target",
+        "date": "2026-11-30",
+        "driver": "D3",
+        "direction": -1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Oracle named Leader in 2026 Gartner MQ for CRM Customer Engagement",
+        "date": "2026-12-11",
+        "driver": "D2",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Ellison faced Congress over troubled $27B VA health records project",
+        "date": "2026-12-11",
+        "driver": "other",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Texas data-center delays could hinder AI infrastructure buildout",
+        "date": "2026-12-11",
+        "driver": "D5",
+        "direction": -1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Nvidia warned AI builders face trouble securing land and power",
+        "date": "2026-12-10",
+        "driver": "D5",
+        "direction": -1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "below",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "River",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "ADBE",
+    "SNPS",
+    "GWRE",
+    "DOCU",
+    "CRM"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "ADBE",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Adobe's creative and CXO AI growth is not relevant to Oracle's IaaS, RPO, or cloud infrastructure drivers."
+       },
+       {
+        "peer": "SNPS",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D3",
+        "why": "AI compute demand and record backlog signal strong AI cloud bookings for Oracle's OCI."
+       },
+       {
+        "peer": "GWRE",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Insurance software ARR growth does not reveal conditions for Oracle's cloud infrastructure or AI bookings."
+       },
+       {
+        "peer": "DOCU",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Agreement management SaaS results are unrelated to Oracle's IaaS, RPO, and AI cloud drivers."
+       },
+       {
+        "peer": "CRM",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D2",
+        "why": "Salesforce's cloud and AI app growth supports enterprise SaaS demand, mildly positive for Oracle's total cloud."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Particle AI",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "ADBE",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D3",
+        "why": "AI-first revenue tripling signals strong AI demand, supporting Oracle's AI cloud bookings."
+       },
+       {
+        "peer": "SNPS",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "AI compute demand and record backlog signal strong demand for Oracle's IaaS."
+       },
+       {
+        "peer": "GWRE",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Insurance software results not relevant to Oracle's cloud/AI drivers."
+       },
+       {
+        "peer": "DOCU",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D3",
+        "why": "Strong AI adoption and raised guidance suggest enterprise AI demand, supporting Oracle's AI cloud bookings."
+       },
+       {
+        "peer": "CRM",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Accelerating AI adoption and RPO growth signal strong enterprise AI demand, supporting Oracle's AI cloud bookings."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "CRM",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Enterprise SaaS AI demand not directly tied to Oracle's IaaS or AI cloud bookings."
+       },
+       {
+        "peer": "DOCU",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Document SaaS results say little about Oracle's cloud infrastructure demand."
+       },
+       {
+        "peer": "GWRE",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Insurance software strength not relevant to Oracle's IaaS or AI bookings."
+       },
+       {
+        "peer": "SNPS",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "AI compute demand and record backlog signal strong infrastructure demand for Oracle."
+       },
+       {
+        "peer": "ADBE",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Creative software AI monetization not directly tied to Oracle's cloud infrastructure."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Together",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": -4.833333333333333,
+   "score_peer": 2.3094010767585034,
+   "score_combined": -3.6786327949540816,
+   "overall_votes": [
+    "below",
+    "below",
+    "below"
+   ],
+   "overall": "below",
+   "hour": "amc",
+   "eps_estimate": 1.9322,
+   "revenue_estimate": 21741804991,
+   "fiscal": "2027Q2",
+   "report_date": "2026-12-14",
+   "cutoff": "2026-12-11 22:00:00+00:00",
+   "decided_at": "2026-12-14T02:33:40.643446+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "182f7a0c90e40de3619d87aebf25bf0d9fb1fac5",
+   "sha256": "2b3966373367d148326e3ada67c7364ba465205ef4e766c1d0af1afeca537709"
+  }
+ },
+ "report_date": "2026-12-14",
+ "cutoff": "2026-12-11 22:00:00+00:00",
+ "version": "r5-v2",
+ "batch_sha256": "3d6da5de2337ef9c5e2249b24b9bad020935ae07b53e1ae660e2acdb2476af10",
+ "runs": [
+  {
+   "at": "2026-12-14T02:33:40.652556+00:00",
+   "version": "r5-v2",
+   "code": "182f7a0c90e40de3619d87aebf25bf0d9fb1fac5",
+   "quality": {
+    "counts": {
+     "ok": 1
+    },
+    "attempted": 1,
+    "bad": 0,
+    "bad_share": 0.0,
+    "threshold": 0.25
+   }
+  }
+ ]
+}
