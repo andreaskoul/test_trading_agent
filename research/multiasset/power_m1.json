@@ -1,0 +1,95 @@
+{
+ "z": 3.0842272651156692,
+ "N": 98,
+ "years": 50.916666666666664,
+ "decay": 0.553030303030303,
+ "turnover_unit": 0.5763547640122844,
+ "position_rms": 0.7585753646124976,
+ "sigma": {
+  "equity": 0.19428143498407144,
+  "currency": 0.09894517837317715,
+  "bond": 0.06702478389614785,
+  "commodity": 0.2063,
+  "intl": 0.1213,
+  "comm2": 0.2069
+ },
+ "cost_L_per_side": {
+  "equity": 0.0002142857142857143,
+  "bond": 0.0002,
+  "currency": 0.0005,
+  "commodity": 0.0002,
+  "intl": 0.0002,
+  "comm2": 0.00025
+ },
+ "rows": [
+  {
+   "book": "B14",
+   "label": "draft book: 7 equity, US 10-year, 5 currencies, gold",
+   "markets": 14,
+   "s_book": 0.8971608901720404,
+   "h_L": 0.05767655514888812,
+   "P50 published": 0.9981695345855051,
+   "P25 published": 0.8671875285198329,
+   "P50 paper 2010-16 ratio": 0.5177834306898104,
+   "P25 paper 2010-16 ratio": 0.18624357183851503,
+   "P50 half": 0.38403636819546455,
+   "P25 half": 0.12929968147003196
+  },
+  {
+   "book": "B13-noUS",
+   "label": "B14 without US equity (D1 option b)",
+   "markets": 13,
+   "s_book": 0.8932360616651046,
+   "h_L": 0.05757788290393108,
+   "P50 published": 0.9980033351334666,
+   "P25 published": 0.8630364635958949,
+   "P50 paper 2010-16 ratio": 0.5118895742543914,
+   "P25 paper 2010-16 ratio": 0.1834796645522842,
+   "P50 half": 0.37896672135351855,
+   "P25 half": 0.1273460454198116
+  },
+  {
+   "book": "B13-nogold",
+   "label": "B14 without gold (no month-end gold before 2005)",
+   "markets": 13,
+   "s_book": 0.8885362614029904,
+   "h_L": 0.06571182732932049,
+   "P50 published": 0.9973409936477393,
+   "P25 published": 0.8484703286928628,
+   "P50 paper 2010-16 ratio": 0.48134440700754494,
+   "P25 paper 2010-16 ratio": 0.16957426107976736,
+   "P50 half": 0.35085835898229367,
+   "P25 half": 0.1167393212186465
+  },
+  {
+   "book": "B15-D7",
+   "label": "B14 plus a commodity index (needs D7)",
+   "markets": 15,
+   "s_book": 0.9585697960216881,
+   "h_L": 0.059033538547814214,
+   "P50 published": 0.999572729423533,
+   "P25 published": 0.9212388644644298,
+   "P50 paper 2010-16 ratio": 0.6092021120543176,
+   "P25 paper 2010-16 ratio": 0.2330607106298434,
+   "P50 half": 0.46593782313018045,
+   "P25 half": 0.1628109868303727
+  },
+  {
+   "book": "M6",
+   "label": "memo D1(a): six markets, one per class",
+   "markets": 6,
+   "s_book": 0.747812343419707,
+   "h_L": 0.036837253983196226,
+   "P50 published": 0.9766494299884583,
+   "P25 published": 0.6810540029845724,
+   "P50 paper 2010-16 ratio": 0.3460277918225213,
+   "P25 paper 2010-16 ratio": 0.11495337505985215,
+   "P50 half": 0.2485558956368048,
+   "P25 half": 0.08092408413084018
+  }
+ ],
+ "inputs_sha256": {
+  "memo_inputs.json": "61bc4cf75bb338016ccbe2df34e4e58c3bea18d602c6ed2c319e529a2325c864",
+  "overlap_result.json": "39279202625b6f76f7ff879efa761a560de1c8e173f98f192fb94d71f085cb76"
+ }
+}

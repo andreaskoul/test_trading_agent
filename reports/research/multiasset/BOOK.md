@@ -84,3 +84,11 @@ Pass: within 0.005 of the recorded values and within 0.002 of the formula. **Pas
 * The engine has not been run on any multi-asset data, by design: that is the read, after the lock.
 * Borrow fees, rebates and per-ETF costs are inputs; their values come from D2, the overlap study and the
   pre-registration.
+
+## Amendment (2026-12-14, with the M-1 draft)
+
+* `book.run`, `ewma_vol` and `summary` take `periods_per_year` (252, 52 or 12). The M-1 draft is monthly, so annual
+  borrow spreads and fees are divided by 12 and volatility is annualised with √12. The default is unchanged (252).
+* A new test, `t_monthly_rates`, and two planted faults ("annual rates divided by 252 whatever the row frequency",
+  "volatility annualised with 252 for monthly rows"). The test file now runs 14 tests and 18 faults; all pass and
+  all are caught. The exposure check still passes (P0 0.4507, P3 0.5780).

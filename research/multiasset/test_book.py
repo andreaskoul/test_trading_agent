@@ -110,6 +110,22 @@ def t_financing(B):
             and close(fut.daily.ret.iloc[1], 0.0002))
 
 
+def t_monthly_rates(B):
+    """Monthly rows: a 1.3 long pays (rf + 1%/12) on 0.3; a 0.5 short pays 2%/12; vol annualises with sqrt(12)."""
+    ix = pd.date_range("2001-01-31", periods=3, freq="ME")
+    rf = pd.Series(0.004, index=ix)
+    z = pd.DataFrame({"a": 0.0}, index=ix)
+    lev = B.run(z, rf, pd.DataFrame({"a": 1.3}, index=ix), {"a": "funded"}, {"a": 0.0}, {"a": 0.0}, lag=0,
+                periods_per_year=12)
+    sh = B.run(z, rf, pd.DataFrame({"a": -0.5}, index=ix), {"a": "funded"}, {"a": 0.0}, {"a": 0.0}, lag=0,
+               periods_per_year=12, borrow_fee={"a": 0.02})
+    r = pd.DataFrame({"a": [0.03, -0.03] * 30}, index=pd.date_range("2001-01-31", periods=60, freq="ME"))
+    v = B.ewma_vol(r, com=12, min_periods=12, periods_per_year=12)
+    return (close(lev.daily.ret.iloc[1], -0.3 * (0.004 + 0.01 / 12))
+            and close(sh.daily.ret.iloc[1], 0.004 - 0.5 * 0.02 / 12)
+            and close(v.iloc[-1, 0], 0.03 * 12 ** 0.5))
+
+
 def t_drift(B):
     """50/50 book; +10% and -10% in one day; no rates: weights drift to 0.55 and 0.45 before any trade."""
     ix = days(3)
@@ -216,7 +232,7 @@ def t_contracts(B):
     return caught == len(cases)
 
 
-TESTS = {f.__name__: f for f in (t_timing_hand, t_lookahead_invariance, t_cost_exact, t_sign, t_financing, t_drift,
+TESTS = {f.__name__: f for f in (t_timing_hand, t_lookahead_invariance, t_cost_exact, t_sign, t_financing, t_monthly_rates, t_drift,
                                   t_band, t_monthly, t_gross_cap, t_ewma_past_only, t_roll_no_splice, t_roll_missed,
                                   t_contracts)}
 
@@ -233,15 +249,18 @@ FAULTS = [
     ("missed roll not flagged", "if not (np.isfinite(p0) and np.isfinite(p1)) or p0 <= 0:",
      "if False:", None),
     ("no drift between fills", "h = h * (1.0 + r) / (1.0 + gross_ret)", "h = h", None),
-    ("borrowing at rf only", "cash * (rfa[t] + borrow_spread / DAYS)", "cash * rfa[t]", None),
+    ("borrowing at rf only", "cash * (rfa[t] + borrow_spread / ppy)", "cash * rfa[t]", None),
     ("short proceeds earn rf", "fin += short_funded * rebate * rfa[t]", "fin += short_funded * rfa[t]", None),
-    ("no borrow fee", "borrow = np.sum(np.maximum(-h, 0.0) * fee) / DAYS", "borrow = 0.0", None),
+    ("no borrow fee", "borrow = np.sum(np.maximum(-h, 0.0) * fee) / ppy", "borrow = 0.0", None),
     ("band ignored", "move = np.abs(goal - h) > b", "move = np.abs(goal - h) >= 0", None),
     ("excess instrument uses cash", 'funded = np.array([kinds[a] == "funded" for a in assets])',
      "funded = np.array([True for a in assets])", None),
     ("partial last period trades", "last[-1] = False", "last[-1] = True", None),
     ("gross cap ignored", "if max_gross is not None and g > max_gross:", "if False:", None),
     ("missing return on a held asset ignored", "if np.isnan(r[live]).any():", "if False:", None),
+    ("annual rates divided by 252 whatever the row frequency", "fin = cash * rfa[t] if cash >= 0 else cash * (rfa[t] + borrow_spread / ppy)",
+     "fin = cash * rfa[t] if cash >= 0 else cash * (rfa[t] + borrow_spread / DAYS)", "t_monthly_rates"),
+    ("volatility annualised with 252 for monthly rows", "mean() * periods_per_year)", "mean() * DAYS)", "t_monthly_rates"),
     ("cost not deducted", "out[t] = [gross_ret - cst,", "out[t] = [gross_ret,", None),
 ]
 

@@ -20,7 +20,9 @@ Conventions
 * ``band``: per asset, a no-trade band in weight. At a fill an asset trades to its target only if it is more than
   ``band`` away from it.
 * ``cost``: per asset, the one-way cost per unit of NAV traded (half-spread, fees and slippage).
-* Financing, per day (annual rates are divided by 252):
+* ``periods_per_year``: 252 for daily rows (the default), 12 for monthly rows. Annual rates (borrow spread, borrow
+  fees) are divided by it, and ``ewma_vol`` annualises with it.
+* Financing, per period:
   * cash = 1 - sum of funded long weights. Positive cash earns rf; negative cash pays rf + ``borrow_spread``.
   * proceeds of funded shorts earn ``rebate`` x rf (0 by default: a retail account earns nothing on them);
   * every short pays its asset's ``borrow_fee`` a year on its absolute weight.
@@ -110,12 +112,15 @@ class Book:
 
 
 def run(returns, rf, target, kinds, cost, band, lag=1, rebalance="daily", borrow_spread=0.01, borrow_fee=None,
-        rebate=0.0, max_gross=None):
+        rebate=0.0, max_gross=None, periods_per_year=DAYS):
     """Simulate the book. Returns a Book. See the module docstring for every convention."""
     assets = list(returns.columns)
     rfa = check_inputs(returns, rf, target, kinds)
     if not isinstance(lag, int) or lag < 0:
         raise InputDefect("lag must be a whole number of sessions, 0 or more")
+    if periods_per_year not in (DAYS, 52, 12):
+        raise InputDefect("periods_per_year must be 252, 52 or 12")
+    ppy = float(periods_per_year)
     c = _per_asset("cost", cost, assets)
     b = _per_asset("band", band, assets)
     fee = _per_asset("borrow_fee", borrow_fee if borrow_fee is not None else {a: 0.0 for a in assets}, assets)
@@ -139,9 +144,9 @@ def run(returns, rf, target, kinds, cost, band, lag=1, rebalance="daily", borrow
             r = np.where(np.isnan(r), 0.0, r)
             cash = 1.0 - np.sum(np.maximum(h, 0.0) * funded)
             short_funded = np.sum(np.maximum(-h, 0.0) * funded)
-            fin = cash * rfa[t] if cash >= 0 else cash * (rfa[t] + borrow_spread / DAYS)
+            fin = cash * rfa[t] if cash >= 0 else cash * (rfa[t] + borrow_spread / ppy)
             fin += short_funded * rebate * rfa[t]
-            borrow = np.sum(np.maximum(-h, 0.0) * fee) / DAYS
+            borrow = np.sum(np.maximum(-h, 0.0) * fee) / ppy
             pnl = float(np.sum(h * r))
             gross_ret = pnl + fin - borrow
             # drift: each position grows with its own return, NAV with the book's
@@ -177,10 +182,10 @@ def run(returns, rf, target, kinds, cost, band, lag=1, rebalance="daily", borrow
 
 
 # --------------------------------------------------------------------------------------------- past-data estimators
-def ewma_vol(returns, com=60, min_periods=60):
-    """Annualised volatility at each close from squared daily returns up to and including that close (EWMA,
-    centre of mass ``com`` days, mean taken as zero). Uses no later data."""
-    return np.sqrt((returns ** 2).ewm(com=com, min_periods=min_periods).mean() * DAYS)
+def ewma_vol(returns, com=60, min_periods=60, periods_per_year=DAYS):
+    """Annualised volatility at each close from squared returns up to and including that close (EWMA, centre of
+    mass ``com`` periods, mean taken as zero). Uses no later data."""
+    return np.sqrt((returns ** 2).ewm(com=com, min_periods=min_periods).mean() * periods_per_year)
 
 
 def held_contract_returns(px, held):
@@ -207,12 +212,12 @@ def held_contract_returns(px, held):
 
 
 # -------------------------------------------------------------------------------------------------------- statistics
-def summary(ret, rf):
-    """Statistics of a daily book return against bills, on the dates of ``ret``."""
+def summary(ret, rf, periods_per_year=DAYS):
+    """Statistics of a book return against bills, on the dates of ``ret``."""
     rfa = rf.reindex(ret.index)
     ex = ret - rfa
     wealth = (1 + ret).cumprod()
-    yrs = len(ret) / DAYS
-    return dict(cagr=float(wealth.iloc[-1] ** (1 / yrs) - 1), vol=float(ret.std() * DAYS ** .5),
-                sharpe=float(ex.mean() / ex.std() * DAYS ** .5), maxdd=float((wealth / wealth.cummax() - 1).min()),
+    yrs = len(ret) / periods_per_year
+    return dict(cagr=float(wealth.iloc[-1] ** (1 / yrs) - 1), vol=float(ret.std() * periods_per_year ** .5),
+                sharpe=float(ex.mean() / ex.std() * periods_per_year ** .5), maxdd=float((wealth / wealth.cummax() - 1).min()),
                 years=round(yrs, 1), sessions=len(ret))

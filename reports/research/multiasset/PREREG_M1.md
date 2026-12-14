@@ -1,0 +1,261 @@
+# Pre-registration DRAFT: read M-1, a diversified trend overlay on 1976–2026 (action 13)
+
+**Status: DRAFT, not locked.** Drafted 2026-12-14 by Claude. Nothing in it is fitted, and no return of any market
+in the window has been computed with any signal. It becomes binding only when the owner has answered D1–D7, the
+data are frozen (actions 7 and 8), the dry run is inspected (action 16), and the owner signs it at the lock
+(actions 15 and 17). Until then every number and rule here may change; each change is dated in the change log at the end.
+An in-project draft by an AI session; nobody outside the project has reviewed it.
+
+**Inputs this draft rests on** (all in `reports/research/multiasset/` unless named):
+* `DECISIONS.md`: the memo's published Sharpe ratios and correlations, and options D1–D7.
+* `DATA_SOURCES.md`: which free series reach 1975.
+* `OVERLAP.md`: how each proxy tracks its ETF over 2007–2026.
+* `BOOK.md`: the engine.
+* `WINDOWS.md`: what has already been read.
+* `reports/research/DESIGN_RULES.md`: rules 1–7.
+
+## 1. What depends on the owner
+
+| decision | what this draft assumes | why | if the owner chooses otherwise |
+|---|---|---|---|
+| D1 instruments | **14 markets from free data:** 7 equity indices, the US 10-year Treasury, 5 currencies and gold. No broad commodities, no dollar index, no crypto. | The memo's 6-market book (D1a) has power 0.35 at the paper's ratio (section 9). Free commodity data fail the overlap study. The 5 currency trusts replace UUP and add 4 markets. | D1(a) makes M-1 a precision estimate (section 10). |
+| D2 direction | Long-short. | P1 and P2 are long-short; rule 5. | A long-flat book is the secondary S8; its power is not computed. |
+| D3 budget | The sleeve runs at 1.5% ex-ante volatility, with no gross cap inside the read. | The memo's largest budget that fits with E2. Sharpe barely depends on the budget (section 5). | Only the budget changes; the test does not. |
+| D4 read budget | M-1 is the only 2027 read; one decision, so N = 98. | Memo. | — |
+| D5 haircut | **Option (b):** power at least 0.5 at the paper's own 2010–16 ratio of 0.55. | Memo recommendation; no number of our own. | At (a) every book passes; at (c), half, none does (section 9). |
+| D6 crypto | Not in M-1. | Memo finding 3. | — |
+| D7 futures history | Not bought: no commodity leg. | Free spot data miss GSG by 3–8% a year (OVERLAP.md). | If bought and a broad commodity index tracks GSG or DBC, it joins as a 15th market (power 0.61). |
+
+**Three changes from the roadmap**, for the owner to accept or reject at the sign-off:
+1. **Trend only in the primary cell; carry is a secondary.** No paper gives a trend–carry correlation, and P3's carry
+   Sharpe ratios were not scaled to our markets (memo, "not done"). A carry sleeve with an unknown δ cannot enter a
+   power table. Adding a zero-Sharpe sleeve at equal risk would lower the book's Sharpe by √2.
+2. **Monthly data.** The French country files, the gold candidates and the par-bond construction are monthly. Only a
+   monthly book reaches 1976 for every market.
+3. **Currencies as five markets, not one dollar index.** They track their trusts closely (corr 0.99–1.00) and add
+   power. UUP is not in the book.
+
+## 2. The question and the one decision
+
+**Question.** Over 1976-01 to 2026-11, does a time-series trend book across these 14 markets earn a positive return
+over bills, net of the costs and financing it would pay as traded ETFs?
+
+**One decision, with five conditions. All must hold to admit** (an intersection–union rule, counted once in N):
+
+| | condition | kind |
+|---|---|---|
+| A1 | Mean monthly net excess return > 0, at the L cost: one-sided p ≤ 0.10 / 98 = 0.00102 (z 3.084). p is the larger of the two in section 7. | test |
+| A2 | Mean monthly net excess return at the R cost > 0 | point estimate (rule 1) |
+| A3 | Book minus the cross-wired placebo (section 6): mean > 0 | point estimate (rule 5, drift baseline) |
+| A4 | Alpha against the core > 0: the intercept of the sleeve's excess return on the core's | point estimate |
+| A5 | No single sub-period carries the result | flag only, reported, not a condition |
+
+* **A4 is the roadmap's co-primary** (core + overlay against the core alone) in its local form. Adding a small amount
+  of the sleeve raises the combined Sharpe ratio exactly when this alpha is positive.
+* The core is P3 of `research/exposure/`: 1.3× the US market when its total-return index is above its 200-session
+  average, else 0.7×. It is rebuilt monthly from Ken French's daily file.
+* **Why A3 and A4 are point estimates, not tests:** testing a difference instead of the book's own return roughly
+  halves the power; section 9 shows that power is already marginal.
+
+**N.** The programme stands at N = 97. M-1 counts once: N = 98, bar z = 3.084 (DESIGN_RULES rule 2).
+
+## 3. Markets and data
+
+| market | traded ETF (Alpaca status: section 13, item 4) | before the ETF's first full month: proxy | proxy from |
+|---|---|---|---|
+| US equity | SPY | French US market (Mkt-RF + RF) | 1926-07 |
+| Japan, Germany, UK, France, Australia | EWJ, EWG, EWU, EWQ, EWA | French country "Mkt", USD, value-weighted, dividends included | 1975-01 |
+| Canada | EWC | French country file | 1977-01 |
+| US 10-year Treasury | IEF | par bond priced from month-end DGS10, plus one month of coupon | 1962-01 |
+| JPY, GBP, CHF, CAD, AUD | FXY, FXB, FXF, FXC, FXA | FRED month-end spot (DEXJPUS, DEXUSUK, DEXSZUS, DEXCAUS, DEXUSAL), plus the foreign 3-month rate (rule in the third bullet) | 1971-01 |
+| Gold | IAU | a month-end gold price; the source is chosen in action 7 by the contract below | to be fixed |
+
+* **Window:** returns from 1976-01 to 2026-11 (611 months). A market joins the book once it has 12 months of
+  history; Canada joins in 1978-01. Data before 1976 are used only to warm up signals and volatilities.
+* **The traded ETF takes over from its first full month.** The overlap study shows tracking error of 1.0–5.4% a year
+  with correlation 0.94–1.00. Proxy months have the ETF's expense ratio subtracted (fee ÷ 12 a month).
+* **Currencies:** the trusts earn the foreign deposit rate. A currency's proxy adds its foreign 3-month rate from
+  FRED (`IR3TIB01..M156N`) only if that series covers every month from 1975-01 to the trust's start. Otherwise the
+  proxy is spot only for that currency's whole history, and the gap is reported. Action 7 records which applies.
+* **Month-end prices only.** A monthly-average series (Shiller, the World Bank Pink Sheet, WTISPLC) is never used
+  for a signal or a return. Averaging creates spurious positive autocorrelation, which a 1-month trend signal would
+  earn.
+* **Gold:** candidates are the Bundesbank daily fixing (1968–1998) converted at a daily DEM/USD rate, and the datahub
+  monthly series if its values are month-end. A source qualifies only if its month-end returns track IAU at
+  correlation ≥ 0.95 and tracking error ≤ 3% a year wherever they overlap, or, with no overlap, track the other
+  candidate. If no source qualifies, gold joins in 2005-02 from IAU. Power then follows the "without gold" row.
+* **Bills:** French RF (the 1-month T-bill) to its last month, then FRED DTB4WK (the month's average yield ÷ 12).
+* **Content contracts** (action 7, CLAUDE.md rules 1–3), per series:
+  * month-end dates complete from the series' first month to 2026-11, with no gap;
+  * values positive and finite;
+  * no month where |return| > 50%;
+  * coverage counted against the expected markets × months, not against zero.
+  A failure is an input defect and the read does not run.
+* **Freeze** (action 8): a sha256 manifest of every file, and a `DATA_USE.md` row (data preparation, N unchanged).
+  Ken French files are hashed, not committed: their terms bar redistribution.
+
+## 4. The signal (fixed in advance, from P2)
+
+For market i at month-end t, with x the monthly excess return (total return minus bills):
+* trend_k = sign(x summed over the last k months), for k = 1, 3, 12;
+* score_i = (trend_1 + trend_3 + trend_12) / 3, one of −1, −1/3, +1/3 or +1.
+
+Nothing is chosen from data. The lookbacks are P2's, and averaging the three is P2's combined portfolio.
+
+## 5. The book
+
+* **Volatility:** σ̂_i = √(12 × EWMA of x²), centre of mass 12 months, at least 12 months of history, mean taken as
+  zero (`book.ewma_vol`, `periods_per_year=12`).
+* **Risk budgets:** equal risk for each asset class present that month, and equal risk for each market within its
+  class. The within-class correlations are P1's (equities 0.37, bonds 0.38, currencies 0.10, commodities 0.07) and the
+  across-class correlation is P1's 0.14. These are literature values, not fitted:
+  * r_c = 1 / √(n_c (1 + (n_c − 1) ρ_c)) per market of a class with n_c markets;
+  * scale = budget / √(C + C(C − 1) × 0.14), with C the number of classes present;
+  * the weight of market i is w_i = score_i × scale × r_c / σ̂_i.
+* **Budget:** 1.5% a year (D3). The book's Sharpe barely depends on it, because cash, costs and fees scale with it.
+  The budget matters only through financing above a gross of 1, which this budget never reaches.
+* **Trading:** month-end rebalance; the fill is at the signal's month-end close (lag 0). Monthly data cannot
+  represent a fill one session later. Secondary S9 measures that timing on daily ETF data, 2007–2026. No no-trade
+  band (band 0), since a band is a choice the literature does not fix.
+* **Financing** (`book.run`, all instruments "funded"):
+  * cash earns bills; borrowing (never reached at 1.5%) pays bills + 1%;
+  * short proceeds earn nothing (rebate 0);
+  * every short pays a 0.5% a year borrow fee. That is an assumption: Alpaca charges $0 on easy-to-borrow ETFs.
+    S5 shows 0% and 2%.
+* **Costs per side** (rule 1, in the book's own units):
+  * **L** (tested) = half the 30-day median spread + 1 bp, at least 2 bp. Spreads as of 2026-12-11, from
+    OVERLAP.md: 2 bp for every equity ETF but EWA (3 bp), IEF and IAU. The currency trusts' spreads could not be
+    read (Invesco pages blocked), so they get 5 bp.
+  * **R** (economic condition A2) = the larger of 5 bp and 2 × L.
+* **Engine:** `research/multiasset/book.py` at the locked commit: 14 contract tests, 18 planted faults caught
+  (BOOK.md).
+* **Statistic:** the book's monthly return minus the month's bill return, net of costs, fees and financing.
+
+## 6. Placebo (rule 5)
+
+* A trend book on assets with positive drift earns part of that drift: bonds rallied for much of 1981–2020.
+* **Placebo book:** the same markets, budgets and sizing. Market i trades the score of market (i + k) mod K in the
+  registered order (section 3 table order), for each k = 1 … K − 1. The placebo return is the mean of these K − 1
+  books.
+* This keeps each market's average long bias and destroys its own timing. A3 requires the book's mean to beat it.
+
+## 7. Inference
+
+* **Newey–West** t on the mean monthly net excess return, lag 5 (⌊4 (T/100)^{2/9}⌋ with T = 611), one-sided.
+* **Stationary block bootstrap** of the monthly series:
+  * mean block 12 months, 20,000 draws, seed 20261214;
+  * one-sided p = the share of centred bootstrap means at or above the observed mean.
+* The registered p is the larger of the two. The bar is p ≤ 0.00102.
+
+## 8. Before any outcome: what is fixed now
+
+Fixed by this draft, before any of the window's returns are computed:
+* the markets, proxies and splice;
+* the signal, volatility, budgets, timing, costs, fees and financing;
+* the placebo, the statistic, the inference and the conditions.
+
+The power table (section 9) uses no market return. It needs only the memo's literature values, the overlap study's
+ETF volatilities and a simulation on synthetic iid data (`research/multiasset/power_m1.py`).
+
+## 9. Power table (action 14, DESIGN_RULES rule 3)
+
+Generated by `python3 -I -W ignore research/multiasset/power_m1.py`. `--check` fails if this table differs from a
+fresh computation. `--selftest` catches 7 of 7 planted faults.
+
+* δ = scale × the book's Sharpe, from P2's 0.4 per market and P1's correlations, with equal risk per class and per
+  market (formulas in the script). h_L is the cost drag at the L costs, from turnover simulated on iid data; it
+  overstates the drag. P = Φ((δ − h_L)√T − z).
+* `reasoning` labels: the class model (one market standing in for its class portfolio, as in the memo) and the cost
+  model are ours; the papers do not give them.
+
+<!-- power:begin -->
+Bar: N = 98, z = 3.084. Window T = 50.92 years (611 months). Paper's ratio = 0.55.
+
+| book | markets | Sharpe, published | h_L (Sharpe) | P, published | P, paper's ratio | P, half | P over 25 y, paper's ratio |
+|---|---|---|---|---|---|---|---|
+| draft book: 7 equity, US 10-year, 5 currencies, gold | 14 | 0.90 | 0.058 | 1.00 | 0.52 | 0.38 | 0.19 |
+| B14 without US equity (D1 option b) | 13 | 0.89 | 0.058 | 1.00 | 0.51 | 0.38 | 0.18 |
+| B14 without gold (no month-end gold before 2005) | 13 | 0.89 | 0.066 | 1.00 | 0.48 | 0.35 | 0.17 |
+| B14 plus a commodity index (needs D7) | 15 | 0.96 | 0.059 | 1.00 | 0.61 | 0.47 | 0.23 |
+| memo D1(a): six markets, one per class | 6 | 0.75 | 0.037 | 0.98 | 0.35 | 0.25 | 0.11 |
+<!-- power:end -->
+
+**Reading.**
+* Under D5(b), the draft book passes rule 3, but only just: 0.52.
+* Power falls below 0.5 if gold has no month-end series before 2005 (0.48). It rises to 0.61 with a commodity index
+  (D7).
+* The currency trusts' unread spreads cost the most. At 5 bp they are about half of h_L. Measured spreads below
+  that raise the power.
+* Under half the published value (D5c), no book here passes.
+* The memo's six-market book does not pass under D5(b).
+
+## 10. Fallback: a precision estimate (rule 6)
+
+If the book fixed at the lock has P < 0.5 under the owner's D5, M-1 is registered as a precision estimate and not
+as a pass/fail read:
+* the 95% interval of the annual Sharpe ratio of the net excess return, with target half-width 1.96 / √50.9 ≈ 0.27;
+* **upper bound < h_L:** stop the line;
+* **lower bound > the Sharpe drag at R:** propose a powered read on new data;
+* **otherwise:** measurement only, with no change to capital.
+
+It then does not count in N, since it cannot admit anything.
+
+## 11. Secondary analyses (measurement only, not counted in N, no decision)
+
+* **S1** each class sleeve alone.
+* **S2** each lookback (1, 3, 12 months) alone.
+* **S3** sub-periods 1976-01 – 1992-12, 1993-01 – 2009-12, 2010-01 – 2026-11; also 2013-01 – 2026-11, the years after
+  P1's publication. A5's flag is raised if dropping any one of the three thirds turns the full-sample mean ≤ 0.
+* **S4** costs at R and at 2 × R.
+* **S5** borrow fee 0% and 2%.
+* **S6** levered-account financing: long positions pay bills + 1%, as in an account already borrowing for the core.
+* **S7** without US equity: the core is already a US trend rule.
+* **S8** long-flat: every short set to zero.
+* **S9** ETF era 2007-04 – 2026-11 on daily ETF closes, monthly signal, fill one session after the signal (lag 1),
+  against the same months at lag 0.
+* **S10** deflated Sharpe ratio at N = 98, as a diagnostic.
+* **S11** the sleeve's gross capped at 0.36 (the room with E2, D3).
+* **S12** carry, where data exist: bond term spread (10-year minus 3-month) and currency rate gaps. The construction
+  is written before the lock.
+* **S13** the placebo's own return, and the book's correlation with the core.
+* **S14** with a commodity index, if D7 buys one.
+
+## 12. Disclosures
+
+* **The papers saw most of this history.** P1 reaches back at least to 1966 and ends in 2009; P2 covers 1880–2016. A pass partly repeats them;
+  D5(b) prices the decay they report, and S3 shows the years since P1.
+* **What this programme has already read** (`WINDOWS.md`):
+  * US equity at index level: the exposure study read a 200-day trend rule on 1927–2026 and found it worked (it is
+    now the core). The US equity leg here is therefore not fresh, which is why S7 drops it.
+  * International indices: vol-1 read the volatility of 9 indices on 2022–2026, with an open development window
+    1995–2021 (outside the ledger). That was volatility, not trend returns.
+  * Bonds, currencies and gold: no recorded read.
+* **This draft session has computed no return of the window with any signal.** The overlap study computed ETF and
+  proxy returns, without signals, for tracking. The book check re-ran the exposure study's US policies.
+
+## 13. Before the lock (checklist; each item recorded, not planned)
+
+1. The owner's answers to D1–D7, recorded in DECISIONS.md, and this draft amended to match.
+2. Data downloaded under the contracts (action 7). The gold source chosen by section 3's rule. Each currency's
+   carry rule recorded.
+3. Frozen manifest and `DATA_USE.md` row (action 8).
+4. Alpaca: for each of the 14 ETFs, tradable, shortable and easy-to-borrow, checked through the redacting wrapper.
+   An ETF that is not easy-to-borrow runs long-flat in the read and in the fund (memo D2). This is fixed before the
+   power table is final.
+5. The currency trusts' spreads, read from a source that opens. L and the power table are recomputed before the
+   lock, never after.
+6. The read script (`read_m1.py`) with its own contract tests and planted faults: a look-ahead in the signal, a
+   splice in the wrong month, a placebo that uses the market's own score.
+7. Dry run on 1976–1978 (action 16): positions and costs only, no returns shown. 20 positions checked by hand
+   against the source prices.
+8. Lock (action 17): sha256 of code, data and this file; the owner's sign-off.
+
+## 14. Records and gate
+
+* The read writes its results, commits and pushes them, then exits non-zero if any input contract failed (CLAUDE.md
+  rule 9). A failed condition A1–A4 is a result, not an error: it is recorded and the job exits 0.
+* `DATA_USE.md` gets the M-1 row with N = 98.
+
+## Change log
+
+* 2026-12-14: draft written (Claude). Not locked.
