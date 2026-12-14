@@ -200,7 +200,19 @@ def page_rows(r, L, dv, cov, uni):
                "ci95_hi": x["ci95"][1], "rule": x["precision_rule"],
                "conditions": "; ".join(f"{k} {'yes' if v else 'no'}" for k, v in x["conditions"].items()),
                "power_in_lock": round(L["power"][c]["power"], 3), "confirmatory": x["confirmatory"],
-               "passes": x["pass"]}
+               "passes": x["pass"],
+               # details of the return cells, for the page; null where a field does not apply
+               "periods": None, "diff_hR_bp": None, "diff_hR_t": None, "pn_net_hR_bp": None,
+               "timing_net_hR_bp": None, "long_net_hR_bp": None, "r2_gain": None}
+        if kind == "ret" and q == "P":
+            row["periods"] = p["book"]["hL"]["n"]
+        elif kind == "ret" and q == "B":
+            row.update({"timing_net_hR_bp": round(p["books"]["hR"]["timing_net"] * 1e4, 2),
+                        "long_net_hR_bp": round(p["books"]["hR"]["long_net"] * 1e4, 2),
+                        "r2_gain": round(p["cw"]["r2_gain"], 5)})
+        elif kind == "ret" and q == "N":
+            row.update({"periods": p["n"], "diff_hR_bp": round(p["hR"]["mean"] * 1e4, 2),
+                        "diff_hR_t": round(p["hR"]["t"], 2), "pn_net_hR_bp": round(p["pn_net_hR"] * 1e4, 2)})
         if kind == "vol":
             row.update({"value": round(p["ratio"], 4), "value_dev": round(dvp["ratio"], 4),
                         "unit": "QLIKE ratio (below 1: better)", "y2025": round(p["years"]["2025"], 5),
