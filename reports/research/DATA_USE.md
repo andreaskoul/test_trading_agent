@@ -83,3 +83,5 @@ branch. The two copies are to be combined when they are merged.
 Owner decision (2026-12-14, in chat): clust-2 counts in N with its 2 hypotheses, and E-soft counts as 1. N = 97 stands; the next locked read with k counted cells carries N = 97 + k (rule 2). Audit: `reports/research/multiasset/LEDGER_MERGE_DRAFT.md`.
 
 ov-1 (2026-12-14): ETF overlap study, 2007-04 – 2026-11, 20 ETFs against long-history proxies (tracking, volatility, correlation). Data preparation; no signal, no return read; N unchanged at 97. Record: `reports/research/multiasset/OVERLAP.md`.
+
+book-check (2026-12-14): implementation check of the M-1 book engine. It re-runs the exposure study's P0 and P3 (US market 1927-06 – 2026-09, already read 2026-11-04); no new hypothesis, not a read; N unchanged at 97. Record: `reports/research/multiasset/BOOK.md`.
