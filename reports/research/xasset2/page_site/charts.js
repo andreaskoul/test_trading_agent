@@ -64,7 +64,9 @@ X.textW = (svg, s, cls) => {
 X.svg = (el, W, H, label) => {
   el.replaceChildren();
   el.style.minHeight = H + 'px';
-  return d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', label);
+  // the viewBox lets a drawing narrower than its floor width shrink to fit a very small screen
+  return d3.select(el).append('svg').attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`)
+    .style('max-width', '100%').style('height', 'auto').attr('role', 'img').attr('aria-label', label);
 };
 X.tip = (el, ev, title, lines) => {
   let t = el.querySelector(':scope > .xa-tip');
@@ -262,7 +264,7 @@ dash.draw('forest', (el) => {
   const barZ = +dash.data('summary').data[0].bar_z;
   const L = X.layout(rows, { P: 'P · D-P against its benchmark', B: 'B · the market-state buckets', N: 'N · news added to D-P' }, 24, 22, 22);
   const H = L.bottom + 40;
-  const W = Math.max(300, el.clientWidth);
+  const W = Math.max(260, el.clientWidth);
   const tmax = d3.max(rows, (r) => +r.t);
   const svg = X.svg(el, W, H, `t statistic and 95% interval of the ${rows.length} cells. The largest t is ${d3.format('.2f')(tmax)}; the bar is z ${d3.format('.2f')(barZ)}.`);
   const lw = d3.max(rows, (r) => X.textW(svg, r.cell, 'xa-lab'));
@@ -312,7 +314,7 @@ dash.draw('devtest', (el) => {
   const rows = X.ordered(dash.data('cells').data.filter((c) => c.target === 'volatility'), ORDER, 'cell');
   const L = X.layout(rows, { P: 'P · D-P against V0', B: 'B · buckets against V0', N: 'N · D-PN against D-P' }, 8, 22, 22);
   const H = L.bottom + 40;
-  const W = Math.max(300, el.clientWidth);
+  const W = Math.max(260, el.clientWidth);
   const svg = X.svg(el, W, H, `QLIKE ratio of the ${rows.length} volatility cells in development and in the test; below 1 beats the benchmark.`);
   const lw = d3.max(rows, (r) => X.textW(svg, r.cell, 'xa-lab'));
   const m = { l: lw + 14, r: 16 };
@@ -356,7 +358,7 @@ dash.draw('decomp', (el) => {
   const gh = series.length * bh + 2 + 12;
   const top = 6;
   const H = top + rows.length * gh + 30;
-  const W = Math.max(300, el.clientWidth);
+  const W = Math.max(260, el.clientWidth);
   const svg = X.svg(el, W, H, 'Share of the hours and share of the P-vol-1 statistic in each market-state bucket.');
   const lw = d3.max(rows, (r) => X.textW(svg, r.bucket, 'xa-lab'));
   const m = { l: lw + 14, r: 44 };
@@ -396,7 +398,7 @@ dash.draw('books', (el) => {
   el.classList.remove('dash-skeleton');
   const all = dash.data('books').data;
   const hs = Array.from(new Set(all.map((b) => +b.horizon_h))).sort((a, b) => a - b);
-  const W = Math.max(300, el.clientWidth);
+  const W = Math.max(260, el.clientWidth);
   const cols = W >= 960 ? hs.length : 1;
   const gap = 24;
   const pw = (W - gap * (cols - 1)) / cols;
@@ -457,7 +459,7 @@ dash.draw('newscov', (el) => {
   el.classList.remove('dash-skeleton');
   const rows = dash.data('newscov').data;
   const series = [['share_union', 0], ['share_nocc', 1]];
-  const W = Math.max(300, el.clientWidth);
+  const W = Math.max(260, el.clientWidth);
   const H = 220;
   const svg = X.svg(el, W, H, 'Share of each month’s hours covered by news, with all archives and without CryptoCompare.');
   const m = { l: X.textW(svg, '100%', 'xa-lab-m') + 10, r: 8, t: 8, b: 30 };
