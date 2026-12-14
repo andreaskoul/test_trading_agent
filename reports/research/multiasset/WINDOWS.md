@@ -1,6 +1,6 @@
-# Register of data windows already read: DRAFT (2026-12-14; nothing applied)
+# Register of data windows already read (2026-12-14)
 
-> **Draft for the owner's review (committed 2026-12-14).** Written by a separate AI session in this project; the coordinating session checked that the five copy-B rows and the PREREG_VOL windows (indices: open development 1995-01-02 – 2021-12-31; crypto: 2019-07-01 – 2021-12-31) are quoted correctly. It becomes `WINDOWS.md` once the ledger merge is applied. It is not an outside review.
+> **Applied 2026-12-14 with the ledger merge** (owner decision: clust-2 counted, E-soft = 1; N = 97). Written by a separate AI session in this project; the coordinating session checked that the five copy-B rows and the PREREG_VOL windows (indices: open development 1995-01-02 – 2021-12-31; crypto: 2019-07-01 – 2021-12-31) are quoted correctly. It is not an outside review. Where this file says "draft" or "nothing applied" below, the merge has since been applied.
 
 Built from both ledger copies (A = `reports/research/DATA_USE.md` on local/elegant-thompson-cqowrb; B = same path on
 `research/volforecast-20261128`). Row ids and dates are quoted as the ledger writes them. "Open" means the ledger kind says

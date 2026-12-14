@@ -233,3 +233,7 @@ Papers:
 * P2: Hurst, Ooi, Pedersen, "A Century of Evidence on Trend-Following Investing", JPM 44(1) (2017). Read directly.
 * P3: Koijen, Moskowitz, Pedersen, Vrugt, "Carry". The JFE 2018 accepted manuscript was read.
 * P4: Asness, Moskowitz, Pedersen, "Value and Momentum Everywhere", JF 68(3) (2013). Read directly.
+
+## Owner answers
+
+* 2026-12-14 (in chat): clust-2 counts in N with its 2 hypotheses, and E-soft counts as 1. The ledger merge (action 3) is applied, so N = 97, and M-1's bar is N = 98 (z 3.084). D1–D3 and D5–D7 are open.

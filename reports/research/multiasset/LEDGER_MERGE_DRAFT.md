@@ -1,5 +1,7 @@
 # Ledger audit: DATA_USE.md copy A against copy B (drafted 2026-12-14; nothing applied)
 
+> **Applied 2026-12-14** on the owner's decision (clust-2 counted with 2, E-soft = 1): the block in section 4 was appended to `reports/research/DATA_USE.md`. The text below is the audit as drafted.
+>
 > **Draft for the owner's review (committed 2026-12-14).** Written by a separate AI session in this project and checked by the coordinating session: the five rows of the append block match copy B verbatim, and the count sums to 97. Nothing is applied to `reports/research/DATA_USE.md` yet. Two readings need the owner: clust-2 counted (N = 97) or excluded (N = 95), and E-soft counted as 1. It is not an outside review.
 
 Sources. Copy A = `reports/research/DATA_USE.md` on branch local/elegant-thompson-cqowrb (69 lines). Copy B = the same path on
