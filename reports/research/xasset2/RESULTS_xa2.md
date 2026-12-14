@@ -82,9 +82,9 @@ Neither proposal can be powered in a useful time.
 
 QLIKE statistic of the first model against the second (positive: the first is better).
 
-* **Depth (S1).** D-P against R-gbm: 1 h +0.00078 (t 0.44; ratio 0.9966); 4 h +0.02303 (t 1.11; ratio 0.9385); 24 h +0.03194 (t 1.40; ratio 0.9409). Against R-lin: 1 h +0.05381 (t 1.57; ratio 0.8134); 24 h -0.01908 (t -1.78; ratio 1.0389).
+* **Depth (S1).** D-P against R-gbm: 1 h +0.00078 (t 0.44; ratio 0.9966); 4 h +0.02303 (t 1.11; ratio 0.9385); 24 h +0.03194 (t 1.40; ratio 0.9409). Against R-lin: 1 h +0.05381 (t 1.57; ratio 0.8134); 4 h +0.03185 (t 2.71; ratio 0.9169); 24 h -0.01908 (t -1.78; ratio 1.0389).
 * **Cross-coin attention (S2).** D-P against D-PnoX: 1 h +0.00508 (t 1.78; ratio 0.9788); 4 h -0.00027 (t -0.10; ratio 1.0007); 24 h +0.02096 (t 1.67; ratio 0.9604). Books: 4 h -0.00 bp, 24 h -7.90 bp (t -1.57). No |t| reaches 2.
-* **Non-linear news map (S3).** D-PN against D-PN-pca: 1 h +0.00434 (t 1.88; ratio 0.9828); 24 h -0.05779 (t -1.25; ratio 1.1229).
+* **Non-linear news map (S3).** D-PN against D-PN-pca: 1 h +0.00434 (t 1.88; ratio 0.9828); 4 h +0.00095 (t 0.94; ratio 0.9974); 24 h -0.05779 (t -1.25; ratio 1.1229).
 * **Archive mix (S4, 2025-01-01 – 2025-08-27).** D-PN-noCC against D-P: 1 h -0.00585 (t -5.33; ratio 1.0342); 4 h -0.00880 (t -5.85; ratio 1.0593); 24 h -0.00820 (t -2.02; ratio 1.0629). News without CryptoCompare is also worse than no news.
 * **Does volatility pay? (S5).** The EW basket sized by D-P: Sharpe -0.65 (-34.7% a year); by V0: -0.54; held unscaled: -0.59 (-41.8% a year). Sizing by either forecast left the Sharpe ratio negative.
 * **Breakdowns (S6).** D-P against V0 for BTC/ETH: 1 h +0.01989 (t 4.24; ratio 0.9337); 4 h +0.02887 (t 7.19; ratio 0.8918); 24 h -0.00311 (t -0.42; ratio 1.0147). Alts: 1 h +0.05785 (t 1.27; ratio 0.7998). By bucket: `page/groups.json`.

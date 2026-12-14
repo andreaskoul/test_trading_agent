@@ -481,15 +481,15 @@ def note(r, L, dv, P):
         "QLIKE statistic of the first model against the second (positive: the first is better).",
         "",
         f"* **Depth (S1).** D-P against R-gbm: 1 h {vs('S1 vol-1 D-P vs gbm')}; 4 h {vs('S1 vol-4 D-P vs gbm')}; "
-        f"24 h {vs('S1 vol-24 D-P vs gbm')}. Against R-lin: 1 h {vs('S1 vol-1 D-P vs ridge')}; 24 h "
-        f"{vs('S1 vol-24 D-P vs ridge')}.",
+        f"24 h {vs('S1 vol-24 D-P vs gbm')}. Against R-lin: 1 h {vs('S1 vol-1 D-P vs ridge')}; 4 h "
+        f"{vs('S1 vol-4 D-P vs ridge')}; 24 h {vs('S1 vol-24 D-P vs ridge')}.",
         f"* **Cross-coin attention (S2).** D-P against D-PnoX: 1 h {vs('S2 vol-1 D-P vs D-PnoX')}; 4 h "
         f"{vs('S2 vol-4 D-P vs D-PnoX')}; 24 h {vs('S2 vol-24 D-P vs D-PnoX')}. Books: 4 h "
         f"{bp(sec['S2 book-4 D-P minus D-PnoX (hL)']['mean'])}, 24 h "
         f"{bp(sec['S2 book-24 D-P minus D-PnoX (hL)']['mean'])} (t "
         f"{sec['S2 book-24 D-P minus D-PnoX (hL)']['t']:.2f}). No |t| reaches 2.",
-        f"* **Non-linear news map (S3).** D-PN against D-PN-pca: 1 h {vs('S3 vol-1 D-PN vs D-PN-pca')}; 24 h "
-        f"{vs('S3 vol-24 D-PN vs D-PN-pca')}.",
+        f"* **Non-linear news map (S3).** D-PN against D-PN-pca: 1 h {vs('S3 vol-1 D-PN vs D-PN-pca')}; 4 h "
+        f"{vs('S3 vol-4 D-PN vs D-PN-pca')}; 24 h {vs('S3 vol-24 D-PN vs D-PN-pca')}.",
         f"* **Archive mix (S4, 2025-01-01 – 2025-08-27).** D-PN-noCC against D-P: 1 h "
         f"{vs('S4 vol-1 D-PN-noCC vs D-P')}; 4 h {vs('S4 vol-4 D-PN-noCC vs D-P')}; 24 h "
         f"{vs('S4 vol-24 D-PN-noCC vs D-P')}. News without CryptoCompare is also worse than no news.",
