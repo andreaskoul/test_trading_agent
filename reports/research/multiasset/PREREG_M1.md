@@ -70,7 +70,7 @@ over bills, net of the costs and financing it would pay as traded ETFs?
 | Canada | EWC | French country file | 1977-01 |
 | US 10-year Treasury | IEF | par bond priced from month-end DGS10, plus one month of coupon | 1962-01 |
 | JPY, GBP, CHF, CAD, AUD | FXY, FXB, FXF, FXC, FXA | FRED month-end spot (DEXJPUS, DEXUSUK, DEXSZUS, DEXCAUS, DEXUSAL), plus the foreign 3-month rate (rule in the third bullet) | 1971-01 |
-| Gold | IAU | a month-end gold price; the source is chosen in action 7 by the contract below | to be fixed |
+| Gold | IAU | none: no candidate qualified under the gold rule below (DATA_M1.md, 2026-12-15) | gold joins in 2005-02 |
 
 * **Window:** returns from 1976-01 to 2026-11 (611 months). A market joins the book once it has 12 months of
   history; Canada joins in 1978-01. Data before 1976 are used only to warm up signals and volatilities.
@@ -79,6 +79,8 @@ over bills, net of the costs and financing it would pay as traded ETFs?
 * **Currencies:** the trusts earn the foreign deposit rate. A currency's proxy adds its foreign 3-month rate from
   FRED (`IR3TIB01..M156N`) only if that series covers every month from 1975-01 to the trust's start. Otherwise the
   proxy is spot only for that currency's whole history, and the gap is reported. Action 7 records which applies.
+  **Applied 2026-12-15 (DATA_M1.md):** GBP, CAD and AUD add their rate; JPY (series starts 2002-04) and CHF (starts
+  1999-07) are spot only. The month's rate ÷ 1200 is added to that month's spot return, as for the DTB4WK bills.
 * **Month-end prices only.** A monthly-average series (Shiller, the World Bank Pink Sheet, WTISPLC) is never used
   for a signal or a return. Averaging creates spurious positive autocorrelation, which a 1-month trend signal would
   earn.
@@ -86,11 +88,15 @@ over bills, net of the costs and financing it would pay as traded ETFs?
   monthly series if its values are month-end. A source qualifies only if its month-end returns track IAU at
   correlation ≥ 0.95 and tracking error ≤ 3% a year wherever they overlap, or, with no overlap, track the other
   candidate. If no source qualifies, gold joins in 2005-02 from IAU. Power then follows the "without gold" row.
+  **Applied 2026-12-15 (DATA_M1.md):** the fixing ends in 1998 and datahub is a monthly average, so no source
+  qualifies. Gold joins in 2005-02 from IAU and enters the book in 2006-02.
 * **Bills:** French RF (the 1-month T-bill) to its last month, then FRED DTB4WK (the month's average yield ÷ 12).
 * **Content contracts** (action 7, CLAUDE.md rules 1–3), per series:
   * month-end dates complete from the series' first month to 2026-11, with no gap;
   * values positive and finite;
-  * no month where |return| > 50%;
+  * no month where |return| > 50%, unless confirmed (added 2026-12-15, change log): for an equity market, its OECD
+    share-price index on FRED (SPASTT01…M661N, a monthly average used only for this check) moves the same way by
+    more than half as much from the month before to the month after. Other markets have no confirming source;
   * coverage counted against the expected markets × months, not against zero.
   A failure is an input defect and the read does not run.
 * **Freeze** (action 8): a sha256 manifest of every file, and a `DATA_USE.md` row (data preparation, N unchanged).
@@ -239,7 +245,7 @@ It then does not count in N, since it cannot admit anything.
 
 1. The owner's answers to D1–D7, recorded in DECISIONS.md, and this draft amended to match.
 2. Data downloaded under the contracts (action 7). The gold source chosen by section 3's rule. Each currency's
-   carry rule recorded.
+   carry rule recorded. **Done 2026-12-15:** `DATA_M1.md`, `research/multiasset/data_m1.json` (status ok).
 3. Frozen manifest and `DATA_USE.md` row (action 8).
 4. Alpaca: for each of the 14 ETFs, tradable, shortable and easy-to-borrow, checked through the redacting wrapper.
    An ETF that is not easy-to-borrow runs long-flat in the read and in the fund (memo D2). This is fixed before the
@@ -267,3 +273,17 @@ It then does not count in N, since it cannot admit anything.
   (section 3), each ETF's Alpaca status (section 13, item 4) and the currency trusts' spreads (item 5). If P falls
   below 0.5 at that point, M-1 becomes the precision estimate of section 10, by this rule and without a new
   decision. D2, D3, D6 and D7, and roadmap change 1, are open. Not locked.
+* 2026-12-15: data for action 7 downloaded and checked (`DATA_M1.md`). No signal was computed and no strategy return
+  was looked at. Four changes, fixed before any outcome:
+  1. **Large months.** French's UK file has +54.9% for 1975-01 (the rebound after the 1974 low). The 50% contract as
+     written made this a defect. Added: a month over 50% stands if the market's OECD share-price index moves the
+     same way by more than half as much over the surrounding months. UK 1975-01 is confirmed (+69.9%, 1974-12 to
+     1975-02); no other month in any market exceeds 50%.
+  2. **Gold:** by the rule, gold joins in 2005-02 from IAU. Power follows the "without gold" row (0.48 at the paper's
+     ratio, below 0.5). It is recomputed before the lock with items 4 and 5 of section 13; if it is still below 0.5,
+     M-1 becomes the precision estimate of section 10. A gold source outside the two registered candidates would be
+     a new amendment for the owner.
+  3. **Carry:** GBP, CAD and AUD add their foreign rate (the month's rate ÷ 1200); JPY and CHF are spot only.
+  4. **A4 window:** French's daily file, frozen at the 202610 vintage, ends 2026-10-30, so the core has no 2026-11
+     return. A4 is estimated on 1976-01 – 2026-10. A1–A3 keep 1976-01 – 2026-11.
+  Not locked.
