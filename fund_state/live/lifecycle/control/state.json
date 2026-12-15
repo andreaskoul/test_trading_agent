@@ -781,6 +781,23 @@
 "hedge": 0.45924141729686063,
 "net_beta": 0.1912087861769266,
 "traded": true
+},
+{
+"date": "2026-12-14",
+"nav": 96125.09935158616,
+"pnl_lots": 367.94034331402923,
+"pnl_hedge": -492.4997684569077,
+"cash_income": 22.94854394845117,
+"cost": 3.218077269305091,
+"r_gross": -0.0012943938266435342,
+"r_cost": 3.344154283204435e-05,
+"r_cash": 0.00023847616174576852,
+"n_long": 10,
+"n_short": 9,
+"stock_gross": 0.6614216134438147,
+"hedge": 0.4546187123842447,
+"net_beta": 0.2622700471693522,
+"traded": true
 }
 ],
 "lots": [
@@ -805,9 +822,9 @@
 "entry_close_ts": 1795122000,
 "driving_event": "Oracle CDS hit record wides on AI-debt-bubble fears after Nvidia's beat; trader calls Oracle weak link.",
 "news_session": "2026-11-18",
-"n": -7922.4605188525165,
-"R": 0.0892031953132633,
-"days": 15,
+"n": -8038.223988051636,
+"R": 0.056775271444180486,
+"days": 16,
 "e": [
 0.02663725,
 -0.04815828,
@@ -823,9 +840,10 @@
 -0.01796729,
 -0.02146898,
 -0.02080355,
--0.00027301
+-0.00027301,
+-0.03242792
 ],
-"news_until": 1797021600,
+"news_until": 1797280800,
 "reduced": true,
 "increased": true
 },
@@ -850,18 +868,19 @@
 "entry_close_ts": 1796331600,
 "driving_event": "Walmart Q3 beat and raised FY27 outlook",
 "news_session": "2026-11-19",
-"n": 4479.153567808588,
-"R": 0.0037961617017179617,
-"days": 6,
+"n": 4422.519347775896,
+"R": -0.004849852988996252,
+"days": 7,
 "e": [
 0.01109956,
 -0.00478499,
 0.00309113,
 -0.00090568,
 -0.00218297,
--0.00252089
+-0.00252089,
+-0.00864601
 ],
-"news_until": 1797021600,
+"news_until": 1797280800,
 "increased": true
 },
 {
@@ -885,18 +904,20 @@
 "entry_close_ts": 1796331600,
 "driving_event": "Roth downgrades Target to Sell, says tariff refunds overstate earnings",
 "news_session": "2026-12-02",
-"n": -2866.37469892667,
-"R": 0.039056333333749485,
-"days": 6,
+"n": -1420.761035134145,
+"R": 0.040996979926985665,
+"days": 7,
 "e": [
 -0.0141711,
 -0.01630242,
 0.03080145,
 0.01132397,
 0.02167828,
-0.00572615
+0.00572615,
+0.00194065
 ],
-"news_until": 1797021600
+"news_until": 1797280800,
+"reduced": true
 },
 {
 "id": "2026-12-02|LITE",
@@ -919,18 +940,19 @@
 "entry_close_ts": 1796331600,
 "driving_event": "Marvell Q3 earnings beat overshadowed by dilution and regulatory concerns from $115B all-stock Lumentum bid",
 "news_session": "2026-12-01",
-"n": -4530.157887677483,
-"R": -0.03207528309477212,
-"days": 6,
+"n": -4532.285906449314,
+"R": -0.05419184667448024,
+"days": 7,
 "e": [
 0.02758601,
 0.02575119,
 -0.00025335,
 -0.04453763,
 -0.00542626,
--0.03519524
+-0.03519524,
+-0.02211656
 ],
-"news_until": 1797021600,
+"news_until": 1797280800,
 "increased": true
 },
 {
@@ -954,18 +976,19 @@
 "entry_close_ts": 1796331600,
 "driving_event": "DOJ China chip-smuggling probe; Nvidia halts SE Asia server shipments naming Supermicro",
 "news_session": "2026-11-27",
-"n": -1938.9615728475737,
-"R": 0.08495665479285261,
-"days": 6,
+"n": -1904.8185979781542,
+"R": 0.08094207906627521,
+"days": 7,
 "e": [
 0.02485461,
 0.04061643,
 0.04072616,
 -0.06744234,
 0.00594968,
-0.04025211
+0.04025211,
+-0.00401458
 ],
-"news_until": 1797021600,
+"news_until": 1797280800,
 "increased": true,
 "reduced": true
 },
@@ -990,53 +1013,20 @@
 "entry_close_ts": 1796331600,
 "driving_event": "OpenAI countersues Apple over trade secrets, adding to Burry short and Buffett death",
 "news_session": "2026-12-02",
-"n": -3740.17290243786,
-"R": -0.010702869591989813,
-"days": 6,
+"n": -3674.1276227786893,
+"R": -0.0012139128568019759,
+"days": 7,
 "e": [
 -0.00818255,
 -0.01736702,
 -0.00986136,
 0.00542222,
 0.00927842,
-0.01000742
+0.01000742,
+0.00948896
 ],
-"news_until": 1797021600,
+"news_until": 1797280800,
 "increased": true
-},
-{
-"id": "2026-12-02|LEN",
-"ticker": "LEN",
-"side": -1,
-"w0": -0.025,
-"beta": 0.8214809589,
-"sigma_e": 0.03080452650863974,
-"H": 7,
-"W": 0.08150111639695753,
-"kill_conditions": [
-"Mortgage rates fall below 7%",
-"Homebuilder confidence rebounds sharply",
-"Lennar Q4 earnings beat and raises delivery targets"
-],
-"first_reported": "2026-11-12",
-"score": -1,
-"cohort": "2026-12-02",
-"entry_day": "2026-12-03",
-"entry_close_ts": 1796331600,
-"driving_event": "Housing market slump: mortgage rates >7%, weak builder confidence, falling existing home sales",
-"news_session": "2026-11-12",
-"n": -2343.2900000489635,
-"R": -0.001366211045435569,
-"days": 6,
-"e": [
--0.02183918,
-0.00597666,
-0.03230492,
--0.03755561,
-0.0185798,
-0.0011672
-],
-"news_until": 1797021600
 },
 {
 "id": "2026-12-09|SNPS",
@@ -1059,13 +1049,15 @@
 "entry_close_ts": 1796936400,
 "driving_event": "Q4 earnings beat and strong FY2027 guidance with record $14B backlog",
 "news_session": "2026-12-08",
-"n": 3083.393153839749,
-"R": -0.01999156410417966,
-"days": 1,
+"n": 4686.412359566933,
+"R": 0.0372429421093282,
+"days": 2,
 "e": [
--0.01999156
+-0.01999156,
+0.05723451
 ],
-"news_until": 1797022800
+"news_until": 1797280800,
+"increased": true
 },
 {
 "id": "2026-12-09|ULTA",
@@ -1088,13 +1080,14 @@
 "entry_close_ts": 1796936400,
 "driving_event": "Q3 earnings beat and FY26 guidance raise",
 "news_session": "2026-12-04",
-"n": 2655.2708447433333,
-"R": -0.0010256206776871944,
-"days": 1,
+"n": 2632.3044025190843,
+"R": -0.0018113167225206948,
+"days": 2,
 "e": [
--0.00102562
+-0.00102562,
+-0.0007857
 ],
-"news_until": 1797022800
+"news_until": 1797280800
 },
 {
 "id": "2026-12-09|FFIV",
@@ -1117,13 +1110,14 @@
 "entry_close_ts": 1796936400,
 "driving_event": "F5 acquires Zenity for ~$700M and raises FY27 revenue growth guidance to 9-10%",
 "news_session": "2026-12-03",
-"n": 2733.249394231216,
-"R": 0.027376300238298408,
-"days": 1,
+"n": 2700.843655079158,
+"R": 0.027711837331662142,
+"days": 2,
 "e": [
-0.0273763
+0.0273763,
+0.00033554
 ],
-"news_until": 1797022800
+"news_until": 1797280800
 },
 {
 "id": "2026-12-09|GOOGL",
@@ -1146,13 +1140,14 @@
 "entry_close_ts": 1796936400,
 "driving_event": "Google lands MIT as first on-site quantum computing customer",
 "news_session": "2026-12-09",
-"n": 2384.2677959392568,
-"R": -0.014305883603621037,
-"days": 1,
+"n": 2364.2252249189005,
+"R": -0.010458431992422065,
+"days": 2,
 "e": [
--0.01430588
+-0.01430588,
+0.00384745
 ],
-"news_until": 1797022800
+"news_until": 1797280800
 },
 {
 "id": "2026-12-09|META",
@@ -1175,13 +1170,14 @@
 "entry_close_ts": 1796936400,
 "driving_event": "Meta launches Muse AI agent across EU in 36 markets, driving engagement and analyst bullishness",
 "news_session": "2026-12-08",
-"n": 2553.179938799989,
-"R": 0.05530599631694223,
-"days": 1,
+"n": 2450.282497394696,
+"R": 0.029085589400267644,
+"days": 2,
 "e": [
-0.055306
+0.055306,
+-0.02622041
 ],
-"news_until": 1797022800
+"news_until": 1797280800
 },
 {
 "id": "2026-12-09|EW",
@@ -1204,13 +1200,14 @@
 "entry_close_ts": 1796936400,
 "driving_event": "Dec 4 investor day reaffirmed FY26 and guided FY27 EPS $3.35-$3.45",
 "news_session": "2026-12-04",
-"n": 2429.703957911544,
-"R": 0.0055763718620131545,
-"days": 1,
+"n": 2422.1276345050355,
+"R": 0.010135165551385834,
+"days": 2,
 "e": [
-0.00557637
+0.00557637,
+0.00455879
 ],
-"news_until": 1797022800
+"news_until": 1797280800
 },
 {
 "id": "2026-12-09|BIIB",
@@ -1233,13 +1230,14 @@
 "entry_close_ts": 1796936400,
 "driving_event": "Litifilimab Phase 3 CLE win with FDA Breakthrough Therapy tag",
 "news_session": "2026-12-03",
-"n": 2415.466934042132,
-"R": -0.00024127381131886275,
-"days": 1,
+"n": 2403.3031726462136,
+"R": 0.002028218100375021,
+"days": 2,
 "e": [
--0.00024127
+-0.00024127,
+0.00226949
 ],
-"news_until": 1797022800
+"news_until": 1797280800
 },
 {
 "id": "2026-12-09|CASY",
@@ -1262,13 +1260,14 @@
 "entry_close_ts": 1796936400,
 "driving_event": "Q2 FY2027 EPS and sales beat with raised FY2027 EBITDA outlook",
 "news_session": "2026-12-08",
-"n": 2407.5357770199644,
-"R": -0.002835498323390991,
-"days": 1,
+"n": 2464.345213821284,
+"R": 0.02502684750474086,
+"days": 2,
 "e": [
--0.0028355
+-0.0028355,
+0.02786235
 ],
-"news_until": 1797022800
+"news_until": 1797280800
 },
 {
 "id": "2026-12-09|CRM",
@@ -1291,13 +1290,14 @@
 "entry_close_ts": 1796936400,
 "driving_event": "Google Cloud and Salesforce launch Geminiforce partnership for AI-powered seller productivity.",
 "news_session": "2026-12-09",
-"n": 2342.6918716941077,
-"R": -0.030274696249930344,
-"days": 1,
+"n": 2341.9800236625993,
+"R": -0.0238791838341348,
+"days": 2,
 "e": [
--0.0302747
+-0.0302747,
+0.00639551
 ],
-"news_until": 1797022800
+"news_until": 1797280800
 },
 {
 "id": "2026-12-09|ADBE",
@@ -1320,13 +1320,14 @@
 "entry_close_ts": 1796936400,
 "driving_event": "Q4 beat overshadowed by FY27 revenue guidance below consensus",
 "news_session": "2026-12-09",
-"n": -9319.916259414667,
-"R": -0.017585499679772888,
-"days": 1,
+"n": -9187.216504121643,
+"R": -0.009515007565346907,
+"days": 2,
 "e": [
--0.0175855
+-0.0175855,
+0.00807049
 ],
-"news_until": 1797022800,
+"news_until": 1797280800,
 "increased": true
 },
 {
@@ -1350,13 +1351,15 @@
 "entry_close_ts": 1796936400,
 "driving_event": "Nvidia delayed 10-Q with material weaknesses, SEC accounting probe, DOJ smuggling indictment, Congressional scrutiny",
 "news_session": "2026-12-09",
-"n": -2670.359793688426,
-"R": -0.011176565549533994,
-"days": 1,
+"n": -1294.28734025337,
+"R": 6.99635822819164e-05,
+"days": 2,
 "e": [
--0.01117657
+-0.01117657,
+0.01124653
 ],
-"news_until": 1797022800
+"news_until": 1797280800,
+"reduced": true
 },
 {
 "id": "2026-12-09|DXCM",
@@ -1379,13 +1382,14 @@
 "entry_close_ts": 1796936400,
 "driving_event": "Medicare draft narrows CGM coverage, causing Dexcom selloff and Baird downgrade",
 "news_session": "2026-12-03",
-"n": -2476.830183615427,
-"R": -0.01845968401016822,
-"days": 1,
+"n": -2473.640036547401,
+"R": -0.026128828185917215,
+"days": 2,
 "e": [
--0.01845968
+-0.01845968,
+-0.00766914
 ],
-"news_until": 1797022800
+"news_until": 1797280800
 },
 {
 "id": "2026-12-09|INTC",
@@ -1408,13 +1412,14 @@
 "entry_close_ts": 1796936400,
 "driving_event": "Intel guides PC weakness into 2027 as server demand outruns supply",
 "news_session": "2026-12-08",
-"n": -2282.015542238003,
-"R": -0.020917078318426985,
-"days": 1,
+"n": -2165.5137423689453,
+"R": 0.009128398485123163,
+"days": 2,
 "e": [
--0.02091708
+-0.02091708,
+0.03004548
 ],
-"news_until": 1797022800
+"news_until": 1797280800
 }
 ],
 "events": [
@@ -5363,6 +5368,50 @@
 "R": -0.017585,
 "W": 0.062515,
 "days_held": 1
+},
+{
+"day": "2026-12-14",
+"id": "2026-12-02|LEN",
+"ticker": "LEN",
+"action": "horizon",
+"from": -2249.76,
+"to": 0.0,
+"R": 0.029395,
+"W": 0.081501,
+"days_held": 7
+},
+{
+"day": "2026-12-14",
+"id": "2026-12-02|TGT",
+"ticker": "TGT",
+"action": "news_reduce",
+"from": -2841.43,
+"to": -1420.76,
+"R": 0.040997,
+"W": 0.102672,
+"days_held": 7
+},
+{
+"day": "2026-12-14",
+"id": "2026-12-09|SNPS",
+"ticker": "SNPS",
+"action": "news_increase",
+"from": 3214.88,
+"to": 4686.41,
+"R": 0.037243,
+"W": 0.049589,
+"days_held": 2
+},
+{
+"day": "2026-12-14",
+"id": "2026-12-09|NVDA",
+"ticker": "NVDA",
+"action": "news_reduce",
+"from": -2588.49,
+"to": -1294.29,
+"R": 7e-05,
+"W": 0.155095,
+"days_held": 2
 }
 ],
 "cohorts": [
@@ -7044,5 +7093,5 @@
 ],
 "variant": "control",
 "p7b": "2026-10-28",
-"updated": "2026-12-12T01:20:47+00:00"
+"updated": "2026-12-15T01:14:39+00:00"
 }
