@@ -1,7 +1,7 @@
 {
  "data_folder": "research/multiasset/data/m1_20261215",
- "manifest_sha256": "b066b4bfab3188846f78cf5425fb6b85335ca4a275e4ffa4a260543a98bdba91",
- "files": 36,
+ "manifest_sha256": "4e17c708c5bd70f2a2788a381a62869cbc06cfbddf79dc75ccda160b7b6e3e5b",
+ "files": 37,
  "download_failures": [],
  "defects": [],
  "gold_rule": {
@@ -360,6 +360,48 @@
   "FR": "2025-12",
   "AU": "2025-12",
   "CA": "2025-12"
+ },
+ "rates": {
+  "us": {
+   "series": "DTB3",
+   "months": 623,
+   "convention": "bond-equivalent 365d/(360-91d)"
+  },
+  "JPY": {
+   "series": "IR3TIB01JPM156N",
+   "first": "2002-04",
+   "last": "2026-09",
+   "months": 294,
+   "gaps": 0
+  },
+  "GBP": {
+   "series": "IR3TIB01GBM156N",
+   "first": "1957-01",
+   "last": "2026-01",
+   "months": 829,
+   "gaps": 0
+  },
+  "CHF": {
+   "series": "IR3TIB01CHM156N",
+   "first": "1999-07",
+   "last": "2026-10",
+   "months": 328,
+   "gaps": 0
+  },
+  "CAD": {
+   "series": "IR3TIB01CAM156N",
+   "first": "1956-01",
+   "last": "2026-10",
+   "months": 850,
+   "gaps": 0
+  },
+  "AUD": {
+   "series": "IR3TIB01AUM156N",
+   "first": "1968-01",
+   "last": "2026-10",
+   "months": 706,
+   "gaps": 0
+  }
  },
  "status": "ok"
 }

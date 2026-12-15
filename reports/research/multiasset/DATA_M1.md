@@ -168,8 +168,8 @@ pass/fail read.
 
 ## Tests
 
-`python3 -I -W ignore research/multiasset/test_data.py <scratch folder>`. Last run: "15 tests on the real files,
-19 planted code faults: all tests pass and every fault is caught".
+`python3 -I -W ignore research/multiasset/test_data.py <scratch folder>`. Last run (2026-12-15, with the S12 rates):
+"18 tests on the real files, 23 planted code faults: all tests pass and every fault is caught".
 * Data faults are planted in a scratch copy of the real files. Each must raise its own defect:
   * a missing month (DGS10 1990-06) and a stale month-end (DEXJPUS 1999-03);
   * SPY's last session dropped, and a zero price;
@@ -192,10 +192,55 @@ if it differs.
 
 ## Freeze (action 8)
 
-`manifest.json` (36 files, sha256 each, French files included) is committed; its own sha256 is in `data_m1.json`.
+`manifest.json` (now 37 files, sha256 each, French files included) is committed; its own sha256 is in `data_m1.json`.
+The 37th file, FRED `DTB3`, was added on 2026-12-15 for S12 (PREREG change log). `--download` fetched it in resume
+mode at 13:09:33Z: 302,009 bytes, sha256 `5cadbc73…`. The other 36 files were not fetched again, and `--build` still
+checks each against its recorded sha256. The panel record in `data_m1.json` is unchanged; only the manifest hash and
+the new `rates` block differ.
 The `DATA_USE.md` row is `data-m1` (data preparation, N unchanged).
 
 ## Not done
 
 * Alpaca status of the 14 ETFs (no keys in this container), and the currency trusts' spreads: PREREG section 13,
   items 4 and 5.
+
+## S12 rates (added 2026-12-15; PREREG section 11)
+
+`data_m1.load_rates()` reads the rates for S12. It applies no lag; `read_m1` does that.
+* **US 3-month:** DTB3 (discount basis), converted day by day to a bond-equivalent yield, 365d/(360 − 91d). Two
+  monthly series come from it: the value on the month's last session, and the mean of the month's sessions.
+* **US 10-year:** DGS10 on the month's last session.
+* **Foreign 3-month:** the five `IR3TIB01` series as published (monthly averages).
+
+Contracts:
+* every rate finite and in [−2%, 25%];
+* a month-end within 7 days of the month's end;
+* at least 15 sessions in every month from 1975-01 to 2026-11;
+* values after 2026-11 never read.
+
+Result: status ok. The US series have 623 of 623 months; the foreign coverage is recorded in `data_m1.json`
+(`rates`):
+
+| currency | series | first | last | gaps |
+|---|---|---|---|---|
+| JPY | IR3TIB01JPM156N | 2002-04 | 2026-09 | 0 |
+| GBP | IR3TIB01GBM156N | 1957-01 | 2026-01 | 0 |
+| CHF | IR3TIB01CHM156N | 1999-07 | 2026-10 | 0 |
+| CAD | IR3TIB01CAM156N | 1956-01 | 2026-10 | 0 |
+| AUD | IR3TIB01AUM156N | 1968-01 | 2026-10 | 0 |
+
+**Hand values:**
+* DTB3 at its bond-equivalent yield: month-end 16.38% at its peak (1981-08); −0.01% (2015-09), the lowest month-end;
+  4.31% at 2026-11.
+* The 3-month bill was above the 10-year at 2023-06 (5.31% against 3.81%).
+
+**Tests** (in `test_data.py`):
+* `t_rates_hand`: month-ends, month means, DGS10 and a GBP value, each against raw lines;
+* `t_rates_thin`: a month cut to 10 sessions is a defect;
+* `t_rates_range`: a 300% rate is a defect.
+
+Planted faults, each caught:
+* the bill discount rate not converted;
+* the US mean taken from month-ends;
+* the thin-month check switched off;
+* the range check switched off.

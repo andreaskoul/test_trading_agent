@@ -66,6 +66,10 @@ SINCE_P1 = ("2013-01", "2026-11")
 S9_WINDOW = ("2007-04", "2026-11")
 GROSS_ROOM = 0.36             # S11
 DRY_END = "1978-12"
+# S12 carry (PREREG section 11, written 2026-12-15 before any carry signal was computed)
+BONDS = [m for m in MARKETS if CLASS[m] == "bond"]
+CURRENCIES = [m for m in MARKETS if CLASS[m] == "currency"]
+CARRY_LAGS = (1, 2, 3)        # a currency's gap uses month t-1; if its foreign rate is missing, t-2, then t-3
 
 
 class InputDefect(Exception):
@@ -154,6 +158,32 @@ def weights(S, V, present=None, budget=BUDGET, long_flat=()):
     for m in long_flat:
         W[m] = W[m].clip(lower=0.0)
     return W
+
+
+def carry_scores(rates, idx):
+    """S12 score at month-end t (PREREG section 11); NaN where a market has no carry score.
+
+    bond: sign(DGS10 - DTB3) on month t's last session (both daily closes, bond-equivalent).
+    currency: sign(foreign rate - US rate) for month q, the first of t-1, t-2, t-3 with a foreign value; the US rate
+    is the mean of q's daily DTB3 bond-equivalent yields, so both legs are averages of the same month.
+    Equities and gold: NaN."""
+    S = pd.DataFrame(np.nan, index=idx, columns=MARKETS)
+    for t in idx:
+        m = t.strftime("%Y-%m")
+        if m in rates["us10y_end"] and m in rates["us3m_end"]:
+            for b in BONDS:
+                S.at[t, b] = np.sign(rates["us10y_end"][m] - rates["us3m_end"][m])
+        back, q = [], m
+        for _ in CARRY_LAGS:
+            q = data_m1.prev_month(q)
+            back.append(q)
+        for c in CURRENCIES:
+            f = rates.get(c, {})
+            for q in back:
+                if q in f and q in rates["us3m_avg"]:
+                    S.at[t, c] = np.sign(f[q] - rates["us3m_avg"][q])
+                    break
+    return S
 
 
 def placebo_scores(S, k):
@@ -303,7 +333,7 @@ def decide(mode, a1_p, a2_mean, a3_diff, a4_alpha, sharpe_interval=None, h_L=Non
 
 # ------------------------------------------------------------------------------------------------------- analyses
 def analyse(R, RF, l_cost, long_flat=(), core=None, draws=DRAWS, seed=SEED, mode="pass_fail", h_L=None, h_R=None,
-            secondaries=True):
+            secondaries=True, rates=None):
     """Everything the read reports, from a panel. Used by --read and by the tests (on synthetic panels)."""
     X = excess(R, RF)
     S, V = scores(X), vols(X)
@@ -335,11 +365,11 @@ def analyse(R, RF, l_cost, long_flat=(), core=None, draws=DRAWS, seed=SEED, mode
     res["decision"] = decide(mode, a1_p, xr.mean(), (x - pl).mean(), a4["alpha_month"] if a4 else float("nan"),
                              sharpe_ci(x, idx) if mode == "precision" else None, h_L, h_R)
     if secondaries:
-        res["secondary"] = secondary(R, RF, X, S, V, present, W, bk, x, pl, l_cost, long_flat, core)
+        res["secondary"] = secondary(R, RF, X, S, V, present, W, bk, x, pl, l_cost, long_flat, core, rates)
     return res, x
 
 
-def secondary(R, RF, X, S, V, present, W, bk, x, pl, l_cost, long_flat, core):
+def secondary(R, RF, X, S, V, present, W, bk, x, pl, l_cost, long_flat, core, rates=None):
     out = {}
     run = lambda W_, cost=l_cost, **kw: net_excess(run_book(R, RF, W_, cost, **kw), RF)  # noqa: E731
     out["S1_class_alone"] = {c: stats(run(weights(S[[m for m in MARKETS if CLASS[m] == c]].reindex(columns=MARKETS),
@@ -361,11 +391,38 @@ def secondary(R, RF, X, S, V, present, W, bk, x, pl, l_cost, long_flat, core):
     out["S9_daily_lag1"] = "computed by s9() at the read, on daily ETF closes"
     out["S10_deflated_sharpe"] = deflated_sharpe(x)
     out["S11_gross_capped"] = stats(run(W, max_gross=GROSS_ROOM))
-    out["S12_carry"] = "not run: its construction is to be written before the lock (PREREG section 11)"
+    out["S12_carry"] = s12(R, RF, V, W, x, l_cost, long_flat, rates) if rates is not None else "not run: no rates"
     out["S13"] = {"placebo": stats(pl),
                   "corr_with_core": float(pd.concat([x, core], axis=1).dropna().corr().iloc[0, 1])
                   if core is not None else None}
     out["S14_commodity"] = "not run: D7 bought no commodity history"
+    return out
+
+
+def carry_weights(C, V, long_flat=()):
+    """S12 targets: present = a carry score and a volatility; the trend book's weights function otherwise."""
+    present = C.notna() & V.notna() & (V > 0)
+    return present, weights(C, V, present, long_flat=long_flat)
+
+
+def s12(R, RF, V, W, x, l_cost, long_flat, rates):
+    """S12 (PREREG section 11): the trend book's construction with carry scores. A market is present when it has a
+    carry score and a volatility. Measurement only."""
+    C = carry_scores(rates, R.index)
+    present, Wc = carry_weights(C, V, long_flat)
+    bk = run_book(R, RF, Wc, l_cost)
+    xc = net_excess(bk, RF)
+    out = {"S12a_carry": stats(xc)}
+    out["S12b_alone"] = {}
+    for c in ("bond", "currency"):
+        pc = present & pd.DataFrame({m: CLASS[m] == c for m in MARKETS}, index=C.index)
+        out["S12b_alone"][c] = stats(net_excess(run_book(R, RF, weights(C, V, pc, long_flat=long_flat), l_cost), RF))
+    out["S12c_corr_with_trend"] = float(pd.concat([x, xc], axis=1).dropna().corr().iloc[0, 1])
+    out["S12d_50_50"] = stats(net_excess(run_book(R, RF, 0.5 * W.add(Wc, fill_value=0.0), l_cost), RF))
+    a = month_index([WINDOW[0]])[0]
+    out["months_scored"] = {m: int(C.loc[a:, m].notna().sum()) for m in BONDS + CURRENCIES}
+    out["book"] = {"mean_gross": float(bk.daily["gross"].mean()), "turnover_month": float(bk.daily["turnover"].mean()),
+                   "cost_year": float(12 * bk.daily["cost"].mean())}
     return out
 
 
@@ -449,6 +506,15 @@ def load(record=None):
     return R, RF
 
 
+def load_rates(record=None):
+    """S12's rates, checked against the coverage recorded in data_m1.json."""
+    rates, meta = data_m1.load_rates()
+    rec = (record if record is not None else json.loads(DATA_RECORD.read_text())).get("rates")
+    if meta != rec:
+        raise InputDefect(f"rates coverage {meta} differs from the record {rec}")
+    return rates
+
+
 def dry():
     """Action 16: positions and costs only, 1976-01 - 1978-12. The panel is cut at 1978-12 before anything runs."""
     R, RF = load()
@@ -483,7 +549,7 @@ def read():
         R, RF = load()
         core = core_monthly_excess(data_m1.french_daily_us())
         res, x = analyse(R, RF, lock["cost_L"], tuple(lock["long_flat"]), core, mode=lock["mode"],
-                         h_L=lock["h_L"], h_R=lock["h_R"])
+                         h_L=lock["h_L"], h_R=lock["h_R"], rates=load_rates())
         X = excess(R, RF)
         S, V = scores(X), vols(X)
         res["secondary"]["S9_daily"] = s9(lock["cost_L"], weights(S, V, long_flat=tuple(lock["long_flat"])),

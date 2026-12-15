@@ -269,7 +269,8 @@ It then does not count in N, since it cannot admit anything.
    lock, never after.
 6. The read script (`read_m1.py`) with its own contract tests and planted faults: a look-ahead in the signal, a
    splice in the wrong month, a placebo that uses the market's own score. **Written 2026-12-15:** `research/multiasset/read_m1.py` and
-   `test_read.py` (`READ_SCRIPT_M1.md`). Not yet run on the window: `--read` refuses without the lock.
+   `test_read.py` (`READ_SCRIPT_M1.md`). Not yet run on the window: `--read` refuses without the lock. S12 added
+   2026-12-15 (section 11), with its own tests and planted faults.
 7. Dry run on 1976–1978 (action 16): positions and costs only, no returns shown. 20 positions checked by hand
    against the source prices. **Done 2026-12-15:** `DRY_M1.md`; 20 of 20 targets agree with an independent
    recomputation from the source files (`research/multiasset/dry_check_m1.py`).

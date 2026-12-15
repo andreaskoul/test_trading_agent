@@ -72,7 +72,10 @@ CONFIRM = {"US": "SPASTT01USM661N", "JP": "SPASTT01JPM661N", "DE": "SPASTT01DEM6
            "FR": "SPASTT01FRM661N", "AU": "SPASTT01AUM661N", "CA": "SPASTT01CAM661N"}
 FRED_SERIES = ["DGS10", "DEXJPUS", "DEXUSUK", "DEXSZUS", "DEXCAUS", "DEXUSAL", "DTB4WK",
                "IR3TIB01JPM156N", "IR3TIB01GBM156N", "IR3TIB01CHM156N", "IR3TIB01CAM156N", "IR3TIB01AUM156N",
-               *CONFIRM.values()]
+               *CONFIRM.values(), "DTB3"]
+# S12 carry (PREREG section 11 and change log 2026-12-15): DTB3 added to the folder by --download's resume mode.
+CARRY_US = "DTB3"
+RATE_RANGE = (-2.0, 25.0)       # percent: the contract on every rate S12 reads
 ETFS = [m[2] for m in MARKETS]
 
 # PREREG section 3, gold: the outcome of action 7's search, applied by the rule as written. Probes in DATA_M1.md.
@@ -497,6 +500,58 @@ def bills(months):
     return rf, {"french_rf_last": last_fr, "dtb4wk_months": used}
 
 
+# ------------------------------------------------------------------------------------------------------------ rates
+def bey(d):
+    """3-month bill discount rate (percent) to a bond-equivalent yield (percent): 365 d / (360 - 91 d)."""
+    x = d / 100
+    return 100 * 365 * x / (360 - 91 * x)
+
+
+def in_range(name, vals):
+    for k, v in vals.items():
+        if not (RATE_RANGE[0] <= v <= RATE_RANGE[1]):
+            raise InputDefect(f"{name}: rate {v} on {k} outside {RATE_RANGE}")
+
+
+def load_rates():
+    """S12's inputs (PREREG section 11). Returns ({series: {month: percent}}, meta).
+
+    us3m_end: DTB3 bond-equivalent yield on the month's last session; us3m_avg: mean of the month's daily DTB3
+    bond-equivalent yields (at least 15 days); us10y_end: DGS10 on the month's last session; foreign: each
+    currency's IR3TIB01 value as published (a monthly average). No lag is applied here: read_m1 applies it."""
+    dtb3 = fred(CARRY_US)
+    in_range(CARRY_US, dtb3)
+    daily = {d: bey(v) for d, v in dtb3.items()}
+    need = months_between(FIRST_MONTH, LAST_MONTH)
+    end = month_ends(daily, CARRY_US, positive=False)
+    by = {}
+    for d, v in daily.items():
+        if d[:7] <= LAST_MONTH:
+            by.setdefault(d[:7], []).append(v)
+    thin = [m for m in need if len(by.get(m, [])) < 15]
+    if thin:
+        raise InputDefect(f"{CARRY_US}: fewer than 15 days in {len(thin)} month(s), first {thin[:3]}")
+    missing = [m for m in need if m not in end]
+    if missing:
+        raise InputDefect(f"{CARRY_US}: no month-end in {len(missing)} month(s), first {missing[:3]}")
+    ten = month_ends(fred("DGS10"), "DGS10")
+    in_range("DGS10", ten)
+    out = {"us3m_end": {m: end[m] for m in need}, "us3m_avg": {m: sum(by[m]) / len(by[m]) for m in need},
+           "us10y_end": {m: ten[m] for m in need}}
+    meta = {"us": {"series": CARRY_US, "months": len(need), "convention": "bond-equivalent 365d/(360-91d)"}}
+    for name, _, _, _, spec in MARKETS:
+        if spec and spec[0] == "fx":
+            rid = spec[3]
+            raw = fred(rid)
+            in_range(rid, raw)
+            vals = {d[:7]: v for d, v in raw.items() if d[:7] <= LAST_MONTH}
+            ms = sorted(vals)
+            gaps = [m for m in months_between(ms[0], ms[-1]) if m not in vals]
+            out[name] = vals
+            meta[name] = {"series": rid, "first": ms[0], "last": ms[-1], "months": len(ms), "gaps": len(gaps)}
+    return out, meta
+
+
 # ------------------------------------------------------------------------------------------------------------ build
 def build():
     man = json.loads((DATA / "manifest.json").read_text())
@@ -522,6 +577,10 @@ def build():
         res["french_monthly"] = {"first_month": min(mu), "last_month": max(mu)}
         res["french_countries_last_month"] = {n: max(french_country(s[1]))
                                               for n, _, _, _, s in MARKETS if s and s[0] == "french_country"}
+    except InputDefect as e:
+        bad.append(str(e))
+    try:
+        res["rates"] = load_rates()[1]
     except InputDefect as e:
         bad.append(str(e))
     res["defects"] = bad

@@ -72,6 +72,48 @@ def panel(D, kind="iid"):
     return CACHE[key]
 
 
+def synth_rates():
+    """S12 inputs shaped like data_m1.load_rates(): US month-end and month-mean 3-month rates that differ, a 10-year
+    rate, and five foreign rates with the real start and end months plus planted holes (AUD 1990-05/06, CAD
+    1995-01..04) for the t-2 / t-3 rule."""
+    rates = {"us3m_end": {}, "us3m_avg": {}, "us10y_end": {}}
+    span = {"JPY": ("2002-04", "2026-09"), "GBP": ("1957-01", "2026-01"), "CHF": ("1999-07", "2026-10"),
+            "CAD": ("1956-01", "2026-10"), "AUD": ("1968-01", "2026-10")}
+    holes = {"AUD": {"1990-05", "1990-06"}, "CAD": {"1995-01", "1995-02", "1995-03", "1995-04"}}
+    for c in span:
+        rates[c] = {}
+    for i, m in enumerate(MONTHS):
+        rates["us3m_end"][m] = 5 + 3 * math.sin(i / 17)
+        rates["us3m_avg"][m] = rates["us3m_end"][m] + 0.8 * math.sin(i / 5)
+        rates["us10y_end"][m] = 6 + 2.5 * math.sin(i / 23 + 1)
+        for j, c in enumerate(span):
+            if span[c][0] <= m <= span[c][1] and m not in holes.get(c, ()):
+                rates[c][m] = 5 + 3 * math.sin(i / (11 + 3 * j) + j)
+    return rates
+
+
+def prev(m):
+    y, k = int(m[:4]), int(m[5:])
+    return f"{y - 1}-12" if k == 1 else f"{y}-{k - 1:02d}"
+
+
+def carry_hand(rates):
+    """S12 scores written out from PREREG section 11, independently of read_m1."""
+    out = {}
+    for m in MONTHS:
+        row = {n: float("nan") for n in [x[0] for x in data_m1.MARKETS]}
+        row["UST10"] = float(np.sign(rates["us10y_end"][m] - rates["us3m_end"][m]))
+        for c in ("JPY", "GBP", "CHF", "CAD", "AUD"):
+            q = m
+            for _ in range(3):
+                q = prev(q)
+                if q in rates[c] and q in rates["us3m_avg"]:
+                    row[c] = float(np.sign(rates[c][q] - rates["us3m_avg"][q]))
+                    break
+        out[ts(m)] = row
+    return pd.DataFrame(out).T
+
+
 def ts(m):
     return pd.Timestamp(m + "-01") + pd.offsets.MonthEnd(0)
 
@@ -367,19 +409,106 @@ def t_analyse_runs(D):
     r, rf, R, RF, X, S, V, W = panel(D, "trend")
     rng = np.random.default_rng(8)
     core = pd.Series(rng.normal(0.004, 0.04, 610), index=R.index[12:622])
-    res, x = D.analyse(R, RF, COST, core=core, draws=300)
+    res, x = D.analyse(R, RF, COST, core=core, draws=300, rates=synth_rates())
     keys = {"A1", "A2", "A3", "A4", "A5", "decision", "secondary"}
     sec = {"S1_class_alone", "S2_lookback_alone", "S3_subperiods", "S4_costs", "S5_borrow_fee",
            "S6_levered_financing", "S7_without_US", "S8_long_flat", "S10_deflated_sharpe", "S11_gross_capped",
-           "S13"}
+           "S13", "S12_carry"}
     return (keys <= set(res) and sec <= set(res["secondary"]) and res["months"] == 611
-            and res["decision"]["admit"] and res["A4"]["last"] == "2026-10")
+            and res["decision"]["admit"] and res["A4"]["last"] == "2026-10"
+            and isinstance(res["secondary"]["S12_carry"], dict))
+
+
+def t_carry_hand(D):
+    """Every S12 score equals the hand version; spot checks of the start, end and hole rules."""
+    rates = synth_rates()
+    idx = pd.DatetimeIndex([ts(m) for m in MONTHS])
+    C, H = D.carry_scores(rates, idx), carry_hand(rates)[D.MARKETS]
+    same = ((C == H) | (C.isna() & H.isna())).all().all()
+    spot = (np.isfinite(C.at[ts("2026-04"), "GBP"]) and np.isnan(C.at[ts("2026-05"), "GBP"])
+            and np.isnan(C.at[ts("2002-04"), "JPY"]) and np.isfinite(C.at[ts("2002-05"), "JPY"])
+            and np.isnan(C.at[ts("1995-05"), "CAD"]) and np.isfinite(C.at[ts("1990-07"), "AUD"])
+            and C[[m for m in D.MARKETS if D.CLASS[m] in ("equity", "commodity")]].isna().all().all())
+    return bool(same and spot)
+
+
+def t_carry_lookahead(D):
+    """A score at month-end t does not move when month t's foreign and US-mean rates, or month t+1's bond rates,
+    change; it does move when month t-1's foreign rate changes sign against the US rate."""
+    rates = synth_rates()
+    idx = pd.DatetimeIndex([ts(m) for m in MONTHS])
+    base = D.carry_scores(rates, idx)
+    ok = True
+    for m, c in (("1990-03", "AUD"), ("2010-06", "GBP"), ("2015-09", "JPY")):
+        bumped = json.loads(json.dumps(rates))
+        bumped[c][m] = -bumped[c][m] + 40
+        bumped["us3m_avg"][m] = 99.0
+        nxt = MONTHS[MONTHS.index(m) + 1]
+        bumped["us10y_end"][nxt] = -50.0
+        C = D.carry_scores(bumped, idx)
+        ok &= C.at[ts(m), c] == base.at[ts(m), c] and C.at[ts(m), "UST10"] == base.at[ts(m), "UST10"]
+        flip = json.loads(json.dumps(rates))
+        flip[c][prev(m)] = rates["us3m_avg"][prev(m)] - 2 * base.at[ts(m), c]
+        ok &= D.carry_scores(flip, idx).at[ts(m), c] == -base.at[ts(m), c]
+    return bool(ok)
+
+
+def t_s12(D):
+    """S12 targets at 1990-06 from the formula (classes present: bond and the three currencies with a rate), the
+    50/50 book as the mean of the two targets, and the reported correlation."""
+    r, rf, R, RF, X, S, V, W = panel(D, "trend")
+    rates = synth_rates()
+    C = D.carry_scores(rates, R.index)
+    present, Wc = D.carry_weights(C, V)
+    t = ts("1990-06")
+    scale = 0.015 / math.sqrt(2 + 2 * 0.14)
+    i = MONTHS.index("1990-06")
+    ok = True
+    for n in D.MARKETS:
+        if n in ("UST10", "GBP", "CAD", "AUD"):
+            k = 1 if n == "UST10" else 3
+            rho = 0.38 if n == "UST10" else 0.10
+            xs = [r[n][x] - rf[x] for x in MONTHS[:i + 1] if x in r[n]]
+            want = C.at[t, n] * scale / math.sqrt(k * (1 + (k - 1) * rho)) / ewma_vol_hand(xs)
+            ok &= abs(Wc.at[t, n] - want) < 1e-12
+        else:
+            ok &= Wc.at[t, n] == 0.0
+    x = D.net_excess(D.run_book(R, RF, W, COST), RF)
+    out = D.s12(R, RF, V, W, x, COST, (), rates)
+    xc = D.net_excess(D.run_book(R, RF, Wc, COST), RF)
+    half = pd.DataFrame(0.5 * (W.fillna(0.0).values + Wc.fillna(0.0).values), index=W.index, columns=W.columns)
+    half[W.isna() & Wc.isna()] = np.nan
+    xh = D.net_excess(D.run_book(R, RF, half, COST), RF)
+    ok &= abs(out["S12d_50_50"]["mean_month"] - xh.mean()) < 1e-15
+    ok &= abs(out["S12a_carry"]["mean_month"] - xc.mean()) < 1e-15
+    ok &= abs(out["S12c_corr_with_trend"] - np.corrcoef(x.values, xc.values)[0, 1]) < 1e-12
+    ok &= out["months_scored"]["JPY"] == len(data_m1.months_between("2002-05", "2026-11"))
+    return bool(ok)
+
+
+def t_rates_record(D):
+    """The read refuses rates whose coverage differs from data_m1.json."""
+    rates = synth_rates()
+    meta = {"us": {"months": 623}}
+    real = D.data_m1.load_rates
+    D.data_m1.load_rates = lambda: (rates, meta)
+    try:
+        ok = D.load_rates({"rates": meta}) is rates
+        try:
+            D.load_rates({"rates": {"us": {"months": 622}}})
+            ok = False
+        except D.InputDefect:
+            pass
+    finally:
+        D.data_m1.load_rates = real
+    return bool(ok)
 
 
 TESTS = {f.__name__: f for f in [t_signal_hand, t_lookahead, t_weights_hand, t_entry, t_book_month_hand,
                                  t_placebo_cross, t_placebo_destroys_timing, t_panel_record, t_nw_hand, t_bootstrap,
                                  t_boot_blocks, t_decision, t_window_fold, t_r_cost, t_long_flat, t_s6,
-                                 t_core_monthly, t_alpha, t_a5, t_lock, t_analyse_runs]}
+                                 t_core_monthly, t_alpha, t_a5, t_lock, t_analyse_runs,
+                                 t_carry_hand, t_carry_lookahead, t_s12, t_rates_record]}
 
 FAULTS = [
     ("look-ahead in the signal", "trends = [np.sign(X.rolling(k, min_periods=k).sum())",
@@ -411,6 +540,17 @@ FAULTS = [
     ("long-flat ignored", "W[m] = W[m].clip(lower=0.0)", "W[m] = W[m]", "t_long_flat"),
     ("S6 financing credited", "return x - longs * 0.01 / 12", "return x + longs * 0.01 / 12", "t_s6"),
     ("core excess without bills", "x = g(ret) - g(rf)", "x = g(ret)", "t_core_monthly"),
+    ("carry look-ahead: the gap of month t", "            q = data_m1.prev_month(q)\n            back.append(q)",
+     "            back.append(q)\n            q = data_m1.prev_month(q)", "t_carry_lookahead"),
+    ("carry rate carried to t-4", "CARRY_LAGS = (1, 2, 3) ", "CARRY_LAGS = (1, 2, 3, 4) ", "t_carry_hand"),
+    ("currency gap against the US month-end", 'np.sign(f[q] - rates["us3m_avg"][q])',
+     'np.sign(f[q] - rates["us3m_end"][q])', "t_carry_hand"),
+    ("bond spread flipped", 'np.sign(rates["us10y_end"][m] - rates["us3m_end"][m])',
+     'np.sign(rates["us3m_end"][m] - rates["us10y_end"][m])', "t_carry_hand"),
+    ("markets without a carry score in the budget", "    present = C.notna() & V.notna() & (V > 0)\n",
+     "    present = V.notna() & (V > 0)\n", "t_s12"),
+    ("50/50 book adds the targets", "0.5 * W.add(Wc, fill_value=0.0)", "W.add(Wc, fill_value=0.0)", "t_s12"),
+    ("rates not checked against the record", "    if meta != rec:\n", "    if False:\n", "t_rates_record"),
     ("lock hashes not checked", "bad = [f for f in LOCKED_FILES if lock.get(\"files\", {}).get(f) != sha(root / f)]",
      "bad = []", "t_lock"),
 ]

@@ -20,20 +20,23 @@ only. `read_m1.py --read` has not been run, and it refuses to run without the lo
 | Newey–West (lag 5) and stationary bootstrap (block 12, 20,000 draws, seed 20261214); p is the larger | 7 | `newey_west`, `boot_index`, `bootstrap_p` |
 | A1–A4 and the A5 flag; or, in precision mode, the Sharpe interval against h_L and h_R | 2, 10 | `decide`, `a5_flag`, `sharpe_ci` |
 | A4: alpha on the core (P3, from French's daily file), 1976-01 – 2026-10 | 2 | `core_monthly_excess`, `alpha_on_core` |
-| S1–S11 and S13. S12 (carry) is not written yet. S14 does not apply (D7) | 11 | `secondary`, `levered`, `s9`, `deflated_sharpe` |
+| S1–S13. S14 does not apply (D7) | 11 | `secondary`, `levered`, `s9`, `deflated_sharpe` |
+| S12 carry: scores from the rates, the trend book's weights over the markets with a score, the sleeves alone, the correlation with the trend book, the 50/50 book | 11 | `carry_scores`, `carry_weights`, `s12`, `load_rates` |
 
 **Modes.**
 * `--dry` is action 16. It cuts the panel at 1978-12 before anything runs. It writes `DRY_M1.json` with scores,
   volatilities, targets, holdings, turnover and costs, never a return. Costs use the draft L table.
 * `--read` first checks `LOCK_M1.json`: the sha256 of the six locked files, the mode, h_L, h_R, the L cost per ETF,
-  the long-flat list and the owner's sign-off. Any mismatch or missing key stops it.
+  the long-flat list and the owner's sign-off. Any mismatch or missing key stops it. S12's rates are refused if
+  their coverage differs from `data_m1.json`.
 * The read then writes `RESULTS_M1.json`, commits and pushes it, and only then exits 1 on an input defect.
 
 The choices the draft left open are listed in the PREREG change log (2026-12-15, "keep the rule as written").
 
 ## Tests
 
-`python3 -I -W ignore research/multiasset/test_read.py <scratch folder>`. Last full run: in progress when this was first committed; the result is added in the next commit.
+`python3 -I -W ignore research/multiasset/test_read.py <scratch folder>`. Full run before S12 (2026-12-15): "21 tests on
+synthetic panels, 22 planted faults: all tests pass and every fault is caught". Full run with S12: in progress at this commit. Run alone, the 4 new tests pass and each of the 7 new faults is caught by its named test; the full result is added in the next commit.
 
 The tests use synthetic panels shaped like M-1's: 14 markets, 1975-01 – 2026-11, Canada from 1977-01, gold from
 2005-02. There are two kinds:
@@ -96,6 +99,54 @@ run. The fault "entry after 11 months" changes nothing in the main book, because
 
 * Alpaca status of the 14 ETFs, which sets the long-flat list, and the currency trusts' spreads. Then recompute L,
   h_L, h_R and the power table, which fixes the mode.
-* S12's carry construction, written into the PREREG.
-* The dry run (action 16), with 20 positions checked by hand against source prices; then the lock and the owner's
-  sign-off (action 17).
+* The lock and the owner's sign-off (action 17). The dry run (action 16) and S12's construction are done.
+
+## S12 carry (added 2026-12-15)
+
+The construction is in PREREG section 11. It was committed (fc4246a0) before any carry code was written or any carry
+signal computed. In short:
+* bond: sign(10-year − 3-month) on the month's last session;
+* currencies: sign(foreign 3-month − US 3-month) for month t−1, falling back to t−2 or t−3 if the foreign value is
+  missing;
+* the trend book's weights, budget, costs and window, over the markets with a carry score.
+
+The US rate is DTB3, converted to a bond-equivalent yield. It is added to the frozen folder in `DATA_M1.md`.
+
+**Tests** (synthetic rates; the starts and ends match the real series, with holes planted in AUD and CAD):
+
+| test | checks |
+|---|---|
+| `t_carry_hand` | every score equals a version written out in the test from the PREREG text; GBP scored to 2026-04 and not after; JPY from 2002-05; no CAD score in 1995-05 (four months missing); equities and gold never scored |
+| `t_carry_lookahead` | a score at t does not move when month t's foreign or US-mean rate, or month t+1's bond rates, change; it flips when month t−1's gap flips |
+| `t_s12` | the 1990-06 targets from the formula (bond + three currencies); the carry book's mean; the 50/50 book as the mean of the two targets; the reported correlation; JPY's scored months |
+| `t_rates_record` | rates whose coverage differs from `data_m1.json` are refused |
+
+Planted faults, each caught by its named test:
+* the gap of month t (a look-ahead);
+* the rate carried to t−4;
+* the US month-end used in place of the month mean;
+* the bond spread flipped;
+* markets with no carry score counted in the budget;
+* the 50/50 book adding the two targets instead of averaging them;
+* the rates check against the record switched off.
+
+**Inspection of the scores on the real rates** (signals only: no weight, no return; 1976-01 – 2026-11):
+
+| market | months scored | first | last | long | short | switches |
+|---|---|---|---|---|---|---|
+| UST10 | 611 | 1976-01 | 2026-11 | 521 | 90 | 28 |
+| JPY | 295 | 2002-05 | 2026-11 | 86 | 209 | 2 |
+| GBP | 604 | 1976-01 | 2026-04 | 482 | 122 | 32 |
+| CHF | 328 | 1999-08 | 2026-11 | 37 | 291 | 14 |
+| CAD | 611 | 1976-01 | 2026-11 | 443 | 168 | 23 |
+| AUD | 611 | 1976-01 | 2026-11 | 496 | 115 | 28 |
+
+* **The bond is short exactly when the curve is inverted:** 1978-10 – 1981-08 (three spells), 1989, 2000-07 – 12,
+  2006–07, 2019, 2020-01 – 02, 2022-10 – 2024-11 and three short spells in 2025. These match the known US inversions.
+* **JPY and CHF are mostly short,** because their rates were below the US rate. JPY is long only in the years of
+  near-zero US rates.
+* **Hand checks against raw file lines, 4 of 4 agree:**
+  * GBP 1990-06: 15.194 (1990-05) against a US mean of 8.007, so long;
+  * JPY 2008-10: 0.87 against 1.154, so short;
+  * GBP 2026-04: 3.71 (2026-01, the t−3 fallback) against 3.648, so long;
+  * UST10 2023-06: 3.81 against 5.311, so short.

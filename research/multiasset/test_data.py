@@ -228,9 +228,69 @@ def t_carry_rule(D):
         D.DATA = DATA
 
 
+# ----------------------------------------------------------------------- S12 rates (PREREG section 11, 2026-12-15)
+def raw_bey(d):
+    return 100 * 365 * (d / 100) / (360 - 91 * (d / 100))
+
+
+def raw_month(rel, month):
+    """Raw (day, value) rows of a month, missing values dropped, computed here without data_m1's parsers."""
+    return [(r[0], float(r[1])) for r in raw_rows(rel)[1:] if r[0][:7] == month and r[1] not in ("", ".")]
+
+
+def rates_defect(D, *must):
+    try:
+        D.load_rates()
+    except D.InputDefect as e:
+        return all(m in str(e) for m in must)
+    return False
+
+
+def rates_faulted(D, plant, *must):
+    c = Copy(D)
+    try:
+        plant(c)
+        return rates_defect(D, *must)
+    finally:
+        c.close()
+        D.DATA = DATA
+
+
+def t_rates_hand(D):
+    """S12 inputs against raw lines: month-end and month-mean DTB3 bond-equivalent yields, DGS10, a foreign rate."""
+    r, meta = D.load_rates()
+    ok = True
+    for m in ("1981-06", "2008-12", "2023-06", "2026-11"):
+        rows = raw_month("fred/DTB3.csv", m)
+        ok &= abs(r["us3m_end"][m] - raw_bey(rows[-1][1])) < 1e-12
+        ok &= abs(r["us3m_avg"][m] - sum(raw_bey(v) for _, v in rows) / len(rows)) < 1e-12
+        ok &= r["us10y_end"][m] == raw_month("fred/DGS10.csv", m)[-1][1]
+    ok &= r["GBP"]["1990-05"] == raw_value("fred/IR3TIB01GBM156N.csv", "1990-05-01")
+    ok &= all(len(r[k]) == 623 for k in ("us3m_end", "us3m_avg", "us10y_end"))
+    ok &= meta["GBP"]["last"] == "2026-01" and meta["JPY"]["first"] == "2002-04" and meta["CHF"]["first"] == "1999-07"
+    return ok
+
+
+def t_rates_thin(D):
+    """A month of DTB3 with fewer than 15 days is a defect (no average from a thin month)."""
+    def plant(c):
+        keep = [d for d, _ in raw_month("fred/DTB3.csv", "1990-05")][-10:]
+        c.edit("fred/DTB3.csv", drop_lines(lambda l: l.startswith("1990-05") and l.split(",")[0] not in keep))
+    return rates_faulted(D, plant, "DTB3", "fewer than 15 days")
+
+
+def t_rates_range(D):
+    def plant(c):
+        c.edit("fred/DTB3.csv", lambda t: "\n".join(
+            (l.split(",")[0] + ",300.0") if l.startswith("2000-03-1") and not l.endswith(",") else l
+            for l in t.splitlines()) + "\n")
+    return rates_faulted(D, plant, "DTB3", "outside")
+
+
 TESTS = {f.__name__: f for f in [t_clean, t_hand_values, t_gap, t_stale, t_etf_last_day, t_nonpositive,
                                  t_large_unconfirmed, t_large_confirm_needed, t_french_missing_code, t_splice_shift, t_html,
-                                 t_wrong_series, t_coverage, t_bills_range, t_carry_rule]}
+                                 t_wrong_series, t_coverage, t_bills_range, t_carry_rule,
+                                 t_rates_hand, t_rates_thin, t_rates_range]}
 
 FAULTS = [
     ("splice a month off: proxy lagged", "        return french_country(spec[1]), None\n",
@@ -259,6 +319,11 @@ FAULTS = [
     ("carry rule ignores a missing rate month", "        if missing:\n            note = {\"carry\": False",
      "        if False:\n            note = {\"carry\": False", "t_carry_rule"),
     ("ETF takes over a month late", "etf_first = min(e) ", "etf_first = next_month(min(e)) ", None),
+    ("bill discount rate not converted", "return 100 * 365 * x / (360 - 91 * x)", "return d", "t_rates_hand"),
+    ("US average taken from month-ends", '"us3m_avg": {m: sum(by[m]) / len(by[m]) for m in need}',
+     '"us3m_avg": {m: end[m] for m in need}', "t_rates_hand"),
+    ("thin-month check off", "    if thin:\n", "    if False:\n", "t_rates_thin"),
+    ("rate range check off", "if not (RATE_RANGE[0] <= v <= RATE_RANGE[1]):", "if False:", "t_rates_range"),
     ("splice check off", "if not (c0 >= MIN_SPLICE_CORR and c0 > lagged[-1] and c0 > lagged[1]):", "if False:",
      "t_splice_shift"),
 ]
