@@ -141,3 +141,9 @@ python3 -I -B research/power_review/test_ops.py
 python3 -I -B research/power_review/test_handoff.py
 python3 -I -B research/power_review/ops_review.py
 ```
+
+## Runner alert and interpreter correction
+
+15 December 2026 · [Mac Python correction](AMF_NEXT.md#mac-interpreter-correction). Use the volatility environment only for acquisition, coverage and local finish. Use the repo's .venv for private upload and readback. The 301/757 progress report at 13:10 UTC was an intermediate count. Await the completed checks.
+
+[External heartbeat check for review](../../../research/runner_check/README.md) uses the existing five-minute publisher. The draft stays outside active workflows. All 13 offline checks passed separately from the prior research and fund suites. No issue, production merge, machine setting, runner change, data read or admission decision. FileVault stays enabled. Automatic power-on alone cannot guarantee the user LaunchAgent resumes.

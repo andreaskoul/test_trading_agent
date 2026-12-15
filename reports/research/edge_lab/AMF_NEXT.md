@@ -44,3 +44,20 @@ python3 ~/.claude/hooks/with_secrets.py '"$PY" -I -B "$EDGE/research/power_revie
 After verified private recovery and the data checks, use only complete 2016–19 weeks with both endpoints by 2019-12-31. The [unsigned design](AMF_DRAFT.md) still requires an end-to-end universe, graph, calendar and cost implementation. No empirical weekly loss panel is committed. Generate that panel on the Mac first. Leave 2020–26 closed.
 
 Use a single weekly row across matched stocks for each cost scenario. Report scheduled, retained and fallback counts. Use the actual number of complete planned evaluation intervals. On the development weekly live-cost loss differences, [from_dev](../../../research/power_review/power.py) gives half the sample mean, sample SD, the dependence adjustment, forecast SE, 50% and 80% detectable effects, and normal power. Check [joint_screen](../../../research/power_review/planning.py) on live, 5 bp and gross columns resampled together. Reconcile results with the pooled condition and applicability limits. The illustrative 350-week normal thresholds alone cannot establish feasibility. Commit estimates before a signed lock. Below 0.5 the study becomes measurement only under rule 6. No new cell has been spent.
+
+## Mac interpreter correction
+
+15 December 2026
+
+**This supersedes the shared PY assumption in sections 1–2.** The Mac operator reports that the runner's volatility Python lacks the Hub client. The seed check and Mac copy of the four power-review suites at `05f7bab0` succeeded (54 collected, one optional pinned-code check skipped). Acquisition was still in progress at the last report. No completion or remote verification is implied.
+
+* Keep the running download on `$HOME/.fund-runner/venv-vol/bin/python`. Use that interpreter for coverage and the subsequent local `--finish`. Never rerun acquisition concurrently.
+* For private upload and fresh readback use the **main checkout's** `.venv/bin/python`. The two commands in section 2 refer to `$PY`. Rebind and export PY immediately before those commands in that shell, after the local step. STAGE remains the separate download checkout. EDGE remains the research copy. Use the existing redacting wrapper.
+
+```sh
+# REPO_ROOT is the absolute main checkout path on the Mac.
+export PY="$REPO_ROOT/.venv/bin/python"
+"$PY" -I -B -c 'from huggingface_hub import HfApi, hf_hub_download'
+```
+
+Record the private revision, manifest digest, snapshot digest and verified file and byte counts together. A local pass alone leaves the development gate closed.
