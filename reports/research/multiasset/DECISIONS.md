@@ -237,3 +237,12 @@ Papers:
 ## Owner answers
 
 * 2026-12-14 (in chat): clust-2 counts in N with its 2 hypotheses, and E-soft counts as 1. The ledger merge (action 3) is applied, so N = 97, and M-1's bar is N = 98 (z 3.084). D1–D3 and D5–D7 are open.
+* 2026-12-15 (in chat): "accept the 14-market book and D5 option b".
+  * **D1:** the 14-market book of `PREREG_M1.md` section 3: 7 equity indices (US, Japan, Germany, UK, France,
+    Australia, Canada), the US 10-year Treasury, 5 currencies (JPY, GBP, CHF, CAD, AUD) and gold, each traded
+    through its ETF. No broad commodities, no dollar index (UUP), no crypto. This is option (c) of D1, not the memo's
+    recommended (a).
+  * **D5:** option (b), power at least 0.5 at P2's own 2010–16 ratio of 0.55. The draft book's power is 0.52
+    (`research/multiasset/power_m1.json`); it is recomputed before the lock, and below 0.5 M-1 becomes a precision
+    estimate (PREREG_M1 section 10).
+  * Open: D2, D3, D6 (by 2027-01-15), D7 (by 2027-01-22).

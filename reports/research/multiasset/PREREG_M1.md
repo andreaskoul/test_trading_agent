@@ -18,15 +18,17 @@ An in-project draft by an AI session; nobody outside the project has reviewed it
 
 | decision | what this draft assumes | why | if the owner chooses otherwise |
 |---|---|---|---|
-| D1 instruments | **14 markets from free data:** 7 equity indices, the US 10-year Treasury, 5 currencies and gold. No broad commodities, no dollar index, no crypto. | The memo's 6-market book (D1a) has power 0.35 at the paper's ratio (section 9). Free commodity data fail the overlap study. The 5 currency trusts replace UUP and add 4 markets. | D1(a) makes M-1 a precision estimate (section 10). |
+| D1 instruments | **Decided 2026-12-15 (owner, in chat): the 14-market book.** **14 markets from free data:** 7 equity indices, the US 10-year Treasury, 5 currencies and gold. No broad commodities, no dollar index, no crypto. | The memo's 6-market book (D1a) has power 0.35 at the paper's ratio (section 9). Free commodity data fail the overlap study. The 5 currency trusts replace UUP and add 4 markets. | D1(a) makes M-1 a precision estimate (section 10). |
 | D2 direction | Long-short. | P1 and P2 are long-short; rule 5. | A long-flat book is the secondary S8; its power is not computed. |
 | D3 budget | The sleeve runs at 1.5% ex-ante volatility, with no gross cap inside the read. | The memo's largest budget that fits with E2. Sharpe barely depends on the budget (section 5). | Only the budget changes; the test does not. |
 | D4 read budget | M-1 is the only 2027 read; one decision, so N = 98. | Memo. | — |
-| D5 haircut | **Option (b):** power at least 0.5 at the paper's own 2010–16 ratio of 0.55. | Memo recommendation; no number of our own. | At (a) every book passes; at (c), half, none does (section 9). |
+| D5 haircut | **Decided 2026-12-15 (owner, in chat): option (b).** Power at least 0.5 at the paper's own 2010–16 ratio of 0.55. | Memo recommendation; no number of our own. | At (a) every book passes; at (c), half, none does (section 9). |
 | D6 crypto | Not in M-1. | Memo finding 3. | — |
 | D7 futures history | Not bought: no commodity leg. | Free spot data miss GSG by 3–8% a year (OVERLAP.md). | If bought and a broad commodity index tracks GSG or DBC, it joins as a 15th market (power 0.61). |
 
-**Three changes from the roadmap**, for the owner to accept or reject at the sign-off:
+**Three changes from the roadmap.** Change 3 was accepted with the 14-market book (2026-12-15). Change 2 follows from
+that book's data, which reach 1976 only as monthly series. Change 1 is still for the owner to accept or reject at the
+sign-off:
 1. **Trend only in the primary cell; carry is a secondary.** No paper gives a trend–carry correlation, and P3's carry
    Sharpe ratios were not scaled to our markets (memo, "not done"). A carry sleeve with an unknown δ cannot enter a
    power table. Adding a zero-Sharpe sleeve at equal risk would lower the book's Sharpe by √2.
@@ -259,3 +261,9 @@ It then does not count in N, since it cannot admit anything.
 ## Change log
 
 * 2026-12-14: draft written (Claude). Not locked.
+* 2026-12-15: owner decisions recorded (in chat: "accept the 14-market book and D5 option b"). D1 = the 14-market
+  book of section 3; D5 = option (b). With them, the read is a pass/fail read only if the book fixed at the lock
+  keeps P ≥ 0.5 at the paper's ratio (now 0.52). The power table is recomputed before the lock with the gold source
+  (section 3), each ETF's Alpaca status (section 13, item 4) and the currency trusts' spreads (item 5). If P falls
+  below 0.5 at that point, M-1 becomes the precision estimate of section 10, by this rule and without a new
+  decision. D2, D3, D6 and D7, and roadmap change 1, are open. Not locked.
