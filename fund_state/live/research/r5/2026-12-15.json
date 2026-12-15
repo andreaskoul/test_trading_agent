@@ -1,0 +1,958 @@
+{
+ "records": {
+  "GIS": {
+   "ticker": "GIS",
+   "index": "SP500",
+   "sector": "Consumer Staples",
+   "sub_industry": "Packaged Foods & Meats",
+   "last_release": "2026-09-23 11:01:47+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/40704/000162828026063141/a20260923ex99.htm",
+   "release_doc": "type EX-99",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Organic net sales growth",
+      "last_report": "Q1 organic net sales flat; NAR -3%, Pet flat, Foodservice +4%, International +4%.",
+      "guidance": "FY27 organic net sales expected down 1.5% to up 0.5%."
+     },
+     {
+      "id": "D2",
+      "name": "North America Retail recovery",
+      "last_report": "Q1 net sales -7%, organic -3%, op profit -15%; retail sales lagged by ~1 pt on retailer inventory.",
+      "guidance": null
+     },
+     {
+      "id": "D3",
+      "name": "North America Pet performance",
+      "last_report": "Q1 net sales flat, organic flat, op profit -12%; retailer inventory modest headwind.",
+      "guidance": "Expects retailer inventory low-single-digit headwind to full-year organic net sales for North America Pet."
+     },
+     {
+      "id": "D4",
+      "name": "Input costs and cost savings",
+      "last_report": "Q1 adjusted gross margin -90 bps on higher input costs; adjusted op profit -11% cc.",
+      "guidance": "FY27 at least $750M savings to offset input cost inflation and brand investments."
+     },
+     {
+      "id": "D5",
+      "name": "Foodservice and International momentum",
+      "last_report": "Q1 Foodservice organic +4%, op profit +12%; International organic +4%, op profit +14% reported.",
+      "guidance": null
+     }
+    ],
+    "guidance": "FY27: organic net sales -1.5% to +0.5%; adjusted operating profit -13% to -8% cc; adjusted diluted EPS $3.00-$3.20; FCF conversion ~95% of adjusted after-tax earnings.",
+    "kill_conditions": [
+     "Company cuts FY2027 organic net sales or EPS guidance.",
+     "North America Retail organic sales decline worsens or Pet destocking deepens.",
+     "Adjusted gross margin contracts further as input costs outpace $750M savings."
+    ]
+   },
+   "card_provider": "Relace",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 11,
+    "found": 11,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 341,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Cheerios launches ready-to-drink protein shakes with 15g protein",
+        "date": "2026-12-02",
+        "driver": "D2",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Cheerios to advertise in Super Bowl on Feb 14, 2027",
+        "date": "2026-12-08",
+        "driver": "D4",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Limited-edition Harry Potter CheeriOwls pumpkin spice cereal launched",
+        "date": "2026-12-10",
+        "driver": "D2",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Ben Irby named Chief Marketing Officer",
+        "date": "2026-12-14",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "InferenceNet",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Cheerios protein shakes launch in ready-to-drink format",
+        "date": "2026-12-02",
+        "driver": "D2",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Cheerios to advertise during Super Bowl Big Game",
+        "date": "2026-12-08",
+        "driver": "D4",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Harry Potter-themed CheeriOwls cereal limited launch",
+        "date": "2026-12-10",
+        "driver": "D2",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.85
+     },
+     "error": null,
+     "provider": "Crusoe",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [],
+      "overall": "inline",
+      "confidence": 0.75
+     },
+     "error": null,
+     "provider": "Crusoe",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "HRL",
+    "SJM",
+    "POST",
+    "TSN",
+    "KHC"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "HRL",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D5",
+        "why": "HRL's Foodservice and International growth outlook supports GIS's Foodservice and International momentum."
+       },
+       {
+        "peer": "SJM",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D4",
+        "why": "SJM's lower costs and adjusted gross profit growth suggest input cost inflation easing, supporting GIS's cost savings."
+       },
+       {
+        "peer": "POST",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Post's pet food volume declines signal weak pet category, negative for GIS's Pet performance."
+       },
+       {
+        "peer": "TSN",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D5",
+        "why": "Tyson's Prepared Foods growth suggests foodservice demand remains solid, supporting GIS's Foodservice momentum."
+       },
+       {
+        "peer": "KHC",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 2,
+        "driver": "D2",
+        "why": "KHC's North America share improvements and raised outlook suggest a competitive threat to GIS's NAR recovery."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Ionstream",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "HRL",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D5",
+        "why": "Peer sees Foodservice/International leading growth, supporting GIS momentum in those channels."
+       },
+       {
+        "peer": "SJM",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 1,
+        "driver": "D3",
+        "why": "Lower dog snack net pricing suggests pet category price pressure, a headwind to GIS Pet."
+       },
+       {
+        "peer": "POST",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Pet food volume declines signal continued weakness in GIS North America Pet, a headwind to segment performance."
+       },
+       {
+        "peer": "TSN",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D5",
+        "why": "Prepared Foods growth suggests foodservice demand resilient, modest support for GIS Foodservice momentum."
+       },
+       {
+        "peer": "KHC",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 2,
+        "driver": "D2",
+        "why": "KHC cites improving market share in North America; potential competitive pressure on GIS retail recovery."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Reka",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "KHC",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D2",
+        "why": "North America organic -3.2%, volume/mix -2.4; confirms weak NA retail demand pressuring GIS recovery."
+       },
+       {
+        "peer": "TSN",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Protein-focused results have limited read-through to GIS's packaged food drivers."
+       },
+       {
+        "peer": "POST",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Pet food and value cereal volume declines signal continued weak demand in GIS Pet and NAR."
+       },
+       {
+        "peer": "SJM",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 1,
+        "driver": "D3",
+        "why": "Lower dog snack net pricing indicates pet category pricing pressure for GIS Pet."
+       },
+       {
+        "peer": "HRL",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D5",
+        "why": "Foodservice and international led growth outlook supports GIS Foodservice and International momentum."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 1.3416407864998738,
+   "score_peer": -0.8164965809277261,
+   "score_combined": 0.9333924960360107,
+   "overall_votes": [
+    "inline",
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "",
+   "eps_estimate": 0.9441,
+   "revenue_estimate": 4756490717,
+   "fiscal": "2027Q2",
+   "report_date": "2026-12-15",
+   "cutoff": "2026-12-14 22:00:00+00:00",
+   "decided_at": "2026-12-15T02:35:37.267866+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "182f7a0c90e40de3619d87aebf25bf0d9fb1fac5",
+   "sha256": "a135573f5d1f869b6531478b7d8000b19e6a20f2a11dbde65bc227a752ea1440"
+  },
+  "NDSN": {
+   "ticker": "NDSN",
+   "index": "SP500",
+   "sector": "Industrials",
+   "sub_industry": "Industrial Machinery & Supplies & Components",
+   "last_release": "2026-08-19 20:32:10+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/72331/000007233126000052/ndsn-q320268kxex991.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Advanced Technology Solutions revenue growth",
+      "last_report": "Record sales $220M, +28% total, +31% organic; EBITDA $66M, 30% margin, +58%; driven by electronics dispense and test/inspection.",
+      "guidance": null
+     },
+     {
+      "id": "D2",
+      "name": "Medical and Fluid Solutions revenue growth",
+      "last_report": "Record sales $231M, +5% total, +11% organic ex-divestiture; EBITDA $88M, 38% margin; growth in engineered fluid solutions and medical.",
+      "guidance": null
+     },
+     {
+      "id": "D3",
+      "name": "Industrial Precision Solutions revenue growth",
+      "last_report": "Sales $367M, +5% total, +3% organic; EBITDA $130M, 35% margin, flat; strength in packaging, coatings, polymer, nonwovens.",
+      "guidance": null
+     },
+     {
+      "id": "D4",
+      "name": "Backlog and order momentum",
+      "last_report": "Backlog up 35% YoY; strong demand momentum; order entry supports increased full-year guidance.",
+      "guidance": "FY26 sales $3,035-$3,075M; adjusted EPS $11.80-$12.00; expects strong Q4 sales."
+     },
+     {
+      "id": "D5",
+      "name": "Gross and EBITDA margin",
+      "last_report": "Gross margin 55.5% vs 54.8%; EBITDA margin 32%; best-in-class margin performance maintained.",
+      "guidance": null
+     }
+    ],
+    "guidance": "FY26 sales $3,035-$3,075M; adjusted EPS $11.80-$12.00. Implies Q4 sales ~$807-$847M and adjusted EPS ~$4.10-$4.30 based on 9M results.",
+    "kill_conditions": [
+     "Backlog growth falls below 20% YoY or order entry declines.",
+     "Advanced Technology Solutions organic sales growth turns negative or below 20%.",
+     "Full-year guidance cut or Q4 sales/EPS implied below $807M/$4.10."
+    ]
+   },
+   "card_provider": "Ionstream",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 24,
+    "found": 20,
+    "share": 0.8333333333333334,
+    "missing": [
+     "4.10",
+     "4.30",
+     "807",
+     "847"
+    ]
+   },
+   "peer_defects": {},
+   "news_raw": 122,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Launched ASYMTEK Vantage XL for advanced semiconductor packaging",
+        "date": "2026-09-06",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Announced Contrinex acquisition; shares fell",
+        "date": "2026-12-11",
+        "driver": "other",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "DeepInfra",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Launched ASYMTEK Vantage XL for advanced semiconductor packaging",
+        "date": "2026-09-20",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Contrinex deal referenced; financial impact and timing unclear",
+        "date": "2026-12-11",
+        "driver": "other",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Crusoe",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Launched ASYMTEK Vantage XL for advanced semiconductor packaging",
+        "date": "2026-09-20",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Ionstream",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "DCI",
+    "PH",
+    "MIDD",
+    "ITT",
+    "GWW"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "DCI",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D5",
+        "why": "Broad industrial growth plus pricing-driven margin expansion signal favorable demand and margin conditions for Nordson."
+       },
+       {
+        "peer": "PH",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D4",
+        "why": "Record backlog and increased order rates across verticals support Nordson's backlog/order momentum and guidance."
+       },
+       {
+        "peer": "MIDD",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Commercial foodservice strength does not map to Nordson's electronics, medical/fluid, or industrial drivers."
+       },
+       {
+        "peer": "ITT",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Biopharma and flow project momentum supports Medical and Fluid Solutions demand."
+       },
+       {
+        "peer": "GWW",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Improving broad industrial demand and price inflation support Industrial Precision revenue growth."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "InferenceNet",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "DCI",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D5",
+        "why": "Pricing and volume drive margin expansion, supporting NDSN's gross/EBITDA margin outlook."
+       },
+       {
+        "peer": "PH",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D4",
+        "why": "Record backlog and increased order rates signal strong industrial demand, supporting NDSN's backlog/order momentum."
+       },
+       {
+        "peer": "MIDD",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Foodservice demand not relevant to Nordson's dispensing, fluid, or industrial end markets."
+       },
+       {
+        "peer": "ITT",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Biopharma and flow project strength signals demand for NDSN's medical/fluid solutions."
+       },
+       {
+        "peer": "GWW",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Improving industrial demand and double-digit organic growth support NDSN's industrial segment."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Reka",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "GWW",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Improving industrial demand and pricing support Industrial Precision revenue growth."
+       },
+       {
+        "peer": "ITT",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D4",
+        "why": "Strong orders and backlog support Nordson's order momentum."
+       },
+       {
+        "peer": "MIDD",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Commercial foodservice strength not directly relevant to Nordson's industrial, medical, or electronics drivers."
+       },
+       {
+        "peer": "PH",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D4",
+        "why": "Broad industrial demand and record backlog support Nordson's order momentum."
+       },
+       {
+        "peer": "DCI",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "Broad industrial demand and margin expansion support Nordson's Industrial Precision growth."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 0.8660254037844387,
+   "score_peer": 4.024922359499621,
+   "score_combined": 2.8784865835342495,
+   "overall_votes": [
+    "inline",
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "amc",
+   "eps_estimate": 3.5324,
+   "revenue_estimate": 845719230,
+   "fiscal": "2026Q4",
+   "report_date": "2026-12-15",
+   "cutoff": "2026-12-14 22:00:00+00:00",
+   "decided_at": "2026-12-15T02:33:14.761870+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "182f7a0c90e40de3619d87aebf25bf0d9fb1fac5",
+   "sha256": "6cfa732f1d44441625e45d3b4c33a12ac6f646a2b4c71868e7fab32a403385ae"
+  },
+  "TTC": {
+   "ticker": "TTC",
+   "index": "SP400",
+   "sector": "Industrials",
+   "sub_industry": "Agricultural & Farm Machinery",
+   "last_release": "2026-09-03 12:44:31+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/737758/000073775826000041/ttc09032026exhibit991.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Professional segment sales growth",
+      "last_report": "Q3 net sales rose 8.8% to $1,012.6M on higher volume, net price realization, and Tornado acquisition.",
+      "guidance": "Full-year net sales growth guided 6.3%-6.6%, raised from 4.0%-6.5%."
+     },
+     {
+      "id": "D2",
+      "name": "Professional segment margin",
+      "last_report": "Q3 segment earnings margin was 20.9%, down from 21.3%, on higher material/manufacturing costs and mix, partly offset by price/productivity/leverage.",
+      "guidance": null
+     },
+     {
+      "id": "D3",
+      "name": "Residential segment profitability",
+      "last_report": "Q3 net sales rose 8.6% to $209.3M; earnings margin improved to 5.9% from 1.9% on productivity, price, leverage, and prior-year inventory adjustments.",
+      "guidance": null
+     },
+     {
+      "id": "D4",
+      "name": "Gross margin and material costs",
+      "last_report": "Q3 gross margin was 34.1%, adjusted 35.0%, up on price, productivity, and leverage, partly offset by higher material/manufacturing costs.",
+      "guidance": null
+     },
+     {
+      "id": "D5",
+      "name": "SG&A and tax rate",
+      "last_report": "Q3 SG&A rose to 21.2% of sales on higher incentive expenses; adjusted tax rate rose to 22.4% on less favorable geographic mix.",
+      "guidance": null
+     }
+    ],
+    "guidance": "Raises FY2026 net sales growth to 6.3%-6.6% from 4.0%-6.5% and adjusted EPS to $4.60-$4.65 from $4.50-$4.62. No separate Q4 guidance.",
+    "kill_conditions": [
+     "Professional segment sales growth falls below Q3's 8.8% or segment margin drops below 20.9%.",
+     "Gross margin declines from 34.1% as material/manufacturing costs or mix outweigh price/productivity.",
+     "Full-year adjusted EPS guidance cut below $4.60 or net sales growth guided below 6.3%."
+    ]
+   },
+   "card_provider": "Wafer",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 20,
+    "found": 20,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 78,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "failed",
+     "out": null,
+     "error": "_Cut('answer cut at max_tokens 24000')",
+     "provider": null,
+     "log": {
+      "attempts": [
+       {
+        "kind": "transport",
+        "error": "_Cut('answer cut at max_tokens 24000')"
+       }
+      ],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Launched new Power Max HD two-stage snow blower series",
+        "date": "2026-09-19",
+        "driver": "Residential segment profitability",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.8
+     },
+     "error": null,
+     "provider": "DeepInfra",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Toro launches first full-size 24-inch Power Max HD two-stage snow blower series",
+        "date": "2026-09-19",
+        "driver": "D3",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    }
+   ],
+   "peers": [
+    "DE"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "DE",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Deere's Small Ag & Turf sales +10% signals improving turf/landscape demand, supporting Toro professional sales."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "InferenceNet",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "DE",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Deere's Small Ag & Turf sales rose 10%, signaling firm turf/small equipment demand, supporting Toro's professional segment sales growth."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "DeepInfra",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "DE",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Deere's Small Ag & Turf sales rose 10% with sharply higher profit, signaling improving turf/outdoor equipment demand for Toro's professional segment."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "InferenceNet",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 1.0606601717798212,
+   "score_peer": 1.414213562373095,
+   "score_combined": 1.7677669529663687,
+   "overall_votes": [
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "amc",
+   "eps_estimate": 0.9848,
+   "revenue_estimate": 1120178546,
+   "fiscal": "2026Q4",
+   "report_date": "2026-12-15",
+   "cutoff": "2026-12-14 22:00:00+00:00",
+   "decided_at": "2026-12-15T02:34:40.693188+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "182f7a0c90e40de3619d87aebf25bf0d9fb1fac5",
+   "sha256": "6316cfa9bb3f8e3347fded70d7edd6595b4de295cf8cb6952b4248b17cab5ba1"
+  }
+ },
+ "report_date": "2026-12-15",
+ "cutoff": "2026-12-14 22:00:00+00:00",
+ "version": "r5-v2",
+ "batch_sha256": "3801fc7c591473600a21fa889caf49e9680d56e50f60f0e2f3f8c67a0f1c7015",
+ "runs": [
+  {
+   "at": "2026-12-15T02:35:37.287135+00:00",
+   "version": "r5-v2",
+   "code": "182f7a0c90e40de3619d87aebf25bf0d9fb1fac5",
+   "quality": {
+    "counts": {
+     "ok": 3
+    },
+    "attempted": 3,
+    "bad": 0,
+    "bad_share": 0.0,
+    "threshold": 0.25
+   }
+  }
+ ]
+}
