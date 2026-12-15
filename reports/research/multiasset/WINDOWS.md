@@ -107,3 +107,7 @@ Consequence stated plainly: for BTC/ETH nothing between 2020-04-01 and 2026-11-3
 * The ledger records vol-1 with its out-of-sample window only; the open development windows (1995–2021 indices, 2016/2019–2021 stocks and ETFs, 2019-07-01 – 2021-12-31 crypto) are not in any ledger row (outside ledger).
 * No ledger row reads government bonds, commodities, currencies or gold; I did not search other files for such reads (not stated, not checked).
 * Part of the table is inherited from the ledger's own gaps: rows 1-3 date "2026-10-2x"; vol-1, sent-1, text-1 date "2026-11" only.
+
+## 8. Cross-branch evidence · 2026-12-15 · outside the ledger
+
+The ledger-only summary above is incomplete for independence. [PR 200, SCOPE §1](https://github.com/andreaskoul/test_trading_agent/blob/1773a60491c08b2940b88f9477252396af9f9d9b/research/xasset/SCOPE.md) identifies 13 prior uses. In particular S1 covers X1 trend on IEF, TLT, GLD, DBC and UUP in development 2003–19 and evaluation 2020–25. S6 covers FX including 1990–2003 confirmation and a 2016–26 holdout. S7 covers GC and GLD including trend from 2006 and a 2019–26 holdout. Different proxies or strategies can overlap in information. Reconcile these with PREREG_M1 §12 before claiming independent history. No inference about additional counted cells is made here. No new outcome window was opened. See [handoff](../edge_lab/STATUS.md).

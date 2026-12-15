@@ -29,3 +29,7 @@ research_notes/        notes behind the evidence review
 
 The earlier projects (the DL+RL gold agent, research protocols 1–5 and their reports)
 live on the `legacy-gold-agent` branch.
+
+## Research handoff · 15 December 2026
+
+[Testing status, offline reproduction and next checks](reports/research/edge_lab/STATUS.md) cover the crypto lab, the xa-2 eligibility audit and the M-1 pre-lock review. No fund protocol change.

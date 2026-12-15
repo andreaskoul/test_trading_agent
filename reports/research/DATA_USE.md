@@ -85,3 +85,5 @@ Owner decision (2026-12-14, in chat): clust-2 counts in N with its 2 hypotheses,
 ov-1 (2026-12-14): ETF overlap study, 2007-04 – 2026-11, 20 ETFs against long-history proxies (tracking, volatility, correlation). Data preparation; no signal, no return read; N unchanged at 97. Record: `reports/research/multiasset/OVERLAP.md`.
 
 book-check (2026-12-14): implementation check of the M-1 book engine. It re-runs the exposure study's P0 and P3 (US market 1927-06 – 2026-09, already read 2026-11-04); no new hypothesis, not a read; N unchanged at 97. Record: `reports/research/multiasset/BOOK.md`.
+
+edge-lab audit (2026-12-15) · [Testing handoff](edge_lab/STATUS.md). Prior summary statistics, published evidence and artificial fixtures only. No raw outcome window opened. No new admission hypothesis or lock. N remains 97. D6 is an unsigned measurement proposal separate from M-1.

@@ -237,3 +237,7 @@ Papers:
 ## Owner answers
 
 * 2026-12-14 (in chat): clust-2 counts in N with its 2 hypotheses, and E-soft counts as 1. The ledger merge (action 3) is applied, so N = 97, and M-1's bar is N = 98 (z 3.084). D1–D3 and D5–D7 are open.
+
+## Research update · 2026-12-15 · no owner decision
+
+See the [D6 testing queue and M-1 pre-lock review](../edge_lab/STATUS.md). The separate BTC/ETH convergence proposal is measurement only and has no allocation. The 14-market draft's modeled power of 0.518 covers A1 under its simplified assumptions. The estimated remaining cost capacity at 1.5% volatility is about 0.94 bp of NAV per year. Review the placebo, hurdle units, prior windows and power of the joint decision before lock. The D1–D7 answers recorded above stand as written.
