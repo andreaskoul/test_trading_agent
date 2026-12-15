@@ -6,6 +6,10 @@ data are frozen (actions 7 and 8), the dry run is inspected (action 16), and the
 (actions 15 and 17). Until then every number and rule here may change; each change is dated in the change log at the end.
 An in-project draft by an AI session; nobody outside the project has reviewed it.
 
+**Mode: precision estimate (section 10), decided by the owner on 2026-12-15** (change log). M-1 admits nothing and
+does not count in N, which stays at 97. Sections 2 and 7 still define what the read computes and reports; their
+bar and their "all must hold" rule no longer decide anything.
+
 **Inputs this draft rests on** (all in `reports/research/multiasset/` unless named):
 * `DECISIONS.md`: the memo's published Sharpe ratios and correlations, and options D1–D7.
 * `DATA_SOURCES.md`: which free series reach 1975.
@@ -21,7 +25,7 @@ An in-project draft by an AI session; nobody outside the project has reviewed it
 | D1 instruments | **Decided 2026-12-15 (owner, in chat): the 14-market book.** **14 markets from free data:** 7 equity indices, the US 10-year Treasury, 5 currencies and gold. No broad commodities, no dollar index, no crypto. | The memo's 6-market book (D1a) has power 0.35 at the paper's ratio (section 9). Free commodity data fail the overlap study. The 5 currency trusts replace UUP and add 4 markets. | D1(a) makes M-1 a precision estimate (section 10). |
 | D2 direction | Long-short. | P1 and P2 are long-short; rule 5. | A long-flat book is the secondary S8; its power is not computed. |
 | D3 budget | The sleeve runs at 1.5% ex-ante volatility, with no gross cap inside the read. | The memo's largest budget that fits with E2. Sharpe barely depends on the budget (section 5). | Only the budget changes; the test does not. |
-| D4 read budget | M-1 is the only 2027 read; one decision, so N = 98. | Memo. | — |
+| D4 read budget | M-1 is the only 2027 read; one decision, so N = 98. **2026-12-15: precision estimate, not counted; N stays 97.** | Memo. | — |
 | D5 haircut | **Decided 2026-12-15 (owner, in chat): option (b).** Power at least 0.5 at the paper's own 2010–16 ratio of 0.55. | Memo recommendation; no number of our own. | At (a) every book passes; at (c), half, none does (section 9). |
 | D6 crypto | Not in M-1. | Memo finding 3. | — |
 | D7 futures history | Not bought: no commodity leg. | Free spot data miss GSG by 3–8% a year (OVERLAP.md). | If bought and a broad commodity index tracks GSG or DBC, it joins as a 15th market (power 0.61). |
@@ -60,6 +64,8 @@ over bills, net of the costs and financing it would pay as traded ETFs?
   halves the power; section 9 shows that power is already marginal.
 
 **N.** The programme stands at N = 97. M-1 counts once: N = 98, bar z = 3.084 (DESIGN_RULES rule 2).
+**2026-12-15:** as a precision estimate M-1 does not count; N stays 97. A1's p is still computed against 0.10/98 and
+reported, as a measurement.
 
 ## 3. Markets and data
 
@@ -133,7 +139,8 @@ Nothing is chosen from data. The lookbacks are P2's, and averaging the three is 
 * **Costs per side** (rule 1, in the book's own units):
   * **L** (tested) = half the 30-day median spread + 1 bp, at least 2 bp. Spreads as of 2026-12-11, from
     OVERLAP.md: 2 bp for every equity ETF but EWA (3 bp), IEF and IAU. The currency trusts' spreads could not be
-    read (Invesco pages blocked), so they get 5 bp.
+    read (Invesco pages blocked), so they get 5 bp. **Read 2026-12-15 (`SPREADS_M1.md`):** FXY 2.0, FXB 6.0,
+    FXF 3.0, FXC 5.5, FXA 6.5 bp (Invesco's median spread, window not stated).
   * **R** (economic condition A2) = the larger of 5 bp and 2 × L.
 * **Engine:** `research/multiasset/book.py` at the locked commit: 14 contract tests, 18 planted faults caught
   (BOOK.md).
@@ -181,11 +188,11 @@ Bar: N = 98, z = 3.084. Window T = 50.92 years (611 months). Paper's ratio = 0.5
 
 | book | markets | Sharpe, published | h_L (Sharpe) | P, published | P, paper's ratio | P, half | P over 25 y, paper's ratio |
 |---|---|---|---|---|---|---|---|
-| draft book: 7 equity, US 10-year, 5 currencies, gold | 14 | 0.90 | 0.058 | 1.00 | 0.52 | 0.38 | 0.19 |
-| B14 without US equity (D1 option b) | 13 | 0.89 | 0.058 | 1.00 | 0.51 | 0.38 | 0.18 |
-| B14 without gold (no month-end gold before 2005) | 13 | 0.89 | 0.066 | 1.00 | 0.48 | 0.35 | 0.17 |
-| B14 plus a commodity index (needs D7) | 15 | 0.96 | 0.059 | 1.00 | 0.61 | 0.47 | 0.23 |
-| memo D1(a): six markets, one per class | 6 | 0.75 | 0.037 | 0.98 | 0.35 | 0.25 | 0.11 |
+| draft book: 7 equity, US 10-year, 5 currencies, gold | 14 | 0.90 | 0.055 | 1.00 | 0.53 | 0.39 | 0.19 |
+| B14 without US equity (D1 option b) | 13 | 0.89 | 0.055 | 1.00 | 0.52 | 0.39 | 0.19 |
+| B14 without gold (no month-end gold before 2005) | 13 | 0.89 | 0.062 | 1.00 | 0.49 | 0.36 | 0.17 |
+| B14 plus a commodity index (needs D7) | 15 | 0.96 | 0.056 | 1.00 | 0.62 | 0.47 | 0.24 |
+| memo D1(a): six markets, one per class | 6 | 0.75 | 0.036 | 0.98 | 0.35 | 0.25 | 0.12 |
 <!-- power:end -->
 
 **Reading.**
@@ -193,7 +200,8 @@ Bar: N = 98, z = 3.084. Window T = 50.92 years (611 months). Paper's ratio = 0.5
 * Power falls below 0.5 if gold has no month-end series before 2005 (0.48). It rises to 0.61 with a commodity index
   (D7).
 * The currency trusts' unread spreads cost the most. At 5 bp they are about half of h_L. Measured spreads below
-  that raise the power.
+  that raise the power. **2026-12-15:** the table now uses the measured spreads (mean 4.6 bp). The "without gold" row,
+  which applies, moves from 0.48 to 0.49: still below 0.5.
 * Under half the published value (D5c), no book here passes.
 * The memo's six-market book does not pass under D5(b).
 
@@ -207,6 +215,9 @@ as a pass/fail read:
 * **otherwise:** measurement only, with no change to capital.
 
 It then does not count in N, since it cannot admit anything.
+
+**Applied 2026-12-15 (owner, in chat: "switch M-1 to the precision estimate").** The lock file's `mode` is
+`precision`. h_L and h_R are still fixed at the lock, after the Alpaca status (section 13, item 4).
 
 ## 11. Secondary analyses (measurement only, not counted in N, no decision)
 
@@ -285,7 +296,8 @@ It then does not count in N, since it cannot admit anything.
 
 * The read writes its results, commits and pushes them, then exits non-zero if any input contract failed (CLAUDE.md
   rule 9). A failed condition A1–A4 is a result, not an error: it is recorded and the job exits 0.
-* `DATA_USE.md` gets the M-1 row with N = 98.
+* `DATA_USE.md` gets the M-1 row with N = 98. **2026-12-15:** as a precision estimate, the row records N unchanged
+  at 97.
 
 ## Change log
 
@@ -364,4 +376,17 @@ It then does not count in N, since it cannot admit anything.
      check: the API echoes the ticker in its `cusip` field, so the price ties the answer to the fund). A trust that
      fails keeps 5 bp and is reported.
   4. Frozen at first use (`research/multiasset/data/spreads_20261215/`, sha256 manifest; `SPREADS_M1.json`).
+  Not locked.
+
+* 2026-12-15: owner, in chat: "switch M-1 to the precision estimate". Recorded before the lock and before any return
+  of the window was computed with a signal.
+  1. **Why:** section 10's condition. Power is recomputed with the measured spreads (`power_m1.py`, table in section
+     9; `--check` passes). The "without gold" row, which applies since gold joins only in 2005-02, is 0.49 at the
+     paper's ratio (D5b): below 0.5. The Alpaca status (section 13, item 4) is still open, but it can only lower
+     power: a long-flat ETF trades less of its signal.
+  2. **What changes:** the read's verdict is section 10's: the 95% interval of the annual Sharpe ratio against h_L
+     and h_R. It admits nothing and changes no capital. N stays at 97, and the M-1 row of `DATA_USE.md` will say so.
+  3. **What does not change:** the book, data, costs, placebo, inference and S1–S14. A1–A5 are still computed and
+     reported, as measurements. S10 stays at N = 98, as written: it is a diagnostic of how many reads the
+     programme has run, and M-1 is one of them.
   Not locked.

@@ -98,8 +98,10 @@ run. The fault "entry after 11 months" changes nothing in the main book, because
 
 ## Before the lock (still open)
 
-* Alpaca status of the 14 ETFs, which sets the long-flat list, and the currency trusts' spreads. Then recompute L,
-  h_L, h_R and the power table, which fixes the mode.
+* Alpaca status of the 14 ETFs, which sets the long-flat list (`alpaca_m1.py`, written, not run). The currency
+  trusts' spreads are read (`SPREADS_M1.md`), and the power table is recomputed with them. **The mode is set: the
+  owner switched M-1 to the precision estimate on 2026-12-15**, so the lock file's `mode` is `precision`. h_L and
+  h_R are fixed at the lock.
 * The lock and the owner's sign-off (action 17). The dry run (action 16) and S12's construction are done.
 
 ## S12 carry (added 2026-12-15)

@@ -41,10 +41,18 @@ BEGIN, END = "<!-- power:begin -->", "<!-- power:end -->"
 MONTHS_READ = 611            # 1976-01 .. 2026-11
 SIM_MONTHS, SEED = 200_000, 20261214
 # L cost per side (PREREG_M1 section 5): half the 30-day median spread (OVERLAP.md, issuer pages, as of 2026-12-11)
-# + 1 bp, at least 2 bp; 5 bp where the spread was not read (the Invesco trusts and funds). Class value = mean.
+# + 1 bp, at least 2 bp; 5 bp where the spread was not read (UUP, DBC). Class value = mean.
 SPREAD = {"SPY": 0.0000, "EWJ": 0.0001, "EWG": 0.0002, "EWU": 0.0002, "EWQ": 0.0002, "EWC": 0.0002, "EWA": 0.0004,
           "IEF": 0.0001, "IAU": 0.0001, "EFA": 0.0001, "GSG": 0.0003}
-UNREAD = ("FXY", "FXB", "FXF", "FXC", "FXA", "UUP", "DBC")
+UNREAD = ["UUP", "DBC"]
+# The currency trusts (PREREG section 13, item 5; change log 2026-12-15): Invesco's median bid/ask spread, frozen in
+# SPREADS_M1.json. A trust whose record failed its contract stays at 5 bp.
+SPREADS_RECORD = ROOT / "reports" / "research" / "multiasset" / "SPREADS_M1.json"
+for _t, _v in json.loads(SPREADS_RECORD.read_text())["trusts"].items():
+    if "spread_pct" in _v:
+        SPREAD[_t] = _v["spread_pct"] / 100
+    else:
+        UNREAD.append(_t)
 CLASS_ETFS = {"equity": ("SPY", "EWJ", "EWG", "EWU", "EWQ", "EWC", "EWA"), "bond": ("IEF",),
               "currency": ("FXY", "FXB", "FXF", "FXC", "FXA"), "commodity": ("IAU",), "intl": ("EFA",),
               "comm2": ("GSG",)}

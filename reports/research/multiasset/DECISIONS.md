@@ -246,3 +246,4 @@ Papers:
     (`research/multiasset/power_m1.json`); it is recomputed before the lock, and below 0.5 M-1 becomes a precision
     estimate (PREREG_M1 section 10).
   * Open: D2, D3, D6 (by 2027-01-15), D7 (by 2027-01-22).
+* 2026-12-15 (in chat): "switch M-1 to the precision estimate". Recomputed power with the measured currency spreads is 0.49 for the book without gold (below 0.5 at D5b), so M-1 is section 10's precision estimate: it admits nothing and N stays 97 (PREREG_M1 change log).
