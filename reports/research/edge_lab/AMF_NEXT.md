@@ -61,3 +61,13 @@ export PY="$REPO_ROOT/.venv/bin/python"
 ```
 
 Record the private revision, manifest digest, snapshot digest and verified file and byte counts together. A local pass alone leaves the development gate closed.
+
+## Stock inputs after the ETF restore
+
+15 December 2026 · [Identity review and Mac commands](AMF_IDENTITY.md#mac-handoff) supersede the proposed seven-file queue. Use a new EDGE checkout containing the audit. Keep the acquisition and private readback sequence above. The last reported 341 of 757 ETF files at 13:27 UTC was a progress count.
+
+* Check ILMN and SKYD against the pinned archive before any repeat request. BE, P, VYLR, TWLO and OKTA are absent by filename. Verify local holdings of data and permitted scope first. Resolve the 252-session B1 input and the separate native 30-minute feed before planning warm-up downloads.
+* The five development gaps remain missing. Hold historical BBT separately. SATS needs EchoStar Class A in March–June 2026. Inspect ECHO as a candidate. The later SATS file cannot cover those dates. [Review cases](../../../research/amf_identity/priority.csv) describe 25 intervals. An unlisted interval has no default mapping.
+* Preserve the Oct 1–5 overlap and the Oct 6 PSKY → SKYD transition. The effective-date overlay has no publication-time clock. VYLR is structurally too young for B1 through the cutoff. The [proposed symmetric eligibility rule](AMF_IDENTITY.md#baseline-constraint-before-estimating-power) remains unsigned. Do not silently drop such members or substitute a zero difference.
+
+No development losses, evaluation read or confirmation decision. Return the ETF verification receipt, stock file and security exceptions, and evidence for the baseline inputs before estimating power.

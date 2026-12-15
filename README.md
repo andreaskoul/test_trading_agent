@@ -43,3 +43,5 @@ The [second testing handoff](reports/research/edge_lab/STATUS.md) records the la
 **Mac action before AMF development** · [Preserve and verify the ETF files](reports/research/edge_lab/AMF_RECOVERY.md) before removing any worktree.
 
 [Latest Mac handoff](reports/research/edge_lab/STATUS.md#latest-mac-handoff) · Original 266 ETF files verified locally. [Check the resumed acquisition and private restore](reports/research/edge_lab/AMF_NEXT.md) before 2016–19 development. P11 reviewed, MASTER cost accounting only. No live change.
+
+[AMF stock identity handoff](reports/research/edge_lab/AMF_IDENTITY.md) · Verify existing ILMN and SKYD before the stock download. Resolve ticker reuse and the short-history baseline before 2016–19 development. [Testing status](reports/research/edge_lab/STATUS.md#stock-identity-review).

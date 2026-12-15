@@ -147,3 +147,16 @@ python3 -I -B research/power_review/ops_review.py
 15 December 2026 · [Mac Python correction](AMF_NEXT.md#mac-interpreter-correction). Use the volatility environment only for acquisition, coverage and local finish. Use the repo's .venv for private upload and readback. The 301/757 progress report at 13:10 UTC was an intermediate count. Await the completed checks.
 
 [External heartbeat check for review](../../../research/runner_check/README.md) uses the existing five-minute publisher. The draft stays outside active workflows. All 13 offline checks passed separately from the prior research and fund suites. No issue, production merge, machine setting, runner change, data read or admission decision. FileVault stays enabled. Automatic power-on alone cannot guarantee the user LaunchAgent resumes.
+
+## Stock identity review
+
+15 December 2026 · [Mac checklist, filing links and baseline constraint](AMF_IDENTITY.md) · [Next actions](AMF_NEXT.md#stock-inputs-after-the-etf-restore) · [Machine summary](../../../research/amf_identity/inventory.json)
+
+1. Preserve the running ETF acquisition. The owner reported 341/757 at 13:27 UTC. Await local reconciliation and fresh private readback. This review had no access to the Mac.
+2. The pinned inventory already lists ILMN and SKYD. Verify both before repair. BE, P, VYLR, TWLO and OKTA are absent by filename. VYLR and CTVA overlap Oct 1–5. On Oct 6 CTVA and WBD leave, TWLO enters and PSKY becomes SKYD. Reconcile corporate actions before joining histories.
+3. Across 760 raw membership intervals, six same-name files have no overlap, including EchoStar's SATS in 2026. The development subset has 613 intervals, five disjoint and eight with late starts. Quarantine BBT despite date overlap. No inferred aliases or unconditional issuer approvals.
+4. VYLR has at most 42 weekdays by Nov 27, below B1's 50 complete intraday days and 200 finite daily pairs. The draft fallback assumes an available baseline. Resolve the population and native data checks before any development estimates. No signature, power estimate, outcome access or admission.
+
+**Separate M-1 update.** [The source decision](https://github.com/andreaskoul/test_trading_agent/blob/c19ed07ffa0a04775889758791a771a2756c9a46/reports/research/multiasset/DECISIONS.md#owner-answers) and [protocol](https://github.com/andreaskoul/test_trading_agent/blob/c19ed07ffa0a04775889758791a771a2756c9a46/reports/research/multiasset/PREREG_M1.md) supersede the earlier 0.518 illustration. With measured spreads the applicable power is 0.49. The owner selected a precision estimate. No admission cell is added. N remains 97. M-1 code and results are outside this commit.
+
+**Test accounting.** 24 identity checks (23 offline contracts and one pinned metadata replay) plus 126 prior research tests (24 + 40 + 8 + 27 + 9 + 8 + 10) passed, 150 total with both optional fixtures supplied. The 56 entries in five code checksum lists verified. These counts exclude runner tests, fund contracts, Mac archive checks and the separate memo arithmetic and fault checks. No test validates profitability.
