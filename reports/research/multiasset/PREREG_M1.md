@@ -223,8 +223,23 @@ It then does not count in N, since it cannot admit anything.
   against the same months at lag 0.
 * **S10** deflated Sharpe ratio at N = 98, as a diagnostic.
 * **S11** the sleeve's gross capped at 0.36 (the room with E2, D3).
-* **S12** carry, where data exist: bond term spread (10-year minus 3-month) and currency rate gaps. The construction
-  is written before the lock.
+* **S12** carry, where data exist: bond term spread (10-year minus 3-month) and currency rate gaps. Construction
+  written 2026-12-15, before any carry signal or carry return was computed (change log):
+  * **US 3-month rate:** FRED `DTB3` (daily 3-month bill, discount basis), each day converted to a bond-equivalent
+    yield, 365·d / (360 − 91·d). FRED's US interbank series (`IR3TIB01USM156N`) stops in 2020-03 and is not used.
+  * **Bond (UST10):** score at month-end t = sign(DGS10 − DTB3) on the month's last session, both daily closes.
+  * **Currencies:** score at month-end t = sign(foreign 3-month rate − US 3-month rate), both for month t−1: the
+    foreign `IR3TIB01` value for t−1 (an OECD monthly average, published during month t) and the mean of the daily
+    DTB3 bond-equivalent yields in t−1 (at least 15 days). If the foreign value for t−1 is missing, the latest value
+    of t−2 or t−3 is used, against the US mean of that same month; with none, the currency has no carry score.
+    JPY has a rate from 2002-04, CHF from 1999-07; GBP's series ends 2026-01, so GBP has no score after 2026-04.
+  * **Equities and gold** have no carry score.
+  * **The book:** the same as the trend book except for the scores. A market is present when it has a carry score and
+    a volatility. Same weights function (classes present, equal risk per class and per market), 1.5% budget, L
+    costs, financing, ETFs that run long-flat and window. sign(0) = 0.
+  * **Reported:** the carry book (S12a), the bond and currency sleeves alone (S12b), its monthly correlation with the
+    trend book (S12c), and a 50/50 book: each month's target is the mean of the two books' targets, run once, so
+    trades that offset are not paid twice (S12d). Measurement only; it changes neither A1–A5 nor the decision.
 * **S13** the placebo's own return, and the book's correlation with the core.
 * **S14** with a commodity index, if D7 buys one.
 
@@ -311,4 +326,19 @@ It then does not count in N, since it cannot admit anything.
      manifest and this file. It also holds the mode (pass_fail or precision), h_L and h_R (the Sharpe drag at the L
      and R costs, from power_m1.py recomputed at the lock), the L cost per ETF, the ETFs that run long-flat, and
      the owner's sign-off.
+  Not locked.
+
+* 2026-12-15: owner, in chat: "write the S12 carry construction". Section 11's S12 written before any carry signal or
+  carry return was computed. Two points of section 3 bear on it:
+  1. **The monthly-average ban** (section 3) is about returns and trend signals built from averaged prices, where
+     averaging creates spurious autocorrelation. A rate *level* used one month late has no such effect. The OECD
+     3-month rates exist only as monthly averages. S12's currency gaps therefore use month t−1's average, which is
+     published during month t, and trade from month-end t. The US leg is the mean of month t−1 on the same basis, so
+     both sides of the gap are averages of the same month. The bond spread uses month-end daily closes only.
+     This exception is for S12 alone. It is measurement only and not counted in N.
+  2. **One series added to the frozen folder:** FRED `DTB3`, fetched by `data_m1.py --download` in its resume mode.
+     The 36 files already saved are not fetched again, and their sha256 must still match. Contract: typed header;
+     values finite and in [−2%, 25%]; a month-end within 7 days of every month-end from 1975-01 to 2026-11; at least
+     15 days in every month. Values after 2026-11-30 are never read. The frozen file is FRED's current vintage. Later
+     revisions of the OECD rates are not modelled (disclosure).
   Not locked.
