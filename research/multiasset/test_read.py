@@ -380,18 +380,22 @@ def t_a5(D):
 
 
 def t_lock(D):
-    """--read refuses without a lock, with a changed file, or with a key missing; a lock that matches passes."""
+    """--read refuses without a lock, with a changed file, with a key missing, or with an h_L that is not the power
+    table's lock row; a lock that matches passes."""
     tmp = Path(tempfile.mkdtemp(dir=SCRATCH))
+    row = json.loads((ROOT / "research/multiasset/power_m1.json").read_text())["lock_row"]
     lock = {"files": {f: D.sha(ROOT / f) for f in D.LOCKED_FILES}, "mode": "pass_fail", "cost_L": {},
-            "long_flat": [], "h_L": 0.0, "h_R": 0.0, "owner_signoff": "test"}
+            "long_flat": [], "h_L": row["h_L"], "h_R": row["h_R"], "owner_signoff": "test"}
     refused = 0
-    for case in ("missing", "changed", "key"):
+    for case in ("missing", "changed", "key", "h"):
         p = tmp / f"{case}.json"
         L = json.loads(json.dumps(lock))
         if case == "changed":
             L["files"]["research/multiasset/book.py"] = "0" * 64
         if case == "key":
             del L["owner_signoff"]
+        if case == "h":
+            L["h_L"] = row["h_L"] + 0.001
         if case != "missing":
             p.write_text(json.dumps(L))
         try:
@@ -400,7 +404,7 @@ def t_lock(D):
             refused += 1
     good = tmp / "good.json"
     good.write_text(json.dumps(lock))
-    return refused == 3 and D.check_lock(good, ROOT)["mode"] == "pass_fail"
+    return refused == 4 and D.check_lock(good, ROOT)["mode"] == "pass_fail"
 
 
 def t_analyse_runs(D):
@@ -551,6 +555,8 @@ FAULTS = [
      "    present = V.notna() & (V > 0)\n", "t_s12"),
     ("50/50 book adds the targets", "0.5 * W.add(Wc, fill_value=0.0)", "W.add(Wc, fill_value=0.0)", "t_s12"),
     ("rates not checked against the record", "    if meta != rec:\n", "    if False:\n", "t_rates_record"),
+    ("lock h_L not checked against the power table", "    if abs(lock[\"h_L\"] - row[\"h_L\"]) > 1e-12 or",
+     "    if False and abs(lock[\"h_L\"] - row[\"h_L\"]) > 1e-12 or", "t_lock"),
     ("lock hashes not checked", "bad = [f for f in LOCKED_FILES if lock.get(\"files\", {}).get(f) != sha(root / f)]",
      "bad = []", "t_lock"),
 ]
