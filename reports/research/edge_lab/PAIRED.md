@@ -56,3 +56,31 @@ At N = 98 a one-sided normal test needs (3.084227 + 0.841621)/√n weekly long-r
 [Volatility read](https://github.com/andreaskoul/test_trading_agent/blob/c409464c3b79c22c35857252a0e4d71f5634e150/research/volforecast/RESULT_VOL_NOTES.md). Short-horizon C1 helped on some equity index ETFs, global indices and crypto. The stock comparison deteriorated in 2026. A variance result does not identify a return edge.
 
 Keep a single five-session diagnostic only inside the same paired collection. On an **existing independent** eligible nonstock exposure with time-aligned S0 and C1 forecasts of the same units, define w* = w × min(1, σ_S0 / σ_C1). The cap is a proposed no-increase convention. Keep the sign and account for turnover. Compare variance forecast loss, tracking, tail risk, cash and cost on identical dates. No gate or composite selection. Exclude individual stocks, stock-hedge SPY and the frozen core. A quoted index alone is not an executable instrument. No qualifying standalone leg was established, so this diagnostic is inactive. Do not create a position to enable it.
+
+## Retire the proposed net comparison
+
+**This section supersedes the proposed 52-interval comparison and collection work above. Keep turnover and modeled trading costs only.** Do not build a net-return capture pipeline, add a sizing arm to it, score new returns, or modify the signed [IC programme](https://github.com/andreaskoul/test_trading_agent/blob/182f7a0c90e40de3619d87aebf25bf0d9fb1fac5/reports/research/PREREG_quant_transformers.md). Preserve earlier prototypes as historical records. No new portfolio arm or backfill.
+
+### Two checks using the earlier comparison
+
+[Prior summary](https://github.com/andreaskoul/test_trading_agent/blob/7d5da5ded62921cccbd58823a156967be7f17c11/research/tree/L4_exploit/RESULT.json) · [estimator](https://github.com/andreaskoul/test_trading_agent/blob/7d5da5ded62921cccbd58823a156967be7f17c11/research/tree/L4_exploit/run.py) · [reproduction](ops_20261215.json). The old B0 was plain deciles, B1 used 10/30 hysteresis. Both were whole-fund portfolios with stock gross 0.6 before cap effects. The proposed forward S1 uses 10/20 and stock gross 1.0 at sleeve level. The scale below is an informative sensitivity, with no claim of equal tracking error.
+
+* Directly from the published volatilities and correlation 0.99776289, the matched standard deviation is σ₀√(2(1−ρ)) = **149.66 bp/year**. The unmatched difference has SD 156.40 bp/year.
+* The matched mean difference was −48.4887 bp/year, Newey–West t −0.762212 across 302 weeks. The corresponding annualized long-run SD is |−48.4887/−0.762212| × √(302/52) = **153.31 bp**. Conditional on that scale persisting, the normal 95% half-width is ±300.48 bp after one year. Reaching ±52 bp needs about **33.39 years** (34 complete years).
+* The **precision** condition ±52 bp permits 26.53 bp annual long-run SD over a year. The separate **power** illustration of 12.62 bp assumes a true 52 bp annual gain, estimated SD and 80% detection power at N=98. Both ceilings are far below the earlier scale. The old comparison cannot furnish a precise effect size for 10/20.
+* Gross book turnover fell by 14.3944× per year. Modeled cost fell by 71.97 bp/year at 5 bp per side. These are historical 10/30 savings against B0. A trading cost reduction alone does not establish a positive net return.
+
+### Current 10/20 shadow · cost accounting only
+
+Five pinned forward records give four adjacent scheduled rebalances before the missing Dec 10 decision. Count absolute stock target changes plus absolute SPY hedge changes, consistent with [SPX](https://github.com/andreaskoul/test_trading_agent/blob/182f7a0c90e40de3619d87aebf25bf0d9fb1fac5/research/quant_trials/spx_forward.py). The Nov 19 to Dec 3 interval spans the Thanksgiving holiday. No initial build, terminal sale, annualization, realized fills, forecasting or return calculation.
+
+| Quantity | Four rebalances, Oct 29 → Dec 3 |
+|---|---:|
+| Total absolute turnover | 8.9137× |
+| Cost at 5 bp per side | 44.57 bp |
+| SPY hedge component | 13.80 bp (31.0%) |
+| Saving relative to plain S0 | Unavailable |
+
+Only S1 is observed for this exact book. S0 full-precision targets and betas are absent. Leave savings null unless both same-decision target books exist. No reconstruction from rounded scores. Four rebalances cannot establish a stable population average. Future accounting can use existing holdings records, with no model or job changes.
+
+Run [ops_review.py](../../../research/power_review/ops_review.py) with `--archive "$L4" --research-data "$RESEARCH"` on the [pinned snapshots](../../../research/power_review/ops_inputs.json). No arguments reproduces the older summary arithmetic alone.

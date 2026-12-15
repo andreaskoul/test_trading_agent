@@ -113,3 +113,31 @@ python3 -I -B research/power_review/planning.py
 ## First action on the Mac
 
 15 December 2026 · [Protect the 15-minute ETF cache](AMF_RECOVERY.md) before further AMF work. The reported 266 files are still inside the volforecast worktree. Preservation, hashes and exact missing symbols remain unverified here. Keep the source in place. The nine offline recovery tests use fictional files.
+
+## Latest Mac handoff
+
+15 December 2026 · Supersedes the earlier open tasks on this page. [Run these next checks after the active download](AMF_NEXT.md). **No new admission read. N stays 97.**
+
+1. **Recovery verified on the Mac.** [The receipt](AMF_RECOVERY.md) covers 266 files, 85,919,860 bytes and the 491 missing names. The Mac session resumed acquisition separately. Leave it running. Reconcile all 757 files and preserve a fresh snapshot. Verify the private-store revision by restoring it separately before cleanup or using the data for development.
+2. **AMF development still pending.** [Stock inventory](stocks_20261215.json) finds 611 historical member symbols, 606 with some same-ticker membership overlap. Resolve the other five, check point-in-time identities, calendars, real bar masks, the eligible ETF universe and live cost inputs. Only 2016–19 may inform power. No outcome result or signature exists.
+3. **P11 re-check complete.** [Second review](P11_RECHECK_20261215.md#outage-explained-on-15-december) clears the previously unresolved operational finding based on the owner log report and recorded positions. Preserve the skipped sessions. Recommend automatic restart after power loss, with a LaunchAgent check after login. No machine setting, runner or fund change.
+4. **Retire the proposed net P&L shadow.** [Cost accounting only](PAIRED.md#retire-the-proposed-net-comparison). Prior comparison implies ±300 bp in a year at its historical noise scale. Four current rebalances cost a modeled 44.57 bp. Current savings versus plain S0 are unobserved. Leave the existing IC test untouched.
+
+### Test counts and reproducibility
+
+| Scope | Passed with pinned code | Without the optional code comparison |
+|---|---:|---:|
+| Four research suites at 2ce6e4fa (24 + 40 + 8 + 27) | 99 | 98 passed, 1 skipped |
+| Separate fund contracts on main 182f7a0c (10 + 13 + 4 + 17) | 44 | Separate checkout required |
+| New cache preservation tests | 9 | 9 |
+| New operations and cost tests | 8 | 8 |
+| New inventory and restore tests | 10 | 10 |
+
+The earlier **143** was the combined 99 research tests with `--code` and 44 separate fund tests. This branch now has 126 research tests with that comparison enabled, plus the 44 separate contracts. Do not count the second invocation without the optional argument as another suite. The real private restore still requires the Mac. The tests use artificial direct and sharded files.
+
+```sh
+python3 -I -B research/power_review/test_preserve.py
+python3 -I -B research/power_review/test_ops.py
+python3 -I -B research/power_review/test_handoff.py
+python3 -I -B research/power_review/ops_review.py
+```

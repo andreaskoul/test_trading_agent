@@ -32,3 +32,17 @@ python3 -I -B research/power_review/preserve_etfs.py --amf "ROOT/.claude/worktre
 * Return only the snapshot digest, total verified count, missing count and exceptions to the testing log. The acquisition shortlist was computed over full years. Reconcile the point-in-time development universe separately before relying on 2016–19 coverage.
 
 `python3 -I -B research/power_review/test_preserve.py` runs nine offline tests on invented byte containers, including 266 of 757, index loss, source mutation, corruption, conflicts and repeatability. They establish copy behavior only.
+
+## Mac recovery receipt
+
+**Initial preservation completed on the Mac. This supersedes the pending flag above.** The owner ran the pinned command and an independent `--verify`, both exit 0. The source remains intact. No unfinished files or exceptions were reported for this snapshot. No raw file or symbol list was sent to this branch.
+
+| Field | Mac receipt |
+|---|---|
+| Snapshot | `389ccb885858322ffb481d894c7cd22daa8afc35f841b9a6c5ec6b012a5f1474` |
+| Bytes in 266 bar files | 85,919,860 |
+| Shortlist | Pinned hash matched, 757 IDs |
+| Missing at preservation | 491 IDs in local `missing.txt` |
+| Independent disk copy | Pending private-store verification |
+
+The approved remaining download was reported started in a separate seeded checkout. Its completion is unknown here. **Do not launch a second downloader.** Keep both sources and the recovery snapshot. The [next checks](AMF_NEXT.md) take over after the existing process finishes.
