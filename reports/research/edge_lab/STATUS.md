@@ -72,3 +72,40 @@ No new strategy is validated. The D6 and microstructure components are research 
 3. **Passive routing remains a design.** No required crypto orders means zero possible current fund contribution. Do not make trades or delay hedges to manufacture an order stream.
 
 Run `python3 -I -B research/feed_checks/check.py` for eight additional offline checks. The two earlier suites remain unchanged. The new [single-feed checker](../../../research/feed_checks/receipts.py) distinguishes quote age from a new message in each interval. Use it only on an authorized file and retain any coverage exceptions. Neither checker certifies fills, matched clocks or a profitable strategy. The fund and N = 97 are unchanged.
+
+## Current research queue
+
+Power review of 15 December 2026.
+
+**This section replaces the earlier order of work.** Start with the P11 evidence and the hedge input audit. No free-data return-model test, purchase, trade, forward job, new outcome read, new lock or change to N = 97. The ledger records the operational replay separately.
+
+| Order | Work | What the testing session can do |
+|---|---|---|
+| 1 | [P11 release re-check](P11_RECHECK_20261215.md) | 20/20 widths and size scalars reproduced exactly. Four report windows pending. The old halt was resolved. Confirm the Dec 10 `no_live_run` against local receipts and broker reconciliation before clearing D. A weekly SPX green status also describes a Dec 4 start for the Dec 11 slot. |
+| 2 | [AMF hedge pre-registration draft](AMF_DRAFT.md) | [Dec 1 amendment](https://github.com/andreaskoul/test_trading_agent/blob/c409464c3b79c22c35857252a0e4d71f5634e150/research/amf/PLAN_AMF.md) already specifies 2020-01-02 through 2026-11-27 with 2026 separate. Audit actual 15-minute files and expected membership, rebuild as-of B1, then obtain a development power table. No evaluation or predictive return test. |
+| 3 | [Paired MASTER measurement](PAIRED.md) | S1 hysteresis is already in the forward H5 book. Test the capture contract offline. Full-precision eligibility, scores and hedge inputs must be frozen before execution. Keep old records intact. No promise of adequate net-return precision within two quarters. |
+| 4 | Nonstock volatility sizing | One dormant diagnostic in the same design. No stocks, core or hedge changes, no qualifying independent leg established. |
+| 5 | Other return models | Leave the announcement premium evaluation unused. D6 stays a [measurement proposal](../../../research/edge_lab/DRAFT.md) with an illustrative three-year 95% half-width of 6.4 percentage points. Keep passive routing dormant. No spending. Revisit [paid intraday data](DATA_COSTS.md) only for a specified usable slice with rights, timestamp and execution evidence, signed terms and credible power above 80% after costs and dependence. |
+
+The [prior earnings-risk study](../../../research/eventrisk/PLAN.md) reported t 9.2 for the five-day forecast improvement and relative position variance 0.915, t 9.5. Today's replay checks implementation. It supplies no profit evidence.
+
+### What the power threshold means
+
+For a single next cell, z = 3.084227. Under the known-variance, independent-normal approximation, years for 80% power = (3.084227 + 0.841621)² / S², where S is the true annualized excess over the tested hurdle divided by its volatility. At S = 0.5, 0.75, 1 and 1.5 the minima are **61.65, 27.40, 15.41 and 6.85 years** (round up to 62, 28, 16 and 7 full years). For an S&P comparison use the information ratio of the net active return against the total-return benchmark. The standalone Sharpe answers a different question. A risk test cannot validate alpha. Count common dates, estimate dependence and report paired uncertainty. A panel of 500 names is not 500 independent experiments each week.
+
+The repository uses 0.10/N at a lock and Holm inside families. Refresh the inclusive N at signing. The moving denominator alone does not guarantee 10% family-wise control over an indefinitely extended sequence of looks. Keep the existing rules, document the number of looks and resolve any longer-run error budget with the owner before changing policy.
+
+**M-1 remains separate.** [Current source draft](https://github.com/andreaskoul/test_trading_agent/blob/1f11a1ac078089ef62b28481a4101a45870abf49/reports/research/multiasset/PREREG_M1.md) and [input freeze](https://github.com/andreaskoul/test_trading_agent/blob/1f11a1ac078089ef62b28481a4101a45870abf49/reports/research/multiasset/DATA_M1.md) supersede earlier action status. D5(b) is decided. With the earlier 0.43848 net Sharpe assumption and 611 months, model power is 0.518. For 80% in that approximation it takes about 80.16 years at that effect, or a 0.55018 net Sharpe at the existing length. A miss would be weak evidence. Recompute the signed design's full joint sensitivity before lock. Leave the owner's 0.5 threshold unchanged.
+
+### Reproduce offline
+
+Use the detached checkout instructions above. For the new tests use Python with NumPy, pandas and SciPy. Set CODE to a clean snapshot of [182f7a0c](https://github.com/andreaskoul/test_trading_agent/tree/182f7a0c90e40de3619d87aebf25bf0d9fb1fac5) and AMF to a clean snapshot of [c409464c](https://github.com/andreaskoul/test_trading_agent/tree/c409464c3b79c22c35857252a0e4d71f5634e150). They are separate source trees. Never switch the fund's runner checkout for this work.
+
+```sh
+(cd research/power_review && sha256sum -c SHA256SUMS)
+python3 -I -B research/power_review/test_review.py --code "$CODE"
+python3 -I -B research/power_review/power.py "$AMF/research/amf/AMF_MANIFEST.json"
+python3 -I -B research/power_review/planning.py
+```
+
+[Normal power and inventory](power_20261215.json) · [small-sample power](paired_power_20261215.json) · [separate pinned P11 reproduction](P11_RECHECK_20261215.md). Without `--code`, the test suite skips one comparison with the pinned rank function. On the pinned inputs 27 new tests, 44 fund contract checks and the previous 24 + 40 + 8 offline checks passed. The new research kernels operate on supplied arrays and synthetic fixtures. Integration, prospective capture and a signed inference plan remain outstanding.
