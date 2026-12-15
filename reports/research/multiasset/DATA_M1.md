@@ -202,7 +202,12 @@ The `DATA_USE.md` row is `data-m1` (data preparation, N unchanged).
 ## Not done
 
 * Alpaca status of the 14 ETFs (no keys in this container), and the currency trusts' spreads: PREREG section 13,
-  items 4 and 5.
+  items 4 and 5. The Alpaca check is written (`alpaca_m1.py`; "12 tests, 9 planted faults: all tests pass
+  and every fault is caught") but not run. To run it on the owner's machine:
+  `python3 ~/.claude/hooks/with_secrets.py 'python3 -I research/multiasset/alpaca_m1.py --check'`.
+  To run it in a cloud session: an Alpaca paper key saved as a network secret for `paper-api.alpaca.markets` (Basic:
+  key ID as username, secret as password), then `--check --proxy-auth`. The test answers are shaped on Alpaca's
+  documented asset schema; the first real answers become the fixture.
 
 ## S12 rates (added 2026-12-15; PREREG section 11)
 

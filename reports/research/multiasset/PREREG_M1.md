@@ -264,7 +264,10 @@ It then does not count in N, since it cannot admit anything.
 3. Frozen manifest and `DATA_USE.md` row (action 8). **Done 2026-12-15:** `research/multiasset/data/m1_20261215/manifest.json`, row `data-m1`.
 4. Alpaca: for each of the 14 ETFs, tradable, shortable and easy-to-borrow, checked through the redacting wrapper.
    An ETF that is not easy-to-borrow runs long-flat in the read and in the fund (memo D2). This is fixed before the
-   power table is final.
+   power table is final. **Script written 2026-12-15, not yet run:** `research/multiasset/alpaca_m1.py` (tests:
+   `test_alpaca.py`). Rule: both directions if active, tradable, shortable and easy to borrow; long-flat if
+   tradable but not shortable or hard to borrow; a defect (owner's decision) if inactive, not tradable or a typed
+   field is missing. The first read is frozen in `ALPACA_M1.json`. No Alpaca key could be given to the cloud session.
 5. The currency trusts' spreads, read from a source that opens. L and the power table are recomputed before the
    lock, never after.
 6. The read script (`read_m1.py`) with its own contract tests and planted faults: a look-ahead in the signal, a
