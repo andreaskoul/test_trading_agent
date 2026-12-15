@@ -347,8 +347,9 @@ It then does not count in N, since it cannot admit anything.
      revisions of the OECD rates are not modelled (disclosure).
   Not locked.
 
-* 2026-12-15: owner, in chat: "start the currency trusts' spreads check" (section 13, item 5). Source and rule, fixed
-  before the five figures were recorded and before L or the power table was recomputed:
+* 2026-12-15: owner, in chat: "start the currency trusts' spreads check" (section 13, item 5). Source and rule, written
+  before the figures were frozen and before L or the power table was recomputed. The five figures had been seen
+  once in a probe while finding the source; the rule does not depend on them (it is section 5's formula):
   1. **Source:** Invesco's own data service (`dng-api.invesco.com`, the `priceListing` record that its product pages
      render), field `medianBidAskSpread` (percent, two decimals), dated by `effectiveDate`. The pages' script needs
      a browser; the API answers the same record directly.
