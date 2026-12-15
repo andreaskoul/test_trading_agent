@@ -246,7 +246,7 @@ It then does not count in N, since it cannot admit anything.
 1. The owner's answers to D1–D7, recorded in DECISIONS.md, and this draft amended to match.
 2. Data downloaded under the contracts (action 7). The gold source chosen by section 3's rule. Each currency's
    carry rule recorded. **Done 2026-12-15:** `DATA_M1.md`, `research/multiasset/data_m1.json` (status ok).
-3. Frozen manifest and `DATA_USE.md` row (action 8).
+3. Frozen manifest and `DATA_USE.md` row (action 8). **Done 2026-12-15:** `research/multiasset/data/m1_20261215/manifest.json`, row `data-m1`.
 4. Alpaca: for each of the 14 ETFs, tradable, shortable and easy-to-borrow, checked through the redacting wrapper.
    An ETF that is not easy-to-borrow runs long-flat in the read and in the fund (memo D2). This is fixed before the
    power table is final.

@@ -190,8 +190,12 @@ pass/fail read.
 `python3 -I -W ignore research/multiasset/data_m1.py --check` rebuilds `data_m1.json` from the frozen files and fails
 if it differs.
 
+## Freeze (action 8)
+
+`manifest.json` (36 files, sha256 each, French files included) is committed; its own sha256 is in `data_m1.json`.
+The `DATA_USE.md` row is `data-m1` (data preparation, N unchanged).
+
 ## Not done
 
 * Alpaca status of the 14 ETFs (no keys in this container), and the currency trusts' spreads: PREREG section 13,
   items 4 and 5.
-* Freeze record (action 8): the manifest exists. The sha256 of `manifest.json` is in `data_m1.json`.
