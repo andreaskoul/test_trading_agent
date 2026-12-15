@@ -36,7 +36,8 @@ The choices the draft left open are listed in the PREREG change log (2026-12-15,
 ## Tests
 
 `python3 -I -W ignore research/multiasset/test_read.py <scratch folder>`. Full run before S12 (2026-12-15): "21 tests on
-synthetic panels, 22 planted faults: all tests pass and every fault is caught". Full run with S12: in progress at this commit. Run alone, the 4 new tests pass and each of the 7 new faults is caught by its named test; the full result is added in the next commit.
+synthetic panels, 22 planted faults: all tests pass and every fault is caught". Full run with S12 (2026-12-15): "25 tests on
+synthetic panels, 29 planted faults: all tests pass and every fault is caught" (exit 0).
 
 The tests use synthetic panels shaped like M-1's: 14 markets, 1975-01 – 2026-11, Canada from 1977-01, gold from
 2005-02. There are two kinds:
