@@ -87,3 +87,5 @@ ov-1 (2026-12-14): ETF overlap study, 2007-04 – 2026-11, 20 ETFs against long-
 book-check (2026-12-14): implementation check of the M-1 book engine. It re-runs the exposure study's P0 and P3 (US market 1927-06 – 2026-09, already read 2026-11-04); no new hypothesis, not a read; N unchanged at 97. Record: `reports/research/multiasset/BOOK.md`.
 
 data-m1 (2026-12-15): M-1 data download and content checks (action 7): 14 markets, 1975-01 – 2026-11, French, FRED and ETF files frozen in `research/multiasset/data/m1_20261215/` (French files hashed, not committed). Market and bill returns were built and checked for coverage, splices and large months; no signal, no strategy return; N unchanged at 97. Record: `reports/research/multiasset/DATA_M1.md`.
+
+dry-m1 (2026-12-15): M-1 dry run (action 16). Scores, volatilities, targets and costs for month-ends 1975-12 – 1978-12, computed from the frozen panel's 1975-01 – 1978-12 returns; no market or book return printed, saved or examined; 20 targets checked by hand. Not a read; N unchanged at 97. Record: `reports/research/multiasset/DRY_M1.md`.

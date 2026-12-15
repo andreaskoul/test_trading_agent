@@ -256,7 +256,8 @@ It then does not count in N, since it cannot admit anything.
    splice in the wrong month, a placebo that uses the market's own score. **Written 2026-12-15:** `research/multiasset/read_m1.py` and
    `test_read.py` (`READ_SCRIPT_M1.md`). Not yet run on the window: `--read` refuses without the lock.
 7. Dry run on 1976–1978 (action 16): positions and costs only, no returns shown. 20 positions checked by hand
-   against the source prices.
+   against the source prices. **Done 2026-12-15:** `DRY_M1.md`; 20 of 20 targets agree with an independent
+   recomputation from the source files (`research/multiasset/dry_check_m1.py`).
 8. Lock (action 17): sha256 of code, data and this file; the owner's sign-off.
 
 ## 14. Records and gate
