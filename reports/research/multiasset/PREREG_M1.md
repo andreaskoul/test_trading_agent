@@ -253,7 +253,8 @@ It then does not count in N, since it cannot admit anything.
 5. The currency trusts' spreads, read from a source that opens. L and the power table are recomputed before the
    lock, never after.
 6. The read script (`read_m1.py`) with its own contract tests and planted faults: a look-ahead in the signal, a
-   splice in the wrong month, a placebo that uses the market's own score.
+   splice in the wrong month, a placebo that uses the market's own score. **Written 2026-12-15:** `research/multiasset/read_m1.py` and
+   `test_read.py` (`READ_SCRIPT_M1.md`). Not yet run on the window: `--read` refuses without the lock.
 7. Dry run on 1976–1978 (action 16): positions and costs only, no returns shown. 20 positions checked by hand
    against the source prices.
 8. Lock (action 17): sha256 of code, data and this file; the owner's sign-off.
@@ -286,4 +287,27 @@ It then does not count in N, since it cannot admit anything.
   3. **Carry:** GBP, CAD and AUD add their foreign rate (the month's rate ÷ 1200); JPY and CHF are spot only.
   4. **A4 window:** French's daily file, frozen at the 202610 vintage, ends 2026-10-30, so the core has no 2026-11
      return. A4 is estimated on 1976-01 – 2026-10. A1–A3 keep 1976-01 – 2026-11.
+  Not locked.
+* 2026-12-15: owner, in chat: "keep the rule as written, start the read script". The gold rule stands as applied.
+  `read_m1.py` written and tested on synthetic panels only; no window return was computed. Points the draft left
+  open, fixed now by the script (`READ_SCRIPT_M1.md`):
+  1. sign(0) = 0. A market has a score once it has 12 monthly returns. This holds for every lookback, including
+     S2's 1-month lookback alone.
+  2. A placebo partner with no score yet (Canada before 1977-12, gold before 2006-01) gives market i a weight of 0.
+     Market i still counts in its class's budget, so the placebo's budgets equal the book's.
+  3. The first trade is at 1975-12. Its cost is added to 1976-01, so the window's 611 months carry every cost.
+  4. A4: OLS of the sleeve's monthly excess return on the core's, 1976-01 – 2026-10. The core is P3, run through
+     `check_exposure.engine` (2 bp per unit traded, borrowing at bills + 1%), compounded to calendar months, less
+     French's daily bills compounded. The Newey–West t (lag 5) is reported, not tested.
+  5. Section 10's interval is the percentile interval of the annual Sharpe ratio over the same 20,000 stationary
+     bootstrap draws as A1.
+  6. S1: each class alone, built the same way with that class as the only class present. S6: the base net excess
+     less 1%/12 on the long gross held over the month. S9: daily closes on SPY's calendar; a missing day carries
+     the last price. Bills are spread evenly over the month's sessions, and the month-end targets come from the
+     monthly panel. S10: the deflated Sharpe ratio in monthly units, N = 98, with null variance 1/T. S12 (carry):
+     the construction is still to be written before the lock. S14: not run (D7).
+  7. The lock file (`LOCK_M1.json`) holds the sha256 of read_m1.py, book.py, data_m1.py, data_m1.json, the data
+     manifest and this file. It also holds the mode (pass_fail or precision), h_L and h_R (the Sharpe drag at the L
+     and R costs, from power_m1.py recomputed at the lock), the L cost per ETF, the ETFs that run long-flat, and
+     the owner's sign-off.
   Not locked.
