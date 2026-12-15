@@ -39,7 +39,8 @@ The choices the draft left open are listed in the PREREG change log (2026-12-15,
 synthetic panels, 22 planted faults: all tests pass and every fault is caught". Full run with S12 (2026-12-15): "25 tests on
 synthetic panels, 29 planted faults: all tests pass and every fault is caught" (exit 0). After the lock-row check (2026-12-15:
 `check_lock` refuses h_L or h_R that differ from `power_m1.json`'s `lock_row`; `t_lock` gained that case and a 30th
-planted fault, caught when run alone): full run in progress at that commit; the result is added in the next one.
+planted fault, caught when run alone): full run (2026-12-15): "25 tests on synthetic panels,
+30 planted faults: all tests pass and every fault is caught" (exit 0).
 
 The tests use synthetic panels shaped like M-1's: 14 markets, 1975-01 – 2026-11, Canada from 1977-01, gold from
 2005-02. There are two kinds:
