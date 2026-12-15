@@ -39,3 +39,5 @@ The [second testing handoff](reports/research/edge_lab/STATUS.md) records the la
 [Current data readiness and cost review](reports/research/edge_lab/DATA_COSTS.md) · BTC/ETH feed coverage first, opening breakout on hold, passive routing deferred. [Testing handoff](reports/research/edge_lab/STATUS.md) includes the offline checks.
 
 **Latest research queue · 15 December 2026.** [Power review and handoff](reports/research/edge_lab/STATUS.md#current-research-queue) supersedes the earlier crypto-first priority. [P11 operational check](reports/research/edge_lab/P11_RECHECK_20261215.md) · [AMF hedge draft](reports/research/edge_lab/AMF_DRAFT.md) · [paired MASTER design](reports/research/edge_lab/PAIRED.md). Research only. No live change or new admission.
+
+**Mac action before AMF development** · [Preserve and verify the ETF files](reports/research/edge_lab/AMF_RECOVERY.md) before removing any worktree.

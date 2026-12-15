@@ -109,3 +109,7 @@ python3 -I -B research/power_review/planning.py
 ```
 
 [Normal power and inventory](power_20261215.json) · [small-sample power](paired_power_20261215.json) · [separate pinned P11 reproduction](P11_RECHECK_20261215.md). Without `--code`, the test suite skips one comparison with the pinned rank function. On the pinned inputs 27 new tests, 44 fund contract checks and the previous 24 + 40 + 8 offline checks passed. The new research kernels operate on supplied arrays and synthetic fixtures. Integration, prospective capture and a signed inference plan remain outstanding.
+
+## First action on the Mac
+
+15 December 2026 · [Protect the 15-minute ETF cache](AMF_RECOVERY.md) before further AMF work. The reported 266 files are still inside the volforecast worktree. Preservation, hashes and exact missing symbols remain unverified here. Keep the source in place. The nine offline recovery tests use fictional files.
