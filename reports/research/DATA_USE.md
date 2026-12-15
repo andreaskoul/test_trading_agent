@@ -91,3 +91,5 @@ data-m1 (2026-12-15): M-1 data download and content checks (action 7): 14 market
 dry-m1 (2026-12-15): M-1 dry run (action 16). Scores, volatilities, targets and costs for month-ends 1975-12 – 1978-12, computed from the frozen panel's 1975-01 – 1978-12 returns; no market or book return printed, saved or examined; 20 targets checked by hand. Not a read; N unchanged at 97. Record: `reports/research/multiasset/DRY_M1.md`.
 
 s12-scores (2026-12-15): M-1 S12 carry scores (PREREG section 11, construction committed first in fc4246a0) computed from the frozen rates for month-ends 1976-01 – 2026-11 and inspected (counts, inversion spells, 4 hand checks). Rates only: no volatility, weight, market return or book return computed or examined. Not a read; N unchanged at 97. Record: `reports/research/multiasset/READ_SCRIPT_M1.md` (S12).
+
+spreads-m1 (2026-12-15): M-1 currency trusts' median bid/ask spreads (Invesco data service, as of 2026-12-14) and Yahoo closes for 2026-11-30 – 2026-12-15, frozen in `research/multiasset/data/spreads_20261215/` for the cost input L. No signal, no strategy return; N unchanged at 97. Record: `reports/research/multiasset/SPREADS_M1.md`.

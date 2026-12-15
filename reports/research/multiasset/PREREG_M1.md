@@ -269,7 +269,9 @@ It then does not count in N, since it cannot admit anything.
    tradable but not shortable or hard to borrow; a defect (owner's decision) if inactive, not tradable or a typed
    field is missing. The first read is frozen in `ALPACA_M1.json`. No Alpaca key could be given to the cloud session.
 5. The currency trusts' spreads, read from a source that opens. L and the power table are recomputed before the
-   lock, never after.
+   lock, never after. **Read 2026-12-15:** `SPREADS_M1.md`, status ok 5 of 5. Median spreads (window not
+   stated by Invesco) FXY 0.02%, FXB 0.10%, FXF 0.04%, FXC 0.09%, FXA 0.11%; L 2.0, 6.0, 3.0, 5.5, 6.5 bp (mean
+   4.6 bp, draft 5 bp). L and the power table are not yet recomputed (item 4 is still open).
 6. The read script (`read_m1.py`) with its own contract tests and planted faults: a look-ahead in the signal, a
    splice in the wrong month, a placebo that uses the market's own score. **Written 2026-12-15:** `research/multiasset/read_m1.py` and
    `test_read.py` (`READ_SCRIPT_M1.md`). Not yet run on the window: `--read` refuses without the lock. S12 added
