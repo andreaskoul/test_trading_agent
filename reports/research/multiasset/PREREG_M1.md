@@ -346,3 +346,19 @@ It then does not count in N, since it cannot admit anything.
      15 days in every month. Values after 2026-11-30 are never read. The frozen file is FRED's current vintage. Later
      revisions of the OECD rates are not modelled (disclosure).
   Not locked.
+
+* 2026-12-15: owner, in chat: "start the currency trusts' spreads check" (section 13, item 5). Source and rule, fixed
+  before the five figures were recorded and before L or the power table was recomputed:
+  1. **Source:** Invesco's own data service (`dng-api.invesco.com`, the `priceListing` record that its product pages
+     render), field `medianBidAskSpread` (percent, two decimals), dated by `effectiveDate`. The pages' script needs
+     a browser; the API answers the same record directly.
+  2. **One deviation from section 5:** Invesco labels it "Median bid/ask spread" and states no window. The trusts
+     are grantor trusts, not 1940-Act funds, so the SEC's 30-day median rule does not bind them. The figure is used
+     as the spread in L's formula all the same (half the spread + 1 bp, at least 2 bp), with this gap disclosed.
+     Its two decimals bound each trust's L to within ±0.25 bp.
+  3. **Contract per trust:** a JSON object; `effectiveDate` within 7 days of the read; `medianBidAskSpread` a number
+     in [0, 1]; `closingPrice` within 0.1% of Yahoo's unadjusted close for the same ticker and day (the identity
+     check: the API echoes the ticker in its `cusip` field, so the price ties the answer to the fund). A trust that
+     fails keeps 5 bp and is reported.
+  4. Frozen at first use (`research/multiasset/data/spreads_20261215/`, sha256 manifest; `SPREADS_M1.json`).
+  Not locked.
