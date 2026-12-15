@@ -62,3 +62,13 @@ If the checkout was made at `fbc6b216`, fetch the branch again and use a fresh d
 | B · Crypto execution | Check passive queue depletion, cancellation races, residual crossings, signed fees and required-notional weights against all three controls. | An independent stream of eligible orders, own acknowledgements or market-by-order validation, latency and account costs. Never delay a D6 hedge or a closing auction. |
 
 No new strategy is validated. The D6 and microstructure components are research prototypes. Keep all outcome windows closed until each applicable registration, owner approval, implementation, data contract and lock is complete. Neither A nor B is an M-1 cell. No new count, capital, live orders or change to the fund.
+
+## Data readiness review · 15 December 2026
+
+**This order supersedes the earlier testing priorities.** [Vendor prices, coverage evidence and clock checks](DATA_COSTS.md). No subscription, account access, trial, market replay or new pre-registration. Current proposed spend is $0.
+
+1. **D6 first for a data audit.** Existing minute spot candles, futures metrics and funding records cannot establish bid/ask sizes at 250 ms intervals. Verify separate quote archives or prospective collection, venue and collateral terms. The proposed three-year window is prospective. Its owner decision remains open. Initial free samples can establish schema and some clock properties only.
+2. **Park the stock outcome test.** The 41.6% and Sharpe 2.81 headline is in-sample, with a volume filter selected on that period and up to 4× exposure. The gate requires every relevant update within a second. Delayed historical SIP is available at a free tier, but point-in-time selection, receipt clocks, short availability, unused locate fees and execution remain unresolved. Include all matched control sessions in any cost estimate. Do not write a new pre-registration on these assumptions.
+3. **Passive routing remains a design.** No required crypto orders means zero possible current fund contribution. Do not make trades or delay hedges to manufacture an order stream.
+
+Run `python3 -I -B research/feed_checks/check.py` for eight additional offline checks. The two earlier suites remain unchanged. The new [single-feed checker](../../../research/feed_checks/receipts.py) distinguishes quote age from a new message in each interval. Use it only on an authorized file and retain any coverage exceptions. Neither checker certifies fills, matched clocks or a profitable strategy. The fund and N = 97 are unchanged.

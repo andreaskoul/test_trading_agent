@@ -89,3 +89,5 @@ book-check (2026-12-14): implementation check of the M-1 book engine. It re-runs
 edge-lab audit (2026-12-15) · [Testing handoff](edge_lab/STATUS.md). Prior summary statistics, published evidence and artificial fixtures only. No raw outcome window opened. No new admission hypothesis or lock. N remains 97. D6 is an unsigned measurement proposal separate from M-1.
 
 microstructure design (2026-12-15) · [Stock breakout and execution audit](edge_lab/MICROSTRUCTURE.md). Published tables, archived summaries, prospective power examples and fictional ticks only. Two unsigned research ideas. No market window read, lock or admission decision. N unchanged at 97.
+
+data readiness (2026-12-15) · [Cost review and timing checks](edge_lab/DATA_COSTS.md). Public vendor terms and file-size tables, prior coverage documents and invented quote streams only. No raw outcome read or new registration. N remains 97.
