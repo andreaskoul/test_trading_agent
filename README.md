@@ -33,3 +33,5 @@ live on the `legacy-gold-agent` branch.
 ## Research handoff · 15 December 2026
 
 [Testing status, offline reproduction and next checks](reports/research/edge_lab/STATUS.md) cover the crypto lab, the xa-2 eligibility audit and the M-1 pre-lock review. No fund protocol change.
+
+The [second testing handoff](reports/research/edge_lab/STATUS.md) records the later D1/D5 decisions, the [opening breakout and order execution prototypes](research/microstructure/DESIGN.md) and a [seven-project GitHub audit](reports/research/edge_lab/MICROSTRUCTURE.md). Both checks run offline.

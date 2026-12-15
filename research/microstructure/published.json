@@ -1,0 +1,181 @@
+{
+  "basis": "Already published aggregates only. No trades, market data, or model fits.",
+  "repositories": {
+    "hsaeed22058/strategy-backtest": {
+      "commit": "f90d5f55d512c08c88bff43253a3170d2009ce12",
+      "date": "2026-07-23T07:28:18Z"
+    },
+    "MK27MK/orb_paper_reproduction": {
+      "commit": "1b9ed102c224c5ef9101218490de2cbde73120af",
+      "date": "2026-09-25T09:57:12Z"
+    },
+    "atsez/lob-order-flow-imbalance": {
+      "commit": "7bdfd60991f760ea18cc0f3959180cc1f8ce088b",
+      "date": "2026-11-16T10:11:21Z"
+    },
+    "lucaspaulien/crypto-market-making": {
+      "commit": "5b2c936b6d5085cb90962e22e9c5ce09de1c59f8",
+      "date": "2026-10-20T12:07:10Z"
+    },
+    "nkaz001/hftbacktest": {
+      "commit": "5f3ec40b2afb764e0fea112f941ed85523ef4e88",
+      "date": "2025-12-23T15:31:05Z"
+    },
+    "mericck/QQQ-Opening-Range-Breakout": {
+      "commit": "27fab3095be85c1a2f5ce15c959362d4c7abf601",
+      "date": "2026-10-13T13:32:48Z"
+    },
+    "zwmjj/funding-rate-arb": {
+      "commit": "b06dc3ac3453b08edfb430b527a1e0a408d42a63",
+      "date": "2026-09-20T04:58:56Z"
+    }
+  },
+  "qqq": [
+    {
+      "strategy": "baseline",
+      "trades": 928,
+      "win_rate": 0.4665948275862069,
+      "avg_r": 0.07009638880203618,
+      "total_r": 65.04944880828958,
+      "profit_factor": 1.1558910399428346,
+      "max_drawdown_r": 25.543837182725298
+    },
+    {
+      "strategy": "primary",
+      "trades": 906,
+      "win_rate": 0.4260485651214128,
+      "avg_r": 0.0742333651862202,
+      "total_r": 67.2554288587155,
+      "profit_factor": 1.145874932637566,
+      "max_drawdown_r": 30.757816603642176
+    },
+    {
+      "strategy": "walk_forward",
+      "trades": 789,
+      "win_rate": 0.4512040557667934,
+      "avg_r": 0.07628611568197381,
+      "total_r": 60.18974527307734,
+      "profit_factor": 1.1608529288427312,
+      "max_drawdown_r": 13.471784235411217
+    }
+  ],
+  "qqq_cost": {
+    "round_trip_cost": 0.04,
+    "trades": 906,
+    "avg_r": 0.05345969847992657,
+    "total_r": 48.434486822813476,
+    "std_r": 1.296005477019392,
+    "standard_error_iid": 0.04305689798497553,
+    "max_drawdown_r": 31.9149326031595
+  },
+  "qqq_block": [
+    {
+      "round_trip_cost": 0.04,
+      "block_length": 5,
+      "observed_avg_r": 0.05345969847992657,
+      "ci_lower_95": -0.02283977398228095,
+      "ci_upper_95": 0.1367702405127662,
+      "bootstrap_se": 0.04072607853281225,
+      "fraction_means_above_zero": 0.9142,
+      "median_max_dd": 27.5268162084031,
+      "p95_max_dd": 51.340852432568454
+    },
+    {
+      "round_trip_cost": 0.04,
+      "block_length": 10,
+      "observed_avg_r": 0.05345969847992657,
+      "ci_lower_95": -0.0236022869318052,
+      "ci_upper_95": 0.1381485697164964,
+      "bootstrap_se": 0.041678165259440805,
+      "fraction_means_above_zero": 0.9132,
+      "median_max_dd": 27.407781020073173,
+      "p95_max_dd": 52.66902977250225
+    },
+    {
+      "round_trip_cost": 0.04,
+      "block_length": 20,
+      "observed_avg_r": 0.05345969847992657,
+      "ci_lower_95": -0.023823534801061724,
+      "ci_upper_95": 0.13325485599397877,
+      "bootstrap_se": 0.039856290419230715,
+      "fraction_means_above_zero": 0.9188,
+      "median_max_dd": 27.183611744897934,
+      "p95_max_dd": 50.61804370227263
+    }
+  ],
+  "xrp": {
+    "config": "fixed_5",
+    "volume_usd": 335559.51704,
+    "spread_capture": 176.14086999999938,
+    "adverse_selection": -266.24154000000004,
+    "inventory_carry": 528.9379000000032,
+    "fees": 0,
+    "net": 438.8372300000026,
+    "fills": 548,
+    "net_bp_of_volume": 13.077776302428385,
+    "gross_bp_of_volume": 13.077776302428385,
+    "days_positive": 6,
+    "sharpe_hourly_annualised": 11.654471365665279,
+    "max_drawdown": 211.92535500000122,
+    "mean_abs_inventory_lots": 3.577242387902256,
+    "inventory_std_lots": 4.608525622683461,
+    "share_at_price": 0.13138686131386862,
+    "share_crossed": 0.07116788321167883,
+    "share_trade_through": 0.7974452554744526,
+    "net_bp_fee_zero": 13.077776302428385,
+    "net_bp_fee_binance_vip0_maker_2bp": 11.077776302428385,
+    "net_bp_fee_rebate_0.5bp": 13.577776302428385
+  },
+  "btc": [
+    {
+      "config": "touch",
+      "net_bp_fee_zero": -0.7778680815811827,
+      "net_bp_fee_binance_vip0_maker_2bp": -2.7778680815811825
+    },
+    {
+      "config": "naive_symmetric",
+      "net_bp_fee_zero": -0.1778457702404012,
+      "net_bp_fee_binance_vip0_maker_2bp": -2.1778457702404013
+    },
+    {
+      "config": "avellaneda_stoikov_alpha",
+      "net_bp_fee_zero": -0.4775129602855732,
+      "net_bp_fee_binance_vip0_maker_2bp": -2.477512960285573
+    },
+    {
+      "config": "as_alpha_latency_50",
+      "net_bp_fee_zero": -0.5247594397250506,
+      "net_bp_fee_binance_vip0_maker_2bp": -2.5247594397250506
+    }
+  ],
+  "ofi30": {
+    "n": 20709,
+    "gross_bp": 0.858,
+    "spread_bp": 0.016,
+    "fees_bp": 10
+  },
+  "paper": {
+    "url": "https://arxiv.org/pdf/2502.18625",
+    "table": 4,
+    "model": "logistic",
+    "threshold": 0.24,
+    "net_bp": 0.71,
+    "rebate_bp_each": 0.5,
+    "round_trips_day": 327,
+    "days_approx": 3.5,
+    "stdev_bp": 13.69,
+    "p_vs_naive": 0.016,
+    "grid_extrema": {
+      "logistic": {
+        "max_return_bp": 1.21,
+        "max_at": 0.26,
+        "lowest_p": 0.016
+      },
+      "forest": {
+        "max_return_bp": 0.59,
+        "max_at": 0.34,
+        "lowest_p": 0.0078
+      }
+    }
+  }
+}

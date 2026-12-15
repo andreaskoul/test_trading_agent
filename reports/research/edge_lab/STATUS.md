@@ -42,3 +42,23 @@ Use the [current 14-market draft](../multiasset/PREREG_M1.md) and its [power JSO
 * Prior windows extend beyond the ledger-only map. See the [dated addition](../multiasset/WINDOWS.md) and address the overlap in section 12. Earlier inspection alone does not determine the hypothesis count. Cap any integrated book on total netted positions at each decision, not on average available room.
 
 The calculations here are diagnostic. Only the owner can amend the draft decisions.
+
+## Second handoff · 15 December 2026 · read this before starting
+
+**Concurrent M-1 update.** On the source branch, [the owner's recorded decisions](https://github.com/andreaskoul/test_trading_agent/blob/a6cea0c42a75eab16920ea482caa4cd85224263f/reports/research/multiasset/DECISIONS.md#owner-answers) and the [updated unsigned draft](https://github.com/andreaskoul/test_trading_agent/blob/a6cea0c42a75eab16920ea482caa4cd85224263f/reports/research/multiasset/PREREG_M1.md#change-log) at `a6cea0c4` supersede the D1/D5 open flags in the original snapshot. D1 is the 14-market book. D5 is option (b), requiring power ≥ 0.5 at P2's own 0.55 ratio. Recompute before locking with gold source, ETF availability and currency trust spreads. Below 0.5 the read converts to the section 10 precision estimate. D2, D3 and D6 remain open for 15 January 2027, D7 for 22 January. Roadmap change 1 remains open. Follow the source branch for subsequent owner decisions. This branch neither merges it nor changes its pre-registration.
+
+**Next testing work.** Run the D6 archive checker above, then run the following in the same detached checkout.
+
+```bash
+python3 -I -B research/microstructure/check.py
+```
+
+If the checkout was made at `fbc6b216`, fetch the branch again and use a fresh detached worktree at the new tip. The second checker runs 40 tests with the Python standard library. The [seven-project audit](MICROSTRUCTURE.md) explains the research case. The [complete draft](../../../research/microstructure/DESIGN.md) defines signal timing, controls, power and remaining data contracts.
+
+| Question | Work ready to run offline | Before a real test |
+|---|---|---|
+| D6 BTC/ETH basis convergence | Reproduce the prior eligibility fault and the paired-leg synthetic checks. This remains the first crypto measurement candidate. | Verify coverage, authorized venue and fee tier, funding, collateral, gap risk and owner D6 decision. |
+| A · US stock selection | Replay the one-second flow veto at the first five-minute range break. Check 20 fixed slots, stop gaps, missed winners, calendar wealth and exposure controls. | Point-in-time universe and shorts, received trade/quote feed, actual order path, all-day cash and SPY total return, explicit halt exits and matched controls. |
+| B · Crypto execution | Check passive queue depletion, cancellation races, residual crossings, signed fees and required-notional weights against all three controls. | An independent stream of eligible orders, own acknowledgements or market-by-order validation, latency and account costs. Never delay a D6 hedge or a closing auction. |
+
+No new strategy is validated. The D6 and microstructure components are research prototypes. Keep all outcome windows closed until each applicable registration, owner approval, implementation, data contract and lock is complete. Neither A nor B is an M-1 cell. No new count, capital, live orders or change to the fund.

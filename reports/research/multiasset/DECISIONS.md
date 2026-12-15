@@ -241,3 +241,7 @@ Papers:
 ## Research update · 2026-12-15 · no owner decision
 
 See the [D6 testing queue and M-1 pre-lock review](../edge_lab/STATUS.md). The separate BTC/ETH convergence proposal is measurement only and has no allocation. The 14-market draft's modeled power of 0.518 covers A1 under its simplified assumptions. The estimated remaining cost capacity at 1.5% volatility is about 0.94 bp of NAV per year. Review the placebo, hurdle units, prior windows and power of the joint decision before lock. The D1–D7 answers recorded above stand as written.
+
+## Later source-branch decision · 2026-12-15
+
+For the latest owner answers at handoff, follow [the owner's recorded decisions](https://github.com/andreaskoul/test_trading_agent/blob/a6cea0c42a75eab16920ea482caa4cd85224263f/reports/research/multiasset/DECISIONS.md#owner-answers) and the [updated unsigned draft](https://github.com/andreaskoul/test_trading_agent/blob/a6cea0c42a75eab16920ea482caa4cd85224263f/reports/research/multiasset/PREREG_M1.md#change-log) at `a6cea0c4`. They supersede the D1 and D5 open flags on this snapshot. D1 accepts the 14-market book. D5 accepts option (b) with the 0.5 power floor at P2's 0.55 ratio. D2, D3, D6, D7 and roadmap change 1 are still open there. This is a pointer only. The branches remain separate and the draft is unlocked.
