@@ -271,6 +271,18 @@ class Job:
 RESTORE = """git fetch -q origin +refs/heads/fund-data:refs/remotes/origin/fund-data 2>/dev/null || exit 0
 for p in {paths}; do git checkout origin/fund-data -- "$p" 2>/dev/null || echo "fund-data has no $p yet"; done"""
 
+# For jobs that trade (2026-12-16): a failed fetch is retried, then fails the step; the checkout must succeed; and the
+# restored state must hold a weekly book and the lifecycle book (fund/state_check.py). RESTORE's silent `exit 0` let
+# the 12-16 lifecycle run sleep 4.5 hours on an empty state, crash at the news checks and publish an empty dashboard.
+RESTORE_REQUIRED = """ok=""
+for attempt in 1 2 3; do
+  if git fetch -q origin +refs/heads/fund-data:refs/remotes/origin/fund-data; then ok=1; break; fi
+  echo "fund-data fetch failed (attempt $attempt)"; sleep "${{RESTORE_RETRY_SLEEP:-15}}"
+done
+if [ -z "$ok" ]; then echo "fund-data fetch failed 3 times: fund state not restored"; exit 1; fi
+for p in {paths}; do git checkout origin/fund-data -- "$p"; done
+python fund/state_check.py fund_state/live"""
+
 COMMIT_EXEC = """git config user.name 'fund-bot'; git config user.email 'fund-bot@users.noreply.github.com'
 FD="$RUNNER_TMP/fd"; pushed=""
 for attempt in 1 2 3; do
@@ -432,14 +444,16 @@ def job_execute(j, a):
 
 def job_lifecycle(j, a):
     plan = a.mode == "plan"
-    j.step("Restore fund state", RESTORE.format(paths="fund_state"))
+    restored = j.step("Restore fund state (required)", RESTORE_REQUIRED.format(paths="fund_state")) == 0
     j.step(f"Protocol 7 lifecycle trade{' (plan: no orders)' if plan else ''}",
            f"python fund/lifecycle.py trade{' --plan' if plan else ''}")
-    if not plan:
+    if not plan and restored:            # without the restored state the ledger would publish an empty dashboard
         j.step("Position ledger (Excel)", "python fund/ledger.py", when="always", allow_fail=True)
         j.step("Commit lifecycle records", COMMIT_EXEC.format(copy=COPY_EXEC, msg="lifecycle trade"), when="always")
     issue(j, "Fund: lifecycle trade problem",
-          'echo "The Protocol 7 trade needs attention."; cat fund_state/live/execution/problems.txt 2>/dev/null || true')
+          'echo "The Protocol 7 trade needs attention."; cat fund_state/live/execution/problems.txt 2>/dev/null || true; '
+          'python fund/state_check.py fund_state/live >/dev/null 2>&1 || echo "Fund state was not restored: nothing was '
+          'decided or sent. Re-run before the news checks (20 min before the close): python fund/local/runner.py run lifecycle"')
 
 
 def job_prices(j, a):
