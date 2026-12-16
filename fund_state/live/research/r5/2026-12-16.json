@@ -1,0 +1,1084 @@
+{
+ "records": {
+  "JBL": {
+   "ticker": "JBL",
+   "index": "SP500",
+   "sector": "Information Technology",
+   "sub_industry": "Electronic Manufacturing Services",
+   "last_release": "2026-09-30 11:32:16+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/898293/000162828026063890/jbl-20260930ex991.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "AI infrastructure revenue growth",
+      "last_report": "Q4 revenue $10.6B; FY26 revenue $36.0B, up 21%; significant AI infrastructure growth.",
+      "guidance": "Q1 FY27 revenue $10.6B-$11.4B; FY27 revenue $44.5B, up 24%, on accelerating AI demand."
+     },
+     {
+      "id": "D2",
+      "name": "Core operating margin",
+      "last_report": "Q4 core operating income $675M; FY26 core operating margin expanded 40 bps.",
+      "guidance": "Q1 FY27 core operating income $592M-$652M; FY27 core operating margin 6.1%, up 30 bps."
+     },
+     {
+      "id": "D3",
+      "name": "Diversified end markets",
+      "last_report": "FY27 outlook cites solid growth in automotive, healthcare, energy infrastructure, defense/aerospace, warehouse/retail automation.",
+      "guidance": "FY27 revenue $44.5B, up 24%, reflects diversified portfolio and accelerating AI demand."
+     },
+     {
+      "id": "D4",
+      "name": "New capacity ramp",
+      "last_report": "Brought critical new capacity online; committed business supporting new capacity.",
+      "guidance": "FY27 revenue $44.5B and adjusted free cash flow ~$1.6B support capacity investments."
+     },
+     {
+      "id": "D5",
+      "name": "Adjusted free cash flow",
+      "last_report": "FY26 adjusted free cash flow more than $1.5B.",
+      "guidance": "FY27 adjusted free cash flow ~$1.6B."
+     }
+    ],
+    "guidance": "Q1 FY27: revenue $10.6B-$11.4B; GAAP operating income $481M-$541M; GAAP EPS $2.78-$3.18; core operating income $592M-$652M; core EPS $3.80-$4.20. FY27: revenue $44.5B; core operating margin 6.1%; core EPS $17.55; adjusted free cash flow ~$1.6B.",
+    "kill_conditions": [
+     "Q1 FY27 revenue below $10.6B or core EPS below $3.80.",
+     "FY27 revenue guidance cut below $44.5B or core operating margin below 6.1%.",
+     "AI infrastructure demand slowdown or order pushouts reported."
+    ]
+   },
+   "card_provider": "Wafer",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 21,
+    "found": 21,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 203,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Jabil signs non-binding MoU with Adani for 50-50 AI manufacturing JV in India",
+        "date": "2026-11-25",
+        "driver": "D4",
+        "direction": 1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "InferenceNet",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Jabil signs non-binding India AI MoU/JV with Adani",
+        "date": "2026-11-25",
+        "driver": "D4",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Nvidia reinstates Jensen Huang as CEO, boosting AI investment confidence",
+        "date": "2026-11-23",
+        "driver": "D1",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.8
+     },
+     "error": null,
+     "provider": "DeepInfra",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Signs non-binding MoU with Adani for 50-50 AI data center hardware manufacturing JV",
+        "date": "2026-11-25",
+        "driver": "D4",
+        "direction": 0,
+        "size": 2,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.8
+     },
+     "error": null,
+     "provider": "InferenceNet",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "SANM",
+    "IPGP",
+    "FN"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "SANM",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Sanmina shows strong AI/cloud and diversified EMS demand, supporting JBL's AI infrastructure growth outlook."
+       },
+       {
+        "peer": "IPGP",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "IPG's laser and industrial results are not directly relevant to JBL's EMS drivers."
+       },
+       {
+        "peer": "FN",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "Fabrinet's record AI/optical revenue growth and strong guidance signal strong AI infrastructure demand."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Ionstream",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "SANM",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "Sanmina reports broad-based growth, strong Cloud/AI infrastructure demand, and 27% FY27 revenue growth outlook, supporting JBL's AI revenue acceleration."
+       },
+       {
+        "peer": "IPGP",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D3",
+        "why": "IPG sees improved industrial demand and defense/semiconductor growth, modestly supporting JBL's diversified end markets."
+       },
+       {
+        "peer": "FN",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "Fabrinet's record revenue, 51% growth, and strong Q2 guidance signal robust AI/optical demand, supporting JBL's AI infrastructure growth."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "FN",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Record revenue +51% and strong guidance signal robust AI/optical infrastructure demand, supporting Jabil's AI revenue growth."
+       },
+       {
+        "peer": "IPGP",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D3",
+        "why": "Double-digit growth in industrial, defense and semiconductor markets suggests healthy diversified end-market demand for Jabil."
+       },
+       {
+        "peer": "SANM",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "Direct EMS peer sees broad-based growth and strong AI/cloud demand, corroborating Jabil's accelerating AI infrastructure outlook."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "DeepInfra",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 0.0,
+   "score_peer": 3.0,
+   "score_combined": 1.5,
+   "overall_votes": [
+    "inline",
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "bmo",
+   "eps_estimate": 4.0907,
+   "revenue_estimate": 11029594910,
+   "fiscal": "2027Q1",
+   "report_date": "2026-12-16",
+   "cutoff": "2026-12-15 22:00:00+00:00",
+   "decided_at": "2026-12-16T02:32:04.549624+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "182f7a0c90e40de3619d87aebf25bf0d9fb1fac5",
+   "sha256": "b4a129c980e574b852faddef0bdfbb62af7cf41b230d3e83a3454442ed7a2bdf"
+  },
+  "LEN": {
+   "ticker": "LEN",
+   "index": "SP500",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Homebuilding",
+   "last_release": "2026-09-16 20:42:59+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/920760/000162828026062287/ex991-2026831x8kq3.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "New orders / demand",
+      "last_report": "Q3 new orders fell 9% to 20,879; mortgage rates ~6.8% and higher since; consumer confidence declined; market deteriorated.",
+      "guidance": "Q4 new orders 19,500-20,500."
+     },
+     {
+      "id": "D2",
+      "name": "Deliveries / volume",
+      "last_report": "Q3 deliveries fell 3% to 20,840, within 20,500-21,500 guidance; starts and sales pace 4.1 homes per community per month.",
+      "guidance": "Q4 deliveries 22,000-23,000; full-year 2026 deliveries ~80,000-81,000, down from prior 82,000-83,000."
+     },
+     {
+      "id": "D3",
+      "name": "Average sales price / incentives",
+      "last_report": "Q3 ASP $372,000, down 3% y/y, with ~12.0% incentives and base price adjustments to sustain volume amid affordability constraints.",
+      "guidance": "Q4 ASP $370,000-$380,000."
+     },
+     {
+      "id": "D4",
+      "name": "Gross margin",
+      "last_report": "Q3 gross margin 15.8%, improved sequentially; lower revenue per square foot and higher land costs partly offset by lower construction costs.",
+      "guidance": "Q4 gross margin 15.5%-16.0%."
+     },
+     {
+      "id": "D5",
+      "name": "SG&A / cost efficiency",
+      "last_report": "Q3 SG&A 9.2% of home sales, up from 8.2% y/y; construction cost per square foot improved 1% sequentially, 6% y/y; cycle time 116 days.",
+      "guidance": "Q4 SG&A 8.7%-9.0% of home sales."
+     }
+    ],
+    "guidance": "Q4 2026: new orders 19,500-20,500; deliveries 22,000-23,000; ASP $370,000-$380,000; gross margin 15.5%-16.0%; SG&A 8.7%-9.0% of home sales; Financial Services operating earnings $90M-$95M. Full-year 2026 deliveries moderated to ~80,000-81,000.",
+    "kill_conditions": [
+     "Q4 new orders below 19,500 or deliveries below 22,000",
+     "Q4 gross margin below 15.5% or SG&A above 9.0%",
+     "Full-year 2026 delivery guidance cut below 80,000 or Financial Services earnings below $90M"
+    ]
+   },
+   "card_provider": "Wafer",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 27,
+    "found": 27,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 341,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "US pending home sales/contract signings collapsed to record low, lowest in 25 years",
+        "date": "2026-11-21",
+        "driver": "D1",
+        "direction": -1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "October new single-family home sales jumped 14.2% to 10-month high",
+        "date": "2026-11-25",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Lennar announced Rivergrass community in Naples, Florida, over 1,000 homes",
+        "date": "2026-12-01",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Unsold new housing inventory high; builders courting mom-and-pop investors",
+        "date": "2026-12-02",
+        "driver": "D3",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Lennar announced Vines Creek Crossing master-planned community in Delaware",
+        "date": "2026-12-09",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "AI data center boom making it harder to build anything else, competing for crews",
+        "date": "2026-12-09",
+        "driver": "D5",
+        "direction": -1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "US housing market hits troubling 14-year low",
+        "date": "2026-12-09",
+        "driver": "D1",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "M/I Homes Q3 EPS missed estimate, signaling homebuilder margin pressure",
+        "date": "2026-12-10",
+        "driver": "D4",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Mortgage rates climbed to 7.23%, a full point above last year",
+        "date": "2026-12-11",
+        "driver": "D1",
+        "direction": -1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "below",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "River",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Fed hikes rates, hawkish policy pressures housing affordability",
+        "date": "2026-12-09",
+        "driver": "D1",
+        "direction": -1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Mortgage rates climb to 7.23%, a full point above last year",
+        "date": "2026-12-11",
+        "driver": "D1",
+        "direction": -1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "U.S. new single-family home sales jump 14.2% in October",
+        "date": "2026-11-25",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "U.S. home sales hit 25-year low as contract signings collapse",
+        "date": "2026-11-21",
+        "driver": "D1",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Unsold new home inventory high; builders court small landlords",
+        "date": "2026-12-02",
+        "driver": "D3",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "M/I Homes Q3 EPS misses estimates on inventory charge",
+        "date": "2026-12-10",
+        "driver": "D4",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "AI data center boom competes for construction crews, raising costs",
+        "date": "2026-12-09",
+        "driver": "D5",
+        "direction": -1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Lennar announces Rivergrass, 1,000+ home community in Naples",
+        "date": "2026-12-01",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Lennar announces Vines Creek Crossing master-planned community in Delaware",
+        "date": "2026-12-09",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Class action lawsuit filed against Lennar",
+        "date": "2026-12-03",
+        "driver": "other",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Berkshire Hathaway nearly doubles its stake in Lennar",
+        "date": "2026-11-19",
+        "driver": "other",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "below",
+      "confidence": 0.75
+     },
+     "error": null,
+     "provider": "DeepInfra",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Fed hikes rates, hawkish outlook pressures housing demand",
+        "date": "2026-12-09",
+        "driver": "D1",
+        "direction": -1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Mortgage rates climb to 7.23%, a full point above last year",
+        "date": "2026-12-11",
+        "driver": "D1",
+        "direction": -1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "New single-family home sales jumped 14.2% in October to 10-month high",
+        "date": "2026-11-25",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "M/I Homes Q3 EPS misses estimates, signaling homebuilder margin pressure",
+        "date": "2026-12-10",
+        "driver": "D4",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Unsold new housing inventory high; builders courting mom-and-pop investors",
+        "date": "2026-12-02",
+        "driver": "D1",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "US pending home sales hit record low, lowest in 25 years",
+        "date": "2026-11-21",
+        "driver": "D1",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "US housing market faces troubling 27-year milestone",
+        "date": "2026-12-04",
+        "driver": "D1",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "US housing market hits troubling 14-year low",
+        "date": "2026-12-09",
+        "driver": "D1",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Lennar announces Rivergrass community coming soon to Naples, Florida",
+        "date": "2026-12-01",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Lennar announces Vines Creek Crossing in Frankford, Delaware",
+        "date": "2026-12-09",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Austin housing oversupply and softer demand push prices down",
+        "date": "2026-11-24",
+        "driver": "D1",
+        "direction": -1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "below",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "TOL"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "TOL",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "TOL Q4 contracts fell ~15%, backlog down, gross margin down; challenging housing market signals weak demand and pricing pressure for LEN."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "River",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "TOL",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "TOL Q4 contracts fell ~15% y/y and backlog declined, signaling weak industry demand that pressures LEN's new orders."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "TOL",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "TOL orders fell 15% y/y and backlog declined, signaling continued weak housing demand; negative for LEN new orders."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": -4.907477288111819,
+   "score_peer": -1.414213562373095,
+   "score_combined": -5.614584069298367,
+   "overall_votes": [
+    "below",
+    "below",
+    "below"
+   ],
+   "overall": "below",
+   "hour": "amc",
+   "eps_estimate": 1.4935,
+   "revenue_estimate": 8905113126,
+   "fiscal": "2026Q4",
+   "report_date": "2026-12-16",
+   "cutoff": "2026-12-15 22:00:00+00:00",
+   "decided_at": "2026-12-16T02:33:57.073086+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "182f7a0c90e40de3619d87aebf25bf0d9fb1fac5",
+   "sha256": "4bef9625af93074b3cb86fa25bf14f2750ee3bead13570725fe95dedefc3511d"
+  },
+  "NKE": {
+   "ticker": "NKE",
+   "index": "SP500",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Apparel, Accessories & Luxury Goods",
+   "last_release": "2026-10-01 20:15:15+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000184/q1fy27exhibit991er.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Greater China revenue decline",
+      "last_report": "Q1 Greater China revenue fell 22% reported, 26% currency-neutral; wholesale -28%, Direct -13%; company taking actions to reposition.",
+      "guidance": null
+     },
+     {
+      "id": "D2",
+      "name": "NIKE Direct and Digital",
+      "last_report": "Q1 NIKE Direct fell 8% reported, 9% currency-neutral; Digital -13%, owned stores -5%.",
+      "guidance": null
+     },
+     {
+      "id": "D3",
+      "name": "Gross margin expansion",
+      "last_report": "Q1 gross margin expanded 60 bps to 42.8%, driven by lower warehousing and logistics costs.",
+      "guidance": null
+     },
+     {
+      "id": "D4",
+      "name": "North America wholesale growth",
+      "last_report": "Q1 North America revenue rose 2%; wholesale +9%, offsetting Direct -6%.",
+      "guidance": null
+     },
+     {
+      "id": "D5",
+      "name": "Pace restructuring savings",
+      "last_report": "Pace targets ~$2.5B cumulative savings through FY31, ~$1.0B pre-tax charges, ~$0.3B FY27 charges.",
+      "guidance": "FY27 adjusted EPS $1.15-$1.35 excludes ~$0.15 Pace restructuring; ~$0.3B charges expected in FY27."
+     }
+    ],
+    "guidance": "FY27 revenues expected to decline high-single digits; effective tax rate mid-20 percent; adjusted diluted EPS $1.15-$1.35, excluding ~$0.15 Pace restructuring charges. Pace targets ~$2.5B cumulative savings through FY31 and ~$0.3B FY27 charges.",
+    "kill_conditions": [
+     "Greater China revenue decline worsens beyond Q1's 22% reported drop.",
+     "NIKE Direct or Digital declines accelerate from Q1's 8% and 13% drops.",
+     "Gross margin contracts or Pace savings/charges miss FY27 targets."
+    ]
+   },
+   "card_provider": "River",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 12,
+    "found": 12,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 658,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Vietnam to cut tariffs on U.S. goods, easing tariff risk for Nike sourcing",
+        "date": "2026-12-15",
+        "driver": "D3",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Vietnam tariff deal with Trump cuts tariffs on U.S. goods, benefiting Nike's gross margin",
+        "date": "2026-12-15",
+        "driver": "D3",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Ionstream",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "failed",
+     "out": null,
+     "error": "_Cut('answer cut at max_tokens 24000')",
+     "provider": null,
+     "log": {
+      "attempts": [
+       {
+        "kind": "transport",
+        "error": "_Cut('answer cut at max_tokens 24000')"
+       }
+      ],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    }
+   ],
+   "peers": [
+    "LULU",
+    "PVH",
+    "RL",
+    "TPR"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "LULU",
+        "channel": "competitive",
+        "direction": 1,
+        "size": 2,
+        "driver": "D4",
+        "why": "LULU Americas comps -19 and footwear exit reduce competitive pressure, potentially benefiting NKE North America."
+       },
+       {
+        "peer": "PVH",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D3",
+        "why": "PVH gross margin expanded, e-commerce grew and wholesale stabilized, modestly supportive for NKE margin expansion."
+       },
+       {
+        "peer": "RL",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "RL DTC comps +10%, AUR +9% and margin expansion signal healthy full-price direct demand, supportive for NKE Direct."
+       },
+       {
+        "peer": "TPR",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "TPR Greater China +43% contrasts NKE's decline, suggesting NKE is losing China share to other brands."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "InferenceNet",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "LULU",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 3,
+        "driver": "D2",
+        "why": "LULU Americas comps -19% signals weak North America athletic demand, pressuring NKE Direct and Digital."
+       },
+       {
+        "peer": "PVH",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D4",
+        "why": "PVH wholesale improved to flat from -6%, positive read for NKE North America wholesale growth."
+       },
+       {
+        "peer": "RL",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D3",
+        "why": "RL strong full-price demand, AUR +9%, gross margin expansion support NKE gross margin expansion."
+       },
+       {
+        "peer": "TPR",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Tapestry Greater China +43% signals robust China demand, positive for NKE Greater China decline."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "River",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "TPR",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Coach Greater China +43% signals strong China consumer demand, positive for NKE Greater China."
+       },
+       {
+        "peer": "RL",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "RL DTC comps +10%, AUR +9% signal healthy DTC demand, positive for NKE Direct/Digital."
+       },
+       {
+        "peer": "PVH",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D4",
+        "why": "PVH wholesale improved to flat, DTC e-commerce +3%, signaling stabilizing wholesale, positive for NKE North America wholesale."
+       },
+       {
+        "peer": "LULU",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 3,
+        "driver": "D2",
+        "why": "LULU Americas comps -19%, softer Cyber Five signal weak athletic apparel demand, pressuring NKE Direct/Digital."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 2.1213203435596424,
+   "score_peer": 1.3416407864998738,
+   "score_combined": 2.7921407368095794,
+   "overall_votes": [
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "amc",
+   "eps_estimate": 0.3852,
+   "revenue_estimate": 11210844601,
+   "fiscal": "2027Q2",
+   "report_date": "2026-12-16",
+   "cutoff": "2026-12-15 22:00:00+00:00",
+   "decided_at": "2026-12-16T02:34:58.710297+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "182f7a0c90e40de3619d87aebf25bf0d9fb1fac5",
+   "sha256": "e08aa77af36587573353b2dd1b64519f2067843cde45ebf8b4e7834a0202822b"
+  }
+ },
+ "report_date": "2026-12-16",
+ "cutoff": "2026-12-15 22:00:00+00:00",
+ "version": "r5-v2",
+ "batch_sha256": "93984a6d460df68356e26ccd41a6842f8b1755c315b45fd2043c300bb5c2dfa6",
+ "runs": [
+  {
+   "at": "2026-12-16T02:34:58.725696+00:00",
+   "version": "r5-v2",
+   "code": "182f7a0c90e40de3619d87aebf25bf0d9fb1fac5",
+   "quality": {
+    "counts": {
+     "ok": 3
+    },
+    "attempted": 3,
+    "bad": 0,
+    "bad_share": 0.0,
+    "threshold": 0.25
+   }
+  }
+ ]
+}
