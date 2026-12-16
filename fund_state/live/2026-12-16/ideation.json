@@ -1,0 +1,404 @@
+{
+ "asof": "2026-12-16",
+ "status": "ok",
+ "error": null,
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "provider": "Relace",
+  "usage": {
+   "prompt_tokens": 42275,
+   "completion_tokens": 42506,
+   "total_tokens": 84781,
+   "cost": 0.03655054,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.03655054,
+    "upstream_inference_prompt_cost": 0.0008455,
+    "upstream_inference_completions_cost": 0.03570504
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 41842,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "raw": "{\"long_ideas\":[{\"ticker\":\"JBL\",\"hypothesis\":\"AI data-center demand and earnings beat drive momentum; high attention suggests follow-through next week.\"},{\"ticker\":\"CIEN\",\"hypothesis\":\"Susquehanna initiation calls it AI major beneficiary; positive analyst catalyst with high news flow.\"},{\"ticker\":\"APP\",\"hypothesis\":\"AppLovin's $1.5B Criteo deal could boost growth, per Wedbush; positive catalyst and momentum.\"},{\"ticker\":\"TKO\",\"hypothesis\":\"Momentum stock near 52-week high on broadening properties and big sales; attention elevated.\"},{\"ticker\":\"PNW\",\"hypothesis\":\"Morgan Stanley upgrade to Overweight with higher price target; utility catalyst.\"},{\"ticker\":\"INCY\",\"hypothesis\":\"Phase 1 blood cancer data and Latarcibart bleeding reduction shift narrative positively.\"},{\"ticker\":\"LUV\",\"hypothesis\":\"Improved fundamentals and lower oil benefit Southwest; positive airline catalyst.\"},{\"ticker\":\"CAT\",\"hypothesis\":\"Barclays upgrade sees 18% upside as machinery cycle broadens into 2027.\"},{\"ticker\":\"AVGO\",\"hypothesis\":\"CEO says robust Q1 2027 growth continues; AI-driven rally has momentum.\"},{\"ticker\":\"MU\",\"hypothesis\":\"Apple's $8.5B memory deal could rewrite cycle; positive catalyst for Micron.\"},{\"ticker\":\"WDC\",\"hypothesis\":\"Memory rally and Apple deal lift Western Digital; sector momentum continues.\"},{\"ticker\":\"COHR\",\"hypothesis\":\"AI optical demand and STMicro deal draw massive attention; positive catalyst.\"}],\"short_ideas\":[{\"ticker\":\"ADBE\",\"hypothesis\":\"Q4 print makes bullish stance hard to justify; negative earnings catalyst and downtrend.\"},{\"ticker\":\"PFE\",\"hypothesis\":\"Soft 2027 outlook and $5B patent-loss hit pressure Pfizer; negative guidance.\"},{\"ticker\":\"BMY\",\"hypothesis\":\"Down 14% in a week on high attention; negative momentum may continue.\"},{\"ticker\":\"LULU\",\"hypothesis\":\"Weak earnings outlook and CEO's 'reset year' signal further downside.\"},{\"ticker\":\"TTWO\",\"hypothesis\":\"GTA VI threat to streaming and 16% weekly drop; negative narrative.\"},{\"ticker\":\"COIN\",\"hypothesis\":\"Crypto weakness and 19% weekly drop; high attention on pair trade.\"},{\"ticker\":\"MET\",\"hypothesis\":\"Insurance sector cyber attacks and 13% weekly drop; negative catalyst.\"},{\"ticker\":\"ALL\",\"hypothesis\":\"Insurance cyber attacks pressure Allstate; 7.6% weekly drop continues.\"},{\"ticker\":\"MO\",\"hypothesis\":\"Imperial Brands rejects Altria takeover bid; negative M&A catalyst.\"},{\"ticker\":\"BA\",\"hypothesis\":\"No China truce extension and trade uncertainty weigh on Boeing.\"},{\"ticker\":\"TTD\",\"hypothesis\":\"Mizuho initiates Underperform with $12 target; negative analyst catalyst.\"},{\"ticker\":\"CMG\",\"hypothesis\":\"Stock could be 19% overvalued on AI rollout; 13% weekly drop.\"}],\"themes\":[\"AI data-center demand lifts memory, optical, networking names.\",\"Insurance cyber attacks pressure MET, ALL.\",\"Consumer discretionary earnings resets hit LULU, CMG, TTWO.\",\"Pharma patent cliffs and soft 2027 outlooks hit PFE, BMY.\",\"Altria bid rejection and China trade weigh on MO, BA.\"]}"
+ },
+ "llm": {
+  "long_ideas": [
+   {
+    "ticker": "JBL",
+    "hypothesis": "AI data-center demand and earnings beat drive momentum; high attention suggests follow-through next week."
+   },
+   {
+    "ticker": "CIEN",
+    "hypothesis": "Susquehanna initiation calls it AI major beneficiary; positive analyst catalyst with high news flow."
+   },
+   {
+    "ticker": "APP",
+    "hypothesis": "AppLovin's $1.5B Criteo deal could boost growth, per Wedbush; positive catalyst and momentum."
+   },
+   {
+    "ticker": "TKO",
+    "hypothesis": "Momentum stock near 52-week high on broadening properties and big sales; attention elevated."
+   },
+   {
+    "ticker": "PNW",
+    "hypothesis": "Morgan Stanley upgrade to Overweight with higher price target; utility catalyst."
+   },
+   {
+    "ticker": "INCY",
+    "hypothesis": "Phase 1 blood cancer data and Latarcibart bleeding reduction shift narrative positively."
+   },
+   {
+    "ticker": "LUV",
+    "hypothesis": "Improved fundamentals and lower oil benefit Southwest; positive airline catalyst."
+   },
+   {
+    "ticker": "CAT",
+    "hypothesis": "Barclays upgrade sees 18% upside as machinery cycle broadens into 2027."
+   },
+   {
+    "ticker": "AVGO",
+    "hypothesis": "CEO says robust Q1 2027 growth continues; AI-driven rally has momentum."
+   },
+   {
+    "ticker": "MU",
+    "hypothesis": "Apple's $8.5B memory deal could rewrite cycle; positive catalyst for Micron."
+   },
+   {
+    "ticker": "WDC",
+    "hypothesis": "Memory rally and Apple deal lift Western Digital; sector momentum continues."
+   },
+   {
+    "ticker": "COHR",
+    "hypothesis": "AI optical demand and STMicro deal draw massive attention; positive catalyst."
+   }
+  ],
+  "short_ideas": [
+   {
+    "ticker": "ADBE",
+    "hypothesis": "Q4 print makes bullish stance hard to justify; negative earnings catalyst and downtrend."
+   },
+   {
+    "ticker": "PFE",
+    "hypothesis": "Soft 2027 outlook and $5B patent-loss hit pressure Pfizer; negative guidance."
+   },
+   {
+    "ticker": "BMY",
+    "hypothesis": "Down 14% in a week on high attention; negative momentum may continue."
+   },
+   {
+    "ticker": "LULU",
+    "hypothesis": "Weak earnings outlook and CEO's 'reset year' signal further downside."
+   },
+   {
+    "ticker": "TTWO",
+    "hypothesis": "GTA VI threat to streaming and 16% weekly drop; negative narrative."
+   },
+   {
+    "ticker": "COIN",
+    "hypothesis": "Crypto weakness and 19% weekly drop; high attention on pair trade."
+   },
+   {
+    "ticker": "MET",
+    "hypothesis": "Insurance sector cyber attacks and 13% weekly drop; negative catalyst."
+   },
+   {
+    "ticker": "ALL",
+    "hypothesis": "Insurance cyber attacks pressure Allstate; 7.6% weekly drop continues."
+   },
+   {
+    "ticker": "MO",
+    "hypothesis": "Imperial Brands rejects Altria takeover bid; negative M&A catalyst."
+   },
+   {
+    "ticker": "BA",
+    "hypothesis": "No China truce extension and trade uncertainty weigh on Boeing."
+   },
+   {
+    "ticker": "TTD",
+    "hypothesis": "Mizuho initiates Underperform with $12 target; negative analyst catalyst."
+   },
+   {
+    "ticker": "CMG",
+    "hypothesis": "Stock could be 19% overvalued on AI rollout; 13% weekly drop."
+   }
+  ],
+  "themes": [
+   "AI data-center demand lifts memory, optical, networking names.",
+   "Insurance cyber attacks pressure MET, ALL.",
+   "Consumer discretionary earnings resets hit LULU, CMG, TTWO.",
+   "Pharma patent cliffs and soft 2027 outlooks hit PFE, BMY.",
+   "Altria bid rejection and China trade weigh on MO, BA."
+  ]
+ },
+ "core": [
+  "NVDA",
+  "AAPL",
+  "MSFT",
+  "GOOGL",
+  "AMZN",
+  "META",
+  "AVGO",
+  "TSLA",
+  "AMD",
+  "INTC",
+  "TSM",
+  "JPM",
+  "LLY",
+  "WMT",
+  "BRK.B",
+  "ORCL",
+  "CRM",
+  "NFLX",
+  "BA",
+  "XOM"
+ ],
+ "nominated": [
+  "JBL",
+  "CIEN",
+  "APP",
+  "TKO",
+  "PNW",
+  "INCY",
+  "LUV",
+  "CAT",
+  "AVGO",
+  "MU",
+  "WDC",
+  "COHR",
+  "ADBE",
+  "PFE",
+  "BMY",
+  "LULU",
+  "TTWO",
+  "COIN",
+  "MET",
+  "ALL",
+  "MO",
+  "BA",
+  "TTD",
+  "CMG"
+ ],
+ "rule_based": [
+  "COIN",
+  "BLDR",
+  "NOW",
+  "TTWO",
+  "NVDA",
+  "HOOD",
+  "JBL",
+  "CASY",
+  "TKO",
+  "WST",
+  "BSX",
+  "FFIV",
+  "PFG",
+  "BRK.B",
+  "NDSN",
+  "JBL",
+  "CIEN",
+  "HBAN"
+ ],
+ "coverage": [
+  "NVDA",
+  "AAPL",
+  "MSFT",
+  "GOOGL",
+  "AMZN",
+  "META",
+  "AVGO",
+  "TSLA",
+  "AMD",
+  "INTC",
+  "TSM",
+  "JPM",
+  "LLY",
+  "WMT",
+  "BRK.B",
+  "ORCL",
+  "CRM",
+  "NFLX",
+  "BA",
+  "XOM",
+  "JBL",
+  "CIEN",
+  "APP",
+  "TKO",
+  "PNW",
+  "INCY",
+  "LUV",
+  "CAT",
+  "MU",
+  "WDC",
+  "COHR",
+  "ADBE",
+  "PFE",
+  "BMY",
+  "LULU",
+  "TTWO",
+  "COIN",
+  "MET",
+  "ALL",
+  "MO",
+  "TTD",
+  "CMG",
+  "BLDR",
+  "NOW",
+  "HOOD"
+ ],
+ "why": {
+  "NVDA": [
+   "core",
+   "rule"
+  ],
+  "AAPL": [
+   "core"
+  ],
+  "MSFT": [
+   "core"
+  ],
+  "GOOGL": [
+   "core"
+  ],
+  "AMZN": [
+   "core"
+  ],
+  "META": [
+   "core"
+  ],
+  "AVGO": [
+   "core",
+   "nominated"
+  ],
+  "TSLA": [
+   "core"
+  ],
+  "AMD": [
+   "core"
+  ],
+  "INTC": [
+   "core"
+  ],
+  "TSM": [
+   "core"
+  ],
+  "JPM": [
+   "core"
+  ],
+  "LLY": [
+   "core"
+  ],
+  "WMT": [
+   "core"
+  ],
+  "BRK.B": [
+   "core",
+   "rule"
+  ],
+  "ORCL": [
+   "core"
+  ],
+  "CRM": [
+   "core"
+  ],
+  "NFLX": [
+   "core"
+  ],
+  "BA": [
+   "core",
+   "nominated"
+  ],
+  "XOM": [
+   "core"
+  ],
+  "JBL": [
+   "nominated",
+   "rule"
+  ],
+  "CIEN": [
+   "nominated",
+   "rule"
+  ],
+  "APP": [
+   "nominated"
+  ],
+  "TKO": [
+   "nominated",
+   "rule"
+  ],
+  "PNW": [
+   "nominated"
+  ],
+  "INCY": [
+   "nominated"
+  ],
+  "LUV": [
+   "nominated"
+  ],
+  "CAT": [
+   "nominated"
+  ],
+  "MU": [
+   "nominated"
+  ],
+  "WDC": [
+   "nominated"
+  ],
+  "COHR": [
+   "nominated"
+  ],
+  "ADBE": [
+   "nominated"
+  ],
+  "PFE": [
+   "nominated"
+  ],
+  "BMY": [
+   "nominated"
+  ],
+  "LULU": [
+   "nominated"
+  ],
+  "TTWO": [
+   "nominated",
+   "rule"
+  ],
+  "COIN": [
+   "nominated",
+   "rule"
+  ],
+  "MET": [
+   "nominated"
+  ],
+  "ALL": [
+   "nominated"
+  ],
+  "MO": [
+   "nominated"
+  ],
+  "TTD": [
+   "nominated"
+  ],
+  "CMG": [
+   "nominated"
+  ],
+  "BLDR": [
+   "rule"
+  ],
+  "NOW": [
+   "rule"
+  ],
+  "HOOD": [
+   "rule"
+  ]
+ },
+ "prompt_chars": 120441
+}

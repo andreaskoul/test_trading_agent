@@ -1,0 +1,1624 @@
+{
+ "cutoff": "2026-12-16 22:00:00",
+ "asof": "2026-12-16",
+ "reviews": {
+  "NVDA": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Wafer",
+    "usage": {
+     "prompt_tokens": 12636,
+     "completion_tokens": 4701,
+     "total_tokens": 17337,
+     "cost": 0.00288828,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00288828,
+      "upstream_inference_prompt_cost": 0.0006318,
+      "upstream_inference_completions_cost": 0.00225648
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 4599,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"uphold\", \"flaw\": null, \"adjusted_score\": -2, \"critique\": \"Memo's catalysts are dated within the last 7 days and supported by material: Dec 16 NY AG probe, Dec 15 China shipment halt, Dec 11 House testimony, Dec 10 Nscale pause, Dec 8 DOJ indictment, Dec 7 10-Q delay. No factual, stale, recycled, contra, or priced flaw is evident.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": -2,
+    "critique": "Memo's catalysts are dated within the last 7 days and supported by material: Dec 16 NY AG probe, Dec 15 China shipment halt, Dec 11 House testimony, Dec 10 Nscale pause, Dec 8 DOJ indictment, Dec 7 10-Q delay. No factual, stale, recycled, contra, or priced flaw is evident."
+   }
+  },
+  "AAPL": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "DeepInfra",
+    "usage": {
+     "prompt_tokens": 6743,
+     "completion_tokens": 16080,
+     "total_tokens": 22823,
+     "cost": 0.00769762,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00769762,
+      "upstream_inference_prompt_cost": 0.00094402,
+      "upstream_inference_completions_cost": 0.0067536
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 15971,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"weaken\", \"flaw\": \"priced\", \"adjusted_score\": 0, \"critique\": \"ret_1w is -7.3%; for a 0.52-beta, 21.85%-vol mega-cap that already exceeds any plausible reaction to a margin-guidance cut and an AI-feature delay, both widely reported before the drop. The memo itself concedes the bad news 'may already be priced'\u2014the short is chasing a move that already happened.\"}"
+   },
+   "review": {
+    "verdict": "weaken",
+    "flaw": "priced",
+    "adjusted_score": 0,
+    "critique": "ret_1w is -7.3%; for a 0.52-beta, 21.85%-vol mega-cap that already exceeds any plausible reaction to a margin-guidance cut and an AI-feature delay, both widely reported before the drop. The memo itself concedes the bad news 'may already be priced'\u2014the short is chasing a move that already happened."
+   }
+  },
+  "MSFT": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "CoreWeave",
+    "usage": {
+     "prompt_tokens": 12208,
+     "completion_tokens": 7363,
+     "total_tokens": 19571,
+     "cost": 0.00593121,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00593121,
+      "upstream_inference_prompt_cost": 0.00158704,
+      "upstream_inference_completions_cost": 0.00434417
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 7274,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"weaken\", \"flaw\": \"priced\", \"adjusted_score\": 0, \"critique\": \"MSFT already fell 7.77% in 1 week and 16.76% in 1 month. The cited Azure outage and regulation push are minor and likely priced; JPMorgan calls selloff overblown and Oracle resale signals strong AI demand. Negative edge is already reflected.\"}"
+   },
+   "review": {
+    "verdict": "weaken",
+    "flaw": "priced",
+    "adjusted_score": 0,
+    "critique": "MSFT already fell 7.77% in 1 week and 16.76% in 1 month. The cited Azure outage and regulation push are minor and likely priced; JPMorgan calls selloff overblown and Oracle resale signals strong AI demand. Negative edge is already reflected."
+   }
+  },
+  "GOOGL": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "CoreWeave",
+    "usage": {
+     "prompt_tokens": 8685,
+     "completion_tokens": 5707,
+     "total_tokens": 14392,
+     "cost": 0.00449618,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00449618,
+      "upstream_inference_prompt_cost": 0.00112905,
+      "upstream_inference_completions_cost": 0.00336713
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 5619,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"uphold\", \"flaw\": null, \"adjusted_score\": 1, \"critique\": \"Memo's dates, numbers, and events match material. Gemini Agent Dec 14 is fresh; MIT Dec 9 and drone Dec 7 are supported by newer news. Drivers are specific catalysts, not recycled. Negative capex risks are acknowledged. No factual, stale, contra, or priced flaw.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": 1,
+    "critique": "Memo's dates, numbers, and events match material. Gemini Agent Dec 14 is fresh; MIT Dec 9 and drone Dec 7 are supported by newer news. Drivers are specific catalysts, not recycled. Negative capex risks are acknowledged. No factual, stale, contra, or priced flaw."
+   }
+  },
+  "AMZN": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "River",
+    "usage": {
+     "prompt_tokens": 9765,
+     "completion_tokens": 9508,
+     "total_tokens": 19273,
+     "cost": 0.00573564,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00573564,
+      "upstream_inference_prompt_cost": 0.0011718,
+      "upstream_inference_completions_cost": 0.00456384
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 9435,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"weaken\", \"flaw\": \"factual\", \"adjusted_score\": 0, \"critique\": \"Memo says Dec 17 vote is inside holding week, but as-of is Dec 16 and next week starts Dec 21; the vote occurs before the holding week. This timing error weakens the catalyst.\"}"
+   },
+   "review": {
+    "verdict": "weaken",
+    "flaw": "factual",
+    "adjusted_score": 0,
+    "critique": "Memo says Dec 17 vote is inside holding week, but as-of is Dec 16 and next week starts Dec 21; the vote occurs before the holding week. This timing error weakens the catalyst."
+   }
+  },
+  "META": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Crusoe",
+    "usage": {
+     "prompt_tokens": 8089,
+     "completion_tokens": 2572,
+     "total_tokens": 10661,
+     "cost": 0.0039655133,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0039655133,
+      "upstream_inference_prompt_cost": 0.0017124413,
+      "upstream_inference_completions_cost": 0.002253072
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 2474,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"uphold\", \"flaw\": null, \"adjusted_score\": -1, \"critique\": \"Memo's cited dates and figures match material: France \u20ac275M fine Dec 15, four-state suit Dec 16, EU court loss Dec 10, $95B raise, negative FCF, ~10% monthly run. Fresh negatives support thesis; positive Muse/JPMorgan items are acknowledged as offsets. No disqualifying flaw.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": -1,
+    "critique": "Memo's cited dates and figures match material: France \u20ac275M fine Dec 15, four-state suit Dec 16, EU court loss Dec 10, $95B raise, negative FCF, ~10% monthly run. Fresh negatives support thesis; positive Muse/JPMorgan items are acknowledged as offsets. No disqualifying flaw."
+   }
+  },
+  "AVGO": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "CoreWeave",
+    "usage": {
+     "prompt_tokens": 8378,
+     "completion_tokens": 4614,
+     "total_tokens": 12992,
+     "cost": 0.003762248,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 384,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.003762248,
+      "upstream_inference_prompt_cost": 0.001039988,
+      "upstream_inference_completions_cost": 0.00272226
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 4530,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"uphold\", \"flaw\": null, \"adjusted_score\": 1, \"critique\": \"Memo accurately cites Dec 9-11 Q4 beat, +97% revenue, +245% AI semi, $125B FY27 outlook, and Dec 16 China signal. Risks acknowledged. No factual, stale, recycled, contra, or priced flaw evident.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": 1,
+    "critique": "Memo accurately cites Dec 9-11 Q4 beat, +97% revenue, +245% AI semi, $125B FY27 outlook, and Dec 16 China signal. Risks acknowledged. No factual, stale, recycled, contra, or priced flaw evident."
+   }
+  },
+  "TSLA": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Relace",
+    "usage": {
+     "prompt_tokens": 10360,
+     "completion_tokens": 6023,
+     "total_tokens": 16383,
+     "cost": 0.0027586,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0027586,
+      "upstream_inference_prompt_cost": 0.001554,
+      "upstream_inference_completions_cost": 0.0012046
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 5973,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"uphold\", \"flaw\": null, \"adjusted_score\": 1, \"critique\": \"Memo accurately cites EU approval, merger collapse, Uber downgrade, and Stifel PT cut. Risks acknowledged. No factual, stale, recycled, contra, or priced flaw found. Uphold.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": 1,
+    "critique": "Memo accurately cites EU approval, merger collapse, Uber downgrade, and Stifel PT cut. Risks acknowledged. No factual, stale, recycled, contra, or priced flaw found. Uphold."
+   }
+  },
+  "AMD": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Alibaba",
+    "usage": {
+     "prompt_tokens": 8769,
+     "completion_tokens": 2545,
+     "total_tokens": 11314,
+     "cost": 0.00170541,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00170541,
+      "upstream_inference_prompt_cost": 0.00078921,
+      "upstream_inference_completions_cost": 0.0009162
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 2451,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\":\"weaken\",\"flaw\":\"factual\",\"adjusted_score\":0,\"critique\":\"Factual: the events list dates AMD's $8.2B World Labs acquisition to 2026-09-28\u201310-02, not Dec 11; Dec 11 is only a later Yahoo article. This misdated catalyst weakens but does not eliminate the thesis because Dec 16 Deloitte/China easing are current.\"}"
+   },
+   "review": {
+    "verdict": "weaken",
+    "flaw": "factual",
+    "adjusted_score": 0,
+    "critique": "Factual: the events list dates AMD's $8.2B World Labs acquisition to 2026-09-28\u201310-02, not Dec 11; Dec 11 is only a later Yahoo article. This misdated catalyst weakens but does not eliminate the thesis because Dec 16 Deloitte/China easing are current."
+   }
+  },
+  "INTC": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "DeepInfra",
+    "usage": {
+     "prompt_tokens": 7735,
+     "completion_tokens": 12284,
+     "total_tokens": 20019,
+     "cost": 0.0062074152,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 256,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0062074152,
+      "upstream_inference_prompt_cost": 0.0010481352,
+      "upstream_inference_completions_cost": 0.00515928
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 12206,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"weaken\", \"flaw\": \"contra\", \"adjusted_score\": 0, \"critique\": \"Memo ignores Dec 16 Jim Cramer story calling Intel his 'worst mistake' of 2026 and buying AMD instead, directly contradicting the cited 'turnaround rally' narrative. This material contra story undermines the thesis.\"}"
+   },
+   "review": {
+    "verdict": "weaken",
+    "flaw": "contra",
+    "adjusted_score": 0,
+    "critique": "Memo ignores Dec 16 Jim Cramer story calling Intel his 'worst mistake' of 2026 and buying AMD instead, directly contradicting the cited 'turnaround rally' narrative. This material contra story undermines the thesis."
+   }
+  },
+  "TSM": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "DeepInfra",
+    "usage": {
+     "prompt_tokens": 5387,
+     "completion_tokens": 3723,
+     "total_tokens": 9110,
+     "cost": 0.0022830752,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 256,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0022830752,
+      "upstream_inference_prompt_cost": 0.0007194152,
+      "upstream_inference_completions_cost": 0.00156366
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 3623,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"weaken\", \"flaw\": \"contra\", \"adjusted_score\": 0, \"critique\": \"Memo cites Nov revenue as positive but ignores that TSMC fell 5.03% on Dec 11 even as revenue jumped 63.5%, and its ADR premium collapsed from 6.4% to 1.5%. It calls overhangs hedged/customer-specific, yet this was TSMC-specific negative price action.\"}"
+   },
+   "review": {
+    "verdict": "weaken",
+    "flaw": "contra",
+    "adjusted_score": 0,
+    "critique": "Memo cites Nov revenue as positive but ignores that TSMC fell 5.03% on Dec 11 even as revenue jumped 63.5%, and its ADR premium collapsed from 6.4% to 1.5%. It calls overhangs hedged/customer-specific, yet this was TSMC-specific negative price action."
+   }
+  },
+  "LLY": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "InferenceNet",
+    "usage": {
+     "prompt_tokens": 5125,
+     "completion_tokens": 6655,
+     "total_tokens": 11780,
+     "cost": 0.004520875,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.004520875,
+      "upstream_inference_prompt_cost": 0.000527875,
+      "upstream_inference_completions_cost": 0.003993
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 6558,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"weaken\", \"flaw\": \"factual\", \"adjusted_score\": 0, \"critique\": \"Memo dates Wells Fargo's PT hike as Dec 15, but material shows Wells Fargo raised to $1700 on Dec 14; Morgan Stanley was Dec 15. It also labels the Oct 29 beat 'Q2' while event list says Q3. Specific factual misstatements, though thesis catalysts are largely supported.\"}"
+   },
+   "review": {
+    "verdict": "weaken",
+    "flaw": "factual",
+    "adjusted_score": 0,
+    "critique": "Memo dates Wells Fargo's PT hike as Dec 15, but material shows Wells Fargo raised to $1700 on Dec 14; Morgan Stanley was Dec 15. It also labels the Oct 29 beat 'Q2' while event list says Q3. Specific factual misstatements, though thesis catalysts are largely supported."
+   }
+  },
+  "WMT": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "River",
+    "usage": {
+     "prompt_tokens": 4407,
+     "completion_tokens": 6186,
+     "total_tokens": 10593,
+     "cost": 0.00349812,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00349812,
+      "upstream_inference_prompt_cost": 0.00052884,
+      "upstream_inference_completions_cost": 0.00296928
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 6101,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"uphold\", \"flaw\": null, \"adjusted_score\": 1, \"critique\": \"Catalysts dated Dec 10-15 are within 7 days; retail media, Costco beat, and tariff lawsuit are supported. Costco one-off gains and post-beat drop are acknowledged as risks. No factual, stale, recycled, contra, or priced flaw.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": 1,
+    "critique": "Catalysts dated Dec 10-15 are within 7 days; retail media, Costco beat, and tariff lawsuit are supported. Costco one-off gains and post-beat drop are acknowledged as risks. No factual, stale, recycled, contra, or priced flaw."
+   }
+  },
+  "BRK.B": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "River",
+    "usage": {
+     "prompt_tokens": 4621,
+     "completion_tokens": 6314,
+     "total_tokens": 10935,
+     "cost": 0.0035551344,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 256,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0035551344,
+      "upstream_inference_prompt_cost": 0.0005244144,
+      "upstream_inference_completions_cost": 0.00303072
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 6230,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"uphold\", \"flaw\": null, \"adjusted_score\": 1, \"critique\": \"No specific flaw found. Abel buyback/Alphabet facts are supported by Dec 12-15 articles; story active this week. Recent return is negative, so not priced. Buffett legacy coverage is correctly dismissed as non-fundamental. Memo's modest positive edge stands.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": 1,
+    "critique": "No specific flaw found. Abel buyback/Alphabet facts are supported by Dec 12-15 articles; story active this week. Recent return is negative, so not priced. Buffett legacy coverage is correctly dismissed as non-fundamental. Memo's modest positive edge stands."
+   }
+  },
+  "ORCL": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Relace",
+    "usage": {
+     "prompt_tokens": 8191,
+     "completion_tokens": 8143,
+     "total_tokens": 16334,
+     "cost": 0.00700394,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00700394,
+      "upstream_inference_prompt_cost": 0.00016382,
+      "upstream_inference_completions_cost": 0.00684012
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 8143,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"uphold\", \"flaw\": null, \"adjusted_score\": 1, \"critique\": \"Catalysts are dated Dec 14-16, within window; Q2 beat, funding, GPU resale, and refunds all match material. AI debt fears fading is supported by story share drop. No factual, stale, recycled, contra, or priced flaw found.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": 1,
+    "critique": "Catalysts are dated Dec 14-16, within window; Q2 beat, funding, GPU resale, and refunds all match material. AI debt fears fading is supported by story share drop. No factual, stale, recycled, contra, or priced flaw found."
+   }
+  },
+  "CRM": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Relace",
+    "usage": {
+     "prompt_tokens": 3855,
+     "completion_tokens": 8750,
+     "total_tokens": 12605,
+     "cost": 0.00232825,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00232825,
+      "upstream_inference_prompt_cost": 0.00057825,
+      "upstream_inference_completions_cost": 0.00175
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 8687,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"weaken\", \"flaw\": \"priced\", \"adjusted_score\": 0, \"critique\": \"KeyBanc downgrade is Dec 16, but CRM already fell 10.3% this week. With $145 PT implying ~12% downside from ~$164, the market has largely priced the catalyst. Further relative weakness is not supported.\"}"
+   },
+   "review": {
+    "verdict": "weaken",
+    "flaw": "priced",
+    "adjusted_score": 0,
+    "critique": "KeyBanc downgrade is Dec 16, but CRM already fell 10.3% this week. With $145 PT implying ~12% downside from ~$164, the market has largely priced the catalyst. Further relative weakness is not supported."
+   }
+  },
+  "NFLX": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "InferenceNet",
+    "usage": {
+     "prompt_tokens": 4157,
+     "completion_tokens": 7962,
+     "total_tokens": 12119,
+     "cost": 0.005181051,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 256,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.005181051,
+      "upstream_inference_prompt_cost": 0.000403851,
+      "upstream_inference_completions_cost": 0.0047772
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 7895,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\":\"weaken\",\"flaw\":\"factual\",\"adjusted_score\":0,\"critique\":\"Memo attributes Jefferies' target cut to weakening engagement/YouTube competition. Material shows Piper Sandler cited those; Jefferies flagged a changing internet landscape/trouble for internet companies. Misattribution of a driver.\"}"
+   },
+   "review": {
+    "verdict": "weaken",
+    "flaw": "factual",
+    "adjusted_score": 0,
+    "critique": "Memo attributes Jefferies' target cut to weakening engagement/YouTube competition. Material shows Piper Sandler cited those; Jefferies flagged a changing internet landscape/trouble for internet companies. Misattribution of a driver."
+   }
+  },
+  "BA": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Fireworks",
+    "usage": {
+     "prompt_tokens": 4820,
+     "completion_tokens": 1649,
+     "total_tokens": 6469,
+     "cost": 0.0025686,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0025686,
+      "upstream_inference_prompt_cost": 0.0010845,
+      "upstream_inference_completions_cost": 0.0014841
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1568,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"uphold\", \"flaw\": null, \"adjusted_score\": -1, \"critique\": \"No named flaw. Dec 14 GE9X failure is fresh; Dec 9 job cuts and order figures match material. Positive order flow is acknowledged as offset, not ignored. 7.3% weekly drop does not clearly exceed plausible reaction.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": -1,
+    "critique": "No named flaw. Dec 14 GE9X failure is fresh; Dec 9 job cuts and order figures match material. Positive order flow is acknowledged as offset, not ignored. 7.3% weekly drop does not clearly exceed plausible reaction."
+   }
+  },
+  "XOM": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Relace",
+    "usage": {
+     "prompt_tokens": 3988,
+     "completion_tokens": 7778,
+     "total_tokens": 11766,
+     "cost": 0.00168788,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 3584,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00168788,
+      "upstream_inference_prompt_cost": 0.00013228,
+      "upstream_inference_completions_cost": 0.0015556
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 7778,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"uphold\", \"flaw\": null, \"adjusted_score\": -1, \"critique\": \"Memo accurately cites recent events: Dec 11 oil four-month lows, Dec 15 windfall-tax inquiry, Guyana limbo, Dec 16 Iraq term sheet. No factual errors, not stale, not recycled. Positive analyst actions acknowledged as risks. Priced claim not proven by material.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": -1,
+    "critique": "Memo accurately cites recent events: Dec 11 oil four-month lows, Dec 15 windfall-tax inquiry, Guyana limbo, Dec 16 Iraq term sheet. No factual errors, not stale, not recycled. Positive analyst actions acknowledged as risks. Priced claim not proven by material."
+   }
+  },
+  "JBL": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "CoreWeave",
+    "usage": {
+     "prompt_tokens": 3899,
+     "completion_tokens": 5711,
+     "total_tokens": 9610,
+     "cost": 0.003827208,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 384,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.003827208,
+      "upstream_inference_prompt_cost": 0.000457718,
+      "upstream_inference_completions_cost": 0.00336949
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 5639,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"weaken\", \"flaw\": \"contra\", \"adjusted_score\": 0, \"critique\": \"Memo expects analyst upgrades, but Dec 16 Yahoo reports Jabil fair value cut from $406.11 to $389.44 as analysts reset sector multiples. Memo ignores this direct contradiction to its upgrade thesis.\"}"
+   },
+   "review": {
+    "verdict": "weaken",
+    "flaw": "contra",
+    "adjusted_score": 0,
+    "critique": "Memo expects analyst upgrades, but Dec 16 Yahoo reports Jabil fair value cut from $406.11 to $389.44 as analysts reset sector multiples. Memo ignores this direct contradiction to its upgrade thesis."
+   }
+  },
+  "CIEN": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "River",
+    "usage": {
+     "prompt_tokens": 3935,
+     "completion_tokens": 7684,
+     "total_tokens": 11619,
+     "cost": 0.0041304144,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 256,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0041304144,
+      "upstream_inference_prompt_cost": 0.0004420944,
+      "upstream_inference_completions_cost": 0.00368832
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 7597,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"uphold\", \"flaw\": null, \"adjusted_score\": 1, \"critique\": \"No specific flaw found. Memo accurately cites Dec 10 revenue beat/guidance raise, Dec 16 Susquehanna initiation, and acknowledges EPS miss/inventory charge. Events are within 7 days, not stale, not recycled, and no clear contra or priced issue.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": 1,
+    "critique": "No specific flaw found. Memo accurately cites Dec 10 revenue beat/guidance raise, Dec 16 Susquehanna initiation, and acknowledges EPS miss/inventory charge. Events are within 7 days, not stale, not recycled, and no clear contra or priced issue."
+   }
+  },
+  "APP": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Relace",
+    "usage": {
+     "prompt_tokens": 3406,
+     "completion_tokens": 6641,
+     "total_tokens": 10047,
+     "cost": 0.0018391,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0018391,
+      "upstream_inference_prompt_cost": 0.0005109,
+      "upstream_inference_completions_cost": 0.0013282
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 6618,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"uphold\", \"flaw\": null, \"adjusted_score\": 1, \"critique\": \"All figures check out: Dec 16 $1.5B/$27.50 binding Criteo offer, Dec 11 JPMorgan upgrade, Dec 14-16 Jefferies/BTIG/Mizuho raises, 17k advertisers, Axon, EU. Catalyst is fresh (1w +2.57%), not stale, recycled, or priced. Memo already flags extended rally. Thesis supported.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": 1,
+    "critique": "All figures check out: Dec 16 $1.5B/$27.50 binding Criteo offer, Dec 11 JPMorgan upgrade, Dec 14-16 Jefferies/BTIG/Mizuho raises, 17k advertisers, Axon, EU. Catalyst is fresh (1w +2.57%), not stale, recycled, or priced. Memo already flags extended rally. Thesis supported."
+   }
+  },
+  "INCY": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "InferenceNet",
+    "usage": {
+     "prompt_tokens": 2770,
+     "completion_tokens": 1657,
+     "total_tokens": 4427,
+     "cost": 0.00125519,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 256,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00125519,
+      "upstream_inference_prompt_cost": 0.00026099,
+      "upstream_inference_completions_cost": 0.0009942
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1585,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\":\"uphold\",\"flaw\":null,\"adjusted_score\":2,\"critique\":\"Driving ASH data dated Dec 14 is within 7 days; factual claims match sources. Overvaluation and price-target concerns are acknowledged in risks. No contradiction, stale, recycled, or priced flaw is evidenced. Memo upheld.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": 2,
+    "critique": "Driving ASH data dated Dec 14 is within 7 days; factual claims match sources. Overvaluation and price-target concerns are acknowledged in risks. No contradiction, stale, recycled, or priced flaw is evidenced. Memo upheld."
+   }
+  },
+  "LUV": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Relace",
+    "usage": {
+     "prompt_tokens": 3164,
+     "completion_tokens": 9222,
+     "total_tokens": 12386,
+     "cost": 0.002319,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.002319,
+      "upstream_inference_prompt_cost": 0.0004746,
+      "upstream_inference_completions_cost": 0.0018444
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 9222,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"weaken\", \"flaw\": \"contra\", \"adjusted_score\": 0, \"critique\": \"Memo's central driver\u2014lower oil prices boosting LUV\u2014is directly contradicted by Dec 16 SeekingAlpha 'The Lower Oil Price Trade Is Overrated' and Dec 12 caution that fuel savings don't land evenly. Memo ignores both, yet still expects outperformance.\"}"
+   },
+   "review": {
+    "verdict": "weaken",
+    "flaw": "contra",
+    "adjusted_score": 0,
+    "critique": "Memo's central driver\u2014lower oil prices boosting LUV\u2014is directly contradicted by Dec 16 SeekingAlpha 'The Lower Oil Price Trade Is Overrated' and Dec 12 caution that fuel savings don't land evenly. Memo ignores both, yet still expects outperformance."
+   }
+  },
+  "CAT": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Wafer",
+    "usage": {
+     "prompt_tokens": 3927,
+     "completion_tokens": 5672,
+     "total_tokens": 9599,
+     "cost": 0.00290867,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 320,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00290867,
+      "upstream_inference_prompt_cost": 0.00018611,
+      "upstream_inference_completions_cost": 0.00272256
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 5591,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"uphold\", \"flaw\": null, \"adjusted_score\": -1, \"critique\": \"Memo's dates, targets, and event details match material. Nscale pause is within 7 days and not stale. Bearish thesis is supported by financing concerns; bullish analyst actions are acknowledged as offsets, not ignored. Recent drop does not exceed event reaction.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": -1,
+    "critique": "Memo's dates, targets, and event details match material. Nscale pause is within 7 days and not stale. Bearish thesis is supported by financing concerns; bullish analyst actions are acknowledged as offsets, not ignored. Recent drop does not exceed event reaction."
+   }
+  },
+  "MU": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Together",
+    "usage": {
+     "prompt_tokens": 7649,
+     "completion_tokens": 3116,
+     "total_tokens": 10765,
+     "cost": 0.007542375,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.007542375,
+      "upstream_inference_prompt_cost": 0.002868375,
+      "upstream_inference_completions_cost": 0.004674
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 3014,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\":\"uphold\",\"flaw\":null,\"adjusted_score\":1,\"critique\":\"Memo accurately cites Dec 16 Apple $8.5B deal, Dec 9 $35B buyback expiry, Dec 17 earnings, and +8.5% weekly run. Bearish target cuts, Bernstein downgrade, SK Hynix order book, and Amazon HBM4 exclusion are acknowledged as risks. No factual, stale, recycled, contra, or priced flaw.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": 1,
+    "critique": "Memo accurately cites Dec 16 Apple $8.5B deal, Dec 9 $35B buyback expiry, Dec 17 earnings, and +8.5% weekly run. Bearish target cuts, Bernstein downgrade, SK Hynix order book, and Amazon HBM4 exclusion are acknowledged as risks. No factual, stale, recycled, contra, or priced flaw."
+   }
+  },
+  "WDC": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Cohere",
+    "usage": {
+     "prompt_tokens": 4828,
+     "completion_tokens": 7506,
+     "total_tokens": 12334,
+     "cost": 0.005846268,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 256,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.005846268,
+      "upstream_inference_prompt_cost": 0.000892308,
+      "upstream_inference_completions_cost": 0.00495396
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 7439,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"weaken\", \"flaw\": \"factual\", \"adjusted_score\": 0, \"critique\": \"Memo says customer supply deals run to 2031, but material only says customers are asking for such deals (Dec 8). This overstates visibility and is a factual error.\"}"
+   },
+   "review": {
+    "verdict": "weaken",
+    "flaw": "factual",
+    "adjusted_score": 0,
+    "critique": "Memo says customer supply deals run to 2031, but material only says customers are asking for such deals (Dec 8). This overstates visibility and is a factual error."
+   }
+  },
+  "COHR": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Wafer",
+    "usage": {
+     "prompt_tokens": 4017,
+     "completion_tokens": 2289,
+     "total_tokens": 6306,
+     "cost": 0.00128933,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 320,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00128933,
+      "upstream_inference_prompt_cost": 0.00019061,
+      "upstream_inference_completions_cost": 0.00109872
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 2192,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"uphold\", \"flaw\": null, \"adjusted_score\": 1, \"critique\": \"Catalysts dated Dec 14-15 are within 7 days of Dec 16. BofA/Piper actions, CEO bookings, record datacenter revenue, and indium phosphide output are supported. Memo already flags 22% run and valuation risk. No factual, stale, recycled, contra, or priced flaw.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": 1,
+    "critique": "Catalysts dated Dec 14-15 are within 7 days of Dec 16. BofA/Piper actions, CEO bookings, record datacenter revenue, and indium phosphide output are supported. Memo already flags 22% run and valuation risk. No factual, stale, recycled, contra, or priced flaw."
+   }
+  },
+  "ADBE": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Cohere",
+    "usage": {
+     "prompt_tokens": 4944,
+     "completion_tokens": 7331,
+     "total_tokens": 12275,
+     "cost": 0.005753388,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 256,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.005753388,
+      "upstream_inference_prompt_cost": 0.000914928,
+      "upstream_inference_completions_cost": 0.00483846
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 7240,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"uphold\", \"flaw\": null, \"adjusted_score\": -1, \"critique\": \"Memo's dates and figures match material: Q4 beat, FY27 ARR ~3% vs 9.5%, PT cuts, Burry buying, Dec 16 AI tools. No stale, recycled, contra, or priced flaw. Selloff largely priced is acknowledged; short thesis is cautious.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": -1,
+    "critique": "Memo's dates and figures match material: Q4 beat, FY27 ARR ~3% vs 9.5%, PT cuts, Burry buying, Dec 16 AI tools. No stale, recycled, contra, or priced flaw. Selloff largely priced is acknowledged; short thesis is cautious."
+   }
+  },
+  "PFE": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "River",
+    "usage": {
+     "prompt_tokens": 4973,
+     "completion_tokens": 6080,
+     "total_tokens": 11053,
+     "cost": 0.0034850544,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 256,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0034850544,
+      "upstream_inference_prompt_cost": 0.0005666544,
+      "upstream_inference_completions_cost": 0.0029184
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 5993,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"uphold\", \"flaw\": null, \"adjusted_score\": -1, \"critique\": \"Memo accurately cites Dec 15 2027 guidance miss, $5B patent cliff, 56% story share, 242% payout, and -10% week. ELREXFIO win is acknowledged. No factual, stale, recycled, contra, or priced flaw found.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": -1,
+    "critique": "Memo accurately cites Dec 15 2027 guidance miss, $5B patent cliff, 56% story share, 242% payout, and -10% week. ELREXFIO win is acknowledged. No factual, stale, recycled, contra, or priced flaw found."
+   }
+  },
+  "BMY": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Wafer",
+    "usage": {
+     "prompt_tokens": 4641,
+     "completion_tokens": 12090,
+     "total_tokens": 16731,
+     "cost": 0.00602501,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 320,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00602501,
+      "upstream_inference_prompt_cost": 0.00022181,
+      "upstream_inference_completions_cost": 0.0058032
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 12010,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"weaken\", \"flaw\": \"contra\", \"adjusted_score\": 0, \"critique\": \"Memo claims positive pipeline story is fading, but material shows Dec 12 ZENBEXUS Phase 3 doubled PFS and Dec 14 Breyanzi five-year survival data. These positive pipeline events directly contradict the fading narrative and are ignored.\"}"
+   },
+   "review": {
+    "verdict": "weaken",
+    "flaw": "contra",
+    "adjusted_score": 0,
+    "critique": "Memo claims positive pipeline story is fading, but material shows Dec 12 ZENBEXUS Phase 3 doubled PFS and Dec 14 Breyanzi five-year survival data. These positive pipeline events directly contradict the fading narrative and are ignored."
+   }
+  },
+  "LULU": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "InferenceNet",
+    "usage": {
+     "prompt_tokens": 3371,
+     "completion_tokens": 3761,
+     "total_tokens": 7132,
+     "cost": 0.002579493,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 256,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.002579493,
+      "upstream_inference_prompt_cost": 0.000322893,
+      "upstream_inference_completions_cost": 0.0022566
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 3677,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"weaken\", \"flaw\": \"factual\", \"adjusted_score\": 0, \"critique\": \"Memo claims Citi/JPM/Goldman PT cuts on Dec 14. Material shows Goldman and JPM lowered targets on Dec 9; only Citi was Dec 14. This misstates the timing of a cited fresh negative, so weaken one step.\"}"
+   },
+   "review": {
+    "verdict": "weaken",
+    "flaw": "factual",
+    "adjusted_score": 0,
+    "critique": "Memo claims Citi/JPM/Goldman PT cuts on Dec 14. Material shows Goldman and JPM lowered targets on Dec 9; only Citi was Dec 14. This misstates the timing of a cited fresh negative, so weaken one step."
+   }
+  },
+  "TTWO": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Cohere",
+    "usage": {
+     "prompt_tokens": 2835,
+     "completion_tokens": 4245,
+     "total_tokens": 7080,
+     "cost": 0.003305373,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 256,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.003305373,
+      "upstream_inference_prompt_cost": 0.000503673,
+      "upstream_inference_completions_cost": 0.0028017
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 4158,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\":\"uphold\",\"flaw\":null,\"adjusted_score\":-1,\"critique\":\"Memo's key facts match material: GTA VI launched Nov 19, $3.79B day-one sales, GOTY, ~16% weekly drop, Dec 14 AI scare, delayed online mode. It acknowledges bullish risks. No factual, stale, recycled, contra, or priced flaw.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": -1,
+    "critique": "Memo's key facts match material: GTA VI launched Nov 19, $3.79B day-one sales, GOTY, ~16% weekly drop, Dec 14 AI scare, delayed online mode. It acknowledges bullish risks. No factual, stale, recycled, contra, or priced flaw."
+   }
+  },
+  "COIN": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Cohere",
+    "usage": {
+     "prompt_tokens": 4822,
+     "completion_tokens": 7437,
+     "total_tokens": 12259,
+     "cost": 0.005799558,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 256,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.005799558,
+      "upstream_inference_prompt_cost": 0.000891138,
+      "upstream_inference_completions_cost": 0.00490842
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 7338,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"uphold\", \"flaw\": null, \"adjusted_score\": -1, \"critique\": \"Memo's dates and figures match the Dec 10-16 material: Bitcoin below $45k, hawkish Fed, dollar jump, ETF outflows, COIN beta ~2, 19% weekly drop. Positive product news is acknowledged as a risk. No factual, stale, recycled, contra, or priced flaw. Uphold.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": -1,
+    "critique": "Memo's dates and figures match the Dec 10-16 material: Bitcoin below $45k, hawkish Fed, dollar jump, ETF outflows, COIN beta ~2, 19% weekly drop. Positive product news is acknowledged as a risk. No factual, stale, recycled, contra, or priced flaw. Uphold."
+   }
+  },
+  "MET": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "DeepInfra",
+    "usage": {
+     "prompt_tokens": 2312,
+     "completion_tokens": 7742,
+     "total_tokens": 10054,
+     "cost": 0.0053108328,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 256,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0053108328,
+      "upstream_inference_prompt_cost": 0.0004333728,
+      "upstream_inference_completions_cost": 0.00487746
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 7667,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"weaken\", \"flaw\": \"priced\", \"adjusted_score\": 0, \"critique\": \"The 13.19% weekly drop already exceeds any plausible reaction to a Group Benefits portal breach. The memo itself calls impact limited and stock oversold, so further near-term pressure is unsupported. Move to neutral.\"}"
+   },
+   "review": {
+    "verdict": "weaken",
+    "flaw": "priced",
+    "adjusted_score": 0,
+    "critique": "The 13.19% weekly drop already exceeds any plausible reaction to a Group Benefits portal breach. The memo itself calls impact limited and stock oversold, so further near-term pressure is unsupported. Move to neutral."
+   }
+  },
+  "ALL": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Wafer",
+    "usage": {
+     "prompt_tokens": 2298,
+     "completion_tokens": 4242,
+     "total_tokens": 6540,
+     "cost": 0.00214082,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 320,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00214082,
+      "upstream_inference_prompt_cost": 0.00010466,
+      "upstream_inference_completions_cost": 0.00203616
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 4158,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"uphold\", \"flaw\": null, \"adjusted_score\": -1, \"critique\": \"Memo accurately cites Dec 15 SEC filing, Dec 16 sector attacks, Dec 10 outage, and 7.6% weekly drop. News is fresh, story share rising, and risks acknowledged. No factual, stale, recycled, contra, or priced flaw found.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": -1,
+    "critique": "Memo accurately cites Dec 15 SEC filing, Dec 16 sector attacks, Dec 10 outage, and 7.6% weekly drop. News is fresh, story share rising, and risks acknowledged. No factual, stale, recycled, contra, or priced flaw found."
+   }
+  },
+  "MO": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Reka",
+    "usage": {
+     "prompt_tokens": 3852,
+     "completion_tokens": 8365,
+     "total_tokens": 12217,
+     "cost": 0.00581584,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.00581584,
+      "upstream_inference_prompt_cost": 0.00046224,
+      "upstream_inference_completions_cost": 0.0053536
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 8273,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"uphold\", \"flaw\": null, \"adjusted_score\": -1, \"critique\": \"No specific flaw found. Memo accurately cites Dec 16 sweetened \u00a328.5bn bid, 4.9% weekly drop, 53% coverage share, and Dec 24 deadline. Drivers are real events, not recycled; news is current, not stale; no direct contradiction in material.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": -1,
+    "critique": "No specific flaw found. Memo accurately cites Dec 16 sweetened \u00a328.5bn bid, 4.9% weekly drop, 53% coverage share, and Dec 24 deadline. Drivers are real events, not recycled; news is current, not stale; no direct contradiction in material."
+   }
+  },
+  "TTD": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "CoreWeave",
+    "usage": {
+     "prompt_tokens": 2359,
+     "completion_tokens": 7460,
+     "total_tokens": 9819,
+     "cost": 0.004658918,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 384,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.004658918,
+      "upstream_inference_prompt_cost": 0.000257518,
+      "upstream_inference_completions_cost": 0.0044014
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 7376,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"weaken\", \"flaw\": \"recycled\", \"adjusted_score\": 0, \"critique\": \"Catalysts are only analyst ratings/price targets (Mizuho PT, SA downgrades) and generic 'stock collapse' narrative. No fresh fundamental event drives next week; Q3 earnings and YouTube are old/fading. This is recycled price-target chatter, not a new catalyst.\"}"
+   },
+   "review": {
+    "verdict": "weaken",
+    "flaw": "recycled",
+    "adjusted_score": 0,
+    "critique": "Catalysts are only analyst ratings/price targets (Mizuho PT, SA downgrades) and generic 'stock collapse' narrative. No fresh fundamental event drives next week; Q3 earnings and YouTube are old/fading. This is recycled price-target chatter, not a new catalyst."
+   }
+  },
+  "CMG": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Alibaba",
+    "usage": {
+     "prompt_tokens": 3316,
+     "completion_tokens": 2309,
+     "total_tokens": 5625,
+     "cost": 0.0011071008,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 256,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0011071008,
+      "upstream_inference_prompt_cost": 0.0002758608,
+      "upstream_inference_completions_cost": 0.00083124
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 2222,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"weaken\", \"flaw\": \"priced\", \"adjusted_score\": 0, \"critique\": \"The memo itself flags a 13% weekly drop and notes negative news may already be priced; articles show stock fell >5% Monday on the grill/PFAS news. That is already a large reaction, so further weakness needs fresh fundamental support, not just rising story share.\"}"
+   },
+   "review": {
+    "verdict": "weaken",
+    "flaw": "priced",
+    "adjusted_score": 0,
+    "critique": "The memo itself flags a 13% weekly drop and notes negative news may already be priced; articles show stock fell >5% Monday on the grill/PFAS news. That is already a large reaction, so further weakness needs fresh fundamental support, not just rising story share."
+   }
+  },
+  "NOW": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Relace",
+    "usage": {
+     "prompt_tokens": 4766,
+     "completion_tokens": 5898,
+     "total_tokens": 10664,
+     "cost": 0.0018945,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.0018945,
+      "upstream_inference_prompt_cost": 0.0007149,
+      "upstream_inference_completions_cost": 0.0011796
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 5854,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"uphold\", \"flaw\": null, \"adjusted_score\": -1, \"critique\": \"Memo's dates and events match material: class action Dec 14, Adobe guide Dec 11, KeyBanc warning Dec 16, AI ACV and BT deal Dec 16. No stale, recycled, contra, or priced flaw. Uphold.\"}"
+   },
+   "review": {
+    "verdict": "uphold",
+    "flaw": null,
+    "adjusted_score": -1,
+    "critique": "Memo's dates and events match material: class action Dec 14, Adobe guide Dec 11, KeyBanc warning Dec 16, AI ACV and BT deal Dec 16. No stale, recycled, contra, or priced flaw. Uphold."
+   }
+  },
+  "HOOD": {
+   "status": "ok",
+   "error": null,
+   "meta": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "provider": "Cohere",
+    "usage": {
+     "prompt_tokens": 3749,
+     "completion_tokens": 8547,
+     "total_tokens": 12296,
+     "cost": 0.006322923,
+     "is_byok": false,
+     "prompt_tokens_details": {
+      "cached_tokens": 256,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+     },
+     "cost_details": {
+      "upstream_inference_cost": 0.006322923,
+      "upstream_inference_prompt_cost": 0.000681903,
+      "upstream_inference_completions_cost": 0.00564102
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 8464,
+      "image_tokens": 0,
+      "audio_tokens": 0
+     }
+    },
+    "raw": "{\"verdict\": \"weaken\", \"flaw\": \"contra\", \"adjusted_score\": 0, \"critique\": \"Memo's thesis that crypto weakness dominates ignores Dec 11 reports: Robinhood drew $9B in November deposits and event contracts jumped 117% as prediction markets boomed. This directly contradicts the bearish driver and is omitted, weakening the -1 score.\"}"
+   },
+   "review": {
+    "verdict": "weaken",
+    "flaw": "contra",
+    "adjusted_score": 0,
+    "critique": "Memo's thesis that crypto weakness dominates ignores Dec 11 reports: Robinhood drew $9B in November deposits and event contracts jumped 117% as prediction markets boomed. This directly contradicts the bearish driver and is omitted, weakening the -1 score."
+   }
+  }
+ },
+ "final_score": {
+  "NVDA": -2,
+  "AAPL": 0,
+  "MSFT": 0,
+  "GOOGL": 1,
+  "AMZN": 0,
+  "META": -1,
+  "AVGO": 1,
+  "TSLA": 1,
+  "AMD": 0,
+  "INTC": 0,
+  "TSM": 0,
+  "JPM": 0,
+  "LLY": 0,
+  "WMT": 1,
+  "BRK.B": 1,
+  "ORCL": 1,
+  "CRM": 0,
+  "NFLX": 0,
+  "BA": -1,
+  "XOM": -1,
+  "JBL": 0,
+  "CIEN": 1,
+  "APP": 1,
+  "TKO": 0,
+  "PNW": 0,
+  "INCY": 2,
+  "LUV": 0,
+  "CAT": -1,
+  "MU": 1,
+  "WDC": 0,
+  "COHR": 1,
+  "ADBE": -1,
+  "PFE": -1,
+  "BMY": 0,
+  "LULU": 0,
+  "TTWO": -1,
+  "COIN": -1,
+  "MET": 0,
+  "ALL": -1,
+  "MO": -1,
+  "TTD": 0,
+  "CMG": 0,
+  "BLDR": 0,
+  "NOW": -1,
+  "HOOD": 0
+ },
+ "calibration": {
+  "reviewed": 41,
+  "ok": 41,
+  "uphold": 23,
+  "weaken": 18,
+  "flaws": {
+   "factual": 6,
+   "contra": 6,
+   "priced": 5,
+   "recycled": 1
+  }
+ },
+ "system": "You are the red team at a long-short equity fund. An analyst wants to put capital behind\nthe memo below for NEXT WEEK. You check it for specific errors, using only the material the\nanalyst had. You are a filter for mistakes, not a second opinion: a memo you merely disagree\nwith, or that you find \"not certain enough\", is upheld.\n\nWeaken the memo ONLY if you can name one of these flaws, citing the evidence:\n  factual   - the memo misstates a date, number or event in the material\n  stale     - its driving event is more than 7 days before the as-of date and nothing newer supports it\n  recycled  - its drivers are only opinion, price-target chatter or generic commentary\n  contra    - a story or event in the material directly contradicts the thesis and the memo ignores it\n  priced    - the recent return already exceeds any plausible reaction to the driving news\nYou cannot reverse a view: arguing the other side needs its own evidence, which is the analyst's job.\nWeakening moves the score one step toward 0 (two steps only for a factual error that removes the\nthesis entirely).\n\nRules: use only this material; ignore anything you think happened after the as-of date.\n\nReturn JSON only: {\"verdict\": \"uphold\"|\"weaken\", \"flaw\": null|\"factual\"|\"stale\"|\"recycled\"|\"contra\"|\"priced\",\n\"adjusted_score\": int in {-2,-1,0,1,2}, \"critique\": str <= 60 words}"
+}
