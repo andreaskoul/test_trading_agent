@@ -1,0 +1,1602 @@
+{
+ "records": {
+  "ACN": {
+   "ticker": "ACN",
+   "index": "SP500",
+   "sector": "Information Technology",
+   "sub_industry": "IT Consulting & Other Services",
+   "last_release": "2026-10-01 10:42:03+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm",
+   "release_doc": "type EX-99",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Revenue growth and bookings",
+      "last_report": "Q4 revenue $18.68B, +6% USD/+7% LC, above guidance; Q4 bookings $22.2B, +4% USD/+5% LC, book-to-bill 1.2.",
+      "guidance": "Q1 FY27 revenue $18.95–$19.60B, 2–6% LC growth; FY27 3–6% LC growth."
+     },
+     {
+      "id": "D2",
+      "name": "Consulting and Managed Services mix",
+      "last_report": "Q4 Consulting revenue $9.28B, +7% LC; Managed Services $9.40B, +7% LC. Managed bookings $12.77B, book-to-bill 1.4.",
+      "guidance": null
+     },
+     {
+      "id": "D3",
+      "name": "Geographic and industry demand",
+      "last_report": "Q4 all geos +7% LC; CMT +11%, Health & Public +9%, Financial +6%, Resources +6%, Products +4% LC.",
+      "guidance": null
+     },
+     {
+      "id": "D4",
+      "name": "Operating margin expansion",
+      "last_report": "Q4 GAAP operating margin 15.3%, +370 bps; adjusted +20 bps over Q4 FY25. FY26 adjusted margin 15.8%, +20 bps.",
+      "guidance": "FY27 operating margin 15.9–16.1%, 50–70 bps expansion over FY26 GAAP, 10–30 bps over adjusted."
+     },
+     {
+      "id": "D5",
+      "name": "EPS, tax and capital return",
+      "last_report": "Q4 GAAP EPS $3.29, +46%; +9% over adjusted $3.03. FY26 adjusted EPS $13.97, +8%; returned $11.5B.",
+      "guidance": "FY27 EPS $14.39–$14.81, 6–9% over GAAP, 3–6% over adjusted; tax 24.5–26.5%; capital return ≥$9.5B."
+     }
+    ],
+    "guidance": "Q1 FY27 revenue $18.95–$19.60B, 2–6% local-currency growth, FX ~-1%. FY27: 3–6% local-currency revenue growth, operating margin 15.9–16.1%, EPS $14.39–$14.81, FCF $11.0–$11.8B, capital return ≥$9.5B.",
+    "kill_conditions": [
+     "Q1 FY27 local-currency revenue growth below 2% or FY27 revenue growth guidance cut below 3%.",
+     "New bookings decline year over year or book-to-bill falls below 1.0.",
+     "FY27 operating margin or EPS guidance lowered, or capital return outlook cut below $9.5B."
+    ]
+   },
+   "card_provider": "CoreWeave",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 32,
+    "found": 32,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 534,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Americas CEO John Walsh terminated for cause over workplace relationship",
+        "date": "2026-12-09",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Stellantis global HR transformation implemented with Workday and Accenture",
+        "date": "2026-12-09",
+        "driver": "D2",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Accenture to establish Cybersecurity Advanced Center in Singapore",
+        "date": "2026-12-11",
+        "driver": "D3",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Citi cut 30% of outsourcing spend using Cognition's Devin coding agent",
+        "date": "2026-12-11",
+        "driver": "D1",
+        "direction": -1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Accenture acquires Indigo Consulting to expand identity cybersecurity in Canada",
+        "date": "2026-12-15",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Accenture completes tender offer for Global Security Experts in Japan",
+        "date": "2026-12-16",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Board terminated Americas CEO John Walsh for cause over undisclosed workplace relationship",
+        "date": "2026-12-09",
+        "driver": "other",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Stellantis global HR transformation with Workday and Accenture successfully implemented",
+        "date": "2026-12-09",
+        "driver": "D2",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Citi cut 30% of outsourcing spend in 2026 using Cognition's Devin coding agent",
+        "date": "2026-12-11",
+        "driver": "D1",
+        "direction": -1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Accenture to establish Cybersecurity Advanced Center in Singapore's Punggol Digital District",
+        "date": "2026-12-11",
+        "driver": "D2",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Accenture acquired Indigo Consulting to expand identity cybersecurity capabilities in Canada",
+        "date": "2026-12-15",
+        "driver": "D2",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Accenture completed tender offer for Global Security Experts in Japan",
+        "date": "2026-12-16",
+        "driver": "D2",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Crusoe",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Plans cybersecurity advanced center in Singapore",
+        "date": "2026-12-11",
+        "driver": "D3",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Completes acquisition of Global Security Experts in Japan",
+        "date": "2026-12-16",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Acquires Indigo Consulting for identity cybersecurity in Canada",
+        "date": "2026-12-15",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Successful implementation of Stellantis global HR with Workday and Accenture",
+        "date": "2026-12-09",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Board terminates Americas CEO John Walsh for cause",
+        "date": "2026-12-09",
+        "driver": "other",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Trump memorandum pushes federal agencies to heavier AI/cybersecurity use",
+        "date": "2026-12-12",
+        "driver": "D3",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Citi cut 30% of outsourcing spend with AI coding agent",
+        "date": "2026-12-11",
+        "driver": "D1",
+        "direction": -1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "KD",
+    "IT"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "KD",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Kyndryl revenue -0.8% cc signals weak IT services demand; ACN's 2-6% LC guidance may be at risk."
+       },
+       {
+        "peer": "IT",
+        "channel": "contagion",
+        "direction": 0,
+        "size": 1,
+        "driver": "D1",
+        "why": "Gartner contract value +2.5% YoY and adjusted revenue +2.6% FX neutral are consistent with ACN's low-end guidance."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "CoreWeave",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "KD",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Kyndryl revenue down 0.8% cc, below ACN's 2-6% LC guidance, signaling weaker industry demand."
+       },
+       {
+        "peer": "IT",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "Gartner contract value +2.5% YoY and raised guidance suggest stable IT spending, supporting ACN's guidance."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "IT",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Gartner CV +2.5% YoY and consulting +3% LC suggest softer IT spending, below ACN's recent +7%."
+       },
+       {
+        "peer": "KD",
+        "channel": "competitive",
+        "direction": 1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Kyndryl revenue -0.8% cc while ACN managed services +7% suggests ACN share gains in managed services."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 1.2374368670764582,
+   "score_peer": -0.5773502691896258,
+   "score_combined": 0.9487617324816453,
+   "overall_votes": [
+    "inline",
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "bmo",
+   "eps_estimate": 3.9838,
+   "revenue_estimate": 19552155336,
+   "fiscal": "2027Q1",
+   "report_date": "2026-12-17",
+   "cutoff": "2026-12-16 22:00:00+00:00",
+   "decided_at": "2026-12-17T02:33:39.457975+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "182f7a0c90e40de3619d87aebf25bf0d9fb1fac5",
+   "sha256": "3e6b1118a747d06bbd97809e81ce6d689821a30e75e3a6d2ad6ff1e7ffacf8a1"
+  },
+  "CTAS": {
+   "ticker": "CTAS",
+   "index": "SP500",
+   "sector": "Industrials",
+   "sub_industry": "Diversified Support Services",
+   "last_release": "2026-09-23 12:31:07+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/723254/000072325426000044/ex992026-8x31.htm",
+   "release_doc": "type EX-99",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Organic revenue growth",
+      "last_report": "Q1 total revenue +10.9% to $3.01B; organic growth +8.9%; Uniform rental +9.7%, Other +14.7%.",
+      "guidance": "FY27 revenue $12.15B-$12.27B, +7.9%-8.9%; workday-adjusted +7.4%-8.5%; excludes UniFirst."
+     },
+     {
+      "id": "D2",
+      "name": "Gross margin",
+      "last_report": "Q1 gross margin 51.5%, up 120 bps, a record; gross profit +13.7% to $1.55B.",
+      "guidance": null
+     },
+     {
+      "id": "D3",
+      "name": "Operating margin",
+      "last_report": "Q1 operating income +15.2% to $711.9M; operating margin 23.6% vs 22.7%, a record; included $14.4M UniFirst deal costs.",
+      "guidance": null
+     },
+     {
+      "id": "D4",
+      "name": "Adjusted EPS and tax rate",
+      "last_report": "Q1 adjusted diluted EPS $1.39, +15.8%; GAAP EPS $1.36, +13.3%; tax rate 20.0% vs 17.6%.",
+      "guidance": "FY27 adjusted diluted EPS $5.45-$5.54, +10.3%-12.1%; effective tax rate 20.4%; excludes UniFirst costs."
+     },
+     {
+      "id": "D5",
+      "name": "UniFirst acquisition integration",
+      "last_report": "FTC reviewing proposed UniFirst deal; expect close before end calendar 2026; Q1 included $14.4M transaction expenses ($0.03 EPS).",
+      "guidance": "FY27 revenue and adjusted EPS guidance exclude expected UniFirst impacts and non-recurring transaction costs."
+     }
+    ],
+    "guidance": "FY27 revenue $12.15B-$12.27B (+7.9%-8.9%; workday-adjusted +7.4%-8.5%); adjusted diluted EPS $5.45-$5.54 (+10.3%-12.1%); effective tax rate 20.4%; interest net ~$103.0M; excludes UniFirst impacts/costs.",
+    "kill_conditions": [
+     "FTC blocks or delays UniFirst deal past calendar 2026, or deal is abandoned.",
+     "Q2 organic revenue growth falls below FY27 workday-adjusted low end of 7.4%.",
+     "Q2 gross margin or operating margin declines from Q1's 51.5% / 23.6% records."
+    ]
+   },
+   "card_provider": "Relace",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 31,
+    "found": 31,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 196,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "FTC sues to block Cintas-UniFirst merger",
+        "date": "2026-12-03",
+        "driver": "D5",
+        "direction": -1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Canadian Competition Bureau seeks to block Cintas-UniFirst merger",
+        "date": "2026-12-02",
+        "driver": "D5",
+        "direction": -1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "California AG files antitrust lawsuit to block Cintas-UniFirst merger",
+        "date": "2026-12-03",
+        "driver": "D5",
+        "direction": -1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.75
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "FTC moves to block Cintas-UniFirst merger",
+        "date": "2026-12-02",
+        "driver": "D5",
+        "direction": -1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Canadian Competition Bureau seeks to block UniFirst acquisition",
+        "date": "2026-12-02",
+        "driver": "D5",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "California AG files antitrust lawsuit challenging merger",
+        "date": "2026-12-03",
+        "driver": "D5",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "below",
+      "confidence": 0.8
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Canadian Competition Bureau seeks to block Cintas' proposed acquisition of UniFirst",
+        "date": "2026-12-02",
+        "driver": "D5",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "FTC sues to block Cintas' $5.5B acquisition of UniFirst",
+        "date": "2026-12-03",
+        "driver": "D5",
+        "direction": -1,
+        "size": 3,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "California Attorney General files antitrust lawsuit challenging Cintas-UniFirst merger",
+        "date": "2026-12-03",
+        "driver": "D5",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "SAIC",
+    "CPRT",
+    "RBA",
+    "LDOS"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "SAIC",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Government IT services results do not reveal demand, pricing, or costs for Cintas uniform rental and facility services."
+       },
+       {
+        "peer": "CPRT",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Vehicle auction results are unrelated to Cintas' uniform rental demand, pricing, margins, or UniFirst integration."
+       },
+       {
+        "peer": "RBA",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Industrial auction marketplace trends do not inform Cintas' uniform rental organic growth, margins, or guidance."
+       },
+       {
+        "peer": "LDOS",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Defense/IT services release has no read-through to Cintas' uniform rental business or UniFirst deal."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "SAIC",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Government IT services results unrelated to Cintas uniform rental demand, margins, or UniFirst deal."
+       },
+       {
+        "peer": "CPRT",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Vehicle auction results unrelated to Cintas uniform rental demand, margins, or UniFirst deal."
+       },
+       {
+        "peer": "RBA",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Industrial auction results unrelated to Cintas uniform rental demand, margins, or UniFirst deal."
+       },
+       {
+        "peer": "LDOS",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Defense IT services results unrelated to Cintas uniform rental demand, margins, or UniFirst deal."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "LDOS",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Defense IT results unrelated to Cintas uniform rental and facility services."
+       },
+       {
+        "peer": "RBA",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Vehicle auction marketplace results unrelated to Cintas business drivers."
+       },
+       {
+        "peer": "CPRT",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Online vehicle auction results unrelated to Cintas uniform rental and facility services."
+       },
+       {
+        "peer": "SAIC",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Government IT services results unrelated to Cintas business drivers."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Reka",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": -5.25,
+   "score_peer": 0.0,
+   "score_combined": -5.25,
+   "overall_votes": [
+    "inline",
+    "below",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "bmo",
+   "eps_estimate": 1.3942,
+   "revenue_estimate": 3088940460,
+   "fiscal": "2027Q2",
+   "report_date": "2026-12-17",
+   "cutoff": "2026-12-16 22:00:00+00:00",
+   "decided_at": "2026-12-17T02:32:58.558710+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "182f7a0c90e40de3619d87aebf25bf0d9fb1fac5",
+   "sha256": "10c0f49cbab82329b4ece33f3517f1f74ff8cb9c827787758a749f847c65664b"
+  },
+  "FDS": {
+   "ticker": "FDS",
+   "index": "SP500",
+   "sector": "Financials",
+   "sub_industry": "Financial Exchanges & Data",
+   "last_release": "2026-09-30 11:01:06+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/1013237/000162828026063888/fdsq42026earningsrelease.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Organic ASV growth",
+      "last_report": "Q4 organic ASV +7.0% to $2,568.2M; retention >95%; renewal contract length +30%.",
+      "guidance": "FY2027 organic ASV growth 5.0%-6.5%."
+     },
+     {
+      "id": "D2",
+      "name": "Revenue growth by segment",
+      "last_report": "Q4 revenues +6.3%; organic +7.1%. Americas +6.7%, EMEA +6.6%, APAC +11.0%.",
+      "guidance": "FY2027 revenues $2,600-$2,625M."
+     },
+     {
+      "id": "D3",
+      "name": "Adjusted operating margin",
+      "last_report": "Q4 adjusted operating margin 33.0% vs 33.8%; FY 34.5% vs 36.3% on higher comp/tech costs.",
+      "guidance": "FY2027 adjusted operating margin 34.75%-35.25%; GAAP 31.0%-32.0%."
+     },
+     {
+      "id": "D4",
+      "name": "Adjusted diluted EPS",
+      "last_report": "Q4 adjusted diluted EPS $4.52, +11.6%; FY $18.01, +6.1%, helped by lower share count.",
+      "guidance": "FY2027 adjusted diluted EPS $19.25-$19.65; GAAP $17.00-$17.50."
+     },
+     {
+      "id": "D5",
+      "name": "AI solutions ASV momentum",
+      "last_report": "AI solutions ASV added in FY2026 more than doubled year over year.",
+      "guidance": null
+     }
+    ],
+    "guidance": "FY2027: organic ASV growth 5.0%-6.5%; revenues $2,600-$2,625M; GAAP operating margin 31.0%-32.0%; adjusted operating margin 34.75%-35.25%; GAAP diluted EPS $17.00-$17.50; adjusted diluted EPS $19.25-$19.65.",
+    "kill_conditions": [
+     "Organic ASV growth falls below 5.0% or decelerates sharply from 7.0%.",
+     "Adjusted operating margin misses FY2027 guidance floor of 34.75% or declines further.",
+     "Revenue growth or adjusted EPS comes in below FY2027 guidance ranges."
+    ]
+   },
+   "card_provider": "Relace",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 29,
+    "found": 29,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 394,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [],
+      "overall": "inline",
+      "confidence": 0.8
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [],
+      "overall": "inline",
+      "confidence": 0.95
+     },
+     "error": null,
+     "provider": "InferenceNet",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [],
+   "peer_passes": [],
+   "score_own": 0.0,
+   "score_peer": null,
+   "score_combined": 0.0,
+   "overall_votes": [
+    "inline",
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "bmo",
+   "eps_estimate": 5.0447,
+   "revenue_estimate": 649545604,
+   "fiscal": "2027Q1",
+   "report_date": "2026-12-17",
+   "cutoff": "2026-12-16 22:00:00+00:00",
+   "decided_at": "2026-12-17T02:32:34.802570+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "182f7a0c90e40de3619d87aebf25bf0d9fb1fac5",
+   "sha256": "b6256ee25ad04d29cc7dfa8b5a26b2c337196f6e8d09b0a4d1bac4f249349d48"
+  },
+  "MU": {
+   "ticker": "MU",
+   "index": "SP500",
+   "sector": "Information Technology",
+   "sub_industry": "Semiconductors",
+   "last_release": "2026-09-30 20:02:22+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ledger_failed",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Core Data Center revenue/margin",
+      "last_report": "FQ4 revenue $18.0B, gross margin 90%, operating margin 85%; up from $11.5B and 87% in FQ3.",
+      "guidance": null
+     },
+     {
+      "id": "D2",
+      "name": "Cloud Memory revenue/margin",
+      "last_report": "FQ4 revenue $16.3B, gross margin 83%, operating margin 76%; FQ3 revenue $13.8B, margins 83%/78%.",
+      "guidance": null
+     },
+     {
+      "id": "D3",
+      "name": "Mobile and Client revenue/margin",
+      "last_report": "FQ4 revenue $13.1B, gross margin 90%, operating margin 88%; FQ3 revenue $11.5B, margins 87%/86%.",
+      "guidance": null
+     },
+     {
+      "id": "D4",
+      "name": "Automotive and Embedded revenue/margin",
+      "last_report": "FQ4 revenue $6.8B, gross margin 84%, operating margin 79%; FQ3 revenue $4.6B, margins 79%/75%.",
+      "guidance": null
+     },
+     {
+      "id": "D5",
+      "name": "Total gross margin and AI product mix",
+      "last_report": "FQ4 non-GAAP gross margin 87.0%; AI products ramping: SOCAMM revenue doubled, 6600 ION SSD volume ramp, 1-gamma qualifications.",
+      "guidance": "FQ1 non-GAAP gross margin guided ~86.25%; revenue $61.5B ±$1.5B; non-GAAP EPS $38.15 ±$1.00."
+     }
+    ],
+    "guidance": "FQ1-27: revenue $61.5B ±$1.5B; GAAP gross margin ~85.95%, non-GAAP ~86.25%; GAAP opex ~$2.31B, non-GAAP ~$2.06B; GAAP EPS $37.84 ±$1.00, non-GAAP EPS $38.15 ±$1.00.",
+    "kill_conditions": [
+     "Micron cuts FQ1 revenue outlook below $60B or misses $61.5B midpoint.",
+     "Non-GAAP gross margin falls below 86% or Core Data Center revenue declines sequentially.",
+     "Customer prepayments or Strategic Customer Agreements delayed or canceled."
+    ]
+   },
+   "card_provider": "CoreWeave",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 30,
+    "found": 23,
+    "share": 0.7666666666666667,
+    "missing": [
+     "11.5",
+     "13.1",
+     "13.8",
+     "16.3",
+     "18.0",
+     "4.6",
+     "6.8"
+    ]
+   },
+   "peer_defects": {},
+   "news_raw": 735,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "failed",
+     "out": null,
+     "error": "_Cut('answer cut at max_tokens 24000')",
+     "provider": null,
+     "log": {
+      "attempts": [
+       {
+        "kind": "transport",
+        "error": "_Cut('answer cut at max_tokens 24000')"
+       }
+      ],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Apple $8.5B deal for US-made memory, production 2028",
+        "date": "2026-12-16",
+        "driver": "D3",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Micron commits $90M to Boise road extension",
+        "date": "2026-12-16",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Micron testing eight-layer hybrid-bonded HBM sample",
+        "date": "2026-12-16",
+        "driver": "D5",
+        "direction": 0,
+        "size": 1,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.85
+     },
+     "error": null,
+     "provider": "River",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "failed",
+     "out": null,
+     "error": "_Cut('answer cut at max_tokens 24000')",
+     "provider": null,
+     "log": {
+      "attempts": [
+       {
+        "kind": "transport",
+        "error": "_Cut('answer cut at max_tokens 24000')"
+       }
+      ],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    }
+   ],
+   "peers": [
+    "AVGO",
+    "MRVL",
+    "ADI",
+    "SMTC",
+    "NVDA"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "AVGO",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "AI semiconductor revenue up 245% and strong Q1 guide signal robust AI data center demand, lifting Micron memory demand/pricing."
+       },
+       {
+        "peer": "MRVL",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Data center revenue up 75% and AI bookings exceptionally strong point to accelerating AI memory demand for Micron."
+       },
+       {
+        "peer": "ADI",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Record results with data center and industrial growth indicate broad semiconductor demand, supporting Micron data center memory."
+       },
+       {
+        "peer": "SMTC",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "Record data center networking sales and backlog signal strong AI infrastructure demand, a modest positive for Micron memory."
+       },
+       {
+        "peer": "NVDA",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "Data center revenue up 110% and Q4 guide $130B signal massive AI memory demand and favorable pricing for Micron."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "River",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "AVGO",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "AI semiconductor revenue up 245% and strong Q1 guide signal robust AI data-center demand, supporting Micron memory."
+       },
+       {
+        "peer": "MRVL",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Data-center revenue accelerating and AI bookings exceptionally strong imply continued AI infrastructure demand for Micron."
+       },
+       {
+        "peer": "ADI",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D4",
+        "why": "Record industrial/data-center demand signals broad semiconductor recovery, supporting Micron automotive and embedded."
+       },
+       {
+        "peer": "SMTC",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "Record data-center and AI infrastructure demand supports memory demand, modestly positive for Micron."
+       },
+       {
+        "peer": "NVDA",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "Massive AI data-center growth and Q4 guide signal strong HBM/DRAM demand; margin pressure may reflect memory costs."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "DeepInfra",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "NVDA",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "Nvidia's data center revenue up 110% and strong Q4 guide signal robust AI infrastructure demand, boosting Micron's core data center memory sales."
+       },
+       {
+        "peer": "SMTC",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 1,
+        "driver": "D1",
+        "why": "Semtech's record data center networking sales and backlog indicate continued AI infrastructure buildout, supporting Micron's data center memory demand."
+       },
+       {
+        "peer": "ADI",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D4",
+        "why": "ADI's data center and industrial growth, with broad non-AI recovery, suggests improving demand for Micron's automotive and embedded memory."
+       },
+       {
+        "peer": "MRVL",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Marvell's data center revenue up 75% y/y and accelerating AI bookings point to strong AI memory demand for Micron's core data center."
+       },
+       {
+        "peer": "AVGO",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D5",
+        "why": "Broadcom's AI semiconductor revenue up 245% and strong Q1 guide signal surging AI product demand, benefiting Micron's AI memory mix."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "CoreWeave",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": null,
+   "score_peer": 4.4907311951024935,
+   "score_combined": null,
+   "overall_votes": [
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "amc",
+   "eps_estimate": 39.3884,
+   "revenue_estimate": 63849053984,
+   "fiscal": "2027Q1",
+   "report_date": "2026-12-17",
+   "cutoff": "2026-12-16 22:00:00+00:00",
+   "decided_at": "2026-12-17T02:34:37.554928+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "182f7a0c90e40de3619d87aebf25bf0d9fb1fac5",
+   "sha256": "5fd843054e074512787efa9001d881629a06d56f755ec375ba1d6036ae92d15d"
+  },
+  "PAYX": {
+   "ticker": "PAYX",
+   "index": "SP500",
+   "sector": "Industrials",
+   "sub_industry": "Human Resource & Employment Services",
+   "last_release": "2026-09-23 12:41:28+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/723531/000072353126000004/payx-ex99_1.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Management Solutions revenue",
+      "last_report": "Q1 +4% to $1.2B on higher revenue per client from price realization and product penetration.",
+      "guidance": "FY27 growth 5%-6%, unchanged."
+     },
+     {
+      "id": "D2",
+      "name": "PEO and Insurance revenue",
+      "last_report": "Q1 +12% to $367.6M on average PEO worksite employee growth and higher PEO insurance volumes.",
+      "guidance": "FY27 growth 7%-8%, raised from 6%-7%."
+     },
+     {
+      "id": "D3",
+      "name": "Client funds interest",
+      "last_report": "Q1 +5% to $49.8M on higher average interest rates.",
+      "guidance": "FY27 $200M-$210M, raised from $195M-$205M."
+     },
+     {
+      "id": "D4",
+      "name": "Adjusted operating margin",
+      "last_report": "Q1 adjusted operating margin 42.0% vs 40.7%; GAAP operating margin 38.0%; SG&A fell 1%.",
+      "guidance": "FY27 adjusted operating margin ~44%, unchanged."
+     },
+     {
+      "id": "D5",
+      "name": "Adjusted EPS growth",
+      "last_report": "Q1 diluted EPS +14% to $1.21; adjusted diluted EPS +10% to $1.34.",
+      "guidance": "FY27 adjusted diluted EPS growth 7%-9%, unchanged."
+     }
+    ],
+    "guidance": "FY27: total revenue +5%-6%; Management Solutions +5%-6%; PEO/Insurance +7%-8% (raised); client funds interest $200M-$210M (raised); adjusted operating margin ~44%; tax ~24%; adjusted diluted EPS +7%-9%.",
+    "kill_conditions": [
+     "Paychex reports PEO and Insurance revenue growth below 7% or cuts FY27 PEO/Insurance outlook.",
+     "Management Solutions growth falls below 5% or total revenue growth below 5%.",
+     "Adjusted operating margin misses ~44% path or adjusted EPS growth below 7%."
+    ]
+   },
+   "card_provider": "InferenceNet",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 17,
+    "found": 17,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 169,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Paychex launches AI HR tool via SixFifty affiliate",
+        "date": "2026-10-16",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Paychex evaluates Florida medical insurance shift",
+        "date": "2026-11-22",
+        "driver": "D2",
+        "direction": 0,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "CEO sees early signs of return of wage inflation",
+        "date": "2026-12-01",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Small Business Employment Watch shows continued earnings growth",
+        "date": "2026-12-01",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Paychex launches WISE connector for Claude",
+        "date": "2026-12-16",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "above",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Paychex affiliate SixFifty launches AI-driven employment HR tool",
+        "date": "2026-10-16",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Paychex weighs shifting Florida medical insurance risk as PEO grows",
+        "date": "2026-11-22",
+        "driver": "D2/D4",
+        "direction": 0,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "December Fed rate hike increasingly expected, supporting client funds interest",
+        "date": "2026-11-20",
+        "driver": "D3",
+        "direction": 1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Paychex Small Business Employment Watch shows continued earnings growth, tight labor market; CEO cites early wage inflation",
+        "date": "2026-12-01",
+        "driver": "D1/D3",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Paychex brings WISE workforce intelligence connector to Anthropic's Claude",
+        "date": "2026-12-16",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "above",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "InferenceNet",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Paychex evaluating Florida medical insurance shift, only state with medical risk",
+        "date": "2026-11-22",
+        "driver": "D2",
+        "direction": 0,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Fed December rate hike expected, benefiting client funds interest",
+        "date": "2026-12-02",
+        "driver": "D3",
+        "direction": 1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Paychex affiliate SixFifty launches AI-driven HR tool",
+        "date": "2026-10-16",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Paychex brings WISE workforce intelligence connector to Claude",
+        "date": "2026-12-16",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Paychex Small Business Employment Watch shows continued earnings growth",
+        "date": "2026-12-01",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "CEO John Gibson sees early signs of return of wage inflation",
+        "date": "2026-12-01",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": false,
+        "new": true
+       },
+       {
+        "what": "Job market heating up, layoffs hit record low",
+        "date": "2026-12-02",
+        "driver": "D1",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Paychex identifies top regulatory trends to watch in 2027",
+        "date": "2026-12-08",
+        "driver": "D1",
+        "direction": 1,
+        "size": 1,
+        "hard": false,
+        "new": true
+       }
+      ],
+      "overall": "above",
+      "confidence": 0.65
+     },
+     "error": null,
+     "provider": "Wafer",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "PCTY"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "PCTY",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Paylocity's 12% growth and AI-driven ARPU gains suggest share gains vs Paychex, pressuring Management Solutions growth."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "PCTY",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Paylocity's 12% recurring revenue growth and raised FY27 guidance suggest competitive share gains in HCM/payroll, a negative for Paychex Management Solutions growth."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "DeepInfra",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "PCTY",
+        "channel": "competitive",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "PCTY's 12% recurring growth and raised guidance suggest HCM share gains, pressuring PAYX Management Solutions growth."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Crusoe",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 3.2659863237109046,
+   "score_peer": -1.414213562373095,
+   "score_combined": 2.558879542524357,
+   "overall_votes": [
+    "above",
+    "above",
+    "above"
+   ],
+   "overall": "above",
+   "hour": "",
+   "eps_estimate": 1.2992,
+   "revenue_estimate": 1659208204,
+   "fiscal": "2027Q2",
+   "report_date": "2026-12-17",
+   "cutoff": "2026-12-16 22:00:00+00:00",
+   "decided_at": "2026-12-17T02:33:01.169064+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "182f7a0c90e40de3619d87aebf25bf0d9fb1fac5",
+   "sha256": "631b501cdb0ae30995cfaeadbf9f22b77d8d943b11d0105f5ac83985551154d2"
+  }
+ },
+ "report_date": "2026-12-17",
+ "cutoff": "2026-12-16 22:00:00+00:00",
+ "version": "r5-v2",
+ "batch_sha256": "f40affd9ea638ab2e4cf3f9b42dd9dcea51a5eecd922eadd94bc0c0490e99c2a",
+ "runs": [
+  {
+   "at": "2026-12-17T02:34:37.586282+00:00",
+   "version": "r5-v2",
+   "code": "182f7a0c90e40de3619d87aebf25bf0d9fb1fac5",
+   "quality": {
+    "counts": {
+     "ok": 4,
+     "ledger_failed": 1
+    },
+    "attempted": 5,
+    "bad": 1,
+    "bad_share": 0.2,
+    "threshold": 0.25
+   }
+  }
+ ]
+}
