@@ -73,6 +73,35 @@ development), and compute power for the 2026 covered-event count with δ = half 
 long-run SD. Rule 3: P ≥ 0.5 to read as an admission test, aim 0.8. Below 0.5 it is measurement only, with a target
 95% half-width stated before the read.
 
+## Amendment 1 · 17 December 2026 · before any option price is read
+
+Mechanical reason: the §2 coverage rule cannot be met. Census v1 (`iem_census.py`, counts only, 5,814 member events)
+kept 41.7% / 24.5% / 18.6% of development events at K = 1 / 3 / 5, all below 60%. Two causes, both found from
+counts alone:
+
+1. **Defect in v1:** strikes were chosen from split- and dividend-adjusted closes (`adjustment=all`), so events before
+   a split searched the wrong strike range (156 `no_contracts`, including AVGO, NFLX, CMG, LRCX, ORLY, SMCI) and
+   other events were pointed at a strike a few percent away from the money.
+2. **A 25-minute window is thin** for names that trade their options sporadically.
+
+On a random sample of 300 development events (`iem_census2.py`, seed 20261217, counts only), with the strike taken
+from the unadjusted 1-minute stock price at 15:30 New York: v1 window 74.0%, whole session with the nearest strike
+92.3%, either of the two nearest strikes 94.0%. Median whole-session trades: call 49, put 37.
+
+Changes (replace the corresponding parts of §2–§3):
+
+* **Strike:** nearest listed strike with both a call and a put to the **unadjusted** stock price (Alpaca 1-minute bar,
+  `adjustment=raw`, SIP) at 15:30 New York on the window session; if that pair fails coverage, the second-nearest
+  pair. Recorded per event.
+* **Window:** the whole regular session of the window day, 09:30–15:55 New York.
+* **Price → implied variance:** for every option trade, the Black–Scholes implied volatility using the stock's
+  unadjusted 1-minute price in the same minute, the time to expiry in trading-day fractions and the then-current
+  3-month T-bill rate (frozen at first use); American early exercise ignored for the at-the-money pair (disclosed).
+  The event's implied volatility σ_IV is the trade-size-weighted mean over both legs; total implied variance
+  V = σ_IV²·(n / 252), replacing (π/2)·s².
+* **Coverage:** both legs of the chosen pair have at least K trades in the session, with K the largest of {1, 3, 5, 10}
+  that keeps at least 80% of development events, set from the full census v2 (counts only) before any price is read.
+
 ## 6. What this does not do
 
 No option position, no short volatility, no return prediction. Instruments and exposure are the owner's policy. A
