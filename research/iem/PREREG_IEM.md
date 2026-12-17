@@ -118,6 +118,22 @@ Coverage (either pair, expiry ≤ 35 days):
 otherwise the second pair. Typed defects, not repaired by guessing: share-class tickers BF.B and BRK.B (option root
 mapping), and NVR, EQR, BK, MMC, PARA/PSKY with no listed contracts in the source on some dates (73 events).
 
+## Amendment 2 · 18 December 2026 · before any implied volatility is computed
+
+* **Correction to §3.** Option-implied variance V covers the market and the stock's own variance on every one of
+  the n sessions to expiry. The residual report-day variance is therefore
+  **I = V − n·β²·σ_m² − (n − 1)·σ_d²** (the draft subtracted the market term once). n counts the sessions after
+  the window session through expiry, on the exchange calendar.
+* **Per-trade implied volatility.** Stock price = the volume-weighted price of the unadjusted 1-minute bar of the
+  trade's minute (its close if no volume-weighted price); time to expiry = (n + f)/252 with f the share of the window
+  session left at the trade; rate = the 3-month T-bill (DTB3) of the window session; dividends ignored for the
+  at-the-money pair (disclosed). Trades whose price admits no volatility (below intrinsic value or above the
+  stock price) are dropped and counted. σ_IV = the trade-size-weighted mean over both legs.
+* **Baseline reproduced** before use: `research/eventrisk/study.py` `build()` on the private P8 inputs gives the
+  pooled multiple 17.58 at 2020-01-02 and 14.88 at 2025-12-31, shrinkage constant 8.53 (published 17.6, 14.9, 8.5).
+* **QLIKE difference** per event, D = e²/F0 − e²/F1 + log(F0/F1); the target's own log cancels, so a zero return
+  needs no floor.
+
 ## 6. What this does not do
 
 No option position, no short volatility, no return prediction. Instruments and exposure are the owner's policy. A
