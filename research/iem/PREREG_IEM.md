@@ -102,6 +102,22 @@ Changes (replace the corresponding parts of §2–§3):
 * **Coverage:** both legs of the chosen pair have at least K trades in the session, with K the largest of {1, 3, 5, 10}
   that keeps at least 80% of development events, set from the full census v2 (counts only) before any price is read.
 
+### Amendment 1 result · census v2 (counts only, 5,812 events) · K fixed
+
+`census_v2.jsonl` (private): 5,739 events with a priced pair, 68 `no_contracts`, 4 `no_pair`, 1 `no_stock_bar`.
+Coverage (either pair, expiry ≤ 35 days):
+
+| K | development | confirmation |
+|---:|---:|---:|
+| 1 | 3,501 / 3,727 = 93.9% | 1,970 / 2,085 = 94.5% |
+| 3 | 3,248 = 87.1% | 1,796 = 86.1% |
+| **5** | **3,053 = 81.9%** | **1,655 = 79.4%** |
+| 10 | 2,673 = 71.7% | 1,381 = 66.2% |
+
+**K = 5** by the rule (largest with ≥ 80% of development). Pair choice: the nearest pair if both legs have ≥ 5 trades,
+otherwise the second pair. Typed defects, not repaired by guessing: share-class tickers BF.B and BRK.B (option root
+mapping), and NVR, EQR, BK, MMC, PARA/PSKY with no listed contracts in the source on some dates (73 events).
+
 ## 6. What this does not do
 
 No option position, no short volatility, no return prediction. Instruments and exposure are the owner's policy. A
