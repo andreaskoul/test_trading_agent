@@ -177,6 +177,8 @@ def main(raw, spy_daily, dtb3, census):
                    confirmation_covered_events=int(len(C)), se=se, power=power,
                    rule="P >= 0.5 to read as an admission test (aim 0.8); below 0.5: measurement only"),
     )
+    if os.environ.get("IEM_DUMP"):                     # private per-event development rows (design analysis only)
+        X.to_parquet(os.environ["IEM_DUMP"])
     json.dump(out, open(os.path.join(HERE, "DEV_RESULT.json"), "w"), indent=1, default=str)
     print(json.dumps(out, indent=1, default=str))
 

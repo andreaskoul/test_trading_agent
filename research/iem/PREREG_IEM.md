@@ -134,6 +134,33 @@ mapping), and NVR, EQR, BK, MMC, PARA/PSKY with no listed contracts in the sourc
 * **QLIKE difference** per event, D = e²/F0 − e²/F1 + log(F0/F1); the target's own log cancels, so a zero return
   needs no floor.
 
+## Development result and Amendment 3 · 18 December 2026 · confirmation window unread
+
+`DEV_RESULT.json` (code `iem_dev.py` committed in 32bcf32c before it ran). Development only, nothing after
+2025-12-31 read.
+
+* 3,053 covered development events fetched (0 failures; 22 with fewer than 5 individual trades in a leg although
+  the census's one-minute counts showed 5 or more: kept, as the rule is defined on census counts). 3,020 mapped to
+  the baseline (15 tickers absent from the baseline panel, 18 with an undefined baseline). Implied report-day
+  variance positive in 2,866 (154 fall back to the baseline). 1,603,266 option trades priced, 4,094 dropped.
+* Fit to 2025-06 (2,027 events): log F1 = −0.730 + 0.383·log F0 + 0.444·log I.
+* Inner holdout 2025-07..12 (864 events): QLIKE ratio **0.940**; realised ÷ forecast variance 1.17 for the
+  baseline, **1.04** for the candidate; mean event improvement D = 0.102 (event SD 1.04; 40% of events improve).
+  Weekly statistic (13 weeks with ≥ 10 events): t 1.55. Cluster-robust event mean: t 2.26 (weekly clusters),
+  **t 2.62 (report-day clusters, 95)**.
+
+**Amendment 3 (design, chosen on development variance, not on its mean):**
+
+1. **Primary statistic:** the mean of D over covered events, with standard errors clustered by report session
+   (replaces the weekly mean of §4). Same one-sided test, same bootstrap with report sessions as the resampling
+   unit (blocks of 4 consecutive report sessions), seed 20261217.
+2. **Power (rule 3):** 2026 has 1,655 covered events. With δ = half the holdout mean, power at z 3.084 is **0.10**
+   (0.71 at the full holdout effect). Below 0.5, so **the 2026 read is a measurement, not an admission test**, unless
+   the owner sets a different bar for risk inputs before it is read. Target: 95% interval for the QLIKE ratio, and
+   the realised ÷ forecast ratio for both forecasts.
+3. **Failure control** (21-session shift of the option window) still required, with its option trades fetched
+   before the read; the candidate's gain must vanish there.
+
 ## 6. What this does not do
 
 No option position, no short volatility, no return prediction. Instruments and exposure are the owner's policy. A
