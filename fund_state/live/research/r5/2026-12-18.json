@@ -1,0 +1,666 @@
+{
+ "records": {
+  "CCL": {
+   "ticker": "CCL",
+   "index": "SP500",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Hotels, Resorts & Cruise Lines",
+   "last_release": "2026-09-29 13:16:12+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/815097/000081509726000104/a20263qearningsrelease8-k.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Net yields",
+      "last_report": "Q3 net yields constant currency +2.4%, above June guidance; FY guide +2.3%.",
+      "guidance": "Q4 net yields +1.7% constant currency (+2.3% after loyalty accounting)."
+     },
+     {
+      "id": "D2",
+      "name": "Adjusted cruise costs ex fuel",
+      "last_report": "Q3 adjusted cruise costs ex fuel per ALBD +1.8% constant currency, one point better than June guidance.",
+      "guidance": "Q4 +1.7% constant currency; FY +2.2% constant currency."
+     },
+     {
+      "id": "D3",
+      "name": "Fuel expense and consumption",
+      "last_report": "Q3 fuel spike drove gross margin yields down 1.3%; consumption per ALBD improved 3.8%.",
+      "guidance": "Q4 fuel expense $0.64B; $896/metric ton; FY $2.25B; $768/metric ton."
+     },
+     {
+      "id": "D4",
+      "name": "Booking curve and deposits",
+      "last_report": "Q3 customer deposits record $7.6B, up $0.5B; 2027 booked occupancy and pricing at records.",
+      "guidance": "2027 booked occupancy and pricing at record levels; 2028 off to excellent start."
+     }
+    ],
+    "guidance": "4Q26: net yields +1.7% cc (+2.3% after loyalty), adj cruise costs ex fuel/ALBD +1.7% cc, adj EBITDA ~$1.30B, adj net income ~$274M, adj EPS ~$0.20. FY26: net yields +2.3% cc, costs +2.2% cc, adj EBITDA ~$7.14B, adj net income ~$3.08B, adj EPS ~$2.24.",
+    "kill_conditions": [
+     "Q4 net yield growth falls below +1.7% constant currency or booking commentary no longer cites record 2027 pricing/occupancy.",
+     "Adjusted cruise costs ex fuel per ALBD rise above Q4 +1.7% constant-currency guidance or fuel expense exceeds $0.64B.",
+     "Customer deposits decline or 2027 booked occupancy/pricing reported below record levels."
+    ]
+   },
+   "card_provider": "InferenceNet",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 18,
+    "found": 17,
+    "share": 0.9444444444444444,
+    "missing": [
+     "3.08"
+    ]
+   },
+   "peer_defects": {},
+   "news_raw": 294,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Oil prices fall to four-month lows, easing fuel costs",
+        "date": "2026-12-11",
+        "driver": "D3",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Carnival agrees to $10.1M EPA/DOJ Clean Water Act settlement",
+        "date": "2026-12-11",
+        "driver": "other",
+        "direction": -1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Oil prices fall to four-month lows, 7% drop",
+        "date": "2026-12-11",
+        "driver": "D3",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Carnival agrees to $10.1M EPA Clean Water Act settlement",
+        "date": "2026-12-11",
+        "driver": "other",
+        "direction": -1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Carnival agrees to $10.1M EPA Clean Water Act settlement",
+        "date": "2026-12-11",
+        "driver": "other",
+        "direction": -1,
+        "size": 1,
+        "hard": true,
+        "new": true
+       },
+       {
+        "what": "Oil prices fall to four-month lows, down 7%",
+        "date": "2026-12-11",
+        "driver": "D3",
+        "direction": 1,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.6
+     },
+     "error": null,
+     "provider": "CoreWeave",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "peers": [
+    "MTN",
+    "ABNB",
+    "EXPE",
+    "BKNG"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "MTN",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Ski-specific weather and pass sales; no clear read on cruise demand or pricing."
+       },
+       {
+        "peer": "ABNB",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Product updates only; no financial or demand metrics for travel industry."
+       },
+       {
+        "peer": "EXPE",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Resilient travel demand and raised guidance support cruise pricing/yields."
+       },
+       {
+        "peer": "BKNG",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Double-digit bookings and resilient travel demand support cruise net yields."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "CoreWeave",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "MTN",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Ski-specific pass sales weakness; no clear read on cruise demand or pricing."
+       },
+       {
+        "peer": "ABNB",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Product updates only; no financial or demand metrics relevant to cruise results."
+       },
+       {
+        "peer": "EXPE",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Resilient travel demand, bookings +11%, revenue +12%; supports cruise net yields."
+       },
+       {
+        "peer": "BKNG",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Resilient travel demand, room nights +7%, gross bookings +10%; positive for cruise yields."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "CoreWeave",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "BKNG",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 2,
+        "driver": "D1",
+        "why": "Resilient travel demand and double-digit gross bookings growth support cruise pricing/yields."
+       },
+       {
+        "peer": "EXPE",
+        "channel": "contagion",
+        "direction": 1,
+        "size": 3,
+        "driver": "D1",
+        "why": "Exceeded guidance, raised FY outlook on resilient travel demand; positive for cruise pricing/yields."
+       },
+       {
+        "peer": "ABNB",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "No financial or industry demand data; product updates only, no read-through to cruise results."
+       },
+       {
+        "peer": "MTN",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 1,
+        "driver": "D4",
+        "why": "Ski pass sales down 9% signals softer advance travel bookings, though ski-specific and improving."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Cohere",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 0.8660254037844387,
+   "score_peer": 2.3094010767585034,
+   "score_combined": 2.0207259421636903,
+   "overall_votes": [
+    "inline",
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "bmo",
+   "eps_estimate": 0.224,
+   "revenue_estimate": 6460486563,
+   "fiscal": "2026Q4",
+   "report_date": "2026-12-18",
+   "cutoff": "2026-12-17 22:00:00+00:00",
+   "decided_at": "2026-12-18T02:33:09.066232+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "ab2bdabc7b4e8b10503f9e37db5fa65a4b2cd335",
+   "sha256": "7a9159f76b61eb956b40a07d06012b5713437ff617d2b82b79b67d30aa2c93cd"
+  },
+  "DRI": {
+   "ticker": "DRI",
+   "index": "SP500",
+   "sector": "Consumer Discretionary",
+   "sub_industry": "Restaurants",
+   "last_release": "2026-09-24 11:04:31+00:00",
+   "release_url": "https://www.sec.gov/Archives/edgar/data/940944/000094094426000032/exhibit991-q1fy27.htm",
+   "release_doc": "type EX-99.1",
+   "status": "ok",
+   "card": {
+    "drivers": [
+     {
+      "id": "D1",
+      "name": "Olive Garden same-restaurant sales",
+      "last_report": "Q1 same-restaurant sales +1.1% fiscal, +1.0% comparable; segment profit $270.8M vs $267.6M.",
+      "guidance": null
+     },
+     {
+      "id": "D2",
+      "name": "LongHorn Steakhouse same-restaurant sales",
+      "last_report": "Q1 same-restaurant sales +6.2% fiscal, +6.8% comparable; segment profit $154.6M vs $134.9M.",
+      "guidance": null
+     },
+     {
+      "id": "D3",
+      "name": "Fine Dining and Other Business",
+      "last_report": "Fine Dining same-restaurant sales +1.6% fiscal/+1.0% comparable; Other Business +3.8%/+4.5%; segment profits rose modestly.",
+      "guidance": null
+     },
+     {
+      "id": "D4",
+      "name": "Restaurant-level cost inflation",
+      "last_report": "Food and beverage $984.9M, restaurant labor $1,028.9M, restaurant expenses $530.5M; total sales +5.1% to $3.2B.",
+      "guidance": null
+     },
+     {
+      "id": "D5",
+      "name": "New units and Bahama Breeze closures",
+      "last_report": "Company-owned restaurants 2,218 vs 2,165; Bahama Breeze 10 vs 28; all locations expected closed or converted by Q4 FY27.",
+      "guidance": "Bahama Breeze locations expected closed or converted by Q4 fiscal 2027."
+     }
+    ],
+    "guidance": "Reaffirmed fiscal 2027 diluted net EPS from continuing operations of $11.10 to $11.35; no quarterly guidance provided. Declared quarterly dividend of $1.62 per share.",
+    "kill_conditions": [
+     "Next quarter same-restaurant sales turn negative at Olive Garden or LongHorn, or Darden blended same-restaurant sales miss Q1's 3.1% trend.",
+     "Darden cuts or narrows FY27 EPS guidance below $11.10, or withdraws its reaffirmed outlook.",
+     "Restaurant labor or food and beverage costs rise faster than sales, compressing segment profit margins."
+    ]
+   },
+   "card_provider": "Relace",
+   "card_log": {
+    "attempts": [],
+    "repaired": false
+   },
+   "grounding": {
+    "numbers": 23,
+    "found": 23,
+    "share": 1.0,
+    "missing": []
+   },
+   "peer_defects": {},
+   "news_raw": 152,
+   "news_used": 60,
+   "own_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Entered $1.5B amended revolving credit agreement",
+        "date": "2026-10-23",
+        "driver": "other",
+        "direction": 0,
+        "size": 2,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Parasail",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [],
+      "overall": "inline",
+      "confidence": 0.95
+     },
+     "error": null,
+     "provider": "River",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "events": [
+       {
+        "what": "Darden enters $1.5B amended revolving credit agreement",
+        "date": "2026-10-23",
+        "driver": "other",
+        "direction": 0,
+        "size": 1,
+        "hard": true,
+        "new": true
+       }
+      ],
+      "overall": "inline",
+      "confidence": 0.7
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     },
+     "rerun": true,
+     "first_error": "_Cut('answer cut at max_tokens 24000')"
+    }
+   ],
+   "peers": [
+    "TXRH",
+    "BROS",
+    "CAVA",
+    "MCD",
+    "YUM"
+   ],
+   "peer_passes": [
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "TXRH",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Steakhouse comps +4.3% but traffic softened late, suggesting LongHorn deceleration."
+       },
+       {
+        "peer": "BROS",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Beverage QSR strength not relevant to Darden's casual dining segments."
+       },
+       {
+        "peer": "CAVA",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 1,
+        "driver": "D4",
+        "why": "Broader industry pressures and labor investments suggest cost headwinds for Darden."
+       },
+       {
+        "peer": "MCD",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "U.S. comps negative on traffic, value focus; signals soft restaurant demand."
+       },
+       {
+        "peer": "YUM",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "QSR results mixed; no clear read-through to Darden's casual dining."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "Relace",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "TXRH",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Steakhouse peer comps +4.3% but traffic softened late; implies slowing LongHorn sales."
+       },
+       {
+        "peer": "BROS",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Beverage QSR, different segment; no clear read-through to Darden's casual dining."
+       },
+       {
+        "peer": "CAVA",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 1,
+        "driver": "D4",
+        "why": "Fast-casual labor and delivery cost pressures; broader industry pressures; minor negative for Darden costs."
+       },
+       {
+        "peer": "MCD",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "U.S. QSR traffic negative, consumer caution; implies softer Olive Garden traffic."
+       },
+       {
+        "peer": "YUM",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "QSR-focused, mixed same-store trends; limited read-through to Darden's casual dining."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "CoreWeave",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    },
+    {
+     "status": "ok",
+     "out": {
+      "peers": [
+       {
+        "peer": "YUM",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "QSR/global trends mixed; no clear read on Darden's casual dining demand or costs."
+       },
+       {
+        "peer": "MCD",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D1",
+        "why": "U.S. comps -0.2% on negative guest counts; signals soft U.S. restaurant demand for Olive Garden."
+       },
+       {
+        "peer": "CAVA",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 1,
+        "driver": "D4",
+        "why": "Labor investments and margin pressure signal continued restaurant wage cost inflation."
+       },
+       {
+        "peer": "BROS",
+        "channel": "none",
+        "direction": 0,
+        "size": 1,
+        "driver": "other",
+        "why": "Beverage-focused growth has no clear read on Darden's casual dining demand or costs."
+       },
+       {
+        "peer": "TXRH",
+        "channel": "contagion",
+        "direction": -1,
+        "size": 2,
+        "driver": "D2",
+        "why": "Comps +4.3% but traffic softened late; suggests decelerating steakhouse demand vs LongHorn's +6.2%."
+       }
+      ]
+     },
+     "error": null,
+     "provider": "InferenceNet",
+     "log": {
+      "attempts": [],
+      "repaired": false
+     }
+    }
+   ],
+   "score_own": 0.0,
+   "score_peer": -2.5,
+   "score_combined": -1.25,
+   "overall_votes": [
+    "inline",
+    "inline",
+    "inline"
+   ],
+   "overall": "inline",
+   "hour": "bmo",
+   "eps_estimate": 2.283,
+   "revenue_estimate": 3304962672,
+   "fiscal": "2027Q2",
+   "report_date": "2026-12-18",
+   "cutoff": "2026-12-17 22:00:00+00:00",
+   "decided_at": "2026-12-18T02:33:42.525794+00:00",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "version": "r5-v2",
+   "code": "ab2bdabc7b4e8b10503f9e37db5fa65a4b2cd335",
+   "sha256": "654bdf8ea9dd15830fdcb29b9ba9194775c8e7e54edad47f15df751d6e1a41ee"
+  }
+ },
+ "report_date": "2026-12-18",
+ "cutoff": "2026-12-17 22:00:00+00:00",
+ "version": "r5-v2",
+ "batch_sha256": "092fa20aa042b581dc71d040aea62f69349861ebfc0376e993229250a5258e30",
+ "runs": [
+  {
+   "at": "2026-12-18T02:33:42.542299+00:00",
+   "version": "r5-v2",
+   "code": "ab2bdabc7b4e8b10503f9e37db5fa65a4b2cd335",
+   "quality": {
+    "counts": {
+     "ok": 2
+    },
+    "attempted": 2,
+    "bad": 0,
+    "bad_share": 0.0,
+    "threshold": 0.25
+   }
+  }
+ ]
+}
