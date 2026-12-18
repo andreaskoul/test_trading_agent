@@ -4,6 +4,23 @@ Operational changes during the protocol window that cannot change a decision
 (crashes, retries, logging) are recorded here. Anything that could change a
 decision restarts the clock under a new protocol number (PROTOCOL_fund.md).
 
+- 2026-12-16: **The lifecycle job stops at its start when the fund state was not restored (issue #216).**
+  * Incident: the 12-16 lifecycle run had no `fund_state`. The restore step's `git fetch … || exit 0` ended "ok"
+    without restoring anything. `lifecycle.py trade` found no weekly books but did not stop. It slept until the T-20 min
+    news checks and crashed there. No decision was logged and no order was sent; EQIX, at its horizon, was not
+    reviewed. The ledger step then published an empty dashboard and Excel ledger (fund-data `10ec04f`; the 20:51 page
+    refresh restored them). The issue came at 20:45 UTC, too late to re-run.
+  * Fix 1, `runner.py`: the lifecycle job restores with `RESTORE_REQUIRED`. A failed fetch is retried 3 times and then
+    fails the step; the checkout must succeed; `fund/state_check.py` requires a weekly book and
+    `lifecycle/state.json`. Without them the trade, ledger and commit steps do not run. The issue opens at once and
+    says to re-run before the news checks.
+  * Fix 2, `lifecycle.py trade`: the same check, and a stop when there is no ok cohort, run before the wait for the
+    news checks instead of after it.
+  * Could this change a decision? No. Both checks act only when the state is missing, where the run crashed anyway.
+    With the state present nothing changes; the check passes on the live fund-data state of 12-16.
+  * Contract tests: `fund/tests/test_restore_guard.py`. The restore scripts run against local git repositories. The
+    fixture is the empty dashboard of 12-16.
+  * Not changed: the other jobs (weekly, execute, prices) still use the silent `RESTORE`.
 - 2026-12-09: **Visitor analytics on the dashboard pages.** GoatCounter and Umami scripts added before `</body>` on
   `fund/site/index.html`, `account/` and `ledger/`. Page-only: nothing reads them and no job, desk or record changes,
   so this cannot change a decision.

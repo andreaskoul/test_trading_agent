@@ -1558,7 +1558,13 @@ def trade(plan_only):
     if clock.now() > close_at - NEWS_AT - 60 and not plan_only:
         raise SystemExit(f"lifecycle trade: missed the decision window for {day.date()}")
     news_dir = os.path.join(LC, "plan_news") if plan_only else None
+    # 2026-12-16: with no restored state the step slept until T-20 min and only then crashed, too late to re-run.
+    # Stop now instead (fund/state_check.py); this changes no decision.
+    import state_check
+    state_check.require(os.path.join(STATE, MODE), "lifecycle trade")
     C = cohorts()
+    if not C:
+        raise SystemExit("lifecycle trade: no cohort with an ok book and lifecycle desk output: nothing decided, nothing sent")
     tickers = sorted({"SPY"} | {t for c in C for t in c["w"]})
 
     def decide(phase):
