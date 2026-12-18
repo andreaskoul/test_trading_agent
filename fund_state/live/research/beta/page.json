@@ -1,11 +1,24 @@
 {
- "generated": "2026-12-04T03:47:59+00:00",
- "records": 3,
- "scored": 0,
+ "generated": "2026-12-18T03:48:50+00:00",
+ "records": 4,
+ "scored": 1,
  "first": "2026-11-12",
- "mse_B0": null,
- "mse_B1": null,
- "rows": [],
+ "mse_B0": 0.2297724588162929,
+ "mse_B1": 0.09175083604794002,
+ "rows": [
+  {
+   "asof": "2026-11-12",
+   "from": "2026-11-13",
+   "to": "2026-12-14",
+   "names": 496,
+   "mse_B0": 0.2297724588162929,
+   "mse_B1": 0.09175083604794002,
+   "computed_with_data_to": "2026-12-17",
+   "ens_realised_beta": null,
+   "ens_residual_B0": null,
+   "ens_residual_B1": null
+  }
+ ],
  "evidence": {
   "oos_mse_B0": 0.1454,
   "oos_mse_B1": 0.0971,
@@ -13,13 +26,13 @@
   "years": "2020-2025"
  },
  "latest": {
-  "asof": "2026-12-03",
+  "asof": "2026-12-17",
   "members": 503,
-  "coverage_hf63": 0.9940357852882704,
+  "coverage_hf63": 0.9900596421471173,
   "ens": {
-   "w_spy": 0.03521412284923585,
-   "book_beta_B0": -0.035214476190476116,
-   "book_beta_B1": 0.026624321428571494,
+   "w_spy": -0.12192246967775618,
+   "book_beta_B0": 0.12192243850267379,
+   "book_beta_B1": 0.2735454705882352,
    "missing_B1": []
   }
  }
