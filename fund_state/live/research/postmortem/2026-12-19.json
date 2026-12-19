@@ -1,0 +1,1677 @@
+{
+ "today": "2026-12-19",
+ "start": "2026-11-30",
+ "code_hash": "f61466ed89f884384bfdada8bf6130e7ad706ca6936c22ecf29d4df8770ab224",
+ "fund_data_sha": "0cd1a9ea548be45fae77cd02513f3c180f9ba851",
+ "state_updated": "2026-12-19T01:17:35+00:00",
+ "hypotheses": [
+  "cap5",
+  "cap3_unless_news",
+  "skip_disagreed",
+  "skip_crowded",
+  "no_recycled_inc",
+  "manager"
+ ],
+ "lots": [
+  {
+   "id": "2026-12-02|WMT",
+   "cohort": "2026-12-02",
+   "entry_day": "2026-12-03",
+   "closed": false,
+   "exit_day": null,
+   "net": -126.86726847465332,
+   "status": "ok",
+   "rules": {
+    "skip_disagreed": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_chased": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_crowded": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_hard": {
+     "action": "skip",
+     "delta": 126.86726847465332
+    },
+    "skip_soft": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "no_recycled_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "no_inc": {
+     "action": "scale",
+     "delta": 48.25246848641929
+    },
+    "cut3_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut5_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap3": {
+     "action": "close_after_3",
+     "delta": 151.79559293027972
+    },
+    "cap5": {
+     "action": "close_after_5",
+     "delta": 142.83938750384186
+    },
+    "cap3_unless_news": {
+     "action": "close_after_3",
+     "delta": 151.79559293027972
+    },
+    "stop_1W": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "trail_1W": {
+     "action": "none",
+     "delta": 0.0
+    }
+   },
+   "inputs": {
+    "pre_entry_move": -0.004893210345459633,
+    "desk_weight": 0.031,
+    "sector": "Consumer Staples",
+    "sigma_e": 0.016574182493055003,
+    "beta": 0.3587414672,
+    "entry_day": "2026-12-03",
+    "side": 1
+   },
+   "manager_delta": 153.2987729302797
+  },
+  {
+   "id": "2026-12-02|TTWO",
+   "cohort": "2026-12-02",
+   "entry_day": "2026-12-03",
+   "closed": true,
+   "exit_day": "2026-12-11",
+   "net": 108.82341203982871,
+   "status": "ok",
+   "rules": {
+    "skip_disagreed": {
+     "action": "skip",
+     "delta": -108.82341203982871
+    },
+    "skip_chased": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_crowded": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_hard": {
+     "action": "skip",
+     "delta": -108.82341203982871
+    },
+    "skip_soft": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "no_recycled_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "no_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut3_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut5_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap3": {
+     "action": "close_after_3",
+     "delta": 12.577771531139533
+    },
+    "cap5": {
+     "action": "close_after_5",
+     "delta": -64.79896536265173
+    },
+    "cap3_unless_news": {
+     "action": "close_after_3",
+     "delta": 12.577771531139533
+    },
+    "stop_1W": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "trail_1W": {
+     "action": "none",
+     "delta": 0.0
+    }
+   },
+   "inputs": {
+    "pre_entry_move": -0.046436132915389415,
+    "desk_weight": 0.0275,
+    "sector": "Communication Services",
+    "sigma_e": 0.030267810924787107,
+    "beta": 0.6547390932,
+    "entry_day": "2026-12-03",
+    "side": 1
+   },
+   "manager_delta": -108.82341203982871
+  },
+  {
+   "id": "2026-12-02|TGT",
+   "cohort": "2026-12-02",
+   "entry_day": "2026-12-03",
+   "closed": false,
+   "exit_day": null,
+   "net": 129.36865424080315,
+   "status": "ok",
+   "rules": {
+    "skip_disagreed": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_chased": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_crowded": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_hard": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_soft": {
+     "action": "skip",
+     "delta": -129.36865424080315
+    },
+    "no_recycled_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "no_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut3_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut5_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap3": {
+     "action": "close_after_3",
+     "delta": -129.38344290386743
+    },
+    "cap5": {
+     "action": "close_after_5",
+     "delta": -27.612958962543374
+    },
+    "cap3_unless_news": {
+     "action": "close_after_3",
+     "delta": -129.38344290386743
+    },
+    "stop_1W": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "trail_1W": {
+     "action": "none",
+     "delta": 0.0
+    }
+   },
+   "inputs": {
+    "pre_entry_move": 0.002021591759268434,
+    "desk_weight": -0.0315,
+    "sector": "Consumer Staples",
+    "sigma_e": 0.020957886756466756,
+    "beta": 0.6068494981,
+    "entry_day": "2026-12-03",
+    "side": -1
+   },
+   "manager_delta": -129.38344290386743
+  },
+  {
+   "id": "2026-12-02|LITE",
+   "cohort": "2026-12-02",
+   "entry_day": "2026-12-03",
+   "closed": true,
+   "exit_day": "2026-12-17",
+   "net": -975.1921176190249,
+   "status": "ok",
+   "rules": {
+    "skip_disagreed": {
+     "action": "skip",
+     "delta": 975.1921176190249
+    },
+    "skip_chased": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_crowded": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_hard": {
+     "action": "skip",
+     "delta": 975.1921176190249
+    },
+    "skip_soft": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "no_recycled_inc": {
+     "action": "scale",
+     "delta": 394.9160967345574
+    },
+    "no_inc": {
+     "action": "scale",
+     "delta": 394.9160967345574
+    },
+    "cut3_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut5_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap3": {
+     "action": "close_after_3",
+     "delta": 1174.1442479138436
+    },
+    "cap5": {
+     "action": "close_after_5",
+     "delta": 948.74200027808
+    },
+    "cap3_unless_news": {
+     "action": "close_after_3",
+     "delta": 1174.1442479138436
+    },
+    "stop_1W": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "trail_1W": {
+     "action": "none",
+     "delta": 0.0
+    }
+   },
+   "inputs": {
+    "pre_entry_move": -0.0422698269596902,
+    "desk_weight": -0.031,
+    "sector": "Information Technology",
+    "sigma_e": 0.05844690990913277,
+    "beta": 1.9424026354,
+    "entry_day": "2026-12-03",
+    "side": -1
+   },
+   "manager_delta": 975.1921176190249
+  },
+  {
+   "id": "2026-12-02|SMCI",
+   "cohort": "2026-12-02",
+   "entry_day": "2026-12-03",
+   "closed": true,
+   "exit_day": "2026-12-17",
+   "net": -23.17968514196807,
+   "status": "ok",
+   "rules": {
+    "skip_disagreed": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_chased": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_crowded": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_hard": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_soft": {
+     "action": "skip",
+     "delta": 23.17968514196807
+    },
+    "no_recycled_inc": {
+     "action": "scale",
+     "delta": 36.171961271715354
+    },
+    "no_inc": {
+     "action": "scale",
+     "delta": 36.171961271715354
+    },
+    "cut3_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut5_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap3": {
+     "action": "close_after_3",
+     "delta": 448.6935375878107
+    },
+    "cap5": {
+     "action": "close_after_5",
+     "delta": 184.96696656347842
+    },
+    "cap3_unless_news": {
+     "action": "close_after_3",
+     "delta": 448.6935375878107
+    },
+    "stop_1W": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "trail_1W": {
+     "action": "none",
+     "delta": 0.0
+    }
+   },
+   "inputs": {
+    "pre_entry_move": -0.01284221790154233,
+    "desk_weight": -0.03,
+    "sector": "Information Technology",
+    "sigma_e": 0.044690411217620206,
+    "beta": 1.9403077823,
+    "entry_day": "2026-12-03",
+    "side": -1
+   },
+   "manager_delta": 235.5695587191797
+  },
+  {
+   "id": "2026-12-02|AAPL",
+   "cohort": "2026-12-02",
+   "entry_day": "2026-12-03",
+   "closed": false,
+   "exit_day": null,
+   "net": 39.51139497275085,
+   "status": "ok",
+   "rules": {
+    "skip_disagreed": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_chased": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_crowded": {
+     "action": "skip",
+     "delta": -39.51139497275085
+    },
+    "skip_hard": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_soft": {
+     "action": "skip",
+     "delta": -39.51139497275085
+    },
+    "no_recycled_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "no_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut3_1sd": {
+     "action": "close_after_3",
+     "delta": -132.84958067051588
+    },
+    "cut5_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap3": {
+     "action": "close_after_3",
+     "delta": -132.84958067051588
+    },
+    "cap5": {
+     "action": "close_after_5",
+     "delta": -93.99808391551338
+    },
+    "cap3_unless_news": {
+     "action": "close_after_3",
+     "delta": -132.84958067051588
+    },
+    "stop_1W": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "trail_1W": {
+     "action": "none",
+     "delta": 0.0
+    }
+   },
+   "inputs": {
+    "pre_entry_move": 0.012000060543027203,
+    "desk_weight": -0.026,
+    "sector": "Information Technology",
+    "sigma_e": 0.013409304421652883,
+    "beta": 0.7330522776,
+    "entry_day": "2026-12-03",
+    "side": -1
+   },
+   "manager_delta": -132.84958067051588
+  },
+  {
+   "id": "2026-12-16|APP",
+   "cohort": "2026-12-16",
+   "entry_day": "2026-12-17",
+   "closed": false,
+   "exit_day": null,
+   "net": 211.60681219704364,
+   "status": "ok",
+   "rules": {
+    "skip_disagreed": {
+     "action": "skip",
+     "delta": -211.60681219704364
+    },
+    "skip_chased": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_crowded": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_hard": {
+     "action": "skip",
+     "delta": -211.60681219704364
+    },
+    "skip_soft": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "no_recycled_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "no_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut3_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut5_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap3": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap5": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap3_unless_news": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "stop_1W": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "trail_1W": {
+     "action": "none",
+     "delta": 0.0
+    }
+   },
+   "inputs": {
+    "pre_entry_move": -0.035710625528467994,
+    "desk_weight": 0.03,
+    "sector": "Communication Services",
+    "sigma_e": 0.05463704256929697,
+    "beta": 1.2076726921,
+    "entry_day": "2026-12-17",
+    "side": 1
+   },
+   "manager_delta": 0.0
+  },
+  {
+   "id": "2026-12-16|CIEN",
+   "cohort": "2026-12-16",
+   "entry_day": "2026-12-17",
+   "closed": false,
+   "exit_day": null,
+   "net": -115.75544273964013,
+   "status": "ok",
+   "rules": {
+    "skip_disagreed": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_chased": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_crowded": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_hard": {
+     "action": "skip",
+     "delta": 115.75544273964013
+    },
+    "skip_soft": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "no_recycled_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "no_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut3_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut5_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap3": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap5": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap3_unless_news": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "stop_1W": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "trail_1W": {
+     "action": "none",
+     "delta": 0.0
+    }
+   },
+   "inputs": {
+    "pre_entry_move": 0.0031097078151565705,
+    "desk_weight": 0.0275,
+    "sector": "Information Technology",
+    "sigma_e": 0.05034677914325031,
+    "beta": 1.9117525199,
+    "entry_day": "2026-12-17",
+    "side": 1
+   },
+   "manager_delta": 0.0
+  },
+  {
+   "id": "2026-12-16|AVGO",
+   "cohort": "2026-12-16",
+   "entry_day": "2026-12-17",
+   "closed": false,
+   "exit_day": null,
+   "net": -44.958830126353924,
+   "status": "ok",
+   "rules": {
+    "skip_disagreed": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_chased": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_crowded": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_hard": {
+     "action": "skip",
+     "delta": 44.958830126353924
+    },
+    "skip_soft": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "no_recycled_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "no_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut3_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut5_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap3": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap5": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap3_unless_news": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "stop_1W": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "trail_1W": {
+     "action": "none",
+     "delta": 0.0
+    }
+   },
+   "inputs": {
+    "pre_entry_move": 0.026023421061505785,
+    "desk_weight": 0.025,
+    "sector": "Information Technology",
+    "sigma_e": 0.031960388189991674,
+    "beta": 1.5937735072,
+    "entry_day": "2026-12-17",
+    "side": 1
+   },
+   "manager_delta": 0.0
+  },
+  {
+   "id": "2026-12-16|TSLA",
+   "cohort": "2026-12-16",
+   "entry_day": "2026-12-17",
+   "closed": false,
+   "exit_day": null,
+   "net": 52.75368034063371,
+   "status": "ok",
+   "rules": {
+    "skip_disagreed": {
+     "action": "skip",
+     "delta": -52.75368034063371
+    },
+    "skip_chased": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_crowded": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_hard": {
+     "action": "skip",
+     "delta": -52.75368034063371
+    },
+    "skip_soft": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "no_recycled_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "no_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut3_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut5_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap3": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap5": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap3_unless_news": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "stop_1W": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "trail_1W": {
+     "action": "none",
+     "delta": 0.0
+    }
+   },
+   "inputs": {
+    "pre_entry_move": -0.017835540453507312,
+    "desk_weight": 0.025,
+    "sector": "Consumer Discretionary",
+    "sigma_e": 0.028543056188419326,
+    "beta": 1.5786841969,
+    "entry_day": "2026-12-17",
+    "side": 1
+   },
+   "manager_delta": 0.0
+  },
+  {
+   "id": "2026-12-16|CAT",
+   "cohort": "2026-12-16",
+   "entry_day": "2026-12-17",
+   "closed": false,
+   "exit_day": null,
+   "net": 55.7151994350554,
+   "status": "ok",
+   "rules": {
+    "skip_disagreed": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_chased": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_crowded": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_hard": {
+     "action": "skip",
+     "delta": -55.7151994350554
+    },
+    "skip_soft": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "no_recycled_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "no_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut3_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut5_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap3": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap5": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap3_unless_news": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "stop_1W": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "trail_1W": {
+     "action": "none",
+     "delta": 0.0
+    }
+   },
+   "inputs": {
+    "pre_entry_move": 0.0031647571231191857,
+    "desk_weight": -0.03,
+    "sector": "Industrials",
+    "sigma_e": 0.02071857099559668,
+    "beta": 1.4863465996,
+    "entry_day": "2026-12-17",
+    "side": -1
+   },
+   "manager_delta": 0.0
+  },
+  {
+   "id": "2026-12-16|MO",
+   "cohort": "2026-12-16",
+   "entry_day": "2026-12-17",
+   "closed": false,
+   "exit_day": null,
+   "net": -16.931169414754926,
+   "status": "ok",
+   "rules": {
+    "skip_disagreed": {
+     "action": "skip",
+     "delta": 16.931169414754926
+    },
+    "skip_chased": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_crowded": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_hard": {
+     "action": "skip",
+     "delta": 16.931169414754926
+    },
+    "skip_soft": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "no_recycled_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "no_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut3_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut5_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap3": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap5": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap3_unless_news": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "stop_1W": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "trail_1W": {
+     "action": "none",
+     "delta": 0.0
+    }
+   },
+   "inputs": {
+    "pre_entry_move": -0.008202557743911754,
+    "desk_weight": -0.0275,
+    "sector": "Consumer Staples",
+    "sigma_e": 0.016282617230263686,
+    "beta": 0.1730858368,
+    "entry_day": "2026-12-17",
+    "side": -1
+   },
+   "manager_delta": 0.0
+  },
+  {
+   "id": "2026-12-16|ADBE",
+   "cohort": "2026-12-16",
+   "entry_day": "2026-12-17",
+   "closed": false,
+   "exit_day": null,
+   "net": -10.806313931882611,
+   "status": "ok",
+   "rules": {
+    "skip_disagreed": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_chased": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_crowded": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_hard": {
+     "action": "skip",
+     "delta": 10.806313931882611
+    },
+    "skip_soft": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "no_recycled_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "no_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut3_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut5_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap3": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap5": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap3_unless_news": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "stop_1W": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "trail_1W": {
+     "action": "none",
+     "delta": 0.0
+    }
+   },
+   "inputs": {
+    "pre_entry_move": 0.013540657994185398,
+    "desk_weight": -0.0225,
+    "sector": "Information Technology",
+    "sigma_e": 0.02429066888182587,
+    "beta": 0.5860334256,
+    "entry_day": "2026-12-17",
+    "side": -1
+   },
+   "manager_delta": 0.0
+  },
+  {
+   "id": "2026-12-16|NOW",
+   "cohort": "2026-12-16",
+   "entry_day": "2026-12-17",
+   "closed": false,
+   "exit_day": null,
+   "net": 14.42768203456338,
+   "status": "ok",
+   "rules": {
+    "skip_disagreed": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_chased": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_crowded": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_hard": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "skip_soft": {
+     "action": "skip",
+     "delta": -14.42768203456338
+    },
+    "no_recycled_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "no_inc": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut3_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cut5_1sd": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap3": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap5": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "cap3_unless_news": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "stop_1W": {
+     "action": "none",
+     "delta": 0.0
+    },
+    "trail_1W": {
+     "action": "none",
+     "delta": 0.0
+    }
+   },
+   "inputs": {
+    "pre_entry_move": -0.015935781734016476,
+    "desk_weight": -0.021,
+    "sector": "Information Technology",
+    "sigma_e": 0.03827643259128972,
+    "beta": 0.8059051145,
+    "entry_day": "2026-12-17",
+    "side": -1
+   },
+   "manager_delta": 0.0
+  }
+ ],
+ "paths": [
+  [
+   "2026-12-02|AAPL",
+   "2026-12-04",
+   0.00818255333859013,
+   -21.25287308845369,
+   "increase"
+  ],
+  [
+   "2026-12-02|AAPL",
+   "2026-12-07",
+   0.017367017751639523,
+   -44.98060030108607,
+   "hold"
+  ],
+  [
+   "2026-12-02|AAPL",
+   "2026-12-08",
+   0.009861360314378072,
+   -25.80604230822525,
+   "hold"
+  ],
+  [
+   "2026-12-02|AAPL",
+   "2026-12-09",
+   -0.00542221846043678,
+   14.375690530314914,
+   "hold"
+  ],
+  [
+   "2026-12-02|AAPL",
+   "2026-12-10",
+   -0.009278424577408653,
+   24.47580622468758,
+   null
+  ],
+  [
+   "2026-12-02|AAPL",
+   "2026-12-11",
+   -0.010007418774772485,
+   25.58649849832504,
+   "hold"
+  ],
+  [
+   "2026-12-02|AAPL",
+   "2026-12-14",
+   -0.009488956735187837,
+   24.06338122571103,
+   "increase"
+  ],
+  [
+   "2026-12-02|AAPL",
+   "2026-12-15",
+   -0.0056873119845233504,
+   14.167975458066614,
+   "hold"
+  ],
+  [
+   "2026-12-02|AAPL",
+   "2026-12-16",
+   -0.011457126388930634,
+   28.1133593599499,
+   null
+  ],
+  [
+   "2026-12-02|AAPL",
+   "2026-12-17",
+   -0.01759447680391045,
+   43.02686939705026,
+   "hold"
+  ],
+  [
+   "2026-12-02|AAPL",
+   "2026-12-18",
+   0.016639240670927175,
+   -40.96000002358947,
+   "hold"
+  ],
+  [
+   "2026-12-02|LITE",
+   "2026-12-04",
+   -0.027586013281738677,
+   85.42919351128678,
+   "increase"
+  ],
+  [
+   "2026-12-02|LITE",
+   "2026-12-07",
+   -0.025751185694857487,
+   119.88309993126732,
+   "hold"
+  ],
+  [
+   "2026-12-02|LITE",
+   "2026-12-08",
+   0.00025334600487551123,
+   -1.127228147735329,
+   "hold"
+  ],
+  [
+   "2026-12-02|LITE",
+   "2026-12-09",
+   0.04453763018797401,
+   -199.93295542104653,
+   "hold"
+  ],
+  [
+   "2026-12-02|LITE",
+   "2026-12-10",
+   0.005426263786966555,
+   -25.46929221471706,
+   null
+  ],
+  [
+   "2026-12-02|LITE",
+   "2026-12-11",
+   0.035195242091552205,
+   -156.6842786299231,
+   "hold"
+  ],
+  [
+   "2026-12-02|LITE",
+   "2026-12-14",
+   0.02211656357970812,
+   -102.4117721433481,
+   "hold"
+  ],
+  [
+   "2026-12-02|LITE",
+   "2026-12-15",
+   0.04246562072433516,
+   -196.73139405192182,
+   "hold"
+  ],
+  [
+   "2026-12-02|LITE",
+   "2026-12-16",
+   0.05577705720644109,
+   -262.9964377122388,
+   null
+  ],
+  [
+   "2026-12-02|LITE",
+   "2026-12-17",
+   0.045268786216999105,
+   -229.91811774064828,
+   "reduce"
+  ],
+  [
+   "2026-12-02|SMCI",
+   "2026-12-04",
+   -0.024854612045379327,
+   74.48753247715867,
+   "increase"
+  ],
+  [
+   "2026-12-02|SMCI",
+   "2026-12-07",
+   -0.04061643457462084,
+   182.9875980316563,
+   "hold"
+  ],
+  [
+   "2026-12-02|SMCI",
+   "2026-12-08",
+   -0.040726161627313726,
+   172.63609193702766,
+   "hold"
+  ],
+  [
+   "2026-12-02|SMCI",
+   "2026-12-09",
+   0.06744234483285987,
+   -276.71846588181654,
+   "reduce"
+  ],
+  [
+   "2026-12-02|SMCI",
+   "2026-12-10",
+   -0.0059496777647698035,
+   12.991894857484287,
+   null
+  ],
+  [
+   "2026-12-02|SMCI",
+   "2026-12-11",
+   -0.040252113613628786,
+   82.3723217493661,
+   "hold"
+  ],
+  [
+   "2026-12-02|SMCI",
+   "2026-12-14",
+   0.004014575726577409,
+   -7.925336812181399,
+   "hold"
+  ],
+  [
+   "2026-12-02|SMCI",
+   "2026-12-15",
+   0.019460571505584962,
+   -37.74140680531624,
+   "hold"
+  ],
+  [
+   "2026-12-02|SMCI",
+   "2026-12-16",
+   0.07110134987561195,
+   -137.1769236222511,
+   null
+  ],
+  [
+   "2026-12-02|SMCI",
+   "2026-12-17",
+   0.04008898812744806,
+   -84.49562107309579,
+   "hold"
+  ],
+  [
+   "2026-12-02|TGT",
+   "2026-12-04",
+   0.014171095670060415,
+   -44.593320432632716,
+   "hold"
+  ],
+  [
+   "2026-12-02|TGT",
+   "2026-12-07",
+   0.016302422963478683,
+   -51.55962772479939,
+   "hold"
+  ],
+  [
+   "2026-12-02|TGT",
+   "2026-12-08",
+   -0.030801449414194642,
+   98.44027449436781,
+   "hold"
+  ],
+  [
+   "2026-12-02|TGT",
+   "2026-12-09",
+   -0.01132396790006536,
+   35.17430702963362,
+   "hold"
+  ],
+  [
+   "2026-12-02|TGT",
+   "2026-12-10",
+   -0.021678282555181734,
+   66.59617691169045,
+   null
+  ],
+  [
+   "2026-12-02|TGT",
+   "2026-12-11",
+   -0.0057261520978468495,
+   16.896533440394034,
+   "hold"
+  ],
+  [
+   "2026-12-02|TGT",
+   "2026-12-14",
+   -0.0019406465932361823,
+   5.702445295702501,
+   "reduce"
+  ],
+  [
+   "2026-12-02|TGT",
+   "2026-12-15",
+   -0.018446544923903088,
+   26.847101482248558,
+   "hold"
+  ],
+  [
+   "2026-12-02|TGT",
+   "2026-12-16",
+   0.017025550966408794,
+   -24.130871913080785,
+   null
+  ],
+  [
+   "2026-12-02|TGT",
+   "2026-12-17",
+   -0.01499070230162437,
+   21.750489962749718,
+   "hold"
+  ],
+  [
+   "2026-12-02|TGT",
+   "2026-12-18",
+   0.013339696538455098,
+   -19.452739305470647,
+   "hold"
+  ],
+  [
+   "2026-12-02|TTWO",
+   "2026-12-04",
+   0.02370632684593125,
+   60.880692099572954,
+   "hold"
+  ],
+  [
+   "2026-12-02|TTWO",
+   "2026-12-07",
+   0.004734766661499778,
+   12.328153355278648,
+   "hold"
+  ],
+  [
+   "2026-12-02|TTWO",
+   "2026-12-08",
+   0.01953048318634455,
+   50.775923116116644,
+   "hold"
+  ],
+  [
+   "2026-12-02|TTWO",
+   "2026-12-09",
+   0.013430994705283522,
+   35.698375137120124,
+   "hold"
+  ],
+  [
+   "2026-12-02|TTWO",
+   "2026-12-10",
+   -0.041964449723694584,
+   -113.0751120309114,
+   null
+  ],
+  [
+   "2026-12-02|TTWO",
+   "2026-12-11",
+   0.025614847714056636,
+   64.79896536265173,
+   "increase"
+  ],
+  [
+   "2026-12-02|WMT",
+   "2026-12-04",
+   0.011099563718794331,
+   32.13290397899802,
+   "hold"
+  ],
+  [
+   "2026-12-02|WMT",
+   "2026-12-07",
+   -0.0047849860972888816,
+   -13.93152260214368,
+   "hold"
+  ],
+  [
+   "2026-12-02|WMT",
+   "2026-12-08",
+   0.0030911331790477972,
+   8.926018078772062,
+   "hold"
+  ],
+  [
+   "2026-12-02|WMT",
+   "2026-12-09",
+   -0.0009056813299650378,
+   -2.6275368973552866,
+   "hold"
+  ],
+  [
+   "2026-12-02|WMT",
+   "2026-12-10",
+   -0.002182973686194011,
+   -6.328668529082562,
+   null
+  ],
+  [
+   "2026-12-02|WMT",
+   "2026-12-11",
+   -0.0025208940826762357,
+   -7.215508667716869,
+   "increase"
+  ],
+  [
+   "2026-12-02|WMT",
+   "2026-12-14",
+   -0.008646014690714214,
+   -37.70405962414798,
+   "hold"
+  ],
+  [
+   "2026-12-02|WMT",
+   "2026-12-15",
+   -0.013713425274959522,
+   -59.04618975181649,
+   "hold"
+  ],
+  [
+   "2026-12-02|WMT",
+   "2026-12-16",
+   -0.01167596098142682,
+   -49.35490011991433,
+   null
+  ],
+  [
+   "2026-12-02|WMT",
+   "2026-12-17",
+   -0.006069811805539201,
+   -25.45916299843416,
+   "hold"
+  ],
+  [
+   "2026-12-02|WMT",
+   "2026-12-18",
+   0.008519468984625439,
+   35.94043365818796,
+   "hold"
+  ],
+  [
+   "2026-12-16|ADBE",
+   "2026-12-18",
+   0.004382201639950399,
+   -9.699608931882612,
+   "hold"
+  ],
+  [
+   "2026-12-16|APP",
+   "2026-12-18",
+   0.07465251665295694,
+   213.03364719704365,
+   "hold"
+  ],
+  [
+   "2026-12-16|AVGO",
+   "2026-12-18",
+   -0.018405675267383466,
+   -43.76980012635392,
+   "hold"
+  ],
+  [
+   "2026-12-16|CAT",
+   "2026-12-18",
+   -0.019378700820357482,
+   57.19080943505541,
+   "hold"
+  ],
+  [
+   "2026-12-16|CIEN",
+   "2026-12-18",
+   -0.04375122148258137,
+   -114.44750773964013,
+   "hold"
+  ],
+  [
+   "2026-12-16|MO",
+   "2026-12-18",
+   0.005758564516336544,
+   -15.578529414754927,
+   "increase"
+  ],
+  [
+   "2026-12-16|NOW",
+   "2026-12-18",
+   -0.007483896233784341,
+   15.460607034563381,
+   "hold"
+  ],
+  [
+   "2026-12-16|TSLA",
+   "2026-12-18",
+   0.022683494251883346,
+   53.94271034063371,
+   "hold"
+  ]
+ ],
+ "manager_log": [
+  {
+   "cohort": "2026-10-07",
+   "evidence_trades": 0,
+   "rules_on": [],
+   "lots": 14,
+   "delta_usd": 0.0
+  },
+  {
+   "cohort": "2026-10-14",
+   "evidence_trades": 8,
+   "rules_on": [],
+   "lots": 14,
+   "delta_usd": 0.0
+  },
+  {
+   "cohort": "2026-10-21",
+   "evidence_trades": 18,
+   "rules_on": [],
+   "lots": 18,
+   "delta_usd": 0.0
+  },
+  {
+   "cohort": "2026-10-28",
+   "evidence_trades": 36,
+   "rules_on": [
+    "skip_crowded"
+   ],
+   "lots": 13,
+   "delta_usd": -69.31454021929842
+  },
+  {
+   "cohort": "2026-11-04",
+   "evidence_trades": 45,
+   "rules_on": [
+    "skip_crowded"
+   ],
+   "lots": 10,
+   "delta_usd": 0.0
+  },
+  {
+   "cohort": "2026-11-11",
+   "evidence_trades": 52,
+   "rules_on": [
+    "skip_disagreed",
+    "no_recycled_inc",
+    "no_inc",
+    "cap3",
+    "cap3_unless_news"
+   ],
+   "lots": 6,
+   "delta_usd": -66.56186928825966
+  },
+  {
+   "cohort": "2026-11-18",
+   "evidence_trades": 57,
+   "rules_on": [
+    "skip_disagreed",
+    "no_recycled_inc",
+    "no_inc",
+    "cap3",
+    "cap3_unless_news"
+   ],
+   "lots": 9,
+   "delta_usd": -2704.8801280384087
+  },
+  {
+   "cohort": "2026-11-25",
+   "evidence_trades": 66,
+   "rules_on": [
+    "skip_disagreed",
+    "no_recycled_inc",
+    "no_inc",
+    "cap3",
+    "cap3_unless_news"
+   ],
+   "lots": 5,
+   "delta_usd": 839.6778572830534
+  },
+  {
+   "cohort": "2026-12-02",
+   "evidence_trades": 71,
+   "rules_on": [
+    "skip_disagreed",
+    "no_recycled_inc",
+    "no_inc",
+    "cap3",
+    "cap5",
+    "cap3_unless_news"
+   ],
+   "lots": 6,
+   "delta_usd": 993.0040136542723
+  },
+  {
+   "cohort": "2026-12-16",
+   "evidence_trades": 79,
+   "rules_on": [
+    "skip_chased",
+    "no_recycled_inc",
+    "no_inc",
+    "cap3",
+    "cap5",
+    "cap3_unless_news"
+   ],
+   "lots": 8,
+   "delta_usd": 0.0
+  }
+ ],
+ "previous": "2026-12-12",
+ "defects": [],
+ "batch_sha256": "192de5231840d5aade6fe9183f5062b6a6b4dee74a33b60e748267317b7494c6"
+}
