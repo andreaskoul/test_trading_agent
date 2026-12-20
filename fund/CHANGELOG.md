@@ -4,6 +4,11 @@ Operational changes during the protocol window that cannot change a decision
 (crashes, retries, logging) are recorded here. Anything that could change a
 decision restarts the clock under a new protocol number (PROTOCOL_fund.md).
 
+- 2026-12-20: **External runner heartbeat monitoring.** A scheduled GitHub job checks the existing heartbeat, reports an
+  unavailable or disabled runner in one issue that mentions the owner, and closes its own issue on recovery. Prompted
+  by the 2026-12-10/11 outage (the Mac was off from after 19:45 UTC to 18:36 UTC; the S&P forecast and mark, archive,
+  reconcile, R5 and report slots were skipped and nothing alerted, because the alerts run on the Mac). *Could this
+  change a decision?* No: it does not invoke trading, rerun jobs, write fund records or change the Mac scheduler.
 - 2026-12-16: **The lifecycle job stops at its start when the fund state was not restored (issue #216).**
   * Incident: the 12-16 lifecycle run had no `fund_state`. The restore step's `git fetch … || exit 0` ended "ok"
     without restoring anything. `lifecycle.py trade` found no weekly books but did not stop. It slept until the T-20 min
