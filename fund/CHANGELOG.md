@@ -4,6 +4,11 @@ Operational changes during the protocol window that cannot change a decision
 (crashes, retries, logging) are recorded here. Anything that could change a
 decision restarts the clock under a new protocol number (PROTOCOL_fund.md).
 
+- 2026-12-20: **Research index on the dashboard site (`/research/`).** `research/index/branches.py` classifies every
+  branch from git and GitHub (records, open pull request, merged, superseded, unmerged with no pull request) and the
+  Pages build publishes it; the Pages workflow also runs daily at 06:17 UTC, checks out full history and may read
+  pull requests. Read-only: it deletes, merges and trades nothing. *Could this change a decision?* No: it only
+  publishes a page; no fund job, record or order path changes.
 - 2026-12-16: **The lifecycle job stops at its start when the fund state was not restored (issue #216).**
   * Incident: the 12-16 lifecycle run had no `fund_state`. The restore step's `git fetch … || exit 0` ended "ok"
     without restoring anything. `lifecycle.py trade` found no weekly books but did not stop. It slept until the T-20 min
