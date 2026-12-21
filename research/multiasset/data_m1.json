@@ -1,0 +1,407 @@
+{
+ "data_folder": "research/multiasset/data/m1_20261215",
+ "manifest_sha256": "4e17c708c5bd70f2a2788a381a62869cbc06cfbddf79dc75ccda160b7b6e3e5b",
+ "files": 37,
+ "download_failures": [],
+ "defects": [],
+ "gold_rule": {
+  "bundesbank_fixing": "BBEX3.D.XAU.DEM.EA.AC.C01, 1968-06-18 to 1998-12: ends 1998; no overlap with IAU (2005-02)",
+  "datahub_monthly": "World Bank monthly average, not month-end: excluded by section 3",
+  "overlap_between_candidates": "none: datahub is excluded, so the fixing has no candidate to be checked against",
+  "outcome": "no source qualifies; gold joins in 2005-02 from IAU"
+ },
+ "panel": {
+  "first_month": "1975-01",
+  "last_month": "2026-11",
+  "months": 623,
+  "markets": {
+   "US": {
+    "class": "equity",
+    "etf": "SPY",
+    "fee": 0.000945,
+    "first_month": "1975-01",
+    "etf_first_month": "1993-02",
+    "proxy": "french_us",
+    "proxy_months": 217,
+    "etf_months": 406,
+    "carry": null,
+    "splice": {
+     "overlap_months": 405,
+     "first": "1993-02",
+     "last": "2026-10",
+     "corr": 0.9873,
+     "corr_proxy_month_earlier": 0.0107,
+     "corr_proxy_month_later": 0.0089
+    },
+    "large_months_confirmed": {}
+   },
+   "JP": {
+    "class": "equity",
+    "etf": "EWJ",
+    "fee": 0.0049,
+    "first_month": "1975-01",
+    "etf_first_month": "1996-04",
+    "proxy": "french_country",
+    "proxy_months": 255,
+    "etf_months": 368,
+    "carry": null,
+    "splice": {
+     "overlap_months": 357,
+     "first": "1996-04",
+     "last": "2025-12",
+     "corr": 0.9483,
+     "corr_proxy_month_earlier": 0.0698,
+     "corr_proxy_month_later": 0.1516
+    },
+    "large_months_confirmed": {}
+   },
+   "DE": {
+    "class": "equity",
+    "etf": "EWG",
+    "fee": 0.0049,
+    "first_month": "1975-01",
+    "etf_first_month": "1996-04",
+    "proxy": "french_country",
+    "proxy_months": 255,
+    "etf_months": 368,
+    "carry": null,
+    "splice": {
+     "overlap_months": 357,
+     "first": "1996-04",
+     "last": "2025-12",
+     "corr": 0.9862,
+     "corr_proxy_month_earlier": 0.0297,
+     "corr_proxy_month_later": 0.034
+    },
+    "large_months_confirmed": {}
+   },
+   "UK": {
+    "class": "equity",
+    "etf": "EWU",
+    "fee": 0.005,
+    "first_month": "1975-01",
+    "etf_first_month": "1996-04",
+    "proxy": "french_country",
+    "proxy_months": 255,
+    "etf_months": 368,
+    "carry": null,
+    "splice": {
+     "overlap_months": 357,
+     "first": "1996-04",
+     "last": "2025-12",
+     "corr": 0.9728,
+     "corr_proxy_month_earlier": 0.0955,
+     "corr_proxy_month_later": 0.0826
+    },
+    "large_months_confirmed": {
+     "1975-01": {
+      "return": 0.5486,
+      "source": "SPASTT01GBM661N",
+      "from": "1974-12",
+      "to": "1975-02",
+      "source_change": 0.6992
+     }
+    }
+   },
+   "FR": {
+    "class": "equity",
+    "etf": "EWQ",
+    "fee": 0.005,
+    "first_month": "1975-01",
+    "etf_first_month": "1996-04",
+    "proxy": "french_country",
+    "proxy_months": 255,
+    "etf_months": 368,
+    "carry": null,
+    "splice": {
+     "overlap_months": 357,
+     "first": "1996-04",
+     "last": "2025-12",
+     "corr": 0.9809,
+     "corr_proxy_month_earlier": 0.0206,
+     "corr_proxy_month_later": 0.0502
+    },
+    "large_months_confirmed": {}
+   },
+   "AU": {
+    "class": "equity",
+    "etf": "EWA",
+    "fee": 0.005,
+    "first_month": "1975-01",
+    "etf_first_month": "1996-04",
+    "proxy": "french_country",
+    "proxy_months": 255,
+    "etf_months": 368,
+    "carry": null,
+    "splice": {
+     "overlap_months": 357,
+     "first": "1996-04",
+     "last": "2025-12",
+     "corr": 0.9717,
+     "corr_proxy_month_earlier": 0.0125,
+     "corr_proxy_month_later": 0.0046
+    },
+    "large_months_confirmed": {}
+   },
+   "CA": {
+    "class": "equity",
+    "etf": "EWC",
+    "fee": 0.005,
+    "first_month": "1977-01",
+    "etf_first_month": "1996-04",
+    "proxy": "french_country",
+    "proxy_months": 231,
+    "etf_months": 368,
+    "carry": null,
+    "splice": {
+     "overlap_months": 357,
+     "first": "1996-04",
+     "last": "2025-12",
+     "corr": 0.9851,
+     "corr_proxy_month_earlier": 0.0461,
+     "corr_proxy_month_later": 0.0481
+    },
+    "large_months_confirmed": {}
+   },
+   "UST10": {
+    "class": "bond",
+    "etf": "IEF",
+    "fee": 0.0015,
+    "first_month": "1975-01",
+    "etf_first_month": "2002-08",
+    "proxy": "par_bond",
+    "proxy_months": 331,
+    "etf_months": 292,
+    "carry": null,
+    "splice": {
+     "overlap_months": 292,
+     "first": "2002-08",
+     "last": "2026-11",
+     "corr": 0.9897,
+     "corr_proxy_month_earlier": 0.0417,
+     "corr_proxy_month_later": 0.0321
+    },
+    "large_months_confirmed": {}
+   },
+   "JPY": {
+    "class": "currency",
+    "etf": "FXY",
+    "fee": 0.004,
+    "first_month": "1975-01",
+    "etf_first_month": "2007-03",
+    "proxy": "fx",
+    "proxy_months": 386,
+    "etf_months": 237,
+    "carry": {
+     "carry": false,
+     "rate_series": "IR3TIB01JPM156N",
+     "rate_first": "2002-04",
+     "rate_last": "2026-09",
+     "missing_months": 327,
+     "first_missing": "1975-01",
+     "rule": "spot only for the whole proxy history (PREREG section 3)"
+    },
+    "splice": {
+     "overlap_months": 237,
+     "first": "2007-03",
+     "last": "2026-11",
+     "corr": 0.9951,
+     "corr_proxy_month_earlier": 0.0595,
+     "corr_proxy_month_later": 0.0741
+    },
+    "large_months_confirmed": {}
+   },
+   "GBP": {
+    "class": "currency",
+    "etf": "FXB",
+    "fee": 0.004,
+    "first_month": "1975-01",
+    "etf_first_month": "2006-07",
+    "proxy": "fx",
+    "proxy_months": 378,
+    "etf_months": 245,
+    "carry": {
+     "carry": true,
+     "rate_series": "IR3TIB01GBM156N",
+     "rate_first": "1957-01",
+     "rate_last": "2026-01",
+     "rule": "spot + the month's foreign 3-month rate / 1200 (same convention as DTB4WK bills)"
+    },
+    "splice": {
+     "overlap_months": 235,
+     "first": "2006-07",
+     "last": "2026-01",
+     "corr": 0.992,
+     "corr_proxy_month_earlier": 0.0658,
+     "corr_proxy_month_later": 0.0672
+    },
+    "large_months_confirmed": {}
+   },
+   "CHF": {
+    "class": "currency",
+    "etf": "FXF",
+    "fee": 0.004,
+    "first_month": "1975-01",
+    "etf_first_month": "2006-07",
+    "proxy": "fx",
+    "proxy_months": 378,
+    "etf_months": 245,
+    "carry": {
+     "carry": false,
+     "rate_series": "IR3TIB01CHM156N",
+     "rate_first": "1999-07",
+     "rate_last": "2026-10",
+     "missing_months": 294,
+     "first_missing": "1975-01",
+     "rule": "spot only for the whole proxy history (PREREG section 3)"
+    },
+    "splice": {
+     "overlap_months": 245,
+     "first": "2006-07",
+     "last": "2026-11",
+     "corr": 0.995,
+     "corr_proxy_month_earlier": -0.1253,
+     "corr_proxy_month_later": -0.1188
+    },
+    "large_months_confirmed": {}
+   },
+   "CAD": {
+    "class": "currency",
+    "etf": "FXC",
+    "fee": 0.004,
+    "first_month": "1975-01",
+    "etf_first_month": "2006-07",
+    "proxy": "fx",
+    "proxy_months": 378,
+    "etf_months": 245,
+    "carry": {
+     "carry": true,
+     "rate_series": "IR3TIB01CAM156N",
+     "rate_first": "1956-01",
+     "rate_last": "2026-10",
+     "rule": "spot + the month's foreign 3-month rate / 1200 (same convention as DTB4WK bills)"
+    },
+    "splice": {
+     "overlap_months": 244,
+     "first": "2006-07",
+     "last": "2026-10",
+     "corr": 0.9908,
+     "corr_proxy_month_earlier": -0.0885,
+     "corr_proxy_month_later": -0.0879
+    },
+    "large_months_confirmed": {}
+   },
+   "AUD": {
+    "class": "currency",
+    "etf": "FXA",
+    "fee": 0.004,
+    "first_month": "1975-01",
+    "etf_first_month": "2006-07",
+    "proxy": "fx",
+    "proxy_months": 378,
+    "etf_months": 245,
+    "carry": {
+     "carry": true,
+     "rate_series": "IR3TIB01AUM156N",
+     "rate_first": "1968-01",
+     "rate_last": "2026-10",
+     "rule": "spot + the month's foreign 3-month rate / 1200 (same convention as DTB4WK bills)"
+    },
+    "splice": {
+     "overlap_months": 244,
+     "first": "2006-07",
+     "last": "2026-10",
+     "corr": 0.9932,
+     "corr_proxy_month_earlier": 0.0112,
+     "corr_proxy_month_later": 0.0158
+    },
+    "large_months_confirmed": {}
+   },
+   "GOLD": {
+    "class": "commodity",
+    "etf": "IAU",
+    "fee": 0.0025,
+    "first_month": "2005-02",
+    "etf_first_month": "2005-02",
+    "proxy": null,
+    "proxy_months": 0,
+    "etf_months": 262,
+    "carry": null,
+    "splice": null,
+    "large_months_confirmed": {}
+   }
+  },
+  "coverage": {
+   "market_months": 8337,
+   "expected": 8337,
+   "markets": 14
+  },
+  "bills": {
+   "french_rf_last": "2026-10",
+   "dtb4wk_months": [
+    "2026-11"
+   ]
+  }
+ },
+ "french_daily": {
+  "first_day": "1926-07-01",
+  "last_day": "2026-10-30",
+  "sessions": 26360,
+  "covers_window_end": false
+ },
+ "french_monthly": {
+  "first_month": "1926-07",
+  "last_month": "2026-10"
+ },
+ "french_countries_last_month": {
+  "JP": "2025-12",
+  "DE": "2025-12",
+  "UK": "2025-12",
+  "FR": "2025-12",
+  "AU": "2025-12",
+  "CA": "2025-12"
+ },
+ "rates": {
+  "us": {
+   "series": "DTB3",
+   "months": 623,
+   "convention": "bond-equivalent 365d/(360-91d)"
+  },
+  "JPY": {
+   "series": "IR3TIB01JPM156N",
+   "first": "2002-04",
+   "last": "2026-09",
+   "months": 294,
+   "gaps": 0
+  },
+  "GBP": {
+   "series": "IR3TIB01GBM156N",
+   "first": "1957-01",
+   "last": "2026-01",
+   "months": 829,
+   "gaps": 0
+  },
+  "CHF": {
+   "series": "IR3TIB01CHM156N",
+   "first": "1999-07",
+   "last": "2026-10",
+   "months": 328,
+   "gaps": 0
+  },
+  "CAD": {
+   "series": "IR3TIB01CAM156N",
+   "first": "1956-01",
+   "last": "2026-10",
+   "months": 850,
+   "gaps": 0
+  },
+  "AUD": {
+   "series": "IR3TIB01AUM156N",
+   "first": "1968-01",
+   "last": "2026-10",
+   "months": 706,
+   "gaps": 0
+  }
+ },
+ "status": "ok"
+}

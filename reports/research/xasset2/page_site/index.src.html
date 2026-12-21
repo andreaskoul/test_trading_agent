@@ -1,0 +1,427 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.xa { font-family: var(--font-anthropic-sans); color: var(--color-fg); max-width: 1120px; }
+.xa .xa-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.2; margin: 0 0 var(--cds-gap-sm); }
+.xa .xa-kicker { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-xs); }
+.xa .xa-lead { font-size: var(--cds-font-size-body); line-height: 1.6; margin: 0 0 var(--cds-gap-lg); max-width: 78ch; }
+.xa .xa-h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-xl) 0 var(--cds-gap-sm); line-height: 1.3; }
+.xa .xa-h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); line-height: 1.35; }
+.xa .xa-p, .xa .xa-list li { line-height: 1.6; max-width: 80ch; }
+.xa .xa-list { padding-left: 1.2em; }
+.xa .xa-list li { margin: 0 0 var(--cds-gap-xs); }
+.xa .xa-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--cds-gap-md); margin: 0 0 var(--cds-gap-lg); }
+.xa .xa-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; margin: 0 0 var(--cds-gap-md); }
+.xa .xa-tiles .xa-card { margin: 0; }
+.xa .xa-tile-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); }
+.xa .xa-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.15; margin: 0; }
+.xa .xa-big-of { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); color: var(--color-fg-muted); }
+.xa .xa-tile-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; line-height: 1.45; }
+.xa .xa-chart { position: relative; width: 100%; }
+.xa .xa-chart svg { display: block; overflow: visible; }
+.xa .xa-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary); margin: 0 0 var(--cds-gap-sm); padding: 0; list-style: none; }
+.xa .xa-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.xa .xa-sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.xa .xa-sw-ring { width: 10px; height: 10px; border-radius: 50%; border: 2px solid; box-sizing: border-box; display: inline-block; flex: none; }
+.xa .xa-sw-line { width: 18px; height: 0; border-top: 2px dashed var(--cds-chart-reference); display: inline-block; flex: none; }
+.xa .xa-axis text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.xa .xa-axis path, .xa .xa-axis line { stroke: var(--cds-chart-axis); }
+.xa .xa-grid line { stroke: var(--cds-chart-grid); }
+.xa .xa-grid path { display: none; }
+.xa .xa-lab { fill: var(--color-fg); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.xa .xa-lab-m { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.xa .xa-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); font-size: var(--cds-font-size-caption); color: var(--color-fg); width: max-content; max-width: 260px; line-height: 1.45; }
+.xa .xa-tip-h { font-weight: var(--cds-font-weight-medium); }
+.xa .xa-tip-m { color: var(--cds-text-secondary); }
+.xa .xa-scroll { overflow-x: auto; }
+.xa .xa-table { border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; width: 100%; }
+.xa .xa-table th, .xa .xa-table td { padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); text-align: left; vertical-align: top; }
+.xa .xa-table th { font-weight: var(--cds-font-weight-medium); color: var(--cds-text-secondary); white-space: nowrap; }
+.xa .xa-table .num { text-align: right; white-space: nowrap; }
+.xa .xa-table .wide { min-width: 16em; }
+.xa .xa-twin { margin: var(--cds-gap-sm) 0 0; }
+.xa .xa-twin > summary, .xa .xa-defs > summary { cursor: pointer; color: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) 0; }
+.xa .xa-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; margin: var(--cds-gap-sm) 0 0; max-width: 90ch; }
+.xa .xa-flag { border-left: 3px solid var(--color-warn); background: var(--color-panel); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); margin: var(--cds-gap-md) 0; line-height: 1.6; max-width: 84ch; }
+.xa .xa-err { color: var(--color-bad); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-md) 0; }
+.xa .xa-defs dt { font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-sm) 0 0; }
+.xa .xa-defs dd { margin: 2px 0 0 0; line-height: 1.55; max-width: 84ch; color: var(--color-fg); }
+.xa .xa-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
+.xa .xa-v { font-variant-numeric: tabular-nums; }
+@media print { .xa .xa-card { break-inside: avoid; } }
+</style>
+<div class="xa" lang="en">
+
+<header id="top">
+<p class="xa-kicker">Crypto research programme · xa-2 · locked test read · window {{summary.window@0|text}} · read commit {{summary.read_commit@0|text}}</p>
+<h1 class="xa-title">xa-2: a deep cross-asset network with the programme's news, read once on 2025–26</h1>
+<p class="xa-lead" id="lead"><b>{{summary.cells_passing@0|int}} of {{summary.cells@0|int}} registered cells pass</b>, and none could: no cell reached the power gate (the largest power in the lock was {{summary.largest_power@0|f2}}; a read is spent only at 0.5). The smallest Holm-adjusted p is {{summary.min_holm@0|r3}} ({{summary.min_holm_cell@0|text}}); the programme bar is p ≤ {{summary.bar_p@0|r3}}. Every model ranks coins at every horizon, but after costs the 1 h and 4 h books lose and the 24 h books are small and not significant. The programme's news made the network's forecasts worse.</p>
+</header>
+
+<div class="xa-tiles">
+<div class="xa-card" id="tile-pass" data-embeddable>
+<p class="xa-tile-label">Registered cells that pass</p>
+<p class="xa-big">{{summary.cells_passing@0|int}}<span class="xa-big-of"> of </span>{{summary.cells@0|int}}</p>
+<p class="xa-tile-note">A pass needs one-sided p ≤ {{summary.bar_p@0|r3}} (0.10 / N*, N* = {{summary.n_star@0|int}}), Holm p ≤ 0.05 and the cell's conditions.</p>
+</div>
+<div class="xa-card" id="tile-holm" data-embeddable>
+<p class="xa-tile-label">Smallest Holm-adjusted p</p>
+<p class="xa-big">{{summary.min_holm@0|r3}}</p>
+<p class="xa-tile-note">{{summary.min_holm_cell@0|text}}, whose rule is: {{cells.rule@cell=P-vol-4|text}}.</p>
+</div>
+<div class="xa-card" id="tile-power" data-embeddable>
+<p class="xa-tile-label">Largest power in the lock</p>
+<p class="xa-big">{{summary.largest_power@0|f2}}</p>
+<p class="xa-tile-note">A cell is confirmatory, and spends a read, only at power ≥ 0.5. N stays {{summary.n_after@0|int}}.</p>
+</div>
+<div class="xa-card" id="tile-years" data-embeddable>
+<p class="xa-tile-label">New data a powered read would need</p>
+<p class="xa-big">{{power_new.years_needed@cell=N-ret-4|f1}}<span class="xa-big-of"> years</span></p>
+<p class="xa-tile-note">For N-ret-4; P-vol-4 would need {{power_new.years_needed@cell=P-vol-4|f1}} years.</p>
+</div>
+</div>
+
+<section id="cells">
+<h2 class="xa-h2">No cell comes near the bar</h2>
+<p class="xa-p">Each row is one registered cell (PREREG §7.2): its t statistic with a 95% interval (t ± 1.96). A cell passes only if it was confirmatory in the lock (power ≥ 0.5), its one-sided p meets the programme bar (t at or right of the dashed line, z {{summary.bar_z@0|f2}}), its Holm-adjusted p over the fifteen is at most 0.05, and its further conditions hold. The largest t is {{cells.t@cell=P-vol-4|f2}} (P-vol-4).</p>
+<div class="xa-card" id="forest-card" data-embeddable>
+<h3 class="xa-h3">t statistic and 95% interval of each cell, coloured by its precision rule</h3>
+<ul class="xa-legend">
+<li><span class="xa-sw" data-sw="stop"></span>Stop</li>
+<li><span class="xa-sw" data-sw="0"></span>Propose a powered read on new data</li>
+<li><span class="xa-sw" data-sw="muted"></span>Measurement only</li>
+<li><span class="xa-sw-line"></span>Programme bar (z)</li>
+</ul>
+<div class="xa-chart dash-skeleton" data-draw="forest" data-source="cells summary" style="min-height: 460px"></div>
+</div>
+<div class="xa-scroll">
+<table class="xa-table" id="cells-table" data-source="cells" data-row-key="cell">
+<thead><tr>
+<th data-field="cell">Cell</th>
+<th data-field="comparison" class="wide">Comparison</th>
+<th data-field="statistic" class="num" data-fmt="r3">Statistic</th>
+<th data-field="ci95_lo" class="num" data-fmt="r3">95% low</th>
+<th data-field="ci95_hi" class="num" data-fmt="r3">95% high</th>
+<th data-field="t" class="num" data-fmt="f2">t</th>
+<th data-field="p_one_sided" class="num" data-fmt="r3">p, one-sided</th>
+<th data-field="holm_p" class="num" data-fmt="r3">Holm p</th>
+<th data-field="power_in_lock" class="num" data-fmt="f3">Power in the lock</th>
+<th data-field="rule">Rule</th>
+<th data-field="conditions" class="wide">Further conditions</th>
+</tr></thead>
+<tbody data-draw="tbl"></tbody>
+</table>
+</div>
+<p class="xa-note">Each statistic is in its cell's own unit: a QLIKE loss difference for the volatility cells (positive: the first model is better), a net return per period as a fraction for P-ret, a Clark–West adjusted squared-error difference for B-ret, and a difference of net returns per covered period for N-ret. The further conditions are those of PREREG §7.2, read from the record (yes: the condition holds).</p>
+</section>
+
+<section id="devtest">
+<h2 class="xa-h2">From development to test: the 4 h volatility gain held, the 24 h gain reversed</h2>
+<p class="xa-p">Development is the inner 2022–24 evaluation that fixed every setting before the lock; the test is this read. A QLIKE ratio below 1 beats the benchmark: V0, the pooled HAR-X, for the P and B cells, and the same network without news for the N cells.</p>
+<div class="xa-card" id="devtest-card" data-embeddable>
+<h3 class="xa-h3">QLIKE ratio of the volatility cells, development and test</h3>
+<ul class="xa-legend">
+<li><span class="xa-sw" data-sw="1"></span>Development (inner 2022–24)</li>
+<li><span class="xa-sw" data-sw="0"></span>Test (2025–26)</li>
+<li><span class="xa-sw-line"></span>Ratio 1: equal to the benchmark</li>
+</ul>
+<div class="xa-chart dash-skeleton" data-draw="devtest" data-source="cells" style="min-height: 300px"></div>
+<details class="xa-twin"><summary>Table: development and test values of the fifteen cells</summary>
+<div class="xa-scroll">
+<table class="xa-table" data-source="cells" data-row-key="cell">
+<thead><tr>
+<th data-field="cell">Cell</th>
+<th data-field="unit" class="wide">Measure</th>
+<th data-field="value_dev" class="num" data-fmt="g">Development</th>
+<th data-field="value" class="num" data-fmt="g">Test</th>
+</tr></thead>
+<tbody data-draw="tbl"></tbody>
+</table>
+</div>
+</details>
+</div>
+<p class="xa-p">The returns fell too: D-P's 24 h book earned {{cells.value_dev@cell=P-ret-24|s2}} bp a day net in development and {{cells.value@cell=P-ret-24|s2}} bp in the test; its 4 h book went from {{cells.value_dev@cell=P-ret-4|s2}} to {{cells.value@cell=P-ret-4|s2}} bp per period.</p>
+</section>
+
+<section id="vol">
+<h2 class="xa-h2">Volatility: a small gain at 4 h, and a 1 h gain that rests on a few extreme hours</h2>
+<ul class="xa-list">
+<li><b>P-vol-4: propose a powered read.</b> D-P beat V0 at 4 h by a QLIKE statistic of {{cells.statistic@cell=P-vol-4|r3}}, 95% interval {{cells.ci95_lo@cell=P-vol-4|r3}} to {{cells.ci95_hi@cell=P-vol-4|r3}} (ratio {{cells.value@cell=P-vol-4|f4}}, t {{cells.t@cell=P-vol-4|f2}}, Holm p {{cells.holm_p@cell=P-vol-4|r3}}). The interval is above zero, but the cell was not confirmatory and most of the gain is in 2025: {{cells.y2025@cell=P-vol-4|sr3}} in 2025 against {{cells.y2026@cell=P-vol-4|sr3}} in 2026.</li>
+<li><b>P-vol-1: measurement only.</b> The best ratio of the read, {{cells.value@cell=P-vol-1|f4}}, but t {{cells.t@cell=P-vol-1|f2}}: its standard error is {{cells.se_vs_projection@cell=P-vol-1|f1}} times the lock's projection. The hours of market-state bucket 5 are {{decomp.share_of_hours@bucket=bucket 5|pct1}} of the window ({{decomp.hours@bucket=bucket 5|int}} hours) and carry {{decomp.share_of_statistic@bucket=bucket 5|pct0}} of the statistic.</li>
+<li><b>P-vol-24: measurement only, and reversed.</b> Ratio {{cells.value@cell=P-vol-24|f4}} in the test against {{cells.value_dev@cell=P-vol-24|f4}} in development.</li>
+<li><b>B-vol, the market-state buckets: measurement only.</b> Ratios {{cells.value@cell=B-vol-1|f4}}, {{cells.value@cell=B-vol-4|f4}} and {{cells.value@cell=B-vol-24|f4}} at 1, 4 and 24 h.</li>
+<li><b>By coin group (S6, secondary; not adjusted for the many secondary contrasts).</b> On BTC and ETH alone D-P beat V0 at 1 h (ratio {{groups.ratio@horizon_h=1&group=BTC/ETH|f4}}, t {{groups.t@horizon_h=1&group=BTC/ETH|f2}}) and at 4 h (ratio {{groups.ratio@horizon_h=4&group=BTC/ETH|f4}}, t {{groups.t@horizon_h=4&group=BTC/ETH|f2}}), but not at 24 h (ratio {{groups.ratio@horizon_h=24&group=BTC/ETH|f4}}).</li>
+</ul>
+<div class="xa-card" id="decomp-card" data-embeddable>
+<h3 class="xa-h3">P-vol-1 by market-state bucket: share of the hours and share of the statistic</h3>
+<ul class="xa-legend">
+<li><span class="xa-sw" data-sw="1"></span>Share of the hours</li>
+<li><span class="xa-sw" data-sw="0"></span>Share of P-vol-1's statistic</li>
+</ul>
+<div class="xa-chart dash-skeleton" data-draw="decomp" data-source="decomp" style="min-height: 250px"></div>
+<p class="xa-note">The buckets partition the hours, so the bucket means weighted by their hours add up to P-vol-1's statistic.</p>
+<details class="xa-twin"><summary>Table: the six buckets</summary>
+<div class="xa-scroll">
+<table class="xa-table" data-source="decomp" data-row-key="bucket">
+<thead><tr>
+<th data-field="bucket">Bucket</th>
+<th data-field="hours" class="num" data-fmt="int">Hours</th>
+<th data-field="share_of_hours" class="num" data-fmt="pct1">Share of hours</th>
+<th data-field="bucket_mean" class="num" data-fmt="r3">Bucket mean</th>
+<th data-field="contribution" class="num" data-fmt="r3">Contribution</th>
+<th data-field="share_of_statistic" class="num" data-fmt="pct1">Share of the statistic</th>
+</tr></thead>
+<tbody data-draw="tbl"></tbody>
+</table>
+</div>
+</details>
+</div>
+<details class="xa-twin" id="groups-twin"><summary>Table: D-P against V0 by coin group and by bucket, at each horizon (S6)</summary>
+<div class="xa-scroll">
+<table class="xa-table" data-source="groups" data-row-key="horizon_h,group">
+<thead><tr>
+<th data-field="horizon_h" class="num">Horizon (h)</th>
+<th data-field="group">Group</th>
+<th data-field="ratio" class="num" data-fmt="f4">QLIKE ratio</th>
+<th data-field="statistic" class="num" data-fmt="r3">Statistic</th>
+<th data-field="t" class="num" data-fmt="f2">t</th>
+<th data-field="hours" class="num" data-fmt="int">Hours</th>
+<th data-field="y2025" class="num" data-fmt="r3">2025</th>
+<th data-field="y2026" class="num" data-fmt="r3">2026</th>
+</tr></thead>
+<tbody data-draw="tbl"></tbody>
+</table>
+</div>
+</details>
+</section>
+
+<section id="returns">
+<h2 class="xa-h2">Returns: every model ranks the coins, and costs take the edge</h2>
+<p class="xa-p">Each book is the registered long-short book E1, with hysteresis, on one model's forecasts of each coin's return relative to the others. It is charged 7 bp per side (a 5 bp taker fee and a 2 bp half-spread); 10 bp per side is the registered stress. Funding is not modelled. All {{bookx.n_books@0|int}} books have a positive rank IC, with t from {{bookx.ic_t_min@0|f2}} to {{bookx.ic_t_max@0|f2}}. Yet every 1 h book loses ({{bookx.net1_max@0|s2}} to {{bookx.net1_min@0|s2}} bp an hour), the 4 h books are near zero or below (at best {{bookx.net4_max@0|s2}} bp), and the 24 h books are positive but none has t ≥ 2 (the largest is {{bookx.t24_max@0|f2}}). The 24 h effect is not the network's: ridge, trees and every network variant show it.</p>
+<ul class="xa-list">
+<li><b>P-ret-4: stop.</b> Net {{cells.value@cell=P-ret-4|s2}} bp per 4 h period (gross {{books.gross_bp@model=D-P&horizon_h=4|s2}} bp, turnover {{books.turnover@model=D-P&horizon_h=4|f2}}); its 95% interval, {{retci.lo_bp@cell=P-ret-4|s2}} to {{retci.hi_bp@cell=P-ret-4|s2}} bp, is wholly below zero.</li>
+<li><b>P-ret-24: measurement only.</b> Net {{cells.value@cell=P-ret-24|s2}} bp a day (t {{cells.t@cell=P-ret-24|f2}}) and {{books.net10_bp@model=D-P&horizon_h=24|s2}} bp at 10 bp per side; {{cells.y2025@cell=P-ret-24|s2}} bp in 2025 and {{cells.y2026@cell=P-ret-24|s2}} bp in 2026.</li>
+<li><b>B-ret, timing the equal-weight basket by market state: measurement only.</b> Clark–West t {{cells.value@cell=B-ret-4|f2}} at 4 h and {{cells.value@cell=B-ret-24|f2}} at 24 h. At 10 bp per side the timing book beat holding the basket ({{cells.timing_net_hR_bp@cell=B-ret-4|s2}} against {{cells.long_net_hR_bp@cell=B-ret-4|s2}} bp per 4 h; {{cells.timing_net_hR_bp@cell=B-ret-24|s2}} against {{cells.long_net_hR_bp@cell=B-ret-24|s2}} bp a day), in a window when the basket returned {{sizing.ann_return_pct@basket=EW basket held long, unscaled|f1}}% a year.</li>
+</ul>
+<div class="xa-card" id="books-card" data-embeddable>
+<h3 class="xa-h3">Net per period at 7 bp per side with its 95% interval, and gross, by model and horizon</h3>
+<ul class="xa-legend">
+<li><span class="xa-sw" data-sw="0"></span>Net at 7 bp per side, with 95% interval</li>
+<li><span class="xa-sw-ring" data-sw-ring="1"></span>Gross, before costs</li>
+</ul>
+<div class="xa-chart dash-skeleton" data-draw="books" data-source="books" style="min-height: 600px"></div>
+<p class="xa-note">D-P: the network on prices (the primary book at 4 h and 24 h). D-PN: with news. ridge and gbm: linear and gradient-boosted reference models on the price inputs. D-PnoX: D-P without cross-coin attention. D-PN-pca: news mapped by PCA instead of UMAP. D-PN-noCC: news without the CryptoCompare archive. D-P-2020: D-P trained only on decisions from 2020-02. Each panel has its own scale.</p>
+<details class="xa-twin"><summary>Table: the 24 books</summary>
+<div class="xa-scroll">
+<table class="xa-table" data-source="books" data-row-key="model,horizon_h">
+<thead><tr>
+<th data-field="model">Model</th>
+<th data-field="horizon_h" class="num">Horizon (h)</th>
+<th data-field="role">Role</th>
+<th data-field="rank_ic" class="num" data-fmt="f4">Rank IC</th>
+<th data-field="rank_ic_t" class="num" data-fmt="f2">IC t</th>
+<th data-field="gross_bp" class="num" data-fmt="s2">Gross (bp)</th>
+<th data-field="net7_bp" class="num" data-fmt="s2">Net at 7 bp</th>
+<th data-field="net7_se_bp" class="num" data-fmt="f2">SE (bp)</th>
+<th data-field="net7_t" class="num" data-fmt="f2">t</th>
+<th data-field="net10_bp" class="num" data-fmt="s2">Net at 10 bp</th>
+<th data-field="turnover" class="num" data-fmt="f2">Turnover</th>
+<th data-field="periods" class="num" data-fmt="int">Periods</th>
+<th data-field="net7_2025_bp" class="num" data-fmt="s2">2025 (bp)</th>
+<th data-field="net7_2026_bp" class="num" data-fmt="s2">2026 (bp)</th>
+</tr></thead>
+<tbody data-draw="tbl"></tbody>
+</table>
+</div>
+</details>
+</div>
+</section>
+
+<section id="news">
+<h2 class="xa-h2">News: worse forecasts at every horizon, and no profitable news book</h2>
+<p class="xa-p">D-PN is D-P with the programme's news representations: each coin's A2-umap10 block, and the market's A2 and A3-loose features. It is compared with D-P at the hours the news run covers.</p>
+<ul class="xa-list">
+<li><b>Volatility: worse at every horizon.</b> QLIKE ratios against D-P of {{cells.value@cell=N-vol-1|f4}}, {{cells.value@cell=N-vol-4|f4}} and {{cells.value@cell=N-vol-24|f4}} at 1, 4 and 24 h. N-vol-4 is a <b>stop</b>: its 95% interval, {{cells.ci95_lo@cell=N-vol-4|r3}} to {{cells.ci95_hi@cell=N-vol-4|r3}}, is below zero.</li>
+<li><b>N-ret-4: propose by its rule, but the news book loses money.</b> The news book beat the price-only book by {{cells.value@cell=N-ret-4|s2}} bp per covered 4 h period at 7 bp per side (t {{cells.t@cell=N-ret-4|f2}}; {{cells.periods@cell=N-ret-4|int}} periods) and by {{cells.diff_hR_bp@cell=N-ret-4|s2}} bp at 10 bp (t {{cells.diff_hR_t@cell=N-ret-4|f2}}). The rule reads the bound at 10 bp, which is above zero; the interval at 7 bp includes zero. On those periods D-PN's own net at 10 bp is {{cells.pn_net_hR_bp@cell=N-ret-4|s2}} bp: news made a losing book lose less.</li>
+<li><b>N-ret-24: measurement only.</b> The difference was {{cells.value@cell=N-ret-24|s2}} bp per covered day (t {{cells.t@cell=N-ret-24|f2}}; {{cells.periods@cell=N-ret-24|int}} days).</li>
+<li><b>Without CryptoCompare (S4, 2025-01-01 – 08-27), news was also worse than no news:</b> t {{contrasts.t@comparison=D-PN-noCC vs D-P&horizon_h=1|f2}}, {{contrasts.t@comparison=D-PN-noCC vs D-P&horizon_h=4|f2}} and {{contrasts.t@comparison=D-PN-noCC vs D-P&horizon_h=24|f2}} at 1, 4 and 24 h.</li>
+</ul>
+<p class="xa-p">The news run covers {{summary.covered_hours@0|int}} of the window's {{summary.hours@0|int}} hours, and none after 2026-05, where the archives end.</p>
+<div class="xa-card" id="newscov-card" data-embeddable>
+<h3 class="xa-h3">Share of each month's hours covered by news</h3>
+<ul class="xa-legend">
+<li><span class="xa-sw" data-sw="0"></span>All archives (the D-PN run)</li>
+<li><span class="xa-sw" data-sw="1"></span>Without CryptoCompare (the D-PN-noCC run)</li>
+</ul>
+<div class="xa-chart dash-skeleton" data-draw="newscov" data-source="newscov" style="min-height: 230px"></div>
+<details class="xa-twin"><summary>Table: news coverage by month</summary>
+<div class="xa-scroll">
+<table class="xa-table" data-source="newscov" data-row-key="month">
+<thead><tr>
+<th data-field="month">Month</th>
+<th data-field="hours" class="num" data-fmt="int">Hours</th>
+<th data-field="covered_union" class="num" data-fmt="int">Covered, all archives</th>
+<th data-field="share_union" class="num" data-fmt="pct1">Share</th>
+<th data-field="covered_nocc" class="num" data-fmt="int">Covered, without CryptoCompare</th>
+<th data-field="share_nocc" class="num" data-fmt="pct1">Share</th>
+</tr></thead>
+<tbody data-draw="tbl"></tbody>
+</table>
+</div>
+</details>
+</div>
+</section>
+
+<section id="secondary">
+<h2 class="xa-h2">Other registered questions (measurement only)</h2>
+<p class="xa-p">PREREG §7.4 registered these families as measurements: Holm within each, nothing admitted. A positive statistic means the first model is better.</p>
+<ul class="xa-list">
+<li><b>Depth (S1).</b> Against gradient-boosted trees, D-P's QLIKE ratio was {{contrasts.ratio@comparison=D-P vs gbm&horizon_h=1|f4}} at 1 h (t {{contrasts.t@comparison=D-P vs gbm&horizon_h=1|f2}}), {{contrasts.ratio@comparison=D-P vs gbm&horizon_h=4|f4}} at 4 h (t {{contrasts.t@comparison=D-P vs gbm&horizon_h=4|f2}}) and {{contrasts.ratio@comparison=D-P vs gbm&horizon_h=24|f4}} at 24 h (t {{contrasts.t@comparison=D-P vs gbm&horizon_h=24|f2}}): no clear gain from depth over trees. Against ridge it was {{contrasts.ratio@comparison=D-P vs ridge&horizon_h=1|f4}} (t {{contrasts.t@comparison=D-P vs ridge&horizon_h=1|f2}}), {{contrasts.ratio@comparison=D-P vs ridge&horizon_h=4|f4}} (t {{contrasts.t@comparison=D-P vs ridge&horizon_h=4|f2}}) and {{contrasts.ratio@comparison=D-P vs ridge&horizon_h=24|f4}} (t {{contrasts.t@comparison=D-P vs ridge&horizon_h=24|f2}}) at 1, 4 and 24 h: a gain over the linear model at 4 h, not adjusted for the many secondary contrasts.</li>
+<li><b>Cross-coin attention (S2) and the long history (S8).</b> No |t| reaches 2: attention across coins, and training from 2018 rather than 2020, changed nothing measurable.</li>
+<li><b>The non-linear news map (S3).</b> D-PN (UMAP) against D-PN-pca: ratio {{contrasts.ratio@comparison=D-PN vs D-PN-pca&horizon_h=1|f4}} at 1 h (t {{contrasts.t@comparison=D-PN vs D-PN-pca&horizon_h=1|f2}}), {{contrasts.ratio@comparison=D-PN vs D-PN-pca&horizon_h=4|f4}} at 4 h (t {{contrasts.t@comparison=D-PN vs D-PN-pca&horizon_h=4|f2}}) and {{contrasts.ratio@comparison=D-PN vs D-PN-pca&horizon_h=24|f4}} at 24 h (t {{contrasts.t@comparison=D-PN vs D-PN-pca&horizon_h=24|f2}}).</li>
+<li><b>Does volatility pay? (S5).</b> Sizing the equal-weight basket by either forecast left its Sharpe ratio negative: {{sizing.sharpe@basket=EW basket sized by D-P to the target|f2}} sized by D-P and {{sizing.sharpe@basket=EW basket sized by V0 to the target|f2}} by V0, against {{sizing.sharpe@basket=EW basket held long, unscaled|f2}} held unscaled.</li>
+</ul>
+<div class="xa-card" id="contrasts-card" data-embeddable>
+<h3 class="xa-h3">Secondary contrasts: depth, attention, news map, archive mix, long history</h3>
+<div class="xa-scroll">
+<table class="xa-table" data-source="contrasts" data-row-key="comparison,horizon_h">
+<thead><tr>
+<th data-field="family">Family</th>
+<th data-field="question">Question</th>
+<th data-field="comparison">Comparison</th>
+<th data-field="kind">Measure</th>
+<th data-field="horizon_h" class="num">Horizon (h)</th>
+<th data-field="ratio" class="num" data-fmt="f4">QLIKE ratio</th>
+<th data-field="statistic" class="num" data-fmt="r3">Statistic</th>
+<th data-field="diff_bp" class="num" data-fmt="s2">Difference (bp)</th>
+<th data-field="t" class="num" data-fmt="f2">t</th>
+<th data-field="n" class="num" data-fmt="int">n</th>
+</tr></thead>
+<tbody data-draw="tbl"></tbody>
+</table>
+</div>
+</div>
+<div class="xa-card" id="sizing-card" data-embeddable>
+<h3 class="xa-h3">Does volatility pay? The equal-weight basket, sized and unsized (S5)</h3>
+<div class="xa-scroll">
+<table class="xa-table" data-source="sizing" data-row-key="basket">
+<thead><tr>
+<th data-field="basket">Basket</th>
+<th data-field="ann_return_pct" class="num" data-fmt="f1">Return a year (%)</th>
+<th data-field="ann_vol_pct" class="num" data-fmt="f1">Volatility a year (%)</th>
+<th data-field="sharpe" class="num" data-fmt="f2">Sharpe ratio</th>
+<th data-field="mean_leverage" class="num" data-fmt="f2">Mean leverage</th>
+<th data-field="days" class="num" data-fmt="int">Days</th>
+</tr></thead>
+<tbody data-draw="tbl"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="power">
+<h2 class="xa-h2">What a new read would need</h2>
+<p class="xa-p">A proposal is a read on data after 2026-11. With δ = ½ × this read's estimate and power 0.5 at the next bar (z {{power_new.z_next@cell=P-vol-4|f3}}), P-vol-4 needs about {{power_new.n_needed@cell=P-vol-4|int}} decision hours, <b>{{power_new.years_needed@cell=P-vol-4|f1}} years</b>, and N-ret-4 needs about {{power_new.n_needed@cell=N-ret-4|int}} covered 4 h periods, <b>{{power_new.years_needed@cell=N-ret-4|f1}} years</b>, after which its news book would still lose money. Neither proposal can be powered in a useful time.</p>
+<div class="xa-card" id="power-card" data-embeddable>
+<h3 class="xa-h3">Power arithmetic for the two proposals (DESIGN_RULES §3)</h3>
+<div class="xa-scroll">
+<table class="xa-table" data-source="power_new" data-row-key="cell">
+<thead><tr>
+<th data-field="cell">Cell</th>
+<th data-field="estimate" class="num" data-fmt="r3">Estimate</th>
+<th data-field="se" class="num" data-fmt="r3">SE</th>
+<th data-field="n_read" class="num" data-fmt="int">n in this read</th>
+<th data-field="unit" class="wide">Unit</th>
+<th data-field="z_next" class="num" data-fmt="f3">Next bar (z)</th>
+<th data-field="n_needed" class="num" data-fmt="int">n needed</th>
+<th data-field="years_needed" class="num" data-fmt="f1">Years</th>
+</tr></thead>
+<tbody data-draw="tbl"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="run">
+<h2 class="xa-h2">Data, run, and what was not run</h2>
+<p class="xa-p">The read ran <span class="xa-code">read2.py test</span> under LOCK.json (code {{summary.code@0|text}}) on the {{summary.symbols_test_window@0|int}} coins that were members of the monthly 30-coin universe in some month of the window. It made {{summary.forecast_rows@0|int}} forecast rows in {{summary.refits@0|int}} quarterly refits and {{summary.run_hours@0|f1}} hours, committed its own records (commit {{summary.read_commit@0|text}}), and its quality gate {{summary.gate@0|text}}.</p>
+<ul class="xa-list">
+<li>The first attempt was killed (exit 137, SIGKILL; most likely out of memory: the container has about 16 GB and had no swap) before it logged its first refit. A 12 GB swap file was added (machine setup, not study code; removed after the read), and the read was started again with the same locked code. The refit cache folder was created by the second attempt, so no refit came from the first, and nothing was chosen between the attempts.</li>
+<li>Every year and horizon scored at least 99.5% of the rows expected, and every month had 30 coins (tables below).</li>
+</ul>
+<div class="xa-flag" id="not-run"><b>Not run.</b> PREREG §7.4 registered an S6 breakdown by archive-mix period (2025-01; 2025-02 – 08-27; 08-28 – 12-03; katelabs 2026-02 – 04). The locked code (<span class="xa-code">study2.py</span>) does not compute it, so the record has no such cell.</div>
+<h3 class="xa-h3">What this read does not show</h3>
+<ul class="xa-list">
+<li>That no edge exists. It shows no edge after costs in 2025–26, for these coins, with these models and books; funding is not modelled.</li>
+<li>That the 4 h volatility gain is real. Its interval is above zero, but it is small, not confirmatory, and much smaller in 2026. These volatility cells are not the first look at this window (vol-1 and sent-1, branch <span class="xa-code">research/volforecast-20261128</span>).</li>
+<li>Anything about news after 2026-05, where the archives end.</li>
+<li>A universe free of unusual tokens: the test months include the tokens of PREREG note N1 (gold tokens, apparent tokenized equities, 币安人生), as the locked rule admits them.</li>
+</ul>
+<p class="xa-p">2025-01 – 2026-11 is now read for these coins' returns. A further test needs data after 2026-11.</p>
+<details class="xa-twin"><summary>Table: forecast coverage by year and horizon</summary>
+<div class="xa-scroll">
+<table class="xa-table" data-source="coverage" data-row-key="year,horizon">
+<thead><tr>
+<th data-field="year">Year</th>
+<th data-field="horizon">Horizon</th>
+<th data-field="eligible" class="num" data-fmt="int">Eligible</th>
+<th data-field="expected" class="num" data-fmt="int">Expected</th>
+<th data-field="scored" class="num" data-fmt="int">Scored</th>
+<th data-field="share" class="num" data-fmt="pct2">Share</th>
+</tr></thead>
+<tbody data-draw="tbl"></tbody>
+</table>
+</div>
+</details>
+<details class="xa-twin"><summary>Table: the monthly universe, with PREREG note N1's tokens</summary>
+<div class="xa-scroll">
+<table class="xa-table" data-source="universe" data-row-key="month">
+<thead><tr>
+<th data-field="month">Month</th>
+<th data-field="symbols" class="num" data-fmt="int">Coins</th>
+<th data-field="n1_tokens">N1 tokens</th>
+<th data-field="members" class="wide">Members</th>
+</tr></thead>
+<tbody data-draw="tbl"></tbody>
+</table>
+</div>
+</details>
+<details class="xa-twin"><summary>Table: the eight refits</summary>
+<div class="xa-scroll">
+<table class="xa-table" data-source="refits" data-row-key="refit">
+<thead><tr>
+<th data-field="refit">Refit</th>
+<th data-field="train_rows" class="num" data-fmt="int">Training rows</th>
+<th data-field="fit_rows" class="num" data-fmt="int">Fit rows</th>
+<th data-field="stop_rows" class="num" data-fmt="int">Early-stop rows</th>
+<th data-field="seconds" class="num" data-fmt="int">Seconds</th>
+<th data-field="dp_epochs">D-P epochs by seed</th>
+<th data-field="dpn_epochs">D-PN epochs by seed</th>
+</tr></thead>
+<tbody data-draw="tbl"></tbody>
+</table>
+</div>
+</details>
+</section>
+
+<details class="xa-defs" id="definitions">
+<summary>Definitions: models, measures and rules</summary>
+<dl>
+<dt>QLIKE</dt><dd>The loss of a variance forecast F against the realised variance RV: RV/F − log(RV/F) − 1. A cell's statistic is the mean, over decision hours, of the coins' mean loss difference (benchmark minus model), with a Newey–West t. The ratio is the pooled mean loss of the model over that of the benchmark; below 1 is better.</dd>
+<dt>V0, ridge, gbm</dt><dd>Reference models on price inputs only: V0 is a pooled HAR-X fitted by least squares; ridge and gbm (R-lin and R-gbm in the pre-registration) are a ridge regression and gradient-boosted trees.</dd>
+<dt>D-P and D-PN</dt><dd>The deep cross-asset network on prices alone (width 32, two attention layers across coins, an ensemble of five seeds), and the same configuration with the news blocks added, so the news comparison holds the architecture fixed.</dd>
+<dt>B</dt><dd>k-means with six clusters on the eleven-item market state. B-vol asks whether the cluster label forecasts volatility beyond V0; B-ret whether it forecasts the market's return beyond the training mean (Clark–West test).</dd>
+<dt>E1 book</dt><dd>The registered long-short book on a model's forecasts of each coin's return relative to the others, with hysteresis to limit turnover. Net is per period, after costs.</dd>
+<dt>Costs</dt><dd>7 bp per side (h<sub>L</sub>: a 5 bp taker fee and a 2 bp half-spread) and 10 bp per side (h<sub>R</sub>, the stress). Funding is not modelled.</dd>
+<dt>Programme bar and Holm</dt><dd>A cell's raw one-sided p must be at most 0.10 / N*, where N* is the programme's count of spent reads plus this read's fifteen cells; its Holm-adjusted p over the fifteen must be at most 0.05.</dd>
+<dt>Power gate</dt><dd>DESIGN_RULES §3: a cell is confirmatory, and spends a read, only if its power in the lock is at least 0.5, with δ = ½ × the development estimate and the test's standard error projected from development.</dd>
+<dt>Precision rules</dt><dd>For a cell that is not confirmatory (xa-1 §7.3): stop if its 95% interval lies wholly below zero; propose a powered read on new data if it lies wholly above zero (for the return books, the bound at 10 bp per side; for B-ret, also the timing book beating the basket at 10 bp); otherwise measurement only.</dd>
+<dt>Rank IC</dt><dd>The mean, over decision times, of the rank correlation between a model's forecasts and the coins' realised relative returns.</dd>
+<dt>Covered hours</dt><dd>Decision times at which at least one news archive had a headline on each of the 7 days before; the N cells compare D-PN with D-P only there.</dd>
+<dt>Development</dt><dd>The inner 2022–24 evaluation in which the settings were chosen and the power of each cell was projected, before the lock.</dd>
+</dl>
+</details>
+
+<p class="xa-note">Every number on this page is read from the files listed in Sources. Each was written by <span class="xa-code">results2.py</span> from the read's record (READ2_test.json, with DEV2.json for development and LOCK.json for power) and carries that script's code. The page's sentences restate the in-repo note RESULTS_xa2.md, and a build check tests each of their claims against these files before the page is written.</p>
+</div>
+<script src="charts.js"></script>

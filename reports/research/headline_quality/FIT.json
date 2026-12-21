@@ -1,0 +1,1683 @@
+{
+ "plan": "reports/research/headline_quality/PREREG_headline_quality.md",
+ "labels_sha256": "3ca1f11eba0269987aa455df04a7dd605b589cdd547c4dcf9eb145f2f9eba8b2",
+ "code_sha256": {
+  "hq.py": "ff5b85ecd143a764134b73143a2b8ac6dbc04c64cdf6be943da6891f2ac88e6c",
+  "fit.py": "97e6dc2e3f3afc6d0cc733b452b7e63c3d155c3765168e2ef63a604964c37595"
+ },
+ "n_train": 600,
+ "n_held": 200,
+ "train_positives": 176,
+ "held_positives": 52,
+ "held_ids": [
+  "h002",
+  "h004",
+  "h010",
+  "h011",
+  "h034",
+  "h035",
+  "h036",
+  "h037",
+  "h038",
+  "h041",
+  "h044",
+  "h045",
+  "h051",
+  "h055",
+  "h066",
+  "h072",
+  "h078",
+  "h079",
+  "h080",
+  "h083",
+  "h084",
+  "h085",
+  "h087",
+  "h096",
+  "h100",
+  "h104",
+  "h108",
+  "h109",
+  "h114",
+  "h120",
+  "h121",
+  "h123",
+  "h127",
+  "h132",
+  "h135",
+  "h139",
+  "h152",
+  "h153",
+  "h154",
+  "h161",
+  "h163",
+  "h169",
+  "h173",
+  "h182",
+  "h184",
+  "h190",
+  "h195",
+  "h199",
+  "h200",
+  "h203",
+  "h204",
+  "h210",
+  "h212",
+  "h218",
+  "h220",
+  "h222",
+  "h223",
+  "h237",
+  "h238",
+  "h239",
+  "h246",
+  "h249",
+  "h250",
+  "h254",
+  "h259",
+  "h269",
+  "h276",
+  "h281",
+  "h283",
+  "h285",
+  "h288",
+  "h289",
+  "h292",
+  "h302",
+  "h303",
+  "h313",
+  "h317",
+  "h319",
+  "h320",
+  "h328",
+  "h329",
+  "h333",
+  "h334",
+  "h335",
+  "h339",
+  "h342",
+  "h343",
+  "h349",
+  "h352",
+  "h357",
+  "h372",
+  "h374",
+  "h377",
+  "h379",
+  "h382",
+  "h384",
+  "h390",
+  "h392",
+  "h394",
+  "h403",
+  "h405",
+  "h407",
+  "h412",
+  "h414",
+  "h415",
+  "h417",
+  "h422",
+  "h428",
+  "h430",
+  "h437",
+  "h438",
+  "h445",
+  "h447",
+  "h453",
+  "h454",
+  "h457",
+  "h458",
+  "h464",
+  "h465",
+  "h471",
+  "h473",
+  "h479",
+  "h483",
+  "h487",
+  "h488",
+  "h489",
+  "h490",
+  "h495",
+  "h497",
+  "h498",
+  "h500",
+  "h507",
+  "h510",
+  "h524",
+  "h525",
+  "h533",
+  "h534",
+  "h537",
+  "h538",
+  "h541",
+  "h543",
+  "h555",
+  "h556",
+  "h559",
+  "h560",
+  "h562",
+  "h568",
+  "h572",
+  "h573",
+  "h594",
+  "h603",
+  "h605",
+  "h606",
+  "h613",
+  "h615",
+  "h616",
+  "h634",
+  "h640",
+  "h641",
+  "h642",
+  "h644",
+  "h646",
+  "h656",
+  "h664",
+  "h665",
+  "h668",
+  "h672",
+  "h678",
+  "h681",
+  "h685",
+  "h687",
+  "h691",
+  "h694",
+  "h697",
+  "h708",
+  "h712",
+  "h727",
+  "h731",
+  "h735",
+  "h737",
+  "h741",
+  "h743",
+  "h745",
+  "h748",
+  "h754",
+  "h756",
+  "h761",
+  "h762",
+  "h763",
+  "h764",
+  "h768",
+  "h770",
+  "h773",
+  "h774",
+  "h776",
+  "h783",
+  "h788",
+  "h793",
+  "h798",
+  "h799"
+ ],
+ "cv_logloss": {
+  "emb": {
+   "0.03": 0.5642129897754338,
+   "0.1": 0.503475160275915,
+   "0.3": 0.42614096672084606,
+   "1": 0.35236655868499206,
+   "3": 0.31099651844283177,
+   "10": 0.2990866005790529
+  },
+  "tfidf": {
+   "0.3": 0.5144684193563397,
+   "1": 0.45079858665885086,
+   "3": 0.4106743825420018,
+   "10": 0.40104610322109563,
+   "30": 0.4168909137527122
+  }
+ },
+ "best": {
+  "emb": {
+   "C": 10,
+   "logloss": 0.2990866005790529
+  },
+  "tfidf": {
+   "C": 10,
+   "logloss": 0.40104610322109563
+  },
+  "avg": {
+   "C": null,
+   "logloss": 0.3157794168862761
+  }
+ },
+ "chosen": "emb",
+ "threshold": 0.61,
+ "oof_at_t": {
+  "kept": 134,
+  "precision": 0.8582089552238806,
+  "recall": 0.6534090909090909
+ },
+ "model_sha256": "8910225a02814f2a91432841d53cbb70628fb2fae9f4f187a27c38ca81ca5fb9",
+ "held_out": {
+  "n": 200,
+  "kept": 39,
+  "positives": 52,
+  "tp": 35,
+  "precision": 0.8974358974358975,
+  "recall": 0.6730769230769231,
+  "precision_ci90": [
+   0.7901920931118752,
+   0.9531143716516052
+  ],
+  "recall_ci90": [
+   0.5598467650450639,
+   0.7691875318955593
+  ],
+  "m_share_of_kept": 0.02564102564102564,
+  "kept_by_label": {
+   "E": 34,
+   "B": 1,
+   "D": 1,
+   "M": 1,
+   "A": 2,
+   "L": 0,
+   "P": 0,
+   "X": 0
+  }
+ },
+ "held_out_rows": [
+  {
+   "id": "h002",
+   "label": "A",
+   "p": 0.0045,
+   "keep": false,
+   "title": "How Bitcoin, Crypto Prices Correlate With Network Parameters"
+  },
+  {
+   "id": "h004",
+   "label": "A",
+   "p": 0.0158,
+   "keep": false,
+   "title": "Ethereum Bulls Eye $180 But Bottom Still Not Confirmed"
+  },
+  {
+   "id": "h010",
+   "label": "E",
+   "p": 0.393,
+   "keep": false,
+   "title": "Coinbase Co-Founder Backs Plan to Build Crypto Link Between Bitcoin and Ethereum"
+  },
+  {
+   "id": "h011",
+   "label": "L",
+   "p": 0.4634,
+   "keep": false,
+   "title": "Blockchain Bites: Major Crypto Players Sued, Steem Froze Accounts and More"
+  },
+  {
+   "id": "h034",
+   "label": "M",
+   "p": 0.1532,
+   "keep": false,
+   "title": "UNI Market Cap Rebounds $120M as Rest of Crypto Market Falters"
+  },
+  {
+   "id": "h035",
+   "label": "M",
+   "p": 0.0226,
+   "keep": false,
+   "title": "Bitcoin and Altcoins Consolidate Gains, Bitcoin Cash Rallies"
+  },
+  {
+   "id": "h036",
+   "label": "M",
+   "p": 0.004,
+   "keep": false,
+   "title": "Bitcoin, Ethereum, And Major Altcoins Struggle To Get Traction"
+  },
+  {
+   "id": "h037",
+   "label": "E",
+   "p": 0.862,
+   "keep": true,
+   "title": "Zcash Undergoes First Halving as Major Upgrade Drops 'Founders Reward'"
+  },
+  {
+   "id": "h038",
+   "label": "A",
+   "p": 0.0172,
+   "keep": false,
+   "title": "The Inevitable Convergence of Central Bank Digital Currencies and Private Stablecoins"
+  },
+  {
+   "id": "h041",
+   "label": "A",
+   "p": 0.0354,
+   "keep": false,
+   "title": "Valuing Open Source: Principles for Acquiring DeFi Projects"
+  },
+  {
+   "id": "h044",
+   "label": "M",
+   "p": 0.0156,
+   "keep": false,
+   "title": "Ethereum Posts 450% Gain in 2020, Beats Bitcoin"
+  },
+  {
+   "id": "h045",
+   "label": "E",
+   "p": 0.9614,
+   "keep": true,
+   "title": "Coinbase Joins $6M Funding Round for Licensed Middle-East Exchange Rain Financial"
+  },
+  {
+   "id": "h051",
+   "label": "E",
+   "p": 0.9562,
+   "keep": true,
+   "title": "Chinese Lottery Firm 500.com Acquires Crypto Mining Pool BTC.com"
+  },
+  {
+   "id": "h055",
+   "label": "E",
+   "p": 0.915,
+   "keep": true,
+   "title": "BC Group, VSAL Join Forces to Serve Institutional Bitcoin Market in Asia"
+  },
+  {
+   "id": "h066",
+   "label": "E",
+   "p": 0.8698,
+   "keep": true,
+   "title": "German stock exchanges will delist Coinbase shares, citing 'missing reference data'"
+  },
+  {
+   "id": "h072",
+   "label": "E",
+   "p": 0.5548,
+   "keep": false,
+   "title": "Blockchain Payments Platform Chia on an \u2018Accelerated Timeline' to IPO"
+  },
+  {
+   "id": "h078",
+   "label": "A",
+   "p": 0.7027,
+   "keep": true,
+   "title": "How India\u2019s Crypto Covid Relief Fund is cashing out amid the country\u2019s legal roadblocks"
+  },
+  {
+   "id": "h079",
+   "label": "A",
+   "p": 0.0052,
+   "keep": false,
+   "title": "Why this trend of Bitcoin and Ethereum is \u2018completely fine\u2019"
+  },
+  {
+   "id": "h080",
+   "label": "A",
+   "p": 0.0106,
+   "keep": false,
+   "title": "Another reason why Bitcoin \u2018should be on everyone\u2019s portfolio\u2019"
+  },
+  {
+   "id": "h083",
+   "label": "D",
+   "p": 0.3884,
+   "keep": false,
+   "title": "Unique Addresses on the Binance Smart Chain Hit a New ATH of 83.152M"
+  },
+  {
+   "id": "h084",
+   "label": "E",
+   "p": 0.8525,
+   "keep": true,
+   "title": "Australian Government Grants $4.1M to 2 Blockchain Pilot Projects"
+  },
+  {
+   "id": "h085",
+   "label": "A",
+   "p": 0.1515,
+   "keep": false,
+   "title": "Binance CEO CZ Has Eyes Peeled For An Ether vs. BNB Tussle As Network Wars Intensify"
+  },
+  {
+   "id": "h087",
+   "label": "A",
+   "p": 0.0066,
+   "keep": false,
+   "title": "TA: Ethereum (ETH) Topside Bias Vulnerable If It Struggles Below $2.3K"
+  },
+  {
+   "id": "h096",
+   "label": "L",
+   "p": 0.0171,
+   "keep": false,
+   "title": "Market Analysis Report (10 Sep 2021)"
+  },
+  {
+   "id": "h100",
+   "label": "M",
+   "p": 0.2809,
+   "keep": false,
+   "title": "OKB leads major altcoins as crypto market cap attempts recovery"
+  },
+  {
+   "id": "h104",
+   "label": "A",
+   "p": 0.0081,
+   "keep": false,
+   "title": "\"Billions of dollars will flow into Bitcoin.\u201d - Michael Saylor On ETF Approval"
+  },
+  {
+   "id": "h108",
+   "label": "P",
+   "p": 0.0357,
+   "keep": false,
+   "title": "It\u2019s been a crazy ride so far for Doge Dash and there is so much to come! NFT drop is coming in November! The game\u2026"
+  },
+  {
+   "id": "h109",
+   "label": "A",
+   "p": 0.1293,
+   "keep": false,
+   "title": "After making fresh ATH, Ethereum take this direction going forward"
+  },
+  {
+   "id": "h114",
+   "label": "B",
+   "p": 0.3907,
+   "keep": false,
+   "title": "Crypto.com on a price tear as Cardano, TRON plummet on eToro delist news"
+  },
+  {
+   "id": "h120",
+   "label": "A",
+   "p": 0.0488,
+   "keep": false,
+   "title": "Bullish Bitcoin events that helped push it to record highs this year"
+  },
+  {
+   "id": "h121",
+   "label": "E",
+   "p": 0.9128,
+   "keep": true,
+   "title": "SEC Again Delays Decision on NYDIG Bitcoin ETF"
+  },
+  {
+   "id": "h123",
+   "label": "M",
+   "p": 0.0311,
+   "keep": false,
+   "title": "Top Dog Or A Meme Joke: Shiba Inu Slumps 5% As Whales Buy More"
+  },
+  {
+   "id": "h127",
+   "label": "A",
+   "p": 0.0777,
+   "keep": false,
+   "title": "Elon Musk and the McDonalds Meme Trend: Says Will Eat a Happy Meal on TV if Dogecoin Accepted"
+  },
+  {
+   "id": "h132",
+   "label": "A",
+   "p": 0.0139,
+   "keep": false,
+   "title": "How far might the \u2018Ethereum-killer\u2019 tag go to benefit retail SOL buyers in 2022"
+  },
+  {
+   "id": "h135",
+   "label": "A",
+   "p": 0.4414,
+   "keep": false,
+   "title": "Russian Financiers Could Turn To Crypto To Sidestep US, European Sanctions"
+  },
+  {
+   "id": "h139",
+   "label": "E",
+   "p": 0.7942,
+   "keep": true,
+   "title": "MetaMask, Infura Block \u2018Certain Areas\u2019 Amid Crypto Sanctions Fury"
+  },
+  {
+   "id": "h152",
+   "label": "A",
+   "p": 0.1879,
+   "keep": false,
+   "title": "Cardano Founder: \u2018Vasil\u2019 Hard Fork Will Deliver \u2018A Massive Performance Improvement\u2019"
+  },
+  {
+   "id": "h153",
+   "label": "A",
+   "p": 0.0573,
+   "keep": false,
+   "title": "Elon Musk Tweets About Dogecoin Becoming \u2018Currency of the Internet\u2019 With DOGE Co-Creator and Robinhood CEO"
+  },
+  {
+   "id": "h154",
+   "label": "E",
+   "p": 0.983,
+   "keep": true,
+   "title": "Buenos Aires to accept crypto for tax payments, launch DLT-backed citizen profiles"
+  },
+  {
+   "id": "h161",
+   "label": "E",
+   "p": 0.6332,
+   "keep": true,
+   "title": "Stable Corp Gets a Lotta Money to Build Canadian Digital Dollar"
+  },
+  {
+   "id": "h163",
+   "label": "M",
+   "p": 0.036,
+   "keep": false,
+   "title": "Bitcoin, Ethereum Technical Analysis: BTC Below $30,000 Again as Crypto Consolidation Extends"
+  },
+  {
+   "id": "h169",
+   "label": "A",
+   "p": 0.5396,
+   "keep": false,
+   "title": "Bermuda Could Emerge as a Crypto Hub, Minister of Economy Says"
+  },
+  {
+   "id": "h173",
+   "label": "P",
+   "p": 0.0099,
+   "keep": false,
+   "title": "Crypto Crash vs. Correction: What's the Difference?"
+  },
+  {
+   "id": "h182",
+   "label": "E",
+   "p": 0.6209,
+   "keep": true,
+   "title": "Three Arrows' Su Zhu Had $1.4 Billion Stake in Firm: Court Documents"
+  },
+  {
+   "id": "h184",
+   "label": "D",
+   "p": 0.006,
+   "keep": false,
+   "title": "Bullish Sentiment Spills Over To Institutional Investors As Ethereum Inflows Balloons"
+  },
+  {
+   "id": "h190",
+   "label": "M",
+   "p": 0.3674,
+   "keep": false,
+   "title": "Proposed Ethereum PoW Fork Token Loses Half Its Market Value in Less Than 6 Days"
+  },
+  {
+   "id": "h195",
+   "label": "M",
+   "p": 0.198,
+   "keep": false,
+   "title": "Terra 2.0 (LUNA) Pumps 260% as Terra Classic (LUNC) Falls"
+  },
+  {
+   "id": "h199",
+   "label": "D",
+   "p": 0.2235,
+   "keep": false,
+   "title": "Bitcoin Lightning Network capacity strikes 5K BTC"
+  },
+  {
+   "id": "h200",
+   "label": "E",
+   "p": 0.8016,
+   "keep": true,
+   "title": "Leading Asset Manager Fidelity Introduces $5 Million Ethereum Index Fund"
+  },
+  {
+   "id": "h203",
+   "label": "P",
+   "p": 0.0245,
+   "keep": false,
+   "title": "NFTs and Intellectual Property: What Do You Actually Own?"
+  },
+  {
+   "id": "h204",
+   "label": "A",
+   "p": 0.2768,
+   "keep": false,
+   "title": "Government crackdowns are coming unless crypto starts self-policing"
+  },
+  {
+   "id": "h210",
+   "label": "A",
+   "p": 0.0059,
+   "keep": false,
+   "title": "Elon Musk, Twitter, Dogecoin, Bluesky, and the Decentralized Social Media Race"
+  },
+  {
+   "id": "h212",
+   "label": "A",
+   "p": 0.0063,
+   "keep": false,
+   "title": "Dogecoin (DOGE) and Shiba Inu (SHIB) Price Prediction: Building Strength for a Rally"
+  },
+  {
+   "id": "h218",
+   "label": "A",
+   "p": 0.0113,
+   "keep": false,
+   "title": "A CEX-like DEX: an Interview with Polkadex CEO Gautham J"
+  },
+  {
+   "id": "h220",
+   "label": "P",
+   "p": 0.0199,
+   "keep": false,
+   "title": "RT @zilliqa_gaming: Another amazing weekend for WEB3WAR! Total accounts have now climbed to 2,906, with DAU reaching 120 and MAU growing\u2026"
+  },
+  {
+   "id": "h222",
+   "label": "P",
+   "p": 0.0338,
+   "keep": false,
+   "title": "\ud835\udc02\ud835\udc21\ud835\udc22\ud835\udc25\ud835\udc22\ud835\udc33 \ud83e\udd1d \ud835\udc01\ud835\udc22\ud835\udc27\ud835\udc1a\ud835\udc27\ud835\udc1c\ud835\udc1e \ud835\udc05\ud835\udc28\ud835\udc28\ud835\udc2d\ud835\udc1b\ud835\udc1a\ud835\udc25\ud835\udc25 \ud835\udc05\ud835\udc1e\ud835\udc2f\ud835\udc1e\ud835\udc2b \ud835\udfd0\ud835\udfce\ud835\udfd0\ud835\udfd0 \ufe0f Daily Challenge #4 - $35000 in $ASR Guess the correct score of today's\u2026"
+  },
+  {
+   "id": "h223",
+   "label": "A",
+   "p": 0.0046,
+   "keep": false,
+   "title": "Are you shorting Litecoin [LTC]? You could profit from these levels"
+  },
+  {
+   "id": "h237",
+   "label": "A",
+   "p": 0.0912,
+   "keep": false,
+   "title": "Mark Cuban Doubles Down on Bitcoin While Dissing Gold"
+  },
+  {
+   "id": "h238",
+   "label": "A",
+   "p": 0.0382,
+   "keep": false,
+   "title": "\u201cGovernments and Paper Money has Failed, Not Gold\u201d: Peter Schiff"
+  },
+  {
+   "id": "h239",
+   "label": "M",
+   "p": 0.0504,
+   "keep": false,
+   "title": "$1 billion leaves Solana market cap in a week; Will SOL crash further?"
+  },
+  {
+   "id": "h246",
+   "label": "A",
+   "p": 0.003,
+   "keep": false,
+   "title": "Santiment Reveals Bullish and Bearish Takes on the Market"
+  },
+  {
+   "id": "h249",
+   "label": "M",
+   "p": 0.7155,
+   "keep": true,
+   "title": "Bitcoin (BTC) Short Trades Worth $82M Got Liquidated"
+  },
+  {
+   "id": "h250",
+   "label": "A",
+   "p": 0.0156,
+   "keep": false,
+   "title": "5 On-Chain Factors Suggest Bitcoin\u2019s Bull Run Could Have Started: Analysis"
+  },
+  {
+   "id": "h254",
+   "label": "L",
+   "p": 0.1455,
+   "keep": false,
+   "title": "Cryptocurrencies to watch for the week of February 6, 2023"
+  },
+  {
+   "id": "h259",
+   "label": "D",
+   "p": 0.0178,
+   "keep": false,
+   "title": "Total Value in ETH 2.0 Deposit Contract Reaches All-Time High"
+  },
+  {
+   "id": "h269",
+   "label": "E",
+   "p": 0.1726,
+   "keep": false,
+   "title": "Bitcoin Miner Marathon Says It Still Has Access to $142M at Signature Bank"
+  },
+  {
+   "id": "h276",
+   "label": "P",
+   "p": 0.0075,
+   "keep": false,
+   "title": "Curious about what exactly #stablecoins are? Check out more #crypto $USDT $USDC $DAI $USDD"
+  },
+  {
+   "id": "h281",
+   "label": "A",
+   "p": 0.0199,
+   "keep": false,
+   "title": "Ethereum price analysis for 11 April 2023"
+  },
+  {
+   "id": "h283",
+   "label": "A",
+   "p": 0.0028,
+   "keep": false,
+   "title": "Bitcoin Surges 81% YTD: Is The Rally For Real Or Just FOMO?"
+  },
+  {
+   "id": "h285",
+   "label": "A",
+   "p": 0.0173,
+   "keep": false,
+   "title": "Top Altcoins Poised To Breakout in Coming Days!"
+  },
+  {
+   "id": "h288",
+   "label": "A",
+   "p": 0.0035,
+   "keep": false,
+   "title": "Bitcoin (BTC) Is About To Crush Altcoins, According to Analyst Benjamin Cowen \u2013 Here\u2019s Why"
+  },
+  {
+   "id": "h289",
+   "label": "E",
+   "p": 0.9191,
+   "keep": true,
+   "title": "Founder of collapsed crypto exchange Thodex detained in Turkey"
+  },
+  {
+   "id": "h292",
+   "label": "L",
+   "p": 0.3874,
+   "keep": false,
+   "title": "This Week on Crypto Twitter: Tom Emmer Grilling Gensler Goes Viral, US and EU Regulators Make Moves"
+  },
+  {
+   "id": "h302",
+   "label": "D",
+   "p": 0.0144,
+   "keep": false,
+   "title": "Crypto Investment Funds See Outflows for Fourth Consecutive Week"
+  },
+  {
+   "id": "h303",
+   "label": "A",
+   "p": 0.0571,
+   "keep": false,
+   "title": "Lido (LDO) Bulls Lock Horns For Rally This Week Ahead Of V2 Update"
+  },
+  {
+   "id": "h313",
+   "label": "P",
+   "p": 0.0179,
+   "keep": false,
+   "title": "AI-Driven Generative Art: Art That Responds to Input"
+  },
+  {
+   "id": "h317",
+   "label": "P",
+   "p": 0.0293,
+   "keep": false,
+   "title": "RT @solomon_grundle: Sir Andre Geim and Sir Konstantin Novoselov cited in the Wikipedia link in #vechain's latest Tweet - AKA $VET's two mo\u2026"
+  },
+  {
+   "id": "h319",
+   "label": "M",
+   "p": 0.0793,
+   "keep": false,
+   "title": "Bitcoin, Dogecoin Lead Bounce in Crypto Majors Day After Record 8-Month Liquidations"
+  },
+  {
+   "id": "h320",
+   "label": "P",
+   "p": 0.0264,
+   "keep": false,
+   "title": "RT @BFXSecurities: Check out our latest video highlighting Bitfinex Securities\u2019 sponsorship of Astana Finance Days 2023! Discover how we\u2019r\u2026"
+  },
+  {
+   "id": "h328",
+   "label": "E",
+   "p": 0.981,
+   "keep": true,
+   "title": "Developer Six Clovers Rolls Out Cross-Border Crypto Payments on Sui"
+  },
+  {
+   "id": "h329",
+   "label": "A",
+   "p": 0.001,
+   "keep": false,
+   "title": "Analyzing BTC and ETH\u2019s future amid $7.2B traders\u2019 bets"
+  },
+  {
+   "id": "h333",
+   "label": "A",
+   "p": 0.0022,
+   "keep": false,
+   "title": "Crypto Guru Forecasts Bitcoin, Ethereum, and Solana Price Trajectories"
+  },
+  {
+   "id": "h334",
+   "label": "E",
+   "p": 0.7576,
+   "keep": true,
+   "title": "Ethereum Developer Launches a New Blockchain"
+  },
+  {
+   "id": "h335",
+   "label": "P",
+   "p": 0.0021,
+   "keep": false,
+   "title": "Breaking Boundaries: Tradecurve (TCRV), Quant (QNT) Vs. Ethereum Classic (ETC) \u2013 Which Offers Better Returns?"
+  },
+  {
+   "id": "h339",
+   "label": "E",
+   "p": 0.0378,
+   "keep": false,
+   "title": "Bored Ape Yacht Club (BAYC) NFT sells for over $1 Million \u2013 is the NFT frenzy back?"
+  },
+  {
+   "id": "h342",
+   "label": "A",
+   "p": 0.5072,
+   "keep": false,
+   "title": "No, Sam Bankman-Fried Is Not Being Bailed Out by Democrats"
+  },
+  {
+   "id": "h343",
+   "label": "E",
+   "p": 0.9263,
+   "keep": true,
+   "title": "ENS Founder Warns Users to Check Their Addresses"
+  },
+  {
+   "id": "h349",
+   "label": "E",
+   "p": 0.3475,
+   "keep": false,
+   "title": "Grimace Forever: McDonald's Is Giving Away Free NFTs That You Can't Trade"
+  },
+  {
+   "id": "h352",
+   "label": "A",
+   "p": 0.0224,
+   "keep": false,
+   "title": "$0.001 SHIB Price \u2018Closer Than Ever\u2019 As Shiba Inu\u2019s Shibarium Bridge Sees Skyrocketing Numbers"
+  },
+  {
+   "id": "h357",
+   "label": "A",
+   "p": 0.044,
+   "keep": false,
+   "title": "Solana\u2019s resilience: Opportunities amidst challenges"
+  },
+  {
+   "id": "h372",
+   "label": "M",
+   "p": 0.0031,
+   "keep": false,
+   "title": "Ethereum Tops This Key Level; Bitcoin SV Emerges As Top Gainer"
+  },
+  {
+   "id": "h374",
+   "label": "A",
+   "p": 0.0761,
+   "keep": false,
+   "title": "Bitcoin Miners Pivot To Other Areas In Quest To Diversify Earnings: JP Morgan"
+  },
+  {
+   "id": "h377",
+   "label": "M",
+   "p": 0.0173,
+   "keep": false,
+   "title": "NEO Jumps 11%, Can It Print Biggest Weekly Close Since August?"
+  },
+  {
+   "id": "h379",
+   "label": "D",
+   "p": 0.0407,
+   "keep": false,
+   "title": "ADA, AXS, MANA, ELON Showing Bullish Spikes in Onchain Metrics"
+  },
+  {
+   "id": "h382",
+   "label": "E",
+   "p": 0.561,
+   "keep": false,
+   "title": "Monero (XMR) Wallet Hacked: Is Coin No Longer Safe?"
+  },
+  {
+   "id": "h384",
+   "label": "E",
+   "p": 0.2993,
+   "keep": false,
+   "title": "Bitcoin Network Fails to Produce Block for More Than an Hour"
+  },
+  {
+   "id": "h390",
+   "label": "D",
+   "p": 0.0742,
+   "keep": false,
+   "title": "Polygon (MATIC) Achieves Record-Breaking TPS, Sandeep Nailwal Says"
+  },
+  {
+   "id": "h392",
+   "label": "M",
+   "p": 0.016,
+   "keep": false,
+   "title": "Bitcoin ETF hype returns as \u2018aggressive bid\u2019 sends BTC price near $38K"
+  },
+  {
+   "id": "h394",
+   "label": "D",
+   "p": 0.0257,
+   "keep": false,
+   "title": "Institutional Investors Flock to Ethereum, Holdings See Notable Uptick Amid ETF Hype: CryptoQuant"
+  },
+  {
+   "id": "h403",
+   "label": "B",
+   "p": 0.3294,
+   "keep": false,
+   "title": "Solana-Based Altcoin Instantly Explodes Over 75% After Project Makes Big Announcement"
+  },
+  {
+   "id": "h405",
+   "label": "M",
+   "p": 0.1881,
+   "keep": false,
+   "title": "The Next BONK? Solana Meme Coin Dogwifhat Pumps 2,000X in a Month"
+  },
+  {
+   "id": "h407",
+   "label": "E",
+   "p": 0.822,
+   "keep": true,
+   "title": "7RCC Applies for an ESG-focused Spot Bitcoin ETF"
+  },
+  {
+   "id": "h412",
+   "label": "A",
+   "p": 0.0157,
+   "keep": false,
+   "title": "What to Expect From Bitcoin in 2024"
+  },
+  {
+   "id": "h414",
+   "label": "A",
+   "p": 0.0018,
+   "keep": false,
+   "title": "Why are traders still not bullish on Bitcoin?"
+  },
+  {
+   "id": "h415",
+   "label": "A",
+   "p": 0.0991,
+   "keep": false,
+   "title": "Economist Alex Kr\u00fcger Issues BTC Warning, Says This Could \u2018Send Prices Crashing\u2019 After Spot Bitcoin ETF Approval"
+  },
+  {
+   "id": "h417",
+   "label": "A",
+   "p": 0.1347,
+   "keep": false,
+   "title": "Anticipation for the Approval of the First Spot Bitcoin ETF"
+  },
+  {
+   "id": "h422",
+   "label": "P",
+   "p": 0.0436,
+   "keep": false,
+   "title": "ChatGPT Signals Prime Buying Moment: Meme Moguls (MGLS), Optimism (OP), And Ethereum (ETH) On The Radar"
+  },
+  {
+   "id": "h428",
+   "label": "E",
+   "p": 0.5702,
+   "keep": false,
+   "title": "Ethereum Spot ETF Approval: New Deadline Sparks Anticipation"
+  },
+  {
+   "id": "h430",
+   "label": "A",
+   "p": 0.0124,
+   "keep": false,
+   "title": "Peter Schiff doubts BTC investors will \u2018hodl\u2019 after \u2018long weekend\u2019"
+  },
+  {
+   "id": "h437",
+   "label": "L",
+   "p": 0.0503,
+   "keep": false,
+   "title": "As Bitcoin halving nears, Here are the Top Three Altcoins to Watch out For: Stacks (STX), Lido DAO (LDO), and NuggetRush (NUGX)"
+  },
+  {
+   "id": "h438",
+   "label": "A",
+   "p": 0.1484,
+   "keep": false,
+   "title": "SEC Commissioner Hester Pierce: Ethereum ETF Approval Would Be Easier Than Bitcoin ETF\u2019s"
+  },
+  {
+   "id": "h445",
+   "label": "A",
+   "p": 0.005,
+   "keep": false,
+   "title": "Here\u2019s Why Prices of Ethereum and Polygon Could Surge, Outperforming Top Cryptos in 2024"
+  },
+  {
+   "id": "h447",
+   "label": "L",
+   "p": 0.0099,
+   "keep": false,
+   "title": "Crypto Daily Roundup, 06 Feb: Is the Crypto market dead"
+  },
+  {
+   "id": "h453",
+   "label": "A",
+   "p": 0.1559,
+   "keep": false,
+   "title": "Meta\u2019s AI boss says LLMs not enough: \u2018Human level AI is not just around the corner\u2019"
+  },
+  {
+   "id": "h454",
+   "label": "M",
+   "p": 0.0046,
+   "keep": false,
+   "title": "Bitcoin Hits $52,000 High: Are These Giant Sell-Offs About To Crash The Crypto Party?"
+  },
+  {
+   "id": "h457",
+   "label": "L",
+   "p": 0.0118,
+   "keep": false,
+   "title": "8 Small Cap Cryptos to Watch in 2024"
+  },
+  {
+   "id": "h458",
+   "label": "M",
+   "p": 0.0142,
+   "keep": false,
+   "title": "Ethereum price hits $3k, outperforms Bitcoin despite $36b ETF inflows"
+  },
+  {
+   "id": "h464",
+   "label": "E",
+   "p": 0.4445,
+   "keep": false,
+   "title": "VC firm Maven11 returns up 54% amid DeFi market recovery"
+  },
+  {
+   "id": "h465",
+   "label": "D",
+   "p": 0.0708,
+   "keep": false,
+   "title": "Starknet (STRK) Dominates: TVL Soars to $1.32B After Token Debut"
+  },
+  {
+   "id": "h471",
+   "label": "P",
+   "p": 0.0027,
+   "keep": false,
+   "title": "Uncovering the Potential: How Bitgert Coin Outperforms Solana in Yield Generation"
+  },
+  {
+   "id": "h473",
+   "label": "M",
+   "p": 0.1328,
+   "keep": false,
+   "title": "Bitcoin Claims All-Time High in Euros, Takes Aim at U.S. Dollar Record"
+  },
+  {
+   "id": "h479",
+   "label": "E",
+   "p": 0.6778,
+   "keep": true,
+   "title": "Breaking: Mudrex Offers Indian Retail & Institutional Investors Access to US Spot Bitcoin ETFs"
+  },
+  {
+   "id": "h483",
+   "label": "A",
+   "p": 0.7547,
+   "keep": true,
+   "title": "Ethereum Spot ETFs Will Be Approved In May? 6 Analysts Revealed Their Forecasts"
+  },
+  {
+   "id": "h487",
+   "label": "B",
+   "p": 0.6556,
+   "keep": true,
+   "title": "Floki Inu Roadmap Reveals Plans For Regulated Bank Accounts, FLOKI Faces 17% Downtrend"
+  },
+  {
+   "id": "h488",
+   "label": "D",
+   "p": 0.0727,
+   "keep": false,
+   "title": "Short-Term Bitcoin Holders Join the Market"
+  },
+  {
+   "id": "h489",
+   "label": "E",
+   "p": 0.7272,
+   "keep": true,
+   "title": "\u2018Ripple is well-positioned to pay a significant civil penalty,\u2018 says SEC"
+  },
+  {
+   "id": "h490",
+   "label": "M",
+   "p": 0.0103,
+   "keep": false,
+   "title": "BOTTO, TOKEN, and AGIX Lead Market Cap Surge in AI and Big Data"
+  },
+  {
+   "id": "h495",
+   "label": "A",
+   "p": 0.1553,
+   "keep": false,
+   "title": "Bitcoin Halving in 12 Days: Here\u2019s What To Expect On April 20th"
+  },
+  {
+   "id": "h497",
+   "label": "E",
+   "p": 0.7687,
+   "keep": true,
+   "title": "Leveraging EOS, exSat Aims To Enhance Interoperability Between Bitcoin\u2019s Layer-2s"
+  },
+  {
+   "id": "h498",
+   "label": "D",
+   "p": 0.1378,
+   "keep": false,
+   "title": "Spot bitcoin ETF cumulative trading volume crosses $200 billion"
+  },
+  {
+   "id": "h500",
+   "label": "L",
+   "p": 0.0227,
+   "keep": false,
+   "title": "Market Analysis Report (11 Apr 2024)"
+  },
+  {
+   "id": "h507",
+   "label": "A",
+   "p": 0.093,
+   "keep": false,
+   "title": "Bitcoin\u2019s new resistance and support levels to watch this week"
+  },
+  {
+   "id": "h510",
+   "label": "M",
+   "p": 0.1755,
+   "keep": false,
+   "title": "Bitcoin, Ethereum Crash Wipes Out Crypto Investors: COINOTAG Report Highlights Losses"
+  },
+  {
+   "id": "h524",
+   "label": "E",
+   "p": 0.8904,
+   "keep": true,
+   "title": "Aave proposes upgrade to v4 in strategic 2030 roadmap"
+  },
+  {
+   "id": "h525",
+   "label": "E",
+   "p": 0.1438,
+   "keep": false,
+   "title": "Jack Dorsey's Block Will Reinvest 10% of Bitcoin Profits Into BTC"
+  },
+  {
+   "id": "h533",
+   "label": "E",
+   "p": 0.5433,
+   "keep": false,
+   "title": "Vanguard Appoints Crypto-Friendly Salim Ramji as CEO, Sparks Speculation on Bitcoin ETFs"
+  },
+  {
+   "id": "h534",
+   "label": "D",
+   "p": 0.2738,
+   "keep": false,
+   "title": "U.S Spot Bitcoin ETF Sees $100.5M Inflow, Boosting Investor Confidence"
+  },
+  {
+   "id": "h537",
+   "label": "E",
+   "p": 0.9222,
+   "keep": true,
+   "title": "KuCoin Latest To Exit Nigeria\u2019s Crypto P2P Market Amid Regulatory Scrutiny"
+  },
+  {
+   "id": "h538",
+   "label": "A",
+   "p": 0.0078,
+   "keep": false,
+   "title": "Analyst Says Bitcoin's Rise Will Continue and Announces His Target for Next Week!"
+  },
+  {
+   "id": "h541",
+   "label": "A",
+   "p": 0.001,
+   "keep": false,
+   "title": "Crypto Expert Predicts: These 8 Altcoins \u2018Will Make You Rich\u2019"
+  },
+  {
+   "id": "h543",
+   "label": "A",
+   "p": 0.0191,
+   "keep": false,
+   "title": "Dogecoin Price Analysis: Can DOGE Break $0.2 Resistance Before May Ends?"
+  },
+  {
+   "id": "h555",
+   "label": "A",
+   "p": 0.1388,
+   "keep": false,
+   "title": "Investors Anticipate SEC\u2019s Decision on Spot Ethereum ETF Approval"
+  },
+  {
+   "id": "h556",
+   "label": "E",
+   "p": 0.2679,
+   "keep": false,
+   "title": "Franklin Templeton Explores New Crypto Fund With Altcoins: Is Altcoin Season Coming?"
+  },
+  {
+   "id": "h559",
+   "label": "A",
+   "p": 0.0052,
+   "keep": false,
+   "title": "Ethereum Classic\u2019s bullish outlook fades; Look out for these key signals now!"
+  },
+  {
+   "id": "h560",
+   "label": "A",
+   "p": 0.0644,
+   "keep": false,
+   "title": "From Foe To Friend: Donald Trump Proudly Brands Himself As The \u2018Crypto President\u2019"
+  },
+  {
+   "id": "h562",
+   "label": "A",
+   "p": 0.1683,
+   "keep": false,
+   "title": "Brace for inflation as Robert Kiyosaki predicts \u2018fake money\u2019 crisis"
+  },
+  {
+   "id": "h568",
+   "label": "A",
+   "p": 0.0036,
+   "keep": false,
+   "title": "Is Bitcoin\u2019s bottom in? Indicators suggest the worst has gone for BTC"
+  },
+  {
+   "id": "h572",
+   "label": "E",
+   "p": 0.9945,
+   "keep": true,
+   "title": "Nigerian Tax Regulator Drops Charges Against Binance Executives"
+  },
+  {
+   "id": "h573",
+   "label": "E",
+   "p": 0.7523,
+   "keep": true,
+   "title": "Ethereum Altcoin ZKsync Faces Backlash Amid Controversial Bybit Listing"
+  },
+  {
+   "id": "h594",
+   "label": "A",
+   "p": 0.3667,
+   "keep": false,
+   "title": "Cardano Founder Raises Alarm Over AI-Controlled Information"
+  },
+  {
+   "id": "h603",
+   "label": "A",
+   "p": 0.0165,
+   "keep": false,
+   "title": "Cathie Wood Says Bitcoin Likely Halfway Through Bull Market, Predicts BTC Adoption by Major Banking Giants"
+  },
+  {
+   "id": "h605",
+   "label": "E",
+   "p": 0.8059,
+   "keep": true,
+   "title": "Trump to Speak at Bitcoin Conference in Nashville"
+  },
+  {
+   "id": "h606",
+   "label": "E",
+   "p": 0.7869,
+   "keep": true,
+   "title": "DeFi at risk? Uniswap Labs objects to SEC\u2019s regulatory proposals"
+  },
+  {
+   "id": "h613",
+   "label": "E",
+   "p": 0.6692,
+   "keep": true,
+   "title": "Fidelity Investments Expands Digital Asset Offerings To Include \u2018Litecoin\u2019"
+  },
+  {
+   "id": "h615",
+   "label": "M",
+   "p": 0.0144,
+   "keep": false,
+   "title": "Biden's Odds Of Finishing Term Drop Sharply On Crypto Prediction Market, Coin Themed After President Bleeds 60%"
+  },
+  {
+   "id": "h616",
+   "label": "E",
+   "p": 0.2972,
+   "keep": false,
+   "title": "\u2018Moon\u2019 or \u2018Doom\u2019? OKX Launches Bitcoin Price Guessing Game on Telegram"
+  },
+  {
+   "id": "h634",
+   "label": "A",
+   "p": 0.0726,
+   "keep": false,
+   "title": "More Pain Ahead: Analyst Warns Of Imminent Bitcoin Plunge Below $54,000 To Fill CME Gap"
+  },
+  {
+   "id": "h640",
+   "label": "A",
+   "p": 0.0006,
+   "keep": false,
+   "title": "Ethereum Price Struggles to Sustain Gains: Is the Uptrend in Trouble?"
+  },
+  {
+   "id": "h641",
+   "label": "M",
+   "p": 0.0263,
+   "keep": false,
+   "title": "Base Leads Ethereum Layer-2 Boom as ETH Price Slumps"
+  },
+  {
+   "id": "h642",
+   "label": "D",
+   "p": 0.1911,
+   "keep": false,
+   "title": "WBTC Smart Money Nabs $14M Profit With Major Selloff, Bitcoin At $59K"
+  },
+  {
+   "id": "h644",
+   "label": "E",
+   "p": 0.9295,
+   "keep": true,
+   "title": "Indian Bitcoin exchange WazirX restores balances after a $234 million hack"
+  },
+  {
+   "id": "h646",
+   "label": "M",
+   "p": 0.0024,
+   "keep": false,
+   "title": "Bitcoin\u2019s Dominance over Ethereum at a 40-Month High: What Will It Take for an Ethereum Breakout?"
+  },
+  {
+   "id": "h656",
+   "label": "A",
+   "p": 0.0056,
+   "keep": false,
+   "title": "BITQ: Still Unlikely To Produce Solid Returns"
+  },
+  {
+   "id": "h664",
+   "label": "E",
+   "p": 0.9761,
+   "keep": true,
+   "title": "Polygon Starts MATIC to POL Token Migration"
+  },
+  {
+   "id": "h665",
+   "label": "A",
+   "p": 0.0754,
+   "keep": false,
+   "title": "Why is Binance Coin (BNB) Falling Below $500?"
+  },
+  {
+   "id": "h668",
+   "label": "D",
+   "p": 0.0859,
+   "keep": false,
+   "title": "Vitalik Buterin\u2019s 800 ETH Transfer: A Commitment to Ethereum and Charitable Giving"
+  },
+  {
+   "id": "h672",
+   "label": "A",
+   "p": 0.0237,
+   "keep": false,
+   "title": "Ethereum Cannot Recover! What to Expect from ETH Price in the Coming Months? Analysts Point to These Dates for Bottom and Rise!"
+  },
+  {
+   "id": "h678",
+   "label": "D",
+   "p": 0.1133,
+   "keep": false,
+   "title": "Bitcoin ETFs Boosted by $186.76M; Grayscale\u2019s Ether Fund Struggles"
+  },
+  {
+   "id": "h681",
+   "label": "D",
+   "p": 0.5875,
+   "keep": false,
+   "title": "Huge TRON whale withdrew 60K BTC from JustLend"
+  },
+  {
+   "id": "h685",
+   "label": "A",
+   "p": 0.1943,
+   "keep": false,
+   "title": "Meme Coin Trader Turns $800 Into Over $1.3 Million After Aping on MooDeng"
+  },
+  {
+   "id": "h687",
+   "label": "A",
+   "p": 0.0007,
+   "keep": false,
+   "title": "Bitcoin MVRV ratio at a crucial retest: Do bulls still have a chance?"
+  },
+  {
+   "id": "h691",
+   "label": "A",
+   "p": 0.0072,
+   "keep": false,
+   "title": "Bitcoin and Gold Surge: Analyst Explains Why Geopolitical Risks Could Trigger Explosive Price Action"
+  },
+  {
+   "id": "h694",
+   "label": "A",
+   "p": 0.0018,
+   "keep": false,
+   "title": "Veteran Crypto Trader Says Bitcoin Is Forming A \u2018Three Blind Mice\u2019 Pattern, What Does This Mean?"
+  },
+  {
+   "id": "h697",
+   "label": "E",
+   "p": 0.1522,
+   "keep": false,
+   "title": "Thailand\u2019s SEC Proposes New Crypto Regulations: Potential Opportunities for High-Net-Worth Investors in Bitcoin and Beyond"
+  },
+  {
+   "id": "h708",
+   "label": "M",
+   "p": 0.0304,
+   "keep": false,
+   "title": "Turbo Team Selling After The AI Meme Coin Flies To New All-Time High: Time To Exit?"
+  },
+  {
+   "id": "h712",
+   "label": "A",
+   "p": 0.0162,
+   "keep": false,
+   "title": "Why Ethereum Price Could Hit $4000 Amid 19M Accumulation Wallet Boom"
+  },
+  {
+   "id": "h727",
+   "label": "X",
+   "p": 0.0204,
+   "keep": false,
+   "title": "Similar All Time High prices for top competitor exchanges"
+  },
+  {
+   "id": "h731",
+   "label": "P",
+   "p": 0.0181,
+   "keep": false,
+   "title": "How to Buy Bitcoin in India: A Beginner\u2019s Guide"
+  },
+  {
+   "id": "h735",
+   "label": "A",
+   "p": 0.1083,
+   "keep": false,
+   "title": "VanEck CEO Unveils Massive Price Target for Bitcoin (BTC), Says Ethereum (ETH) Will Be Big Winner"
+  },
+  {
+   "id": "h737",
+   "label": "E",
+   "p": 0.9798,
+   "keep": true,
+   "title": "Tether debuts WDK to bring non-custodial wallet access to humans and AI"
+  },
+  {
+   "id": "h741",
+   "label": "E",
+   "p": 0.972,
+   "keep": true,
+   "title": "Trump Nominates Bitcoin Advocate Robert Kennedy Jr. as HHS Secretary in Push for Bitcoin Strategic Reserve"
+  },
+  {
+   "id": "h743",
+   "label": "A",
+   "p": 0.0391,
+   "keep": false,
+   "title": "The start of altcoin season: These 3 cryptos could overtake ETH by 2025"
+  },
+  {
+   "id": "h745",
+   "label": "E",
+   "p": 0.8795,
+   "keep": true,
+   "title": "CAT Memecoin Expands to Solana, Offering Early Access to BONK Holders Amid Rising Ecosystem Activity"
+  },
+  {
+   "id": "h748",
+   "label": "A",
+   "p": 0.0055,
+   "keep": false,
+   "title": "Bitcoin Could Start Rallying Towards $150K in the Next Two Days: Analysis"
+  },
+  {
+   "id": "h754",
+   "label": "B",
+   "p": 0.064,
+   "keep": false,
+   "title": "Bitcoin (BTC) Nears $100K, and Altcoins Surge as SEC Confirms Gensler\u2019s Exit"
+  },
+  {
+   "id": "h756",
+   "label": "D",
+   "p": 0.0007,
+   "keep": false,
+   "title": "Bitcoin Fear and Greed Index Hits 3.5-Year High: Does it Hurt BTC\u2019s Chances for $100K?"
+  },
+  {
+   "id": "h761",
+   "label": "D",
+   "p": 0.0449,
+   "keep": false,
+   "title": "Shiba Inu Sees Modest Increase in Large Transactions Amid Limited Market Momentum"
+  },
+  {
+   "id": "h762",
+   "label": "A",
+   "p": 0.4146,
+   "keep": false,
+   "title": "Ex-CFTC Chair Chris Giancarlo, in running to become first \u2018Crypto Czar\u2019, says crypto \u2018considerable priority\u2019 for Trump"
+  },
+  {
+   "id": "h763",
+   "label": "D",
+   "p": 0.2488,
+   "keep": false,
+   "title": "Ethereum Road to ATH Confirmed as 91% of Holders in Profit"
+  },
+  {
+   "id": "h764",
+   "label": "E",
+   "p": 0.8338,
+   "keep": true,
+   "title": "Japanese FSA Crypto Warnings Target Five Overseas Exchanges"
+  },
+  {
+   "id": "h768",
+   "label": "L",
+   "p": 0.0094,
+   "keep": false,
+   "title": "Top 6 Staking Platforms to Generate Passive Income With Crypto in 2025"
+  },
+  {
+   "id": "h770",
+   "label": "A",
+   "p": 0.0073,
+   "keep": false,
+   "title": "Bitcoin May Reach $110,000 if It Breaks Key $98,000 Resistance, Analysts Suggest"
+  },
+  {
+   "id": "h773",
+   "label": "A",
+   "p": 0.0185,
+   "keep": false,
+   "title": "Bitcoin Will Have $280T Marketcap by 2045: Michael Saylor"
+  },
+  {
+   "id": "h774",
+   "label": "A",
+   "p": 0.0016,
+   "keep": false,
+   "title": "Mainstream Media\u2019s Critique of Bitcoin: An Evolving Narrative Amidst Rising Prices and Growing Acceptance"
+  },
+  {
+   "id": "h776",
+   "label": "D",
+   "p": 0.9554,
+   "keep": true,
+   "title": "Mt. Gox Makes New Transfers After Bitcoin Plunges to $92K"
+  },
+  {
+   "id": "h783",
+   "label": "E",
+   "p": 0.9436,
+   "keep": true,
+   "title": "Chainlink Labs Strengthens MENA Reach with Abu Dhabi Office"
+  },
+  {
+   "id": "h788",
+   "label": "M",
+   "p": 0.0134,
+   "keep": false,
+   "title": "AAVE Outshines Top 50 Cryptocurrencies, What's Happening?"
+  },
+  {
+   "id": "h793",
+   "label": "A",
+   "p": 0.0227,
+   "keep": false,
+   "title": "Litecoin Price Prediction: $150 breakout expected as miners buy $18M of LTC"
+  },
+  {
+   "id": "h798",
+   "label": "A",
+   "p": 0.1052,
+   "keep": false,
+   "title": "Ethereum, XRP & Other Altcoins Poised For Major Rally as BTC Consolidates"
+  },
+  {
+   "id": "h799",
+   "label": "D",
+   "p": 0.0257,
+   "keep": false,
+   "title": "Survey finds most investors believe Trump will be good for markets and economy"
+  }
+ ],
+ "result": "PASS"
+}

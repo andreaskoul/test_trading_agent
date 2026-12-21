@@ -1,0 +1,51 @@
+{
+ "source": "Invesco priceListing.medianBidAskSpread (window not stated by the issuer)",
+ "rule": "L = max(2 bp, spread/2 + 1 bp); a trust that fails its contract keeps 5 bp",
+ "manifest_sha256": "66708757abced6ecc8fa7834b8e6289d8eaab982b45b9275f9b4b81690d3466e",
+ "download_failures": [],
+ "trusts": {
+  "FXY": {
+   "spread_pct": 0.02,
+   "effective_date": "2026-12-14",
+   "closing_price": 56.645,
+   "yahoo_close": 56.650001525878906,
+   "price_gap": 8.8e-05,
+   "l_cost": 0.0002
+  },
+  "FXB": {
+   "spread_pct": 0.1,
+   "effective_date": "2026-12-14",
+   "closing_price": 123.5105,
+   "yahoo_close": 123.51000213623047,
+   "price_gap": 4e-06,
+   "l_cost": 0.0006000000000000001
+  },
+  "FXF": {
+   "spread_pct": 0.04,
+   "effective_date": "2026-12-14",
+   "closing_price": 101.49,
+   "yahoo_close": 101.48999786376953,
+   "price_gap": 0.0,
+   "l_cost": 0.00030000000000000003
+  },
+  "FXC": {
+   "spread_pct": 0.09,
+   "effective_date": "2026-12-14",
+   "closing_price": 67.72,
+   "yahoo_close": 67.72000122070312,
+   "price_gap": 0.0,
+   "l_cost": 0.00055
+  },
+  "FXA": {
+   "spread_pct": 0.11,
+   "effective_date": "2026-12-14",
+   "closing_price": 63.9292,
+   "yahoo_close": 63.93000030517578,
+   "price_gap": 1.3e-05,
+   "l_cost": 0.0006500000000000001
+  }
+ },
+ "defects": [],
+ "coverage": "5/5",
+ "status": "ok"
+}

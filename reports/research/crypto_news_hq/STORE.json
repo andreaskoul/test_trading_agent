@@ -1,0 +1,58 @@
+{
+ "datasets": {
+  "crypto_binance": {
+   "added_utc": "2026-12-06T09:57:16+00:00",
+   "bytes": 507884954,
+   "licence": "Binance public data terms; private",
+   "manifest_sha256": "247d9c5814f51db2620f20de174b70abd42c84f3aee9d938b387c775a1a918ee",
+   "n_files": 8993,
+   "revision": "cf0e8ec98a85bcf2fc9de1a9a86d2f78c2526229",
+   "shards": {
+    "shards/0000.tar": "f2dc153123c69dd969c5e7330cd3e04c3dafa3b3ba084359eec1c9c2a36641a9"
+   },
+   "source": "data.binance.vision: spot 1m klines BTCUSDT/ETHUSDT 2017-08..2026-10; USD-M metrics BTCUSDT 2020-09-01..2026-11-30, ETHUSDT 2021-12-01..2026-11-30 (first posted days); funding 2020-01..2026-10; each zip sha256-checked against Binance CHECKSUM",
+   "studies": "crypto_news"
+  },
+  "crypto_news_emb": {
+   "added_utc": "2026-12-06T00:34:04+00:00",
+   "bytes": 720881748,
+   "licence": "derived from crypto_news_raw (CC BY 4.0 / CC-BY-NC / CC0 sources); private",
+   "manifest_sha256": "62bd6111c0895acd7648e615018ea87e12274884e68b43d09ab1aa48884ec22f",
+   "n_files": 45,
+   "revision": "fa118483d7253257731ad50bf4b332efdeb8b75e",
+   "shards": {
+    "shards/0000.tar": "13e8271bae7b8f6bc79dbbfeb9aca8974a81ba9bec8fa1f603868fe3077feb2a"
+   },
+   "source": "FinLang/finance-embeddings-investopedia (CLS, L2-normalised, title only, max 64 tokens) of the 430,736 unique headlines of the crypto_news_raw union; research/crypto_news/embed.py; float16 shards of 20,000, oldest first; content-checked 2026-12-06 (keys, norms, 110 seeded re-embeds at cosine 1.0)",
+   "studies": "crypto_news"
+  },
+  "crypto_news_models": {
+   "added_utc": "2026-12-06T00:34:17+00:00",
+   "bytes": 1070747183,
+   "licence": "derived; private",
+   "manifest_sha256": "e18f543c1f2bb41aee72ea8ab5e1851b9f2ed9508f081f807f3405e3b6b19ee9",
+   "n_files": 5,
+   "revision": "b84cea2cd4dd92d163d7905f57653d21ca167843",
+   "shards": {
+    "shards/0000.tar": "b7eaf48f366d9c03a8e7d663401a79637211d5ea9abe6f11559acd3ff201fb6b"
+   },
+   "source": "PCA-10, G11 axes and UMAP d=5/10/20 fitted once on the 50,410 kept development headlines (2020-21, theta 0.94), seed 20261205; research/crypto_news/dev_reduce.py; sha256 as in reports/research/crypto_news/DEV_REDUCE.json",
+   "studies": "crypto_news"
+  },
+  "crypto_news_raw": {
+   "added_utc": "2026-12-05T15:26:03+00:00",
+   "bytes": 561859211,
+   "licence": "CryptoVision CC BY 4.0; CryptoCompare feed CC-BY-NC; katelabs CC-BY-NC; CryptoPanic CC0; private",
+   "manifest_sha256": "165a0356e10022a83f9c4c193e1467b434b8190998d4018735da6a472d44fdf5",
+   "n_files": 22,
+   "revision": "89b8cfb52891999d16cfe30964ca4ee23a15bbba",
+   "shards": {
+    "shards/0000.tar": "0c5a822cb380d300f9545d38c9441d5ed964e2534d31ed0a9645ba99f2564b94"
+   },
+   "source": "CryptoVision (Mendeley wvjjxr8bxx v2, raw file); HF maryamfakhari/crypto-news-coindesk-2020-2025; HF katelabs/crypto-news-scored; github soheilrahsaz/cryptoNewsDataset a3cac04 (RAR + extracted CSV)",
+   "studies": "crypto_news"
+  }
+ },
+ "note": "Catalog entries for research/datastore/catalog.json (branch research/volforecast-20261128); add them there when the store branch is merged.",
+ "repo": "apollonas/fund-research-store"
+}
