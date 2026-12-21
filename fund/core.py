@@ -117,6 +117,24 @@ def risk_matched(s, r_spy, rate=MARGIN_RATE):
     return sb * r_spy - max(sb - 1, 0) * rate / 252
 
 
+def history_dates(timestamps):
+    """New York dates of the broker's daily equity history. Alpaca stamps a session's value at 20:00 New York time
+    (01:00 UTC the next calendar day, observed 2026-12-07), and at 17:00 on an early close, so the UTC date labels
+    most sessions one day late. The risk halts already read these stamps in New York time (execute.halt_series)."""
+    return list(pd.to_datetime(list(timestamps), unit="s", utc=True).tz_convert("America/New_York").date)
+
+
+def in_force(by_trade_day, halted=None):
+    """The value in force over each session's return. A weight decided on trade day D (core state, live record) is
+    traded at D's close, so it earns the return of the next session: shift by one. After a halted decision the
+    account is flat (PROTOCOL_fund.md, risk halt: the whole account, core included): zero for that next session."""
+    x = pd.Series(by_trade_day, dtype=float).sort_index()
+    if halted is not None:
+        h = pd.Series(halted).reindex(x.index).fillna(False).astype(bool)
+        x = x.where(~h, 0.0)
+    return x.shift(1)
+
+
 def fidelity(r_account, r_composite):
     """Per calendar month: the account's compounded return minus the composite's, in bp."""
     d = pd.concat([r_account.rename("a"), r_composite.rename("c")], axis=1).dropna()

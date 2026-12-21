@@ -34,6 +34,7 @@ import numpy as np
 import pandas as pd
 
 import broker
+import core
 from broker import ET, api
 from common import MODE, P7_START, STATE, week_dir
 import halt_rules as HR
@@ -284,7 +285,8 @@ if mode == "reconcile":
     # broker equity curve and the risk halts (drawdown from peak, one-week loss)
     s_, ph = api("GET", "/v2/account/portfolio/history?period=1A&timeframe=1D")
     if s_ == 200 and ph and ph.get("equity"):
-        N = pd.DataFrame({"date": pd.to_datetime(ph["timestamp"], unit="s").date, "equity": ph["equity"]}).dropna()
+        # New York dates: the UTC date of Alpaca's 20:00 New York stamp labelled every session one day late (to 2026-12-07)
+        N = pd.DataFrame({"date": core.history_dates(ph["timestamp"]), "equity": ph["equity"]}).dropna()
         N = N[N["equity"] > 0]
         N.to_csv(os.path.join(EXEC, "nav.csv"), index=False)
         # the session just closed (calendar), valued at its official close, if the broker has not served it yet
@@ -293,7 +295,7 @@ if mode == "reconcile":
         closed = [pd.Timestamp(c["date"]).date() for c in (cal or []) if s_c == 200 and datetime.combine(
             pd.Timestamp(c["date"]).date(), datetime.strptime(c["close"], "%H:%M").time(), ET) + timedelta(minutes=45) <= now_et]
         session = closed[-1] if closed else None
-        hist = list(zip(pd.to_datetime(ph["timestamp"], unit="s", utc=True).tz_convert("America/New_York").date, ph["equity"]))
+        hist = list(zip(core.history_dates(ph["timestamp"]), ph["equity"]))
         eq_s, src = None, "broker history"
         if session is not None and (not hist or hist[-1][0] < session):
             qty = broker.positions()

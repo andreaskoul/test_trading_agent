@@ -1,0 +1,74 @@
+{
+ "run": "2026-12-12T14:56:12Z",
+ "through": "2026-12-12",
+ "weeks_simulated": 95,
+ "first_week": "2025-01-02",
+ "last_week": "2026-12-03",
+ "forward_weeks": 2,
+ "dv_reproduction": {
+  "cells_compared": 1871634,
+  "cells_dv_zero": 2515,
+  "nan_pattern_mismatch_cells": 0,
+  "max_rel_diff": 5.950661019493708e-08,
+  "max_abs_where_dv_zero": 0.0,
+  "pass": true
+ },
+ "dollar_neutral_max_abs_net_weight": {
+  "F0": 6.938893903907228e-17,
+  "F1": 9.71445146547012e-17,
+  "F2": 0.09412801721024742
+ },
+ "beta_exposure_max_abs": {
+  "F0": 0.5449706514759751,
+  "F1": 0.4134715301970466,
+  "F2": 0.08670383746444527
+ },
+ "gross_weight_min_max": {
+  "F0": [
+   0.9999999999999999,
+   1.0000000000000002
+  ],
+  "F1": [
+   0.9999999999999998,
+   1.0000000000000002
+  ],
+  "F2": [
+   0.9999999999999998,
+   1.0000000000000002
+  ]
+ },
+ "F2_target_max_abs_net_weight": 5.186823193170653e-16,
+ "F2_target_max_abs_beta_exposure": 3.703634621210483e-16,
+ "F2_target_gross_min_max": [
+  0.9999999999999997,
+  1.0000000000000002
+ ],
+ "adv_fallback_share_of_traded_names": {
+  "F0": 0.0001462629808395495,
+  "F1": 0.00013926191186710435,
+  "F2": 9.933857068353215e-05
+ },
+ "appended": {
+  "forward_records": 8,
+  "backfill_records": 0,
+  "forward_weight_lines": 6
+ },
+ "drift_vs_recorded": {
+  "forward": [],
+  "backfill": [],
+  "n_forward": 0,
+  "n_backfill": 0
+ },
+ "input_defects": [],
+ "pass": {
+  "dv_reproduction": true,
+  "F0_dollar_neutral": true,
+  "F1_dollar_neutral": true,
+  "F2_target_dollar_neutral": true,
+  "F2_target_beta_neutral": true,
+  "F2_gross_1": true,
+  "adv_fallback_under_2pct": true,
+  "no_drift": true,
+  "no_input_defect": true
+ }
+}
