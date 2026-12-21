@@ -23,7 +23,7 @@
   <div id="sections"></div>
 </main>
 <script>
-const TITLES = {records: "Records (never delete)", main: "Main", open_pr: "Awaiting owner review (open pull request)",
+const TITLES = {records: "Records (never delete)", main: "Main", pr_base: "Base of an open stacked pull request (never archive)", open_pr: "Awaiting owner review (open pull request)",
   unmerged: "Unmerged, no pull request carries them", superseded: "Superseded (carried by an open pull request or main)",
   merged: "Merged into main (archivable)"};
 fetch("BRANCHES.json", { cache: "no-store" }).then(r => r.json()).then(d => {

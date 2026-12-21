@@ -7,6 +7,7 @@ reports/research/BRANCHES.md and BRANCHES.json. Read-only on git; deletes nothin
 Classes (first match wins):
   records      long-lived data branches (fund-data, research-data, research-news-data, runner-heartbeat): never delete
   main         the default branch
+  pr_base      the BASE of an open pull request (a stacked PR): deleting it closes that PR, so never archive it
   open_pr      not in main and carried by an open pull request: awaiting the owner's review
   merged       every commit already in main: safe to archive (tag archive/<name>, then delete, only on owner approval)
   superseded   not in main, no open PR, and every commit is contained in another branch that has an open PR
@@ -42,9 +43,13 @@ def main():
             continue
         rows.append(dict(branch=b, last_commit=day, sha=sha[:8]))
     prs = json.loads(subprocess.run(
-        ["gh", "pr", "list", "--state", "open", "--limit", "200", "--json", "number,headRefName,title,updatedAt"],
+        ["gh", "pr", "list", "--state", "open", "--limit", "200", "--json", "number,headRefName,baseRefName,title,updatedAt"],
         cwd=ROOT, capture_output=True, text=True, check=True).stdout)
     pr_by = {p["headRefName"]: p for p in prs}
+    base_of = {}
+    for p in prs:
+        if p["baseRefName"] != "main":
+            base_of.setdefault(p["baseRefName"], []).append(p["number"])
     today = date.today()
     for r in rows:
         b = r["branch"]
@@ -55,6 +60,8 @@ def main():
             r["class"] = "records"
         elif b == "main":
             r["class"] = "main"
+        elif b in base_of and b not in pr_by:
+            r["class"], r["carried_by"] = "pr_base", "base of open PR " + ", ".join(f"#{n}" for n in base_of[b])
         elif b in pr_by:
             r["class"], r["pr"], r["pr_title"] = "open_pr", pr_by[b]["number"], pr_by[b]["title"][:90]
         elif r["ahead_of_main"] == 0:
@@ -92,7 +99,9 @@ def main():
             r["class"], r["carried_by"] = "superseded", "content: every changed file exists in main or an open PR"
     for r in rows:
         r["active"] = r["days_since_commit"] <= ACTIVE_DAYS and r["class"] not in ("merged", "main")
-    order = ["records", "main", "open_pr", "unmerged", "superseded", "merged"]
+        if b_ := base_of.get(r["branch"]):
+            r["base_of_open_pr"] = b_
+    order = ["records", "main", "pr_base", "open_pr", "unmerged", "superseded", "merged"]
     rows.sort(key=lambda r: (order.index(r["class"]), r["days_since_commit"], r["branch"]))
     counts = {k: sum(r["class"] == k for r in rows) for k in order}
     out = dict(generated_utc=datetime.now(timezone.utc).isoformat(timespec="seconds"), main=git("rev-parse", "--short", "origin/main"),
@@ -106,7 +115,7 @@ def main():
           "deleted. `merged` branches can be archived (tag `archive/<name>`, then delete) only on the owner's approval; "
           "`unmerged` branches hold work no pull request carries and need a decision.", "",
           "| class | branches |", "|---|---:|"] + [f"| {k} | {v} |" for k, v in counts.items()] + [""]
-    titles = {"records": "Records (never delete)", "main": "Main", "open_pr": "Awaiting owner review (open PR)",
+    titles = {"records": "Records (never delete)", "main": "Main", "pr_base": "Base of an open stacked PR (never archive)", "open_pr": "Awaiting owner review (open PR)",
               "unmerged": "Unmerged, no PR carries them (decide: open a PR, or archive)",
               "superseded": "Superseded (contained in a branch with an open PR)", "merged": "Merged into main (archivable)"}
     for k in order:
