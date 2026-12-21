@@ -41,10 +41,18 @@ BEGIN, END = "<!-- power:begin -->", "<!-- power:end -->"
 MONTHS_READ = 611            # 1976-01 .. 2026-11
 SIM_MONTHS, SEED = 200_000, 20261214
 # L cost per side (PREREG_M1 section 5): half the 30-day median spread (OVERLAP.md, issuer pages, as of 2026-12-11)
-# + 1 bp, at least 2 bp; 5 bp where the spread was not read (the Invesco trusts and funds). Class value = mean.
+# + 1 bp, at least 2 bp; 5 bp where the spread was not read (UUP, DBC). Class value = mean.
 SPREAD = {"SPY": 0.0000, "EWJ": 0.0001, "EWG": 0.0002, "EWU": 0.0002, "EWQ": 0.0002, "EWC": 0.0002, "EWA": 0.0004,
           "IEF": 0.0001, "IAU": 0.0001, "EFA": 0.0001, "GSG": 0.0003}
-UNREAD = ("FXY", "FXB", "FXF", "FXC", "FXA", "UUP", "DBC")
+UNREAD = ["UUP", "DBC"]
+# The currency trusts (PREREG section 13, item 5; change log 2026-12-15): Invesco's median bid/ask spread, frozen in
+# SPREADS_M1.json. A trust whose record failed its contract stays at 5 bp.
+SPREADS_RECORD = ROOT / "reports" / "research" / "multiasset" / "SPREADS_M1.json"
+for _t, _v in json.loads(SPREADS_RECORD.read_text())["trusts"].items():
+    if "spread_pct" in _v:
+        SPREAD[_t] = _v["spread_pct"] / 100
+    else:
+        UNREAD.append(_t)
 CLASS_ETFS = {"equity": ("SPY", "EWJ", "EWG", "EWU", "EWQ", "EWC", "EWA"), "bond": ("IEF",),
               "currency": ("FXY", "FXB", "FXF", "FXC", "FXA"), "commodity": ("IAU",), "intl": ("EFA",),
               "comm2": ("GSG",)}
@@ -55,6 +63,11 @@ def l_cost(etf):
 
 
 COST = {c: float(np.mean([l_cost(e) for e in etfs])) for c, etfs in CLASS_ETFS.items()}
+# R per side (PREREG section 5): the larger of 5 bp and 2 x L, per ETF; class value = mean.
+R_COST = {c: float(np.mean([max(0.0005, 2 * l_cost(e)) for e in etfs])) for c, etfs in CLASS_ETFS.items()}
+# The row whose h_L and h_R the lock copies for the precision verdict (PREREG section 10; owner, 2026-12-15):
+# the book without gold, the row that set the power.
+LOCK_ROW = "B13-nogold"
 CLASSES = ("equity", "bond", "currency", "commodity")
 
 BOOKS = {  # name -> markets per class, and the label used in the table
@@ -157,24 +170,27 @@ def compute():
     for name, (comp, label) in BOOKS.items():
         sb = s_book(p["s1"], comp, p["within"], p["across"])
         h = cost_drag(comp, p["within"], p["across"], p["sigma"], d_abs, p_rms)
-        row = {"book": name, "label": label, "markets": sum(comp.values()), "s_book": sb, "h_L": h}
+        h_r = cost_drag(comp, p["within"], p["across"], p["sigma"], d_abs, p_rms, cost=R_COST)
+        row = {"book": name, "label": label, "markets": sum(comp.values()), "s_book": sb, "h_L": h, "h_R": h_r}
         for sname, sc in SCALES.items():
             scale = p["decay"] if sc is None else sc
             row[f"P50 {sname}"] = power(scale * sb, h, years, z)
             row[f"P25 {sname}"] = power(scale * sb, h, 25, z)
         rows.append(row)
     return {"z": z, "N": p["n_prog"] + 1, "years": years, "decay": p["decay"], "turnover_unit": d_abs,
-            "position_rms": p_rms, "sigma": p["sigma"], "cost_L_per_side": COST, "rows": rows,
+            "position_rms": p_rms, "sigma": p["sigma"], "cost_L_per_side": COST, "cost_R_per_side": R_COST,
+            "rows": rows, "lock_row": {k: r[k] for r in rows if r["book"] == LOCK_ROW for k in ("book", "h_L", "h_R")},
             "inputs_sha256": {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in (INPUTS, OVERLAP)}}
 
 
 def render(res):
     out = [BEGIN, f"Bar: N = {res['N']}, z = {res['z']:.3f}. Window T = {res['years']:.2f} years (611 months). "
            f"Paper's ratio = {res['decay']:.2f}.", "",
-           "| book | markets | Sharpe, published | h_L (Sharpe) | P, published | P, paper's ratio | P, half | "
-           "P over 25 y, paper's ratio |", "|---|---|---|---|---|---|---|---|"]
+           "| book | markets | Sharpe, published | h_L (Sharpe) | h_R (Sharpe) | P, published | P, paper's ratio | "
+           "P, half | P over 25 y, paper's ratio |", "|---|---|---|---|---|---|---|---|---|"]
     for r in res["rows"]:
-        out.append(f"| {r['label']} | {r['markets']} | {r['s_book']:.2f} | {r['h_L']:.3f} | "
+        out.append(f"| {r['label']}{' (lock row: h_L, h_R)' if r['book'] == LOCK_ROW else ''} | {r['markets']} | "
+                   f"{r['s_book']:.2f} | {r['h_L']:.3f} | {r['h_R']:.3f} | "
                    f"{r['P50 published']:.2f} | {r['P50 paper 2010-16 ratio']:.2f} | {r['P50 half']:.2f} | "
                    f"{r['P25 paper 2010-16 ratio']:.2f} |")
     out.append(END)
@@ -227,8 +243,19 @@ def selftest():
     h1 = cost_drag(comp, p["within"], p["across"], p["sigma"], 0.5, 0.75)
     h2 = cost_drag(comp, p["within"], p["across"], p["sigma"], 0.5, 0.75, {k: 2 * v for k, v in COST.items()})
     expect("cost drag scales with cost", abs(h2 - 2 * h1) < 1e-12, abs(h1 - 2 * h1) < 1e-12)
-    # the table check must catch one changed cell
+    # R per ETF is max(5 bp, 2 L), written out here for the currency trusts; the L costs (R = L) must miss it
+    want = float(np.mean([max(0.0005, 2 * max(0.0002, SPREAD[e] / 2 + 0.0001)) if e not in UNREAD else 0.001
+                          for e in CLASS_ETFS["currency"]]))
+    expect("R cost per class is the mean of max(5 bp, 2 L)", abs(R_COST["currency"] - want) < 1e-15,
+           abs(COST["currency"] - want) < 1e-15)
+    # the lock row is the book without gold, and its h_R is the drag at R
     res = compute()
+    nog = [r for r in res["rows"] if r["book"] == "B13-nogold"][0]
+    hr = cost_drag(BOOKS["B13-nogold"][0], p["within"], p["across"], p["sigma"], res["turnover_unit"],
+                   res["position_rms"], R_COST)
+    expect("lock row is B13-nogold with h_R at R", res["lock_row"] == {"book": "B13-nogold", "h_L": nog["h_L"],
+           "h_R": nog["h_R"]} and abs(nog["h_R"] - hr) < 1e-15, abs(nog["h_L"] - hr) < 1e-15)
+    # the table check must catch one changed cell
     good = render(res)
     expect("report check catches a changed cell", good == render(res), good.replace("|", "| ", 1) == good)
     print("selftest:", "every planted fault was caught" if not bad else f"{bad} problem(s)")

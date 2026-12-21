@@ -1,0 +1,44 @@
+{
+ "written_utc": "2026-12-18T01:46:52.639164+00:00",
+ "sealed_after": "2025-12-31",
+ "events_used": 3020,
+ "drops": {
+  "no_column": 15,
+  "not_session": 0,
+  "reaction_mismatch": 0,
+  "no_iv": 0,
+  "nan_baseline": 18
+ },
+ "positive_I": 2866,
+ "fallback_to_baseline": 154,
+ "trades_used": 1603266,
+ "trades_dropped": 4094,
+ "fit": {
+  "window": "..2025-06-30",
+  "events": 2027,
+  "a": -0.7298611841642835,
+  "b": 0.3830142525129302,
+  "g": 0.4441409695748292
+ },
+ "holdout": {
+  "window": "2025-07-01..2025-12-31",
+  "events": 864,
+  "weeks_ge10": 13,
+  "mean_event_D": 0.10199645176601002,
+  "weekly_mean_D": 0.07517575857074367,
+  "weekly_longrun_sd": 0.1747102104150779,
+  "t_nw": 1.551426511105189,
+  "qlike_ratio": 0.9397663202476365,
+  "realised_over_forecast_F0": 1.1716946163142445,
+  "realised_over_forecast_F1": 1.0396645620435794
+ },
+ "power": {
+  "z": 3.084227,
+  "delta_half_holdout": 0.037587879285371835,
+  "confirmation_weeks_ge10": 29,
+  "confirmation_covered_events": 1655,
+  "se": 0.03244287160601178,
+  "power": 0.027074650996233903,
+  "rule": "P >= 0.5 to read as an admission test (aim 0.8); below 0.5: measurement only"
+ }
+}
