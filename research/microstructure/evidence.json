@@ -1,0 +1,65 @@
+{
+  "reference_z": 3.0842272651156692,
+  "qqq": {
+    "baseline": {
+      "gross_naive_t_ceiling": 2.1860986240888773
+    },
+    "primary": {
+      "gross_naive_t_ceiling": 2.0024097059411416,
+      "net_naive_t_ceiling": 1.4739156188522353,
+      "net_naive_t": 1.2416058978187663,
+      "net_mean_R": 0.05345969847992657,
+      "price_per_share_to_zero_if_linear": 0.14293743369576697,
+      "naive_n_for_equal_odds": 5591,
+      "block_95_by_length": {
+        "5": [
+          -0.02283977398228095,
+          0.1367702405127662
+        ],
+        "10": [
+          -0.0236022869318052,
+          0.1381485697164964
+        ],
+        "20": [
+          -0.023823534801061724,
+          0.13325485599397877
+        ]
+      }
+    },
+    "walk_forward": {
+      "gross_naive_t_ceiling": 2.064644100324354
+    }
+  },
+  "xrp_fixed_5_bp_per_turnover": {
+    "gross": 13.077776302428385,
+    "inventory_residual": 15.762863907595614,
+    "spread_plus_10s_markout": -2.685087605167232,
+    "with_2bp_fee": -4.685087605167232,
+    "total_after_2bp": 11.077776302428385
+  },
+  "btc_30s_taker_bp_per_roundtrip": {
+    "net": -9.158,
+    "fee_break_even_per_leg": 0.421
+  },
+  "btc_maker_fixed_half_bp_rebate_per_turnover": {
+    "touch": -0.2778680815811827,
+    "naive_symmetric": 0.3221542297595988,
+    "avellaneda_stoikov_alpha": 0.022487039714426782,
+    "as_alpha_latency_50": -0.02475943972505057
+  },
+  "archived_xa2_fixed_cost_sensitivity": {
+    "saving_for_zero_mean": 5.205139986492655,
+    "saving_needed_for_z_at_least": 6.457782004563153,
+    "net_bp_per_hour_if_4bp_saved_on_every_unit": -1.0363424113887831
+  },
+  "maker_paper_bp_per_roundtrip": {
+    "before_rebates": -0.29000000000000004,
+    "break_even_rebate_per_fill": 0.14500000000000002,
+    "stress_two_2bp_charges": -4.29,
+    "highest_grid_before_rebates": 0.20999999999999996,
+    "highest_grid_fee_ceiling_each": 0.10499999999999998,
+    "highest_grid_stress_two_2bp_charges": -3.79,
+    "best_p_vs_naive": 0.0078
+  },
+  "note": "Accounting sensitivities, fixed executions. Inventory attribution is not a hedged counterfactual. No inference on a new strategy."
+}

@@ -1,0 +1,64 @@
+{
+ "input": {
+  "file": "F-F_Research_Data_Factors_daily.csv",
+  "sha256": "f163a4c7445a82739131913ef6ce4e214f314bf4f8ccd9cdf34deddfc896dab1",
+  "first_line": "This file was created by using the 202610 CRSP database."
+ },
+ "window": [
+  "1927-06-01",
+  "2026-09-30"
+ ],
+ "policies": {
+  "P0": {
+   "recorded": {
+    "sharpe": 0.45067298311794185,
+    "cagr": 0.09719856209606914,
+    "vol": 0.1716287840673835,
+    "maxdd": -0.8407399476860211
+   },
+   "formula": {
+    "sharpe": 0.45073769380260365,
+    "cagr": 0.0972183434981091,
+    "vol": 0.17165342160674302,
+    "maxdd": -0.8407399476860211,
+    "sessions": 26064
+   },
+   "engine": {
+    "sharpe": 0.45073769380260365,
+    "cagr": 0.0972183434981091,
+    "vol": 0.17165342160674302,
+    "maxdd": -0.8407399476860211,
+    "sessions": 26064
+   },
+   "engine_minus_recorded": 6.471068466179508e-05,
+   "engine_minus_formula": 0.0,
+   "pass": true
+  },
+  "P3": {
+   "recorded": {
+    "sharpe": 0.5784592451895857,
+    "cagr": 0.12178237651229584,
+    "vol": 0.1722106944995553,
+    "maxdd": -0.7519311284827995
+   },
+   "formula": {
+    "sharpe": 0.5786861018014622,
+    "cagr": 0.12184017124561164,
+    "vol": 0.17224109178789587,
+    "maxdd": -0.7519311284827995,
+    "sessions": 26064
+   },
+   "engine": {
+    "sharpe": 0.577998603401682,
+    "cagr": 0.1217151224051134,
+    "vol": 0.17225848701693458,
+    "maxdd": -0.7520680550449964,
+    "sessions": 26064
+   },
+   "engine_minus_recorded": -0.0004606417879037261,
+   "engine_minus_formula": -0.0006874983997802175,
+   "pass": true
+  }
+ },
+ "pass": true
+}

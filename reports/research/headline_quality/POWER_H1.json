@@ -1,0 +1,119 @@
+{
+ "plan": "reports/research/headline_quality/PLAN_H1_reruns.md (\u00a75, C2)",
+ "N_before": 95,
+ "N_star": 147,
+ "N": 95,
+ "alpha": 0.0010526315789473684,
+ "inputs": {
+  "READ_dry.json": "5bbfc8c4a340acc7bb2044e3fc55563bd620bda97b6ff301dc5cd3a70e0b27f9",
+  "DEV_POOLED.json": "93c49ad00cb95d06ea0fe519742b909aa495dbd9b97c9bb48c4adfd9e1c8b4fc"
+ },
+ "cn1h": {
+  "power": {
+   "15m|A1|ridge": 1.27720021662905e-05,
+   "15m|A2:umap10|trees": 0.00043592712477523253,
+   "15m|A3:loose|trees": 8.874254281707831e-05,
+   "15m|A3:tight|trees": 6.729828852597035e-06,
+   "15m|A2:umap10|ridge": 2.393529519420823e-05,
+   "15m|A3:loose|ridge": 0.00012113022296570943,
+   "15m|A3:tight|ridge": 0.00021488911883065987,
+   "1h|A1|ridge": 0.000206994413588564,
+   "1h|A2:umap10|trees": 0.062419311028613055,
+   "1h|A3:loose|trees": 0.00010421572942821845,
+   "1h|A3:tight|trees": 0.00023890064331115717,
+   "1h|A2:umap10|ridge": 8.412615526340265e-06,
+   "1h|A3:loose|ridge": 0.00017236919435516704,
+   "1h|A3:tight|ridge": 0.0002755069109171664,
+   "4h|A1|ridge": 9.508547084402431e-05,
+   "4h|A2:umap10|trees": 0.00018104023798874009,
+   "4h|A3:loose|trees": 0.00011902063484105715,
+   "4h|A3:tight|trees": 0.02056841616835286,
+   "4h|A2:umap10|ridge": 3.6636513356425308e-06,
+   "4h|A3:loose|ridge": 4.43483952767444e-05,
+   "4h|A3:tight|ridge": 7.080572800941733e-05,
+   "1d|A1|ridge": 0.0003220270532654448,
+   "1d|A2:umap10|trees": 0.11948956931395938,
+   "1d|A3:loose|trees": 0.0002477235122037298,
+   "1d|A3:tight|trees": 0.0004576602424866676,
+   "1d|A2:umap10|ridge": 0.04577214301446897,
+   "1d|A3:loose|ridge": 0.0001242085870943607,
+   "1d|A3:tight|ridge": 0.0001690623246999082
+  },
+  "spent": []
+ },
+ "nb1h": {
+  "power": {
+   "GMM-J|1h|R": 0.0,
+   "GMM-J|1h|V": 0.0,
+   "SupCon|1h|R": 0.0,
+   "SupCon|1h|V": 0.9025324122304298,
+   "sUMAP|1h|R": 0.0,
+   "sUMAP|1h|V": 0.0,
+   "PLS|1h|R": 0.0,
+   "PLS|1h|V": 0.1603092382376906,
+   "GMM-J|4h|R": 0.0,
+   "GMM-J|4h|V": 0.0,
+   "SupCon|4h|R": 0.0,
+   "SupCon|4h|V": 0.005033961398675412,
+   "sUMAP|4h|R": 8.651113625615035e-05,
+   "sUMAP|4h|V": 0.0,
+   "PLS|4h|R": 0.0,
+   "PLS|4h|V": 0.008588371178045976,
+   "GMM-J|1d|R": 0.0008723816441540703,
+   "GMM-J|1d|V": 0.0,
+   "SupCon|1d|R": 0.0,
+   "SupCon|1d|V": 0.2678782806347336,
+   "sUMAP|1d|R": 0.0,
+   "sUMAP|1d|V": 0.0,
+   "PLS|1d|R": 0.0,
+   "PLS|1d|V": 0.08579077880414288
+  },
+  "spent": [],
+  "status": "stopped at its development gate (C3): not locked, not read",
+  "gate_failures": [
+   {
+    "coin": "btc",
+    "H": "1h",
+    "rows": 15360,
+    "expected": 15360,
+    "defined": 0.9185
+   },
+   {
+    "coin": "eth",
+    "H": "1h",
+    "rows": 15360,
+    "expected": 15360,
+    "defined": 0.9147
+   },
+   {
+    "coin": "btc",
+    "H": "4h",
+    "rows": 3840,
+    "expected": 3840,
+    "defined": 0.9169
+   },
+   {
+    "coin": "eth",
+    "H": "4h",
+    "rows": 3840,
+    "expected": 3840,
+    "defined": 0.9146
+   },
+   {
+    "coin": "btc",
+    "H": "1d",
+    "rows": 640,
+    "expected": 640,
+    "defined": 0.9219
+   },
+   {
+    "coin": "eth",
+    "H": "1d",
+    "rows": 640,
+    "expected": 640,
+    "defined": 0.9344
+   }
+  ]
+ },
+ "checks_failed": []
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Research index</title>
+<link rel="stylesheet" href="../site.css">
+<script src="../site.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Research index</h1>
+    <div class="muted">Every branch, classified from git and GitHub at the last site build · <span id="upd">…</span></div></div>
+    <nav class="site"><a href="../">Models under assessment</a><a href="../account/">Paper account</a><a href="../ledger/">Position ledger</a><a href="../report.html">Performance report</a><a class="on" href="./">Research index</a></nav>
+  </header>
+  <div class="kpis" id="kpis"></div>
+  <p class="muted">Read-only. Nothing is deleted from this page. <b>Unmerged</b> branches hold work no pull request
+  carries (the failure that lost the short-volume book in November 2026): each needs a pull request or an archive
+  decision. <b>Merged</b> branches can be archived (tag <code>archive/&lt;name&gt;</code>, then delete) only on the
+  owner's approval. Source: <code>research/index/branches.py</code>.</p>
+  <div id="sections"></div>
+</main>
+<script>
+const TITLES = {records: "Records (never delete)", main: "Main", open_pr: "Awaiting owner review (open pull request)",
+  unmerged: "Unmerged, no pull request carries them", superseded: "Superseded (carried by an open pull request or main)",
+  merged: "Merged into main (archivable)"};
+fetch("BRANCHES.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+  document.getElementById("upd").textContent = d.generated_utc.replace("T", " ").replace("+00:00", " UTC") + " · main " + d.main;
+  document.getElementById("kpis").innerHTML = Object.entries(d.counts).map(([k, v]) =>
+    `<div class="kpi"><div class="muted">${esc(TITLES[k] || k)}</div><b>${v}</b></div>`).join("");
+  const out = [];
+  for (const k of Object.keys(TITLES)) {
+    const rows = d.branches.filter(b => b.class === k);
+    if (!rows.length) continue;
+    const note = b => k === "open_pr" ? `#${b.pr}: ${esc(b.pr_title)}` :
+      k === "unmerged" ? `${b.files_unique} of ${b.files_changed} changed files exist nowhere else` : esc(b.carried_by || "");
+    out.push(`<section><details class="fold" ${k === "merged" ? "" : "open"}><summary><h2>${esc(TITLES[k])}</h2>` +
+      `<span class="cnt">${rows.length}</span></summary><div class="scroll"><table><thead><tr><th>Branch</th>` +
+      `<th>Last commit</th><th>Ahead of main</th><th>Note</th></tr></thead><tbody>` +
+      rows.map(b => `<tr><td><code>${esc(b.branch)}</code></td><td>${esc(b.last_commit)}</td>` +
+        `<td>${b.ahead_of_main}</td><td>${note(b)}</td></tr>`).join("") + `</tbody></table></div></details></section>`);
+  }
+  document.getElementById("sections").innerHTML = out.join("");
+}).catch(() => {
+  document.getElementById("sections").innerHTML = '<div class="empty">The index was not built in this deploy.</div>';
+});
+</script>
+</body>
+</html>

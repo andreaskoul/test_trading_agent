@@ -9,6 +9,11 @@ decision restarts the clock under a new protocol number (PROTOCOL_fund.md).
   by the 2026-12-10/11 outage (the Mac was off from after 19:45 UTC to 18:36 UTC; the S&P forecast and mark, archive,
   reconcile, R5 and report slots were skipped and nothing alerted, because the alerts run on the Mac). *Could this
   change a decision?* No: it does not invoke trading, rerun jobs, write fund records or change the Mac scheduler.
+- 2026-12-20: **Research index on the dashboard site (`/research/`).** `research/index/branches.py` classifies every
+  branch from git and GitHub (records, open pull request, merged, superseded, unmerged with no pull request) and the
+  Pages build publishes it; the Pages workflow also runs daily at 06:17 UTC, checks out full history and may read
+  pull requests. Read-only: it deletes, merges and trades nothing. *Could this change a decision?* No: it only
+  publishes a page; no fund job, record or order path changes.
 - 2026-12-16: **The lifecycle job stops at its start when the fund state was not restored (issue #216).**
   * Incident: the 12-16 lifecycle run had no `fund_state`. The restore step's `git fetch … || exit 0` ended "ok"
     without restoring anything. `lifecycle.py trade` found no weekly books but did not stop. It slept until the T-20 min

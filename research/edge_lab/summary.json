@@ -1,0 +1,286 @@
+{
+  "n_if_one": 98,
+  "alpha": 0.0010204081632653062,
+  "z": 3.0842272651156692,
+  "one_sided_false_positive_demo_98_independent": 0.4086407308364217,
+  "new_data_net_IR_for_50pct": {
+    "1": 3.0842272651156692,
+    "2": 2.180878013883729,
+    "3": 1.780679441756515,
+    "5": 1.3793083645713804,
+    "7.2": 1.149423637142817,
+    "25": 0.6168454530231339,
+    "50": 0.4361756027767459
+  },
+  "synthetic_planning": [
+    {
+      "years": 2,
+      "design_effect": 1,
+      "IR": 1,
+      "power": 0.047458326268197626
+    },
+    {
+      "years": 2,
+      "design_effect": 1,
+      "IR": 1.5,
+      "power": 0.1677971178792766
+    },
+    {
+      "years": 2,
+      "design_effect": 1,
+      "IR": 2,
+      "power": 0.3990525827568212
+    },
+    {
+      "years": 2,
+      "design_effect": 2,
+      "IR": 1,
+      "power": 0.01856974989607335
+    },
+    {
+      "years": 2,
+      "design_effect": 2,
+      "IR": 1.5,
+      "power": 0.05657100540943949
+    },
+    {
+      "years": 2,
+      "design_effect": 2,
+      "IR": 2,
+      "power": 0.13913202278242054
+    },
+    {
+      "years": 3,
+      "design_effect": 1,
+      "IR": 1,
+      "power": 0.08815943652547692
+    },
+    {
+      "years": 3,
+      "design_effect": 1,
+      "IR": 1.5,
+      "power": 0.3134300358209947
+    },
+    {
+      "years": 3,
+      "design_effect": 1,
+      "IR": 2,
+      "power": 0.6479806558341714
+    },
+    {
+      "years": 3,
+      "design_effect": 2,
+      "IR": 1,
+      "power": 0.03147939628221502
+    },
+    {
+      "years": 3,
+      "design_effect": 2,
+      "IR": 1.5,
+      "power": 0.10617859106943894
+    },
+    {
+      "years": 3,
+      "design_effect": 2,
+      "IR": 2,
+      "power": 0.2627998086129556
+    },
+    {
+      "years": 5,
+      "design_effect": 1,
+      "IR": 1,
+      "power": 0.19817463356142506
+    },
+    {
+      "years": 5,
+      "design_effect": 1,
+      "IR": 1.5,
+      "power": 0.6063716745876266
+    },
+    {
+      "years": 5,
+      "design_effect": 1,
+      "IR": 2,
+      "power": 0.9174175743074204
+    },
+    {
+      "years": 5,
+      "design_effect": 2,
+      "IR": 1,
+      "power": 0.06640812033975901
+    },
+    {
+      "years": 5,
+      "design_effect": 2,
+      "IR": 1.5,
+      "power": 0.23807171889713852
+    },
+    {
+      "years": 5,
+      "design_effect": 2,
+      "IR": 2,
+      "power": 0.5311060171152495
+    }
+  ],
+  "estimated_95pct_half_width_for_3y_if_vol_pct_4_D2": 6.401333194473372,
+  "archived_cagr_gap_pp": {
+    "full": 2.45838144162267,
+    "2000on": 0.6524769544446807,
+    "modern": 0.4121908164363308
+  },
+  "E2_historical_pct_at_243bp": {
+    "mean_pct_per_year": 0.23519396612533744,
+    "hac_se_pct_per_year": 0.04671073222865351,
+    "n": 5054
+  },
+  "E2_borrow_scenarios": [
+    {
+      "annual_rate_pct": 6.25,
+      "spread_over_discount_bill_pp": 2.0,
+      "cushion_vs_full_sample_bp": 55.71037242961765,
+      "cushion_vs_2022on_bp": 45.56330790067855
+    },
+    {
+      "annual_rate_pct": 4.75,
+      "spread_over_discount_bill_pp": 0.5,
+      "cushion_vs_full_sample_bp": -94.28962757038235,
+      "cushion_vs_2022on_bp": -104.43669209932145
+    }
+  ],
+  "multiasset_planning": [
+    {
+      "groups": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "flat_rho": true,
+      "diversification": 3.495145631067961,
+      "pre_cost_SR_after_decay": 0.4135628868912016,
+      "power_50y": 0.4364814810746088,
+      "power_half_50y": 0.3298558035635688,
+      "cost_headroom_bp_at_150bp_vol": -3.3919073828316466
+    },
+    {
+      "groups": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "flat_rho": false,
+      "diversification": 3.3477991320520766,
+      "pre_cost_SR_after_decay": 0.40475163937270214,
+      "power_50y": 0.4120787171276378,
+      "power_half_50y": 0.3097208166905596,
+      "cost_headroom_bp_at_150bp_vol": -4.713594510606561
+    },
+    {
+      "groups": [
+        4,
+        1,
+        1,
+        2
+      ],
+      "flat_rho": true,
+      "diversification": 3.9933444259567388,
+      "pre_cost_SR_after_decay": 0.4420560157749921,
+      "power_50y": 0.5165835599386919,
+      "power_half_50y": 0.3981439435871178,
+      "cost_headroom_bp_at_150bp_vol": 0.8820619497369314
+    },
+    {
+      "groups": [
+        4,
+        1,
+        1,
+        2
+      ],
+      "flat_rho": false,
+      "diversification": 3.413940256045519,
+      "pre_cost_SR_after_decay": 0.40873034193627483,
+      "power_50y": 0.42306159262248483,
+      "power_half_50y": 0.3187468431885424,
+      "cost_headroom_bp_at_150bp_vol": -4.116789126070658
+    },
+    {
+      "groups": [
+        2,
+        1,
+        3,
+        2
+      ],
+      "flat_rho": false,
+      "diversification": 3.9457459926017266,
+      "pre_cost_SR_after_decay": 0.4394135878007594,
+      "power_50y": 0.509133389108793,
+      "power_half_50y": 0.3916399432653762,
+      "cost_headroom_bp_at_150bp_vol": 0.4856977536020268
+    },
+    {
+      "groups": [
+        7,
+        3,
+        2,
+        1
+      ],
+      "flat_rho": false,
+      "diversification": 3.6569532602423545,
+      "pre_cost_SR_after_decay": 0.42302752369313057,
+      "power_50y": 0.4629633163970734,
+      "power_half_50y": 0.35204554727579557,
+      "cost_headroom_bp_at_150bp_vol": -1.9722118625422973
+    },
+    {
+      "groups": [
+        7,
+        3,
+        2,
+        1
+      ],
+      "flat_rho": true,
+      "diversification": 4.779411764705882,
+      "pre_cost_SR_after_decay": 0.48361097083522764,
+      "power_50y": 0.6313453697829361,
+      "power_half_50y": 0.5029950098476774,
+      "cost_headroom_bp_at_150bp_vol": 7.115305208772263
+    }
+  ],
+  "xa2_max_zero_cost_t_upper_24h": 2.7832938729959653,
+  "xa2_max_necessary_cost_for_1_4h": 0.5422179954368463,
+  "external_cost_sensitivity": {
+    "BTC": {
+      "cycles_per_year_proxy": 19.873688324377138,
+      "fee_rt_paper_bp": 16.38,
+      "extra_bp_to_zero_mean": 63.148821673962374,
+      "extra_bp_to_z_alpha": 27.8335122272379,
+      "fee_ceiling_for_z_before_extra_spread": 44.2135122272379,
+      "t_proxy_after_half_alpha": 2.925,
+      "pct_retained_alpha_needed_at_30_bp": 75.85684512830346,
+      "t_proxy_if_only_fee_equivalent_changes": {
+        "30": 4.496601825109917,
+        "38": 3.701654292134831,
+        "40": 3.5029174088910597,
+        "48": 2.7079698759159743
+      },
+      "note": "Includes original effective spreads. Each cost replaces paper fees only and can include extra slippage. Unchanged turnover, alpha SE and one unit per leg per return denominator assumed."
+    },
+    "ETH": {
+      "cycles_per_year_proxy": 27.067936507936512,
+      "fee_rt_paper_bp": 16.38,
+      "extra_bp_to_zero_mean": 67.16433664852691,
+      "extra_bp_to_z_alpha": 29.268324010473414,
+      "fee_ceiling_for_z_before_extra_spread": 45.64832401047342,
+      "t_proxy_after_half_alpha": 2.885,
+      "pct_retained_alpha_needed_at_30_bp": 75.1135228689123,
+      "t_proxy_if_only_fee_equivalent_changes": {
+        "30": 4.52017699557943,
+        "38": 3.7860665671385663,
+        "40": 3.6025389600283506,
+        "48": 2.8684285315874876
+      },
+      "note": "Includes original effective spreads. Each cost replaces paper fees only and can include extra slippage. Unchanged turnover, alpha SE and one unit per leg per return denominator assumed."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+ "study": "xa-2 (reports/research/xasset2/PREREG_xasset2.md)",
+ "kind": "development window for the crypto-news guard (research/crypto_news/guard.py via CRYPTO_READ_LOCK); not a lock, it opens no period that was not already read",
+ "end": "2024-12-31 23:59:59",
+ "basis": "2022-01-01 .. 2024-12-31 was read under committed locks before xa-2: crypto_news/LOCK.json (a0b45dd9), crypto_news_hq/LOCK_hq.json (84e224e9), news_buckets/LOCK.json (18714b82), xasset/LOCK.json (de920ac8)",
+ "not_opened": "2025-01-01 .. 2026-11-30, xa-2's test window: only xa-2's own lock (XA2_LOCK, PREREG §8) opens it",
+ "written": "2026-12-10"
+}

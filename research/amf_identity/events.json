@@ -1,0 +1,75 @@
+{
+  "base": "2026-08-18",
+  "through": "2026-11-27",
+  "basis": "effective_open_only",
+  "sources": {
+    "september": "https://press.spglobal.com/2026-09-04-Bloom-Energy,-Illumina,-and-Everpure-Set-to-Join-S-P-500-Others-to-Join-S-P-100,-S-P-MidCap-400,-and-S-P-SmallCap-600",
+    "october": "https://press.spglobal.com/2026-10-01-Vylor-Added-to-the-S-P-500-Twilio-Set-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600",
+    "rename": "https://www.sec.gov/Archives/edgar/data/2041610/000110465926113913/tm2626659d7_8k.htm",
+    "november": "https://press.spglobal.com/2026-10-30-Okta-Set-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600"
+  },
+  "changes": [
+    {
+      "effective": "2026-09-21",
+      "add": [
+        "BE",
+        "ILMN",
+        "P"
+      ],
+      "remove": [
+        "BLDR",
+        "TAP",
+        "TTD"
+      ],
+      "rename": {},
+      "sources": [
+        "september"
+      ],
+      "expected": 503
+    },
+    {
+      "effective": "2026-10-01",
+      "add": [
+        "VYLR"
+      ],
+      "remove": [],
+      "rename": {},
+      "sources": [
+        "october"
+      ],
+      "expected": 504
+    },
+    {
+      "effective": "2026-10-06",
+      "add": [
+        "TWLO"
+      ],
+      "remove": [
+        "CTVA",
+        "WBD"
+      ],
+      "rename": {
+        "PSKY": "SKYD"
+      },
+      "sources": [
+        "october",
+        "rename"
+      ],
+      "expected": 503
+    },
+    {
+      "effective": "2026-11-04",
+      "add": [
+        "OKTA"
+      ],
+      "remove": [
+        "KVUE"
+      ],
+      "rename": {},
+      "sources": [
+        "november"
+      ],
+      "expected": 503
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "_about": "Inputs to memo_numbers.py for reports/research/multiasset/DECISIONS.md. Each value names where it was read and how (access label). Entered 2026-12-14. Paper values were copied by a separate AI session from the PDFs named below; the coordinating session re-opened the PDFs and matched the starred ones (*) against their text.",
+  "ledger": {
+    "n_programme": {"value": 97, "source": "reports/research/DATA_USE.md, xa-1 row: 'counts in N: its 2 confirmatory cells ... so N = 97'; xa-2 row: 'N unchanged (97)'", "access": "repository"},
+    "n_programme_without_clust2": {"value": 95, "source": "ledger audit 2026-12-14: clust-2 (2 cells, public text, no market data) excluded under a strict reading of DESIGN_RULES rule 6", "access": "reasoning"},
+    "m1_cells": {"value": 1, "source": "roadmap: M-1 has one primary cell", "access": "repository"},
+    "alpha_family": {"value": 0.10, "source": "reports/research/DESIGN_RULES.md rule 2: alpha = 0.10 / N", "access": "repository"}
+  },
+  "literature": {
+    "s1_per_market": {"value": 0.4, "source": "P2 = Hurst, Ooi, Pedersen (2017), 'A Century of Evidence on Trend-Following Investing', JPM 44(1), p.5 text: 'an average Sharpe ratio of approximately 0.4' (*); gross of fees and costs; 67 markets, 1880-2016", "access": "read-directly"},
+    "rho_across_class_cells": {"value": [0.20, 0.07, 0.21, 0.13, 0.20, 0.05], "source": "P1 = Moskowitz, Ooi, Pedersen (2012), 'Time series momentum', JFE 104, Table 4 Panel B: correlations of the asset-class TSMOM portfolios, 1985-2009; text 'ranging from 0.05 to 0.21' (*)", "access": "read-directly"},
+    "rho_within_class_cells": {"value": [0.07, 0.37, 0.38, 0.10], "source": "P1 Table 4 Panel A: average pairwise correlation of 12-month TSMOM returns within commodities, equities, fixed income, currencies", "access": "read-directly"},
+    "p1_sharpe_1966_1985": {"value": 1.1, "source": "P1 Sec. 4.3: 'an annualized Sharpe ratio of 1.1' (*); 58 instruments in total", "access": "read-directly"},
+    "p2_gross_12m_full": {"value": 1.32, "source": "P2 Exhibit 2, 12-month signal, gross Sharpe, Jan 1880-Dec 2016", "access": "read-directly"},
+    "p2_gross_12m_2010_2016": {"value": 0.73, "source": "P2 Exhibit 2, 12-month signal, gross Sharpe, Jan 2010-Dec 2016", "access": "read-directly"},
+    "p2_net_full": {"value": 0.76, "source": "P2 Exhibit 1, combined portfolio, Sharpe net of costs and 2/20 fees, 1880-2016", "access": "read-directly"},
+    "p2_net_2010_2016": {"value": 0.41, "source": "P2 Exhibit 1, same, Jan 2010-Dec 2016", "access": "read-directly"},
+    "p2_markets": {"value": 67, "source": "P2 p.2-3: '67 markets' (*)", "access": "read-directly"},
+    "p4_value_momentum_all": {"value": 1.42, "source": "P4 = Asness, Moskowitz, Pedersen (2013), JF 68(3), Table I Panel B, 50/50 value-momentum, all asset classes, P3-P1 (*)", "access": "read-directly"}
+  },
+  "issuer_vol_3y": {
+    "_about": "3-year standard deviation as published on the issuer page, 'as of Oct 31, 2026', read 2026-12-14 by a separate AI session",
+    "EFA": {"value": 0.1213, "access": "read-directly"},
+    "IEF": {"value": 0.0666, "access": "read-directly"},
+    "TLT": {"value": 0.1330, "access": "read-directly"},
+    "IAU": {"value": 0.2063, "access": "read-directly"},
+    "GSG": {"value": 0.2069, "access": "read-directly"}
+  },
+  "fund": {
+    "gross_cap": {"value": 1.9, "source": "fund/core.py: LAMBDA, GROSS_CAP = 1 / 3, 1.9; gross() = sum of |weight| over the account", "access": "repository"},
+    "gross_avg_now": {"value": 1.77, "source": "research/sharpe/RESULT_CAPITAL.md: 'Average account gross falls from 1.77 to 1.54'", "access": "repository"},
+    "gross_avg_e2": {"value": 1.54, "source": "same", "access": "repository"}
+  },
+  "books": {
+    "_about": "Instrument lists for the gross estimate. D1 as written in the action plan; then the same without crypto; then with TLT for Treasuries.",
+    "D1_as_written": ["SPX", "EFA", "IEF", "IAU", "GSG", "USD", "BTC", "ETH"],
+    "D1_no_crypto": ["SPX", "EFA", "IEF", "IAU", "GSG", "USD"],
+    "D1_no_crypto_TLT": ["SPX", "EFA", "TLT", "IAU", "GSG", "USD"]
+  },
+  "settings": {
+    "vol_budgets": [0.10, 0.05],
+    "years": [10, 25, 50],
+    "k_values": [3, 5, 6, 8, 13, 58, 67],
+    "funding_years": 7.2
+  }
+}

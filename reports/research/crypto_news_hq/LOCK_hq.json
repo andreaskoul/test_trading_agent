@@ -1,0 +1,61 @@
+{
+ "lock": "crypto_news lock 1, H1 (cn-1h): informative headlines only; primary family (A4) with the H1 admission rule, registered table, 8 secondary families",
+ "written": "2026-12-09",
+ "end": "2024-12-31 23:59:59",
+ "commit": "086f2de38857a66f5fb15a210b096ab3fffca37b",
+ "code_sha256": "5e44f0abefca4ddb32e11b8c804ec21d4d4b94aeb28c5e249be10307e98d3e8d",
+ "plan": "reports/research/crypto_news_hq/PREREG_crypto_news.md",
+ "plan_sha256": "7ef25b579a021bad7b2f5f2c5b8a2a88487a3ffc6a435f31ee2463dd3d2f8126",
+ "store": {
+  "crypto_binance": "cf0e8ec98a85bcf2fc9de1a9a86d2f78c2526229",
+  "crypto_news_emb": "fa118483d7253257731ad50bf4b332efdeb8b75e",
+  "crypto_news_models": "b84cea2cd4dd92d163d7905f57653d21ca167843",
+  "crypto_news_raw": "89b8cfb52891999d16cfe30964ca4ee23a15bbba"
+ },
+ "choices": {
+  "DEV_MODELS.json": "8a3a1ce0f99eb92257be73c33b578f3a09e80b7a83879cadd557352f26f8814c",
+  "DEV_MODELS_A4.json": "0cc5b8f3c5385f8c2c75e3876ff5073b14b047670d7c1fc721955783828cfd16",
+  "DEV_SECONDARY.json": "b43e9d0f9daaa90af1d8bb713a8709f346a5c85699fadcb1dbb7f43fe58cb3f3",
+  "DEV_STATE.json": "0c93e5aa6193b070b16b66a0034dbc370b3d0b3a9cd41c62278c43b5d0b1b9a6",
+  "EXPECTED_ROWS_hq.json": "bfd678e8edcddc16bde05eff989a695d18261bacb6ab552d6602e9aef118488c"
+ },
+ "hq": {
+  "HQ.json_sha256": "4f76c88142eec3ccf4a7f8775f6aa823b470626a089569f2da06056144cc70e1",
+  "scores_sha256": "79dd51d26741da8b2719aea4690bbb728b860961caa98046695816fdec4f5964"
+ },
+ "N": 95,
+ "alpha": 0.0010526315789473684,
+ "N_star": 147,
+ "power_table": "reports/research/headline_quality/POWER_H1.json",
+ "power_table_sha256": "05ff95a3aaddf8ceb309a5a440ecd3269c4acb8cc5ba0257e046c4247cff09ac",
+ "power": {
+  "15m|A1|ridge": 1.27720021662905e-05,
+  "15m|A2:umap10|trees": 0.00043592712477523253,
+  "15m|A3:loose|trees": 8.874254281707831e-05,
+  "15m|A3:tight|trees": 6.729828852597035e-06,
+  "15m|A2:umap10|ridge": 2.393529519420823e-05,
+  "15m|A3:loose|ridge": 0.00012113022296570943,
+  "15m|A3:tight|ridge": 0.00021488911883065987,
+  "1h|A1|ridge": 0.000206994413588564,
+  "1h|A2:umap10|trees": 0.062419311028613055,
+  "1h|A3:loose|trees": 0.00010421572942821845,
+  "1h|A3:tight|trees": 0.00023890064331115717,
+  "1h|A2:umap10|ridge": 8.412615526340265e-06,
+  "1h|A3:loose|ridge": 0.00017236919435516704,
+  "1h|A3:tight|ridge": 0.0002755069109171664,
+  "4h|A1|ridge": 9.508547084402431e-05,
+  "4h|A2:umap10|trees": 0.00018104023798874009,
+  "4h|A3:loose|trees": 0.00011902063484105715,
+  "4h|A3:tight|trees": 0.02056841616835286,
+  "4h|A2:umap10|ridge": 3.6636513356425308e-06,
+  "4h|A3:loose|ridge": 4.43483952767444e-05,
+  "4h|A3:tight|ridge": 7.080572800941733e-05,
+  "1d|A1|ridge": 0.0003220270532654448,
+  "1d|A2:umap10|trees": 0.11948956931395938,
+  "1d|A3:loose|trees": 0.0002477235122037298,
+  "1d|A3:tight|trees": 0.0004576602424866676,
+  "1d|A2:umap10|ridge": 0.04577214301446897,
+  "1d|A3:loose|ridge": 0.0001242085870943607,
+  "1d|A3:tight|ridge": 0.0001690623246999082
+ }
+}
