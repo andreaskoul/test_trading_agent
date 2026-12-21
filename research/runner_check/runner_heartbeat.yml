@@ -1,0 +1,129 @@
+# Review copy. Only a separate owner merge into .github/workflows/ can activate it.
+name: Runner heartbeat
+"on":
+  schedule:
+    - cron: '3,13,23,33,43,53 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: runner-heartbeat-issue
+  cancel-in-progress: false
+
+jobs:
+  heartbeat:
+    if: github.repository == 'andreaskoul/test_trading_agent' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check heartbeat (manual runs only preview)
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import json
+          import os
+          import subprocess
+          import time
+          from datetime import datetime, timedelta, timezone
+
+          REPO = "andreaskoul/test_trading_agent"
+          MARK = "<!-- runner-heartbeat-alert-v1 -->"
+          TITLE = "Runner heartbeat needs attention"
+          BOT = "github-actions[bot]"
+          SOURCE = "contents/heartbeat.json?ref=runner-heartbeat"
+          BODY = (MARK + "\nThe scheduled check could not confirm a fresh, enabled heartbeat. "
+                  "Check the heartbeat publisher, scheduler and latest job receipts privately. "
+                  "Do not post logs or account details here. The check cannot start or replay jobs. "
+                  "This issue closes after a subsequent healthy heartbeat.")
+
+
+          def api(method, endpoint, data=None):
+              cmd = ["gh", "api", "--hostname", "github.com", "--method", method,
+                     "repos/" + REPO + "/" + endpoint]
+              if endpoint == SOURCE:
+                  cmd += ["-H", "Accept: application/vnd.github.raw+json"]
+              if data is not None:
+                  cmd += ["--input", "-"]
+              response = subprocess.run(cmd, input=json.dumps(data) if data is not None else None,
+                                        capture_output=True, text=True, timeout=20)
+              if response.returncode:
+                  raise RuntimeError("GitHub request failed")
+              return json.loads(response.stdout)
+
+
+          def stamp(raw):
+              if not isinstance(raw, str) or "T" not in raw:
+                  raise ValueError("invalid timestamp")
+              parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+              if parsed.utcoffset() != timedelta(0):
+                  raise ValueError("expected UTC")
+              return parsed
+
+
+          def state(payload, now):
+              if not isinstance(payload, dict) or type(payload.get("enabled")) is not bool:
+                  return "invalid", None
+              try:
+                  at = stamp(payload.get("at"))
+              except (ValueError, OverflowError):
+                  return "invalid", None
+              if at > now + timedelta(minutes=2):
+                  return "clock", None
+              if now - at >= timedelta(minutes=20):
+                  return "stale", None
+              return ("healthy", at) if payload["enabled"] else ("disabled", None)
+
+
+          def current_issue(call):
+              for page in range(1, 21):
+                  items = call("GET", "issues?state=open&per_page=100&page=" + str(page))
+                  if not isinstance(items, list):
+                      raise RuntimeError("invalid issues response")
+                  for item in items:
+                      if ("pull_request" not in item and item.get("title") == TITLE
+                              and (item.get("user") or {}).get("login") == BOT
+                              and (item.get("body") or "").startswith(MARK)
+                              and type(item.get("number")) is int):
+                          return item
+                  if len(items) < 100:
+                      return None
+              raise RuntimeError("incomplete issues listing")
+
+
+          def check(call, now, publish, pause):
+              for attempt in range(2):
+                  try:
+                      status, at = state(call("GET", SOURCE), now)
+                  except (RuntimeError, ValueError, OSError, subprocess.TimeoutExpired):
+                      status, at = "unavailable", None
+                  if status == "healthy" or attempt:
+                      break
+                  pause(10)
+              if not publish:
+                  return status, "preview"
+              issue = current_issue(call)
+              if status != "healthy" and issue is None:
+                  made = call("POST", "issues", {"title": TITLE, "body": BODY})
+                  if type(made.get("number")) is not int:
+                      raise RuntimeError("issue creation not confirmed")
+                  return status, "opened"
+              if status == "healthy" and issue and at > stamp(issue["created_at"]):
+                  changed = call("PATCH", "issues/" + str(issue["number"]), {"state": "closed"})
+                  if changed.get("state") != "closed":
+                      raise RuntimeError("recovery not confirmed")
+                  return status, "closed"
+              return status, "unchanged"
+
+
+          if __name__ == "__main__":
+              scheduled = (os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+                           and os.environ.get("GITHUB_REPOSITORY") == REPO
+                           and os.environ.get("GITHUB_REF") == "refs/heads/main")
+              try:
+                  status, action = check(api, datetime.now(timezone.utc), scheduled, time.sleep)
+              except Exception:
+                  raise SystemExit("Heartbeat monitor failed. Check API access and issue permissions.") from None
+              print("Heartbeat check:", status, "Issue:", action)
