@@ -15,7 +15,6 @@ are one day per call, like fetch.py, because Finnhub's per-call cap is undocumen
 Prints `backlog=<n>` (days still incomplete) for the workflow to decide on chaining.
 """
 
-import io
 import json
 import os
 import time
@@ -30,6 +29,8 @@ import re
 
 import pandas as pd
 from huggingface_hub import CommitOperationAdd, CommitOperationDelete, HfApi, hf_hub_download
+
+from membership import latest_members
 
 WINDOW, KEEP = 91, 121                           # dashboard window; fetch.py keeps window + 30 days
 REPO_NAME = "fund-news-archive"
@@ -61,12 +62,8 @@ if now.weekday() == 2:                           # Wednesday: Finnhub belongs to
     t_end = min(t_end, datetime(now.year, now.month, now.day, 22, 10, tzinfo=timezone.utc).timestamp())
 os.makedirs(os.path.join(LOCAL, "days"), exist_ok=True)
 
-# universe: the latest S&P 500 membership (same source as the screen desk)
-url = ("https://raw.githubusercontent.com/fja05680/sp500/master/"
-       "S%26P%20500%20Historical%20Components%20%26%20Changes%20(Updated).csv")
-with urllib.request.urlopen(url, timeout=60) as r:
-    mem = pd.read_csv(io.BytesIO(r.read()), parse_dates=["date"])
-universe = sorted(mem.iloc[-1].tickers.split(","))
+# universe: the latest S&P 500 membership (same source as the screen desk, with its checked-in copy as fallback)
+universe, universe_source = latest_members()
 
 files = set(hf(api.list_repo_files, repo, repo_type="dataset"))
 man = json.load(open(hf(hf_hub_download, repo, "manifest.json", repo_type="dataset", local_dir=LOCAL))) \
@@ -148,6 +145,7 @@ def push(msg):
            for d in sorted(changed) if os.path.exists(os.path.join(LOCAL, "days", f"{d}.parquet"))]
     ops += [CommitOperationDelete(f"days/{d}.parquet") for d in deleted if f"days/{d}.parquet" in files]
     man["updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    man["universe_source"] = universe_source
     json.dump(man, open(os.path.join(LOCAL, "manifest.json"), "w"), indent=0, sort_keys=True)
     ops.append(CommitOperationAdd("manifest.json", os.path.join(LOCAL, "manifest.json")))
     hf(api.create_commit, repo, repo_type="dataset", operations=ops, commit_message=msg)
