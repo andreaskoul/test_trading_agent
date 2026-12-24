@@ -1,0 +1,402 @@
+{
+ "asof": "2026-12-23",
+ "status": "ok",
+ "error": null,
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "provider": "Fireworks",
+  "usage": {
+   "prompt_tokens": 41925,
+   "completion_tokens": 61838,
+   "total_tokens": 103763,
+   "cost": 0.065087325,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.065087325,
+    "upstream_inference_prompt_cost": 0.009433125,
+    "upstream_inference_completions_cost": 0.0556542
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 45519,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "raw": "{\"long_ideas\":[{\"ticker\":\"DRI\",\"hypothesis\":\"Uber partnership and 8% dividend raise highlight delivery growth and capital returns; attention spike suggests next-week catalyst.\"},{\"ticker\":\"CCL\",\"hypothesis\":\"33% dividend raise and CEO pricing message signal strong cruise demand; positive momentum with high attention.\"},{\"ticker\":\"JBL\",\"hypothesis\":\"AI outlook drove Arista and Jabil higher; momentum and attention suggest continued upside.\"},{\"ticker\":\"VST\",\"hypothesis\":\"Amazon nuclear power deal highlights AI/data-center power demand; stock up 13.5% on catalyst.\"},{\"ticker\":\"COF\",\"hypothesis\":\"Capital One's $993M Cars.com deal expands auto search; headline suggests strategic catalyst.\"},{\"ticker\":\"TT\",\"hypothesis\":\"$6.75B data center cooling acquisition expands HVAC growth; high attention on deal.\"},{\"ticker\":\"SLB\",\"hypothesis\":\"Three-year Venezuela well intervention program provides new revenue catalyst; up 10.7% week.\"},{\"ticker\":\"UBER\",\"hypothesis\":\"Darden partnership expands delivery reach; high news flow and positive momentum.\"},{\"ticker\":\"MAS\",\"hypothesis\":\"$725M Liquid Nails deal sharpens focus and may drive margin growth in 2027.\"},{\"ticker\":\"VTRS\",\"hypothesis\":\"FDA approval for non-opioid Kladglo and Lipitor growth strengthen bull case.\"},{\"ticker\":\"NUE\",\"hypothesis\":\"Goldman Sachs flags steel opportunity; stock up 12.5% week on analyst catalyst.\"},{\"ticker\":\"CDNS\",\"hypothesis\":\"Worst day since 2008 on chip bill may be overreaction; reversal candidate with high attention.\"}],\"short_ideas\":[{\"ticker\":\"LEN\",\"hypothesis\":\"Homebuilder worst year since 2008; down 9.5% week on housing sales lull, continued weakness likely.\"},{\"ticker\":\"NKE\",\"hypothesis\":\"Turnaround estimates keep falling; high news flow and 48% below high signal further downside.\"},{\"ticker\":\"GIS\",\"hypothesis\":\"Fair value cut on costs and volume pressure; negative analyst catalyst with high attention.\"},{\"ticker\":\"KLAC\",\"hypothesis\":\"China export restrictions pressured Q3; geopolitical friction may continue to weigh.\"},{\"ticker\":\"HAS\",\"hypothesis\":\"S&P 500's worst stock Monday and downgraded; toy price and retail concerns persist.\"},{\"ticker\":\"LRCX\",\"hypothesis\":\"Mizuho target cut and lower China sales before export bill; negative semiconductor equipment catalyst.\"},{\"ticker\":\"ALL\",\"hypothesis\":\"Cyberattack and softening P&C pricing threaten peak profits; negative news catalyst.\"},{\"ticker\":\"GM\",\"hypothesis\":\"CFO sold more than a third of his stock since November; insider selling signals caution.\"},{\"ticker\":\"AMAT\",\"hypothesis\":\"Stock fall and China export restrictions pressure semiconductor equipment; negative momentum.\"},{\"ticker\":\"TAP\",\"hypothesis\":\"Zacks Bear of the Day; weak beverage demand and payout growth lag peers.\"},{\"ticker\":\"SYY\",\"hypothesis\":\"Jetro acquisition won't fix business; Sell rating suggests further downside.\"},{\"ticker\":\"FICO\",\"hypothesis\":\"Mortgage scoring policy shift weighs; worst year since 2008, large move may continue.\"}],\"themes\":[\"AI data-center power demand lifts utilities, cooling, and electrical equipment.\",\"China export curbs pressure semiconductor equipment and chip stocks.\",\"Homebuilder weakness persists on weak housing demand and high rates.\",\"M&A and FDA approvals drive idiosyncratic single-stock catalysts.\",\"Consumer staples face margin pressure and dividend safety questions.\"]}"
+ },
+ "llm": {
+  "long_ideas": [
+   {
+    "ticker": "DRI",
+    "hypothesis": "Uber partnership and 8% dividend raise highlight delivery growth and capital returns; attention spike suggests next-week catalyst."
+   },
+   {
+    "ticker": "CCL",
+    "hypothesis": "33% dividend raise and CEO pricing message signal strong cruise demand; positive momentum with high attention."
+   },
+   {
+    "ticker": "JBL",
+    "hypothesis": "AI outlook drove Arista and Jabil higher; momentum and attention suggest continued upside."
+   },
+   {
+    "ticker": "VST",
+    "hypothesis": "Amazon nuclear power deal highlights AI/data-center power demand; stock up 13.5% on catalyst."
+   },
+   {
+    "ticker": "COF",
+    "hypothesis": "Capital One's $993M Cars.com deal expands auto search; headline suggests strategic catalyst."
+   },
+   {
+    "ticker": "TT",
+    "hypothesis": "$6.75B data center cooling acquisition expands HVAC growth; high attention on deal."
+   },
+   {
+    "ticker": "SLB",
+    "hypothesis": "Three-year Venezuela well intervention program provides new revenue catalyst; up 10.7% week."
+   },
+   {
+    "ticker": "UBER",
+    "hypothesis": "Darden partnership expands delivery reach; high news flow and positive momentum."
+   },
+   {
+    "ticker": "MAS",
+    "hypothesis": "$725M Liquid Nails deal sharpens focus and may drive margin growth in 2027."
+   },
+   {
+    "ticker": "VTRS",
+    "hypothesis": "FDA approval for non-opioid Kladglo and Lipitor growth strengthen bull case."
+   },
+   {
+    "ticker": "NUE",
+    "hypothesis": "Goldman Sachs flags steel opportunity; stock up 12.5% week on analyst catalyst."
+   },
+   {
+    "ticker": "CDNS",
+    "hypothesis": "Worst day since 2008 on chip bill may be overreaction; reversal candidate with high attention."
+   }
+  ],
+  "short_ideas": [
+   {
+    "ticker": "LEN",
+    "hypothesis": "Homebuilder worst year since 2008; down 9.5% week on housing sales lull, continued weakness likely."
+   },
+   {
+    "ticker": "NKE",
+    "hypothesis": "Turnaround estimates keep falling; high news flow and 48% below high signal further downside."
+   },
+   {
+    "ticker": "GIS",
+    "hypothesis": "Fair value cut on costs and volume pressure; negative analyst catalyst with high attention."
+   },
+   {
+    "ticker": "KLAC",
+    "hypothesis": "China export restrictions pressured Q3; geopolitical friction may continue to weigh."
+   },
+   {
+    "ticker": "HAS",
+    "hypothesis": "S&P 500's worst stock Monday and downgraded; toy price and retail concerns persist."
+   },
+   {
+    "ticker": "LRCX",
+    "hypothesis": "Mizuho target cut and lower China sales before export bill; negative semiconductor equipment catalyst."
+   },
+   {
+    "ticker": "ALL",
+    "hypothesis": "Cyberattack and softening P&C pricing threaten peak profits; negative news catalyst."
+   },
+   {
+    "ticker": "GM",
+    "hypothesis": "CFO sold more than a third of his stock since November; insider selling signals caution."
+   },
+   {
+    "ticker": "AMAT",
+    "hypothesis": "Stock fall and China export restrictions pressure semiconductor equipment; negative momentum."
+   },
+   {
+    "ticker": "TAP",
+    "hypothesis": "Zacks Bear of the Day; weak beverage demand and payout growth lag peers."
+   },
+   {
+    "ticker": "SYY",
+    "hypothesis": "Jetro acquisition won't fix business; Sell rating suggests further downside."
+   },
+   {
+    "ticker": "FICO",
+    "hypothesis": "Mortgage scoring policy shift weighs; worst year since 2008, large move may continue."
+   }
+  ],
+  "themes": [
+   "AI data-center power demand lifts utilities, cooling, and electrical equipment.",
+   "China export curbs pressure semiconductor equipment and chip stocks.",
+   "Homebuilder weakness persists on weak housing demand and high rates.",
+   "M&A and FDA approvals drive idiosyncratic single-stock catalysts.",
+   "Consumer staples face margin pressure and dividend safety questions."
+  ]
+ },
+ "core": [
+  "NVDA",
+  "AAPL",
+  "MSFT",
+  "GOOGL",
+  "AMZN",
+  "META",
+  "AVGO",
+  "TSLA",
+  "AMD",
+  "INTC",
+  "TSM",
+  "JPM",
+  "LLY",
+  "WMT",
+  "BRK.B",
+  "ORCL",
+  "CRM",
+  "NFLX",
+  "BA",
+  "XOM"
+ ],
+ "nominated": [
+  "DRI",
+  "CCL",
+  "JBL",
+  "VST",
+  "COF",
+  "TT",
+  "SLB",
+  "UBER",
+  "MAS",
+  "VTRS",
+  "NUE",
+  "CDNS",
+  "LEN",
+  "NKE",
+  "GIS",
+  "KLAC",
+  "HAS",
+  "LRCX",
+  "ALL",
+  "GM",
+  "AMAT",
+  "TAP",
+  "SYY",
+  "FICO"
+ ],
+ "rule_based": [
+  "LEN",
+  "TER",
+  "CDNS",
+  "CIEN",
+  "SNDK",
+  "FICO",
+  "VLO",
+  "NUE",
+  "FTNT",
+  "NTAP",
+  "GE",
+  "CSCO",
+  "BRK.B",
+  "DRI",
+  "PAYX",
+  "NDSN",
+  "LEN",
+  "CCL"
+ ],
+ "coverage": [
+  "NVDA",
+  "AAPL",
+  "MSFT",
+  "GOOGL",
+  "AMZN",
+  "META",
+  "AVGO",
+  "TSLA",
+  "AMD",
+  "INTC",
+  "TSM",
+  "JPM",
+  "LLY",
+  "WMT",
+  "BRK.B",
+  "ORCL",
+  "CRM",
+  "NFLX",
+  "BA",
+  "XOM",
+  "DRI",
+  "CCL",
+  "JBL",
+  "VST",
+  "COF",
+  "TT",
+  "SLB",
+  "UBER",
+  "MAS",
+  "VTRS",
+  "NUE",
+  "CDNS",
+  "LEN",
+  "NKE",
+  "GIS",
+  "KLAC",
+  "HAS",
+  "LRCX",
+  "ALL",
+  "GM",
+  "AMAT",
+  "TAP",
+  "SYY",
+  "FICO",
+  "TER"
+ ],
+ "why": {
+  "NVDA": [
+   "core"
+  ],
+  "AAPL": [
+   "core"
+  ],
+  "MSFT": [
+   "core"
+  ],
+  "GOOGL": [
+   "core"
+  ],
+  "AMZN": [
+   "core"
+  ],
+  "META": [
+   "core"
+  ],
+  "AVGO": [
+   "core"
+  ],
+  "TSLA": [
+   "core"
+  ],
+  "AMD": [
+   "core"
+  ],
+  "INTC": [
+   "core"
+  ],
+  "TSM": [
+   "core"
+  ],
+  "JPM": [
+   "core"
+  ],
+  "LLY": [
+   "core"
+  ],
+  "WMT": [
+   "core"
+  ],
+  "BRK.B": [
+   "core",
+   "rule"
+  ],
+  "ORCL": [
+   "core"
+  ],
+  "CRM": [
+   "core"
+  ],
+  "NFLX": [
+   "core"
+  ],
+  "BA": [
+   "core"
+  ],
+  "XOM": [
+   "core"
+  ],
+  "DRI": [
+   "nominated",
+   "rule"
+  ],
+  "CCL": [
+   "nominated",
+   "rule"
+  ],
+  "JBL": [
+   "nominated"
+  ],
+  "VST": [
+   "nominated"
+  ],
+  "COF": [
+   "nominated"
+  ],
+  "TT": [
+   "nominated"
+  ],
+  "SLB": [
+   "nominated"
+  ],
+  "UBER": [
+   "nominated"
+  ],
+  "MAS": [
+   "nominated"
+  ],
+  "VTRS": [
+   "nominated"
+  ],
+  "NUE": [
+   "nominated",
+   "rule"
+  ],
+  "CDNS": [
+   "nominated",
+   "rule"
+  ],
+  "LEN": [
+   "nominated",
+   "rule"
+  ],
+  "NKE": [
+   "nominated"
+  ],
+  "GIS": [
+   "nominated"
+  ],
+  "KLAC": [
+   "nominated"
+  ],
+  "HAS": [
+   "nominated"
+  ],
+  "LRCX": [
+   "nominated"
+  ],
+  "ALL": [
+   "nominated"
+  ],
+  "GM": [
+   "nominated"
+  ],
+  "AMAT": [
+   "nominated"
+  ],
+  "TAP": [
+   "nominated"
+  ],
+  "SYY": [
+   "nominated"
+  ],
+  "FICO": [
+   "nominated",
+   "rule"
+  ],
+  "TER": [
+   "rule"
+  ]
+ },
+ "prompt_chars": 116895
+}
