@@ -904,11 +904,11 @@
 {
 "date": "2026-12-23",
 "nav": 99215.44239966798,
-"pnl_lots": -158.72137457825386,
-"pnl_hedge": -71.71442431026038,
+"pnl_lots": -158.7213745782538,
+"pnl_hedge": -71.71442431025963,
 "cash_income": 11.578702500921606,
 "cost": 0.0,
-"r_gross": -0.002317467916567917,
+"r_gross": -0.0023174679165679094,
 "r_cost": 0.0,
 "r_cash": 0.00011644575925615,
 "n_long": 10,
@@ -917,6 +917,23 @@
 "hedge": -0.09248507918907856,
 "net_beta": 0.08882321616976657,
 "traded": false
+},
+{
+"date": "2026-12-24",
+"nav": 99177.9088511157,
+"pnl_lots": 44.0602268625806,
+"pnl_hedge": -72.3391144174924,
+"cash_income": 11.580098377834217,
+"cost": 20.834759375197535,
+"r_gross": -0.0002850250613306385,
+"r_cost": 0.0002099951264770781,
+"r_cash": 0.00011671669346780001,
+"n_long": 10,
+"n_short": 10,
+"stock_gross": 0.6547507203894779,
+"hedge": -0.07370264734094496,
+"net_beta": 0.0187428670696783,
+"traded": true
 }
 ],
 "lots": [
@@ -942,9 +959,9 @@
 "driving_event": "Q3 2026 earnings beat, revenue +10.6%, FY profit guidance floor raised",
 "report_session": "2027-02-05",
 "news_session": "2026-10-28",
-"n": 9457.780706107149,
-"R": 0.23014189703218063,
-"days": 38,
+"n": 7176.160814921368,
+"R": 0.23797100902854973,
+"days": 39,
 "e": [
 0.02672155,
 -0.01525358,
@@ -983,84 +1000,16 @@
 -0.00152911,
 -0.00798384,
 0.00504308,
-0.00337567
+0.00337567,
+0.00782911
 ],
-"news_until": 1798058400,
+"news_until": 1798134000,
 "increased": true,
 "H0": 37,
 "ext": 1,
 "stop_R": 0.12424850593120425,
 "target_R": 0.37985133401467774,
-"ext_pnl": 76.7620827026633
-},
-{
-"id": "2026-10-28|BSX",
-"ticker": "BSX",
-"side": -1,
-"w0": -0.06,
-"beta": 0.4237163959,
-"sigma_e": 0.02276843865272232,
-"H": 63,
-"W": 0.18071887924900135,
-"kill_conditions": [
-"Boston Scientific raises or restores its FY2026 guidance",
-"Company reports cyberattack impact resolved with no Q4 revenue hit",
-"Q4 organic revenue grows instead of declining 1% to 3%"
-],
-"first_reported": "2026-10-28",
-"score": -2,
-"cohort": "2026-10-28",
-"entry_day": "2026-10-29",
-"entry_close_ts": 1793302800,
-"driving_event": "Boston Scientific cuts FY26 guidance a third time after cyberattack, Q4 outlook below consensus",
-"structural": true,
-"report_session": "2027-02-03",
-"news_session": "2026-10-28",
-"n": -9792.167268609714,
-"R": -0.11113317729298702,
-"days": 38,
-"e": [
-0.00911945,
--0.05777049,
-0.0197694,
--0.04633458,
-0.00707055,
-0.04366246,
--0.01968072,
--0.01700686,
--0.00403168,
-0.01910703,
--0.00470644,
-0.00655999,
-0.01080599,
--0.015472,
-0.00657926,
-0.00806918,
-0.01161356,
--0.04481834,
--0.02342823,
-0.00398859,
-0.0126209,
-0.01425817,
-0.0050806,
--4.33e-05,
--0.02609069,
-0.0130837,
-0.00483313,
-0.00476637,
-0.01379026,
--0.0279481,
--0.03201959,
--0.01623311,
-0.00335006,
-0.02208753,
-0.01353833,
--0.00939267,
--0.00841754,
--0.01149334
-],
-"news_until": 1798058400,
-"increased": true
+"ext_pnl": 195.10900485255382
 },
 {
 "id": "2026-11-11|FOX",
@@ -1085,9 +1034,9 @@
 "structural": true,
 "report_session": "2027-02-02",
 "news_session": "2026-11-06",
-"n": 4540.968089412519,
-"R": 0.12001865604376319,
-"days": 28,
+"n": 3448.9477817005145,
+"R": 0.13304180372205085,
+"days": 29,
 "e": [
 0.04288343,
 0.00465833,
@@ -1116,9 +1065,10 @@
 -0.00487209,
 0.04562949,
 0.02143315,
--0.00939537
+-0.00939537,
+0.01302315
 ],
-"news_until": 1798058400
+"news_until": 1798134000
 },
 {
 "id": "2026-11-18|PANW",
@@ -1143,9 +1093,9 @@
 "structural": true,
 "report_session": "2027-02-16",
 "news_session": "2026-11-16",
-"n": 8903.776441539665,
-"R": 0.2988913026561546,
-"days": 23,
+"n": 6726.744010369441,
+"R": 0.29809001916326433,
+"days": 24,
 "e": [
 -0.00674597,
 -0.02765549,
@@ -1169,9 +1119,10 @@
 0.02813521,
 0.00510002,
 0.00383872,
--0.00200547
+-0.00200547,
+-0.00080128
 ],
-"news_until": 1798058400,
+"news_until": 1798134000,
 "increased": true
 },
 {
@@ -1197,9 +1148,9 @@
 "structural": true,
 "report_session": "2027-02-01",
 "news_session": "2026-11-17",
-"n": 3475.3397795428095,
-"R": 0.10175073304305601,
-"days": 23,
+"n": 2628.6901353220683,
+"R": 0.10582594579539414,
+"days": 24,
 "e": [
 0.0078172,
 -0.01511772,
@@ -1223,9 +1174,10 @@
 0.01092771,
 0.00834579,
 0.013649,
-0.01533613
+0.01533613,
+0.00407521
 ],
-"news_until": 1798058400,
+"news_until": 1798134000,
 "increased": true
 },
 {
@@ -1251,9 +1203,9 @@
 "structural": true,
 "report_session": "2027-02-09",
 "news_session": "2026-11-17",
-"n": -2145.7383656542706,
-"R": 0.019709521441255335,
-"days": 23,
+"n": -2175.2172516961555,
+"R": 0.009366232873095789,
+"days": 24,
 "e": [
 -0.02567206,
 0.03499777,
@@ -1277,9 +1229,10 @@
 -0.00309203,
 0.00115581,
 -0.00239513,
-0.00124497
+0.00124497,
+-0.01034329
 ],
-"news_until": 1798058400,
+"news_until": 1798134000,
 "increased": true,
 "reduced": true
 },
@@ -1306,9 +1259,9 @@
 "structural": true,
 "report_session": "2027-01-26",
 "news_session": "2026-11-24",
-"n": 4047.995275031991,
-"R": -0.04606334221339663,
-"days": 18,
+"n": 3050.8750564860984,
+"R": -0.047554398827172356,
+"days": 19,
 "e": [
 0.01628837,
 0.00654941,
@@ -1327,35 +1280,36 @@
 0.01243179,
 0.02533713,
 0.00280662,
--0.00681875
+-0.00681875,
+-0.00149106
 ],
-"news_until": 1798058400,
+"news_until": 1798134000,
 "increased": true
 },
 {
 "id": "2026-11-25|NVDA",
 "ticker": "NVDA",
 "side": -1,
-"w0": -0.07,
+"w0": -0.02741098547813082,
 "beta": 1.7165153522,
 "sigma_e": 0.050036820160179664,
 "H": 27,
 "W": 0.14152549937709918,
 "kill_conditions": [
-"NY AG and DOJ close Nvidia probes without charges or fines",
-"Nvidia files its delayed 10-Q and confirms no material weaknesses",
-"Nvidia resumes compliant AI chip shipments to China"
+"S&P upgrades Nvidia rating or revises outlook to stable/positive",
+"Senate export-control bill fails or is vetoed",
+"Nvidia resumes China AI chip shipments with U.S. approval"
 ],
-"first_reported": "2026-12-16",
+"first_reported": "2026-12-19",
 "score": -1,
 "cohort": "2026-11-25",
 "entry_day": "2026-11-27",
 "entry_close_ts": 1795801200,
 "driving_event": "SEC accounting probe, California AG subpoena, congressional China-chip scrutiny create governance overhang",
 "news_session": "2026-11-20",
-"n": -5418.841599245313,
-"R": 0.06928950126633408,
-"days": 18,
+"n": -2719.7054588169317,
+"R": 0.07557794510732646,
+"days": 19,
 "e": [
 -0.00284727,
 -0.01265094,
@@ -1374,15 +1328,17 @@
 0.00031805,
 0.00809384,
 0.03950294,
--0.03005709
+-0.03005709,
+0.00628844
 ],
-"news_until": 1798058400,
+"news_until": 1798134000,
 "H0": 8,
 "ext": 2,
 "stop_R": -0.026243018312563815,
 "target_R": 0.35396410813182266,
-"ext_pnl": -405.58765712486866,
-"increased": true
+"ext_pnl": -446.20987657244154,
+"increased": true,
+"reduced": true
 },
 {
 "id": "2026-12-02|WMT",
@@ -1407,9 +1363,9 @@
 "structural": true,
 "report_session": "2027-02-19",
 "news_session": "2026-11-19",
-"n": 4332.061137696483,
-"R": -0.018398447395104565,
-"days": 14,
+"n": 3283.4077013722995,
+"R": -0.010201069304334873,
+"days": 15,
 "e": [
 0.01109956,
 -0.00478499,
@@ -1424,9 +1380,10 @@
 0.00851947,
 -0.00300253,
 0.01188453,
-0.00050914
+0.00050914,
+0.00819738
 ],
-"news_until": 1798058400,
+"news_until": 1798134000,
 "increased": true
 },
 {
@@ -1450,9 +1407,9 @@
 "entry_close_ts": 1796330400,
 "driving_event": "Roth downgrades Target to Sell, says tariff refunds overstate earnings",
 "news_session": "2026-12-02",
-"n": -1433.2372282153633,
-"R": 0.08819782115808875,
-"days": 14,
+"n": -1411.4335070554064,
+"R": 0.10819487260587568,
+"days": 15,
 "e": [
 -0.0141711,
 -0.01630242,
@@ -1467,9 +1424,10 @@
 -0.0133397,
 0.04920734,
 -0.01141495,
-0.00633645
+0.00633645,
+0.01999705
 ],
-"news_until": 1798058400,
+"news_until": 1798134000,
 "reduced": true
 },
 {
@@ -1493,9 +1451,9 @@
 "entry_close_ts": 1796330400,
 "driving_event": "OpenAI countersues Apple over trade secrets, adding to Burry short and Buffett death",
 "news_session": "2026-12-02",
-"n": -2564.242683978833,
-"R": 0.010181392962701805,
-"days": 14,
+"n": -2588.505004149646,
+"R": 0.0064986649626637355,
+"days": 15,
 "e": [
 -0.00818255,
 -0.01736702,
@@ -1510,9 +1468,10 @@
 -0.01663924,
 -0.00846106,
 -0.00141175,
-0.00316844
+0.00316844,
+-0.00368273
 ],
-"news_until": 1798058400
+"news_until": 1798134000
 },
 {
 "id": "2026-12-16|APP",
@@ -1536,85 +1495,17 @@
 "driving_event": "AppLovin's $1.5B binding cash offer for Criteo at $27.50 per share",
 "report_session": "2027-02-10",
 "news_session": "2026-12-16",
-"n": 3147.927778656988,
-"R": 0.07266048366751635,
-"days": 4,
+"n": 2402.600638836721,
+"R": 0.08158924210883786,
+"days": 5,
 "e": [
 0.07465252,
 0.0022595,
 0.00749207,
--0.0117436
+-0.0117436,
+0.00892876
 ],
-"news_until": 1798058400
-},
-{
-"id": "2026-12-16|CIEN",
-"ticker": "CIEN",
-"side": 1,
-"w0": 0.026591032642776756,
-"beta": 1.9117525199,
-"sigma_e": 0.05034677914325031,
-"H": 51,
-"W": 0.359547919859176,
-"kill_conditions": [
-"Ciena cuts or withdraws its FY27 revenue or margin guidance",
-"Company reports a further inventory write-down or renewed gross margin contraction",
-"A major hyperscale/AI customer cuts or delays orders, shrinking backlog"
-],
-"first_reported": "2026-12-10",
-"score": 1,
-"cohort": "2026-12-16",
-"entry_day": "2026-12-17",
-"entry_close_ts": 1797540000,
-"driving_event": "Q4 revenue beat and raised FY27 outlook with record AI-driven backlog",
-"structural": true,
-"report_session": "2027-03-03",
-"news_session": "2026-12-10",
-"n": 2409.093320332989,
-"R": -0.126122816472793,
-"days": 4,
-"e": [
--0.04375122,
--0.00989714,
--0.06631386,
--0.00616059
-],
-"news_until": 1798058400
-},
-{
-"id": "2026-12-16|AVGO",
-"ticker": "AVGO",
-"side": 1,
-"w0": 0.02417366603888796,
-"beta": 1.5937735072,
-"sigma_e": 0.031960388189991674,
-"H": 50,
-"W": 0.2259940721849756,
-"kill_conditions": [
-"Broadcom cuts FY27 AI revenue outlook or guides below $125B",
-"US imposes fresh AI chip export restrictions on China",
-"Broadcom reports AI semiconductor revenue growth decelerating or major order cancellation"
-],
-"first_reported": "2026-12-15",
-"score": 1,
-"cohort": "2026-12-16",
-"entry_day": "2026-12-17",
-"entry_close_ts": 1797540000,
-"driving_event": "Broadcom Q4 earnings beat and raised FY27 AI revenue outlook to $125B",
-"structural": true,
-"report_session": "2027-03-02",
-"news_session": "2026-12-15",
-"n": 1223.6495546441945,
-"R": -0.009231239379302482,
-"days": 4,
-"e": [
--0.01840568,
-0.01527436,
--0.02108209,
-0.01498216
-],
-"news_until": 1798058400,
-"reduced": true
+"news_until": 1798134000
 },
 {
 "id": "2026-12-16|TSLA",
@@ -1639,16 +1530,17 @@
 "structural": true,
 "report_session": "2027-01-27",
 "news_session": "2026-12-15",
-"n": 3624.120641478247,
-"R": 0.009146818034086934,
-"days": 4,
+"n": 2715.181666440658,
+"R": -0.004567800788573204,
+"days": 5,
 "e": [
 0.02268349,
 -0.01342758,
 0.0075833,
--0.0076924
+-0.0076924,
+-0.01371462
 ],
-"news_until": 1798058400,
+"news_until": 1798134000,
 "increased": true
 },
 {
@@ -1673,16 +1565,17 @@
 "driving_event": "Nscale pauses 2GW Anthropic data-center project, threatening Caterpillar's AI power backlog",
 "report_session": "2027-02-02",
 "news_session": "2026-12-11",
-"n": -3038.0501858158746,
-"R": 0.00691963291047169,
-"days": 4,
+"n": -3050.380607784227,
+"R": 0.014578668824804682,
+"days": 5,
 "e": [
 0.0193787,
 -0.00973009,
 0.00659658,
--0.00932556
+-0.00932556,
+0.00765904
 ],
-"news_until": 1798058400
+"news_until": 1798134000
 },
 {
 "id": "2026-12-16|MO",
@@ -1705,23 +1598,24 @@
 "entry_close_ts": 1797540000,
 "driving_event": "Altria and Japan Tobacco's joint takeover bid for Imperial Brands",
 "news_session": "2026-12-11",
-"n": -4155.027272022675,
-"R": -0.009900056352353857,
-"days": 4,
+"n": -4186.934939476708,
+"R": -0.01621481614175728,
+"days": 5,
 "e": [
 -0.00575856,
 0.00869676,
 -0.00857338,
--0.00426487
+-0.00426487,
+-0.00631476
 ],
-"news_until": 1798058400,
+"news_until": 1798134000,
 "increased": true,
 "H0": 3,
 "ext": 1,
 "stop_R": -0.056404640646026266,
 "target_R": 0.23246213920171993,
 "held_for_report": true,
-"ext_pnl": -23.2547406868374
+"ext_pnl": -55.16240814087033
 },
 {
 "id": "2026-12-16|ADBE",
@@ -1746,16 +1640,17 @@
 "structural": true,
 "report_session": "2027-03-10",
 "news_session": "2026-12-10",
-"n": -2241.9498578675475,
-"R": 0.0012367477747390158,
-"days": 4,
+"n": -2288.306374971607,
+"R": -0.014820099054880704,
+"days": 5,
 "e": [
 -0.0043822,
 0.01538743,
 -0.01841597,
-0.00864749
+0.00864749,
+-0.01605685
 ],
-"news_until": 1798058400
+"news_until": 1798134000
 },
 {
 "id": "2026-12-16|NOW",
@@ -1778,16 +1673,125 @@
 "entry_close_ts": 1797540000,
 "driving_event": "Securities class action over cRPO disclosure adds legal overhang",
 "news_session": "2026-12-14",
-"n": -2038.1833927577181,
-"R": 0.03307122769970569,
-"days": 4,
+"n": -2095.089640147726,
+"R": 0.011504545074787237,
+"days": 5,
 "e": [
 0.0074839,
 0.01585366,
 -0.00700738,
-0.01674105
+0.01674105,
+-0.02156668
 ],
-"news_until": 1798058400
+"news_until": 1798134000
+},
+{
+"id": "2026-12-23|TT",
+"ticker": "TT",
+"side": 1,
+"w0": 0.022485885233579864,
+"beta": 1.0965218663,
+"sigma_e": 0.014521398948549126,
+"H": 21,
+"W": 0.06654540987837851,
+"kill_conditions": [
+"Trane terminates or fails to close Baltimore Aircoil acquisition",
+"Trane cuts FY guidance or reports backlog decline YoY",
+"Data-center cooling demand slows or major order cancellations"
+],
+"first_reported": "2026-12-21",
+"score": 1,
+"cohort": "2026-12-23",
+"entry_day": "2026-12-24",
+"entry_close_ts": 1798134000,
+"driving_event": "Trane announces $6.75B Baltimore Aircoil acquisition",
+"structural": true,
+"report_session": "2027-01-26",
+"news_session": "2026-12-21",
+"n": 2231.039262156014,
+"R": 0.0,
+"days": 0
+},
+{
+"id": "2026-12-23|VST",
+"ticker": "VST",
+"side": 1,
+"w0": 0.020612061464114876,
+"beta": 1.2215477257,
+"sigma_e": 0.03238005798490118,
+"H": 42,
+"W": 0.20984675959955548,
+"kill_conditions": [
+"Amazon or X-Energy terminates the 20-year PPA/JDA for the 960 MW Beaver Valley SMR project",
+"Vistra's Beaver Valley SMR project is cancelled or regulatory approval is denied",
+"Amazon cuts or withdraws its nuclear power purchase commitment"
+],
+"first_reported": "2026-12-20",
+"score": 1,
+"cohort": "2026-12-23",
+"entry_day": "2026-12-24",
+"entry_close_ts": 1798134000,
+"driving_event": "Amazon/X-Energy 20-year PPA and JDA for 960 MW SMRs at Vistra's Beaver Valley",
+"structural": true,
+"report_session": "2027-02-25",
+"news_session": "2026-12-21",
+"n": 2045.1193236430126,
+"R": 0.0,
+"days": 0
+},
+{
+"id": "2026-12-23|LEN",
+"ticker": "LEN",
+"side": -1,
+"w0": -0.04728,
+"beta": 0.744255454,
+"sigma_e": 0.0300836926016963,
+"H": 51,
+"W": 0.21484053758129817,
+"kill_conditions": [
+"Lennar raises FY2027 gross margin guidance above 11% or delivery targets",
+"Lennar reports orders or pending sales returning to year-over-year growth",
+"Analysts upgrade Lennar or raise price targets on improving demand"
+],
+"first_reported": "2026-12-17",
+"score": -2,
+"cohort": "2026-12-23",
+"entry_day": "2026-12-24",
+"entry_close_ts": 1798134000,
+"driving_event": "Lennar Q4 earnings miss and FY2027 guidance cut on housing downturn",
+"structural": true,
+"report_session": "2027-03-10",
+"news_session": "2026-12-17",
+"n": -4691.100004246657,
+"R": 0.0,
+"days": 0
+},
+{
+"id": "2026-12-23|NKE",
+"ticker": "NKE",
+"side": -1,
+"w0": -0.04053,
+"beta": 0.8508001263,
+"sigma_e": 0.024831561951650243,
+"H": 52,
+"W": 0.1790629397330712,
+"kill_conditions": [
+"Nike raises FY27 guidance or guides to revenue growth",
+"Nike reports Greater China revenue returning to growth",
+"Analysts upgrade NKE with materially higher price targets"
+],
+"first_reported": "2026-12-18",
+"score": -2,
+"cohort": "2026-12-23",
+"entry_day": "2026-12-24",
+"entry_close_ts": 1798134000,
+"driving_event": "Nike Q2 FY27 revenue miss, down 11%, Greater China -32%, weak FY27 guidance",
+"structural": true,
+"report_session": "2027-03-30",
+"news_session": "2026-12-18",
+"n": -4021.368087396721,
+"R": 0.0,
+"days": 0
 }
 ],
 "events": [
@@ -4735,6 +4739,194 @@
 "days_held": 3,
 "stop_R": -0.056404640646026266,
 "target_R": 0.23246213920171993
+},
+{
+"day": "2026-12-24",
+"id": "2026-10-28|BSX",
+"ticker": "BSX",
+"action": "news_reduce",
+"from": -9901.6,
+"to": 0.0,
+"R": -0.118968,
+"W": 0.180719,
+"days_held": 39
+},
+{
+"day": "2026-12-24",
+"id": "2026-12-16|CIEN",
+"ticker": "CIEN",
+"action": "capacity",
+"from": 2347.37,
+"to": 0.0,
+"R": -0.166816,
+"W": 0.359548,
+"days_held": 5
+},
+{
+"day": "2026-12-24",
+"id": "2026-12-16|AVGO",
+"ticker": "AVGO",
+"action": "news_exit",
+"from": 1219.76,
+"to": 0.0,
+"R": -0.024974,
+"W": 0.225994,
+"days_held": 5
+},
+{
+"day": "2026-12-24",
+"id": "2026-10-28|BIIB",
+"ticker": "BIIB",
+"action": "caps_rebalance",
+"from": 9577.33,
+"to": 7176.16,
+"R": 0.237971,
+"W": 0.126492,
+"days_held": 39,
+"stop_R": 0.12424850593120425,
+"target_R": 0.37985133401467774
+},
+{
+"day": "2026-12-24",
+"id": "2026-11-11|FOX",
+"ticker": "FOX",
+"action": "caps_rebalance",
+"from": 4619.86,
+"to": 3448.95,
+"R": 0.133042,
+"W": 0.158766,
+"days_held": 29
+},
+{
+"day": "2026-12-24",
+"id": "2026-11-18|PANW",
+"ticker": "PANW",
+"action": "caps_rebalance",
+"from": 8981.77,
+"to": 6726.74,
+"R": 0.29809,
+"W": 0.222642,
+"days_held": 24
+},
+{
+"day": "2026-12-24",
+"id": "2026-11-18|DIS",
+"ticker": "DIS",
+"action": "caps_rebalance",
+"from": 3509.59,
+"to": 2628.69,
+"R": 0.105826,
+"W": 0.113195,
+"days_held": 24
+},
+{
+"day": "2026-12-24",
+"id": "2026-11-25|BA",
+"ticker": "BA",
+"action": "caps_rebalance",
+"from": 4073.86,
+"to": 3050.88,
+"R": -0.047554,
+"W": 0.133975,
+"days_held": 19
+},
+{
+"day": "2026-12-24",
+"id": "2026-11-25|NVDA",
+"ticker": "NVDA",
+"action": "news_reduce",
+"from": -5458.09,
+"to": -2719.71,
+"R": 0.075578,
+"W": 0.141525,
+"days_held": 19,
+"stop_R": -0.026243018312563815,
+"target_R": 0.35396410813182266
+},
+{
+"day": "2026-12-24",
+"id": "2026-12-02|WMT",
+"ticker": "WMT",
+"action": "caps_rebalance",
+"from": 4379.82,
+"to": 3283.41,
+"R": -0.010201,
+"W": 0.106127,
+"days_held": 15
+},
+{
+"day": "2026-12-24",
+"id": "2026-12-16|APP",
+"ticker": "APP",
+"action": "caps_rebalance",
+"from": 3206.01,
+"to": 2402.6,
+"R": 0.081589,
+"W": 0.172777,
+"days_held": 5
+},
+{
+"day": "2026-12-24",
+"id": "2026-12-16|TSLA",
+"ticker": "TSLA",
+"action": "caps_rebalance",
+"from": 3619.52,
+"to": 2715.18,
+"R": -0.004568,
+"W": 0.136888,
+"days_held": 5
+},
+{
+"day": "2026-12-24",
+"id": "2026-12-23|TT",
+"ticker": "TT",
+"action": "entry",
+"from": 0.0,
+"to": 2231.04,
+"R": 0.0,
+"W": 0.066545,
+"days_held": 0
+},
+{
+"day": "2026-12-24",
+"id": "2026-12-23|VST",
+"ticker": "VST",
+"action": "entry",
+"from": 0.0,
+"to": 2045.12,
+"R": 0.0,
+"W": 0.209847,
+"days_held": 0
+},
+{
+"day": "2026-12-24",
+"id": "2026-12-23|LEN",
+"ticker": "LEN",
+"action": "entry",
+"from": 0.0,
+"to": -4691.1,
+"R": 0.0,
+"W": 0.214841,
+"days_held": 0
+},
+{
+"day": "2026-12-24",
+"id": "2026-12-23|NKE",
+"ticker": "NKE",
+"action": "entry",
+"from": 0.0,
+"to": -4021.37,
+"R": 0.0,
+"W": 0.179063,
+"days_held": 0
+},
+{
+"day": "2026-12-24",
+"id": "SPY",
+"ticker": "SPY",
+"action": "hedge",
+"from": -9248.29,
+"to": -7309.67
 }
 ],
 "cohorts": [
@@ -5992,5 +6184,5 @@
 "ext": 1
 }
 ],
-"updated": "2026-12-24T01:12:36+00:00"
+"updated": "2026-12-25T01:12:39+00:00"
 }

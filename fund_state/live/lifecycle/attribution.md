@@ -1,21 +1,21 @@
 # Decision ledger: what followed each decision
 
-Updated 2026-12-24T01:13:33+00:00. Reporting only. y = the position side x the stock's residual return after the decision's close; for exits, y > 0 means the stock kept moving the position's way after we left. t is clustered by week. Small samples: read n before the mean.
+Updated 2026-12-25T01:14:11+00:00. Reporting only. y = the position side x the stock's residual return after the decision's close; for exits, y > 0 means the stock kept moving the position's way after we left. t is clustered by week. Small samples: read n before the mean.
 
 ## 5 sessions after the decision
 
 | book | decision | news | n | weeks | mean bp | median bp | t | share > 0 |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| control | capacity | hard | 33 | 8 | -120 | -149 | -1.31 | 36% |
-| control | capacity | other | 7 | 5 | +203 | +46 | +1.15 | 57% |
-| control | capacity | soft | 2 | 2 | -227 | -227 |  | 50% |
+| control | capacity | hard | 35 | 9 | -112 | -149 | -1.28 | 37% |
+| control | capacity | other | 10 | 6 | +194 | +148 | +1.59 | 60% |
+| control | capacity | soft | 3 | 3 | -269 | -354 |  | 33% |
 | control | caps_rebalance | hard | 4 | 1 | -89 | +21 |  | 50% |
-| control | entry | hard | 88 | 10 | -92 | -87 | -0.95 | 45% |
-| control | entry | other | 24 | 7 | -36 | -38 | -0.34 | 46% |
-| control | entry | soft | 27 | 9 | -0 | +60 | -0.00 | 59% |
+| control | entry | hard | 97 | 11 | -121 | -107 | -1.30 | 43% |
+| control | entry | other | 26 | 8 | -92 | -38 | -0.81 | 46% |
+| control | entry | soft | 29 | 10 | -25 | +54 | -0.27 | 55% |
 | control | flip_close | hard | 4 | 3 | +539 | +481 |  | 100% |
 | control | flip_close | other | 2 | 2 | -60 | -60 |  | 50% |
-| control | flip_close | soft | 1 | 1 | +592 | +592 |  | 100% |
+| control | flip_close | soft | 2 | 2 | +551 | +551 |  | 100% |
 | control | horizon | hard | 37 | 8 | -105 | +34 | -0.72 | 54% |
 | control | horizon | other | 8 | 4 | -310 | -294 |  | 38% |
 | control | horizon | soft | 19 | 6 | -158 | -114 | -0.84 | 32% |
@@ -25,21 +25,21 @@ Updated 2026-12-24T01:13:33+00:00. Reporting only. y = the position side x the s
 | control | news_exit | hard | 7 | 6 | +16 | -65 | +0.09 | 29% |
 | control | news_exit | other | 2 | 2 | -537 | -537 |  | 0% |
 | control | news_exit | soft | 2 | 2 | -323 | -323 |  | 50% |
-| control | news_increase | hard | 42 | 10 | -40 | -27 | -0.50 | 50% |
+| control | news_increase | hard | 43 | 10 | -47 | -73 | -0.59 | 49% |
 | control | news_increase | other | 8 | 6 | +181 | +2 | +1.23 | 50% |
 | control | news_increase | soft | 7 | 6 | +388 | +342 | +2.42 | 86% |
-| control | news_reduce | hard | 14 | 8 | -141 | -82 | -0.65 | 50% |
+| control | news_reduce | hard | 15 | 8 | -25 | +32 | -0.10 | 53% |
 | control | news_reduce | other | 4 | 3 | +38 | +20 |  | 50% |
 | control | news_reduce | soft | 2 | 2 | +501 | +501 |  | 100% |
 | control | stop | other | 1 | 1 | +529 | +529 |  | 100% |
 | live | capacity | hard | 18 | 7 | +197 | +33 | +1.01 | 50% |
-| live | capacity | other | 5 | 3 | +193 | +46 |  | 60% |
-| live | entry | hard | 56 | 9 | -84 | -35 | -0.66 | 50% |
-| live | entry | other | 22 | 6 | -18 | -38 | -0.16 | 45% |
+| live | capacity | other | 6 | 4 | +121 | -95 |  | 50% |
+| live | entry | hard | 63 | 10 | -95 | -72 | -0.85 | 48% |
+| live | entry | other | 23 | 7 | -12 | -13 | -0.11 | 48% |
 | live | entry | soft | 17 | 4 | -8 | +50 |  | 53% |
-| live | flip_close | hard | 3 | 3 | +537 | +414 |  | 100% |
+| live | flip_close | hard | 4 | 4 | +530 | +463 |  | 100% |
 | live | flip_close | other | 1 | 1 | -833 | -833 |  | 0% |
-| live | horizon | hard | 16 | 7 | -454 | -421 | -1.96 | 38% |
+| live | horizon | hard | 17 | 8 | -429 | -414 | -1.98 | 35% |
 | live | horizon | other | 9 | 5 | -335 | -314 | -1.66 | 33% |
 | live | horizon | soft | 16 | 4 | -237 | -146 |  | 19% |
 | live | horizon_extend | hard | 5 | 3 | -416 | -89 |  | 20% |
@@ -51,31 +51,32 @@ Updated 2026-12-24T01:13:33+00:00. Reporting only. y = the position side x the s
 | live | news_increase | hard | 27 | 9 | -2 | -175 | -0.02 | 44% |
 | live | news_increase | other | 6 | 5 | +249 | +305 | +1.13 | 67% |
 | live | news_increase | soft | 3 | 2 | +516 | +766 |  | 67% |
-| live | news_reduce | hard | 10 | 6 | -154 | -217 | -0.94 | 40% |
+| live | news_reduce | hard | 11 | 7 | +5 | -186 | +0.02 | 45% |
 | live | news_reduce | other | 3 | 3 | +226 | +523 |  | 67% |
 | live | stop | other | 1 | 1 | +529 | +529 |  | 100% |
-| not_entered | a3_soft | soft | 12 | 5 | -105 | +105 | -0.59 | 58% |
-| not_entered | not_entered | hard | 45 | 7 | -183 | -263 | -2.31 | 36% |
-| not_entered | not_entered | other | 3 | 3 | -242 | -256 |  | 33% |
+| not_entered | a3_soft | soft | 15 | 6 | -126 | +54 | -0.90 | 53% |
+| not_entered | not_entered | hard | 49 | 8 | -214 | -263 | -2.73 | 35% |
+| not_entered | not_entered | other | 5 | 4 | -423 | -256 |  | 40% |
 | not_entered | not_entered | soft | 1 | 1 | -760 | -760 |  | 0% |
-| not_entered | stale | hard | 5 | 4 | -308 | -500 |  | 20% |
+| not_entered | stale | hard | 7 | 5 | -300 | -500 | -1.89 | 14% |
 | not_entered | stale | other | 11 | 7 | -78 | +247 | -0.33 | 64% |
-| not_entered | stale | soft | 28 | 10 | +1 | -50 | +0.01 | 43% |
+| not_entered | stale | soft | 29 | 11 | -11 | -57 | -0.06 | 41% |
 
 ## 10 sessions after the decision
 
 | book | decision | news | n | weeks | mean bp | median bp | t | share > 0 |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| control | capacity | hard | 28 | 7 | -196 | -179 | -1.07 | 36% |
-| control | capacity | other | 6 | 4 | +150 | -166 |  | 33% |
+| control | capacity | hard | 33 | 8 | -197 | -209 | -1.28 | 33% |
+| control | capacity | other | 7 | 5 | +62 | -243 | +0.28 | 29% |
 | control | capacity | soft | 2 | 2 | -158 | -158 |  | 50% |
 | control | caps_rebalance | hard | 4 | 1 | -538 | -354 |  | 25% |
-| control | entry | hard | 79 | 9 | -141 | -130 | -1.09 | 38% |
-| control | entry | other | 23 | 6 | -131 | -308 | -0.74 | 35% |
-| control | entry | soft | 24 | 8 | -10 | -79 | -0.04 | 46% |
-| control | flip_close | hard | 3 | 2 | -277 | +17 |  | 67% |
+| control | entry | hard | 88 | 10 | -137 | -132 | -1.19 | 39% |
+| control | entry | other | 24 | 7 | -141 | -313 | -0.84 | 33% |
+| control | entry | soft | 27 | 9 | -20 | -56 | -0.09 | 48% |
+| control | flip_close | hard | 4 | 3 | +60 | +188 |  | 75% |
 | control | flip_close | other | 2 | 2 | -407 | -407 |  | 50% |
-| control | horizon | hard | 31 | 7 | -7 | -46 | -0.03 | 48% |
+| control | flip_close | soft | 1 | 1 | -265 | -265 |  | 0% |
+| control | horizon | hard | 32 | 7 | -37 | -60 | -0.18 | 47% |
 | control | horizon | other | 8 | 4 | -290 | -233 |  | 25% |
 | control | horizon | soft | 18 | 5 | +18 | -221 | +0.07 | 44% |
 | control | horizon_extend | hard | 6 | 4 | -100 | +28 |  | 50% |
@@ -84,7 +85,7 @@ Updated 2026-12-24T01:13:33+00:00. Reporting only. y = the position side x the s
 | control | news_exit | hard | 7 | 6 | -165 | -83 | -1.06 | 14% |
 | control | news_exit | other | 2 | 2 | -434 | -434 |  | 0% |
 | control | news_exit | soft | 2 | 2 | +48 | +48 |  | 50% |
-| control | news_increase | hard | 39 | 8 | -288 | -221 | -1.23 | 33% |
+| control | news_increase | hard | 40 | 9 | -285 | -193 | -1.26 | 32% |
 | control | news_increase | other | 8 | 6 | -65 | -97 | -0.29 | 50% |
 | control | news_increase | soft | 6 | 5 | +593 | +421 | +3.21 | 83% |
 | control | news_reduce | hard | 13 | 7 | -69 | +105 | -0.20 | 69% |
@@ -113,13 +114,13 @@ Updated 2026-12-24T01:13:33+00:00. Reporting only. y = the position side x the s
 | live | news_reduce | hard | 10 | 6 | -74 | +106 | -0.35 | 70% |
 | live | news_reduce | other | 2 | 2 | +8 | +8 |  | 50% |
 | live | stop | other | 1 | 1 | +589 | +589 |  | 100% |
-| not_entered | a3_soft | soft | 9 | 4 | -13 | -102 |  | 44% |
-| not_entered | not_entered | hard | 33 | 6 | -210 | -210 | -1.50 | 45% |
-| not_entered | not_entered | other | 2 | 2 | -265 | -265 |  | 0% |
+| not_entered | a3_soft | soft | 12 | 5 | -35 | +27 | -0.20 | 50% |
+| not_entered | not_entered | hard | 45 | 7 | -241 | -268 | -2.30 | 42% |
+| not_entered | not_entered | other | 3 | 3 | -298 | -322 |  | 0% |
 | not_entered | not_entered | soft | 1 | 1 | +219 | +219 |  | 100% |
 | not_entered | stale | hard | 5 | 4 | +67 | -55 |  | 40% |
-| not_entered | stale | other | 9 | 6 | -591 | -130 | -1.15 | 44% |
-| not_entered | stale | soft | 26 | 9 | +36 | +118 | +0.15 | 58% |
+| not_entered | stale | other | 11 | 7 | -466 | -72 | -1.13 | 45% |
+| not_entered | stale | soft | 28 | 10 | +42 | +118 | +0.19 | 57% |
 
 ## Does the desk's side match the news-day move?
 
@@ -127,14 +128,14 @@ Share of names whose side equals the sign of the residual move on the news sessi
 
 | book | decision | news | agree / n | share | 95% interval |
 |---|---|---|---:|---:|---|
-| control | entry | hard | 65/97 | 67% | 57%-76% |
+| control | entry | hard | 71/109 | 65% | 56%-73% |
 | control | entry | other | 15/26 | 58% | 39%-74% |
-| control | entry | soft | 17/29 | 59% | 41%-74% |
-| live | entry | hard | 39/63 | 62% | 50%-73% |
+| control | entry | soft | 18/31 | 58% | 41%-74% |
+| live | entry | hard | 42/67 | 63% | 51%-73% |
 | live | entry | other | 14/23 | 61% | 41%-78% |
 | live | entry | soft | 11/17 | 65% | 41%-83% |
 | not_entered | a3_soft | soft | 10/17 | 59% | 36%-78% |
-| not_entered | not_entered | hard | 44/62 | 71% | 59%-81% |
+| not_entered | not_entered | hard | 41/58 | 71% | 58%-81% |
 | not_entered | not_entered | other | 2/5 | 40% | 12%-77% |
 | not_entered | not_entered | soft | 1/1 | 100% | 21%-100% |
 | not_entered | stale | hard | 4/8 | 50% | 22%-78% |
@@ -147,38 +148,38 @@ Per unit of position, side x (r - beta x r_SPY), bp per lot-session. 'before ent
 
 | book | segment | split | lot-sessions | lots | weeks | mean bp | t |
 |---|---|---|---:|---:|---:|---:|---:|
-| control | before entry | all | 152 | 152 | 11 | +2.5 | +0.10 |
-| control | before entry | long | 75 | 75 | 11 | +9.4 | +0.25 |
-| control | before entry | short | 77 | 77 | 11 | -4.2 | -0.17 |
+| control | before entry | all | 166 | 166 | 12 | +6.0 | +0.25 |
+| control | before entry | long | 82 | 82 | 12 | +6.0 | +0.18 |
+| control | before entry | short | 84 | 84 | 12 | +6.0 | +0.24 |
 | control | 1-3 | all | 449 | 152 | 12 | +0.0 | +0.00 |
 | control | 1-3 | long | 223 | 75 | 12 | +1.1 | +0.05 |
 | control | 1-3 | short | 226 | 77 | 12 | -1.0 | -0.14 |
-| control | 4-15 | all | 420 | 105 | 11 | -29.5 | -1.93 |
+| control | 4-15 | all | 434 | 105 | 11 | -28.5 | -1.89 |
 | control | 4-15 | earnings | 3 | 3 | 2 | +372.7 |  |
-| control | 4-15 | other | 417 | 104 | 11 | -32.4 | -2.09 |
-| control | 4-15 | long | 200 | 49 | 11 | -30.6 | -1.49 |
-| control | 4-15 | short | 220 | 56 | 11 | -28.5 | -1.40 |
+| control | 4-15 | other | 431 | 104 | 11 | -31.3 | -2.04 |
+| control | 4-15 | long | 206 | 49 | 11 | -30.6 | -1.54 |
+| control | 4-15 | short | 228 | 56 | 11 | -26.6 | -1.30 |
 | control | 16+ | all | 27 | 3 | 5 | -113.6 | -1.69 |
 | control | 16+ | earnings | 1 | 1 | 1 | -324.3 |  |
 | control | 16+ | other | 26 | 3 | 5 | -105.5 | -1.73 |
 | control | 16+ | long | 23 | 2 | 4 | -52.4 |  |
 | control | 16+ | short | 4 | 1 | 1 | -465.7 |  |
-| live | before entry | all | 103 | 103 | 10 | -21.0 | -0.55 |
-| live | before entry | long | 48 | 48 | 10 | -18.8 | -0.32 |
-| live | before entry | short | 55 | 55 | 10 | -23.0 | -0.84 |
+| live | before entry | all | 107 | 107 | 11 | -20.8 | -0.56 |
+| live | before entry | long | 50 | 50 | 11 | -20.6 | -0.37 |
+| live | before entry | short | 57 | 57 | 11 | -21.0 | -0.79 |
 | live | 1-3 | all | 302 | 103 | 12 | +10.1 | +0.93 |
 | live | 1-3 | long | 142 | 48 | 12 | +13.5 | +0.61 |
 | live | 1-3 | short | 160 | 55 | 12 | +7.0 | +0.77 |
-| live | 4-15 | all | 446 | 79 | 11 | -24.6 | -1.30 |
+| live | 4-15 | all | 457 | 79 | 11 | -25.6 | -1.39 |
 | live | 4-15 | earnings | 3 | 3 | 3 | +456.5 |  |
-| live | 4-15 | other | 443 | 79 | 11 | -27.9 | -1.51 |
-| live | 4-15 | long | 217 | 35 | 11 | -22.5 | -0.90 |
-| live | 4-15 | short | 229 | 44 | 11 | -26.7 | -1.03 |
-| live | 16+ | all | 163 | 16 | 7 | +25.4 | +0.75 |
+| live | 4-15 | other | 454 | 79 | 11 | -28.8 | -1.60 |
+| live | 4-15 | long | 222 | 35 | 11 | -24.3 | -1.00 |
+| live | 4-15 | short | 235 | 44 | 11 | -26.9 | -1.06 |
+| live | 16+ | all | 171 | 16 | 7 | +24.8 | +0.77 |
 | live | 16+ | earnings | 1 | 1 | 1 | -179.4 |  |
-| live | 16+ | other | 162 | 16 | 7 | +26.7 | +0.78 |
-| live | 16+ | long | 92 | 10 | 7 | +50.5 | +1.56 |
-| live | 16+ | short | 71 | 6 | 6 | -7.2 | -0.17 |
+| live | 16+ | other | 170 | 16 | 7 | +26.0 | +0.80 |
+| live | 16+ | long | 97 | 10 | 7 | +50.3 | +1.64 |
+| live | 16+ | short | 74 | 6 | 6 | -8.5 | -0.21 |
 
 ## Entries by structural label and 'priced in' at entry
 
@@ -186,22 +187,22 @@ Per unit of position, side x (r - beta x r_SPY), bp per lot-session. 'before ent
 
 | book | structural | priced in | h | n | weeks | mean bp | t | share > 0 |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| control | False | False | 5 | 25 | 5 | +230 | +1.53 | 68% |
+| control | False | False | 5 | 29 | 6 | +221 | +1.75 | 69% |
 | control | False | False | 10 | 25 | 5 | +117 | +0.69 | 56% |
-| control | False | True | 5 | 15 | 5 | -64 | -0.45 | 47% |
+| control | False | True | 5 | 16 | 6 | -70 | -0.54 | 44% |
 | control | False | True | 10 | 15 | 5 | -278 | -1.71 | 20% |
-| control | True | False | 5 | 13 | 5 | -72 | -0.74 | 46% |
+| control | True | False | 5 | 15 | 6 | -100 | -1.15 | 40% |
 | control | True | False | 10 | 13 | 5 | -117 | -0.60 | 38% |
-| control | True | True | 5 | 12 | 5 | +48 | +0.57 | 50% |
+| control | True | True | 5 | 18 | 6 | -293 | -1.04 | 33% |
 | control | True | True | 10 | 12 | 5 | +471 | +3.36 | 58% |
-| live | False | False | 5 | 13 | 5 | +438 | +2.05 | 77% |
+| live | False | False | 5 | 16 | 6 | +423 | +2.48 | 81% |
 | live | False | False | 10 | 13 | 5 | +164 | +0.72 | 54% |
-| live | False | True | 5 | 10 | 5 | +38 | +0.28 | 50% |
+| live | False | True | 5 | 11 | 6 | +19 | +0.16 | 45% |
 | live | False | True | 10 | 10 | 5 | -287 | -1.23 | 20% |
-| live | True | False | 5 | 6 | 4 | +43 |  | 67% |
+| live | True | False | 5 | 8 | 5 | +8 | +0.10 | 50% |
 | live | True | False | 10 | 6 | 4 | +4 |  | 33% |
-| live | True | True | 5 | 7 | 3 | -50 |  | 43% |
+| live | True | True | 5 | 9 | 4 | -252 |  | 33% |
 | live | True | True | 10 | 7 | 3 | +368 |  | 29% |
 
-Rank IC of the desk's weights vs the next 5 sessions' residual return: mean -0.050 over 10 cohorts.
-Rank IC of the desk's weights vs the next 10 sessions' residual return: mean -0.088 over 9 cohorts.
+Rank IC of the desk's weights vs the next 5 sessions' residual return: mean -0.082 over 11 cohorts.
+Rank IC of the desk's weights vs the next 10 sessions' residual return: mean -0.112 over 10 cohorts.
