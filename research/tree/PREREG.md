@@ -715,3 +715,41 @@ block-bootstrap null. Nagel (NBER w34104) reads the method as volatility-timed m
   pipeline at the selected (c, z)) is reported.
 
 T2 had already finished its development gate (no pass) before this amendment and is not affected.
+
+## Layer 3, Amendment 11 (2026-12-26, forward week 3 of 104; an operational fix to F2's weekly recomputation, written before its code)
+
+**What failed.** The 2026-12-19 run reported drift for F2 on 2026-11-19 and 2026-12-03 (`no_drift`; 14 fields). F0, F1
+and F0_flat14 matched.
+
+**Cause.** Q4's covariance (`cov_at`) shrinks over every panel name with at least 150 finite residuals in the last 252
+sessions, eligible or not. A name that becomes eligible joins the panel with its whole price history, so it enters the
+covariance of past weeks. ANDG, BPRE, MDLN, NWGL and VSNT joined on 2026-12-19. Rebuilding the 95 weeks
+2025-01-02..2026-12-03, on weights and counts only:
+* the 2026-12-12 panel twice: no week differs, and both recorded weeks are reproduced exactly;
+* the 2026-12-19 panel: all 95 weeks differ. On the two recorded weeks the sum of |dw| is 0.0045 and 0.0044 at gross
+  1, the largest single |dw| is 7.4e-5, and two names change sign;
+* the 2026-12-19 panel with the five names hidden from the covariance: no week differs beyond 1e-15.
+
+**Fix (F2 only; F0, F1, F0_flat14, the cost model, the hypotheses and the week-104 read are unchanged).**
+1. A recorded F2 week keeps its recorded weights. A new week starts its no-trade step from the last recorded F2
+   weights (`WEIGHTS.jsonl`), not from a rebuild since January 2025.
+2. The names behind each week's covariance are saved at first computation in `F_forward/F2_COV_NAMES.jsonl`,
+   append-only.
+3. Drift check: each recorded F2 week is recomputed from the previous recorded weights with its saved names. The
+   weights and all recorded numeric fields must agree to 1e-9. A missing name list, a recorded name absent from the
+   panel, or an unrecorded forward week before the last recorded one fails the quality gate.
+
+**Weeks recorded before this amendment** (nothing recorded is changed):
+* 2026-11-19 followed a backfill book whose weights were never recorded, and 2026-12-10 followed the *recomputed*
+  2026-12-03 book, not the recorded one. Neither can be chained, so their weights, turnover and costs are not
+  rechecked weekly. `gross`, `n_long` and `n_short` still are.
+* 2026-12-10's turnover and cost therefore stand slightly off, as recorded.
+* Name lists for these three weeks are reconstructed from the panel each was computed on and are labelled so.
+
+**What stays as it was.** A new week's covariance uses the names in the panel when the week is first computed. That is
+at least 6 sessions after its Thursday, so a name first eligible in between can still enter. This amendment does not
+change that rule.
+
+**Disclosure.** On 2026-12-26, while checking the saved files, the assistant displayed the recorded weekly gross and
+net values of 2026-12-10 and part of 2026-12-03. No difference between constructions was computed, and neither the
+diagnosis nor this fix uses a return.
