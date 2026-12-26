@@ -153,6 +153,19 @@ Nothing is chosen from data. The lookbacks are P2's, and averaging the three is 
   registered order (section 3 table order), for each k = 1 … K − 1. The placebo return is the mean of these K − 1
   books.
 * This keeps each market's average long bias and destroys its own timing. A3 requires the book's mean to beat it.
+* **Amended 2026-12-26 (owner; change log).** The sentence above is false: averaged over k, market i's placebo
+  score is the mean of the *other* markets' scores, so the cross-wired placebo does not keep each market's long
+  bias (`PRELOCK_REVIEW_M1.md`, point 2). **A3 now uses the own-time placebo:**
+  * for each market i, take its scores on the months where it has one, in order: s_0 … s_{n−1} (n months);
+  * for k = 1 … 13, shift d_k = ⌊k·n / 14⌋; the placebo score at i's j-th scored month is s_{(j − d_k) mod n};
+    months without a score keep none;
+  * the shift must leave no overlap with the score's own 12-month window and no look-ahead: if d_k < 12 or
+    n − d_k < 13 for any k, the read stops with an input defect (on the panel: gold, n = 251, is the tightest,
+    17 and 18 months);
+  * book k uses those scores with the book's own volatilities, presence, budgets, long-flat list and L costs;
+    the placebo return is the mean of the 13 books' net excess returns; A3 = mean(book − placebo) > 0.
+  It keeps each market's own scores (so its long bias exactly) and its own presence, so no missing-market rule is
+  needed. The cross-wired placebo above is still computed and reported in S13.
 
 ## 7. Inference
 
@@ -223,6 +236,17 @@ row "B14 without gold" of the power table recomputed at the lock (`power_m1.json
 that set the power. h_R is the same cost drag at the R costs (section 5). On today's table: h_L = 0.062, h_R =
 0.136. So the verdict reads: upper bound < 0.062, stop the line; lower bound > 0.136, propose a powered read on new
 data; otherwise measurement only. `read_m1.py` refuses a lock whose h_L or h_R differ from `lock_row`.
+**Amended 2026-12-26 (owner, in chat: "realized net hurdles"; change log).** The rule above compared the interval
+of a Sharpe ratio already net of the L costs with h_L and h_R, which are themselves cost drags, so costs were
+counted twice (`PRELOCK_REVIEW_M1.md`, point 3). **The verdict is now on realized net returns, against zero:**
+* I_L = the 95% interval of the annual Sharpe ratio of the net excess return at the **L** costs; I_R = the same at
+  the **R** costs (A2's series). Both use the same 20,000 bootstrap draws.
+* **upper bound of I_L < 0:** stop the line;
+* **otherwise, lower bound of I_R > 0:** propose a powered read on new data;
+* **otherwise:** measurement only, with no change to capital.
+h_L and h_R stay in the lock as recorded (the `lock_row` check stands) and are reported beside the intervals; they
+no longer enter the verdict. Disclosure: the read fills at the signal's own month-end close (lag 0), which is not
+executable; a "propose" verdict is reported together with S9's lag-0 vs lag-1 gap.
 
 ## 11. Secondary analyses (measurement only, not counted in N, no decision)
 
@@ -256,19 +280,36 @@ data; otherwise measurement only. `read_m1.py` refuses a lock whose h_L or h_R d
   * **Reported:** the carry book (S12a), the bond and currency sleeves alone (S12b), its monthly correlation with the
     trend book (S12c), and a 50/50 book: each month's target is the mean of the two books' targets, run once, so
     trades that offset are not paid twice (S12d). Measurement only; it changes neither A1–A5 nor the decision.
-* **S13** the placebo's own return, and the book's correlation with the core.
+* **S13** the placebo's own return, and the book's correlation with the core. From 2026-12-26 also the
+  cross-wired placebo (section 6, first construction): its return and the book's mean minus it.
 * **S14** with a commodity index, if D7 buys one.
 
 ## 12. Disclosures
 
 * **The papers saw most of this history.** P1 reaches back at least to 1966 and ends in 2009; P2 covers 1880–2016. A pass partly repeats them;
   D5(b) prices the decay they report, and S3 shows the years since P1.
-* **What this programme has already read** (`WINDOWS.md`):
-  * US equity at index level: the exposure study read a 200-day trend rule on 1927–2026 and found it worked (it is
-    now the core). The US equity leg here is therefore not fresh, which is why S7 drops it.
-  * International indices: vol-1 read the volatility of 9 indices on 2022–2026, with an open development window
-    1995–2021 (outside the ledger). That was volatility, not trend returns.
-  * Bonds, currencies and gold: no recorded read.
+* **What this programme has already read** (rewritten 2026-12-26, owner; the earlier text is in the change log). Sources:
+  `WINDOWS.md` (section 8) and PR 200's scope memo (`research/xasset/SCOPE.md` at 1773a604, section 1), plus
+  `research/sharpe/PREREG.md` on main:
+  * **US equity:** the exposure study read a 200-day trend rule on 1927–2026 and found it worked (it is now the
+    core); the constituent-level reads cover 2012–2026. Not fresh, which is why S7 drops it.
+  * **International equity indices (DE, UK, FR, JP, AU):** the adaptive-exposure study read time-series momentum
+    over 1–12 months, among other rules, on French developed Europe, Japan and Asia Pacific ex Japan, 1990-07 –
+    2025-12 (read once, 2026-11-09/10; it failed against the 200-day rule). vol-1 read their volatility on 2022–2026,
+    with a development window 1995–2021. Trend on these regions is therefore read from 1990.
+  * **US 10-year, gold and the dollar:** the cross-asset trend sleeve X1 traded IEF, TLT, GLD, DBC and UUP on a
+    12-month sign, development 2003-07 – 2019-12 (statistics examined) and test 2020–2025 (read once at fund level,
+    p 0.154). The daily gold study read rules including sign(250-day return) on GC and GLD, development 2006-06 –
+    2018-12 and holdout 2019-01 – 2026-03 (0 of 14 pass).
+  * **Currencies:** the cross-sectional FX study read 17 currencies against the dollar (carry, 1–12 month momentum,
+    value) with confirmation 1990–2003, development 2004–2015 and holdout 2016-01 – 2026-03 (0 of 16 pass; carry
+    failed only the deflated Sharpe ratio). That was cross-sectional, not time-series, but the same currencies and,
+    for S12, the same carry signal.
+  * **Rates as signals:** DTB3 and DGS10 were used as timing state variables in development, 2015–2019 (S12 uses
+    their spread).
+  * **What is left fresh:** no earlier read touches M-1's markets in 1976-01 – 1989-12 except US equity. The rest of
+    the window repeats, for some markets, exposures this programme has already read. M-1 counts in no case
+    (precision estimate), so N is not changed; the overlap is disclosed for reading the interval.
 * **This draft session has computed no return of the window with any signal.** The overlap study computed ETF and
   proxy returns, without signals, for tracking. The book check re-ran the exposure study's US policies.
 
@@ -434,3 +475,24 @@ data; otherwise measurement only. `read_m1.py` refuses a lock whose h_L or h_R d
      `reports/research/edge_lab/STATUS.md` (placebo, hurdle units, prior windows, power of the joint decision) are
      still to be answered.
   Not locked.
+
+* 2026-12-26: owner, in chat: "use the own-time placebo and realized net hurdles, rewrite section 12". The
+  pre-lock review (`PRELOCK_REVIEW_M1.md`, points 2–4) proposed these; they are written here before any code change.
+  1. **Placebo (section 6):** A3 uses the own-time placebo, with shifts d_k = ⌊k·n/14⌋ over each market's own scored
+     span. The review's synthetic check used a fixed 37-month shift; that shift fails on gold's 251-month span (k = 7
+     gives 9 months, inside the 12-month window), so the registered rule spaces the shifts over the span and refuses
+     any shift under 12 months back or 13 forward. The check is re-run on the registered rule before the lock. The
+     cross-wired placebo moves to S13.
+  2. **Verdict (section 10):** on realized net returns, against zero: stop if I_L's upper bound < 0; else propose if
+     I_R's lower bound > 0; else measurement only. h_L and h_R are recorded, not used in the verdict. This replaces
+     their role in the verdict set on 2026-12-15 ("use the without-gold row for h_L and h_R") and kept in the first amendment of 2026-12-26.
+     Lag-0 fill disclosed; "propose" is reported with S9.
+  3. **Section 12** rewritten (prior reads of 1990–2026 on the equity regions, currencies, bonds and gold). The
+     replaced text read: "International indices: vol-1 read the volatility of 9 indices on 2022–2026, with an open
+     development window 1995–2021 (outside the ledger). That was volatility, not trend returns." and "Bonds,
+     currencies and gold: no recorded read." Both were wrong.
+  4. **Not chosen:** a 1976–1989 secondary (review 4b). The S11 relabel and the D3 note on a per-decision cap are
+     not decided.
+  5. **Seen for this amendment:** each market's first and last scored month and the count of scored months (to
+     check the shift limits), from the real panel. No score value, weight or return was printed or examined.
+  Not locked. N stays 97.
