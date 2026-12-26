@@ -29,6 +29,7 @@ DATA="${DATA:-$REPO_HOME/.claude/worktrees/tree-search/.cache}"        # the res
 BRANCH="${BRANCH:-research/tree-layer3}"
 PY="${PY:-$REPO_HOME/.venv/bin/python3}"                                 # the research venv (pandas, scipy, sklearn, lightgbm); /usr/local/bin/python3 has no pandas (2026-11-24 dry run)
 QT_PY="${QT_PY:-$HOME/.cache/quant-tf-venv/bin/python}"
+TEXT_PY="${TEXT_PY:-$HOME/.fund-runner/venv/bin/python}"                # the text alert only: macOS lets this Python control Messages, not $PY (three alerts timed out on an unanswered prompt, 2026-12-05/19/26)
 WRAP="${WRAP:-$HOME/.claude/hooks/with_secrets.py}"
 STATE_DIR="${STATE_DIR:-$HOME/.fund-runner/tree-forward}"
 LOGS="${LOGS:-$HOME/Library/Logs/fund/tree-forward}"
@@ -61,7 +62,7 @@ fail() {                                               # alert, then exit 1 (rec
   if [ "$ALERT" = 1 ]; then
     (cd "$CODE" && "$PY" research/tree/F_forward/alert.py issue --body-file "$body") >> "$LOG" 2>&1 \
       || say "alert: GitHub issue NOT opened"
-    (cd "$CODE" && "$PY" "$WRAP" "$PY research/tree/F_forward/alert.py text --body-file '$body'") >> "$LOG" 2>&1 \
+    (cd "$CODE" && "$TEXT_PY" "$WRAP" "$TEXT_PY research/tree/F_forward/alert.py text --body-file '$body'") >> "$LOG" 2>&1 \
       || say "alert: iMessage NOT sent"
   else
     say "alert (not sent, --no-alert): $(head -2 "$body" | tr '\n' ' ')"

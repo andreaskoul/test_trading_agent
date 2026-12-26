@@ -79,6 +79,8 @@ Loading the agent before 2026-11-21 is harmless: the runs on 11-21 and 11-28 app
 * It opens a GitHub issue ("Research: H9 forward weekly job FAILED <date>"). This uses `alert.py issue`, which is
   `gh issue create -R <runner.py GH_REPO>`, as in `fund/local/runner.py`.
 * It texts the owner through `alert.py text`, which is `runner.py imessage()`, run through the redacting wrapper.
+  It runs on the fund runner's Python 3.11 (`$TEXT_PY`), which macOS lets control Messages. The permission is per
+  program: if that Python is replaced, allow it again under Privacy & Security, Automation.
 * It exits 1. Records that were already written stay written: `books` saves before its quality gate (CLAUDE.md rule 9).
 
 ## Not run on this machine
