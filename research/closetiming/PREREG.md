@@ -34,3 +34,22 @@ decide anything alone.
 **Known limits.** Q2's stocks were chosen by the 2026 fund, so they lean to names in the news now. Trade prices, not
 quotes: up to half a spread of bias in favour of reversal. The fund's last news checks run about 20 minutes before the
 close, so orders they trigger could not be sent at 15:30 at all.
+
+## Correction 1 (2026-12-26, after the read)
+
+The registered rule drops early closes, detected by a missing 15:30 bar for SPY. SPY trades after hours, so none was
+missing and 10 early closes stayed in. They are now listed by date. The result was already known when this was fixed.
+The first result is kept (`RESULT.json`); the corrected one is `RESULT_corrected.json`. The decision is the same.
+
+## Result
+
+| bp per early order | mean | 95% interval | t |
+|---|---:|---|---:|
+| **Q2, fund's 82 stocks, 2023 – Oct 2026 (decides)** | **+0.54** | **[+0.03, +1.05]** | **2.1** |
+| of which 2023 | +1.48 | [+0.80, +2.16] | 4.3 |
+| 2024 / 2025 / 2026 | −0.48 / +0.49 / +0.68 | each includes 0 | −1.1 / 1.0 / 1.0 |
+| Q3, S&P 500, Nov–Dec 2026 | +1.21 | [−3.82, +6.23] | 0.5 |
+| Q1, own orders (156 early of 332) | −8.33 | [−19.55, +2.90] | −1.5 |
+
+**Decision by the registered rule: measurement only, no change.** The mean is below 1 bp, and the upper bound (1.05)
+just misses the 1 bp line for dropping the idea outright. Q1 averages by session; per order its mean is −0.10 bp.

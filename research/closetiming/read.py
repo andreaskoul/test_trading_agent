@@ -10,6 +10,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 C = os.path.expanduser("~/.fund-data/cache/closetiming")
 
 
+# NYSE 13:00 closes in the samples. SPY trades after hours, so its 15:30 bar exists on these days too (correction 1).
+EARLY = {"2023-07-03", "2023-11-24", "2024-07-03", "2024-11-29", "2024-12-24", "2025-07-03", "2025-11-28", "2025-12-24",
+         "2026-11-27", "2026-12-24"}
+
+
 def nw(x, lags=5):
     x = np.asarray(x, float)
     n, e = len(x), x - x.mean()
@@ -21,6 +26,8 @@ def nw(x, lags=5):
 def panel(p, start):
     """Stock-days with D and L in bp relative to SPY. The previous close is the 16:00 price of the previous full or early
     session; early closes themselves are dropped."""
+    p = p.copy()
+    p.loc[p["day"].isin(EARLY), ["p1500", "p1530", "p1600"]] = np.nan
     spy = p[p["sym"] == "SPY"].sort_values("day")
     days = list(spy["day"])
     full = set(spy.loc[spy["p1600"].notna() & spy["p1530"].notna(), "day"])
@@ -61,7 +68,7 @@ def orders(fills, s):
 
 
 def main(path):
-    out = os.path.join(HERE, "RESULT.json")
+    out = os.path.join(HERE, "RESULT_corrected.json")
     if os.path.exists(out):
         sys.exit("already read")
     R = {}

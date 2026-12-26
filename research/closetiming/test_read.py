@@ -37,6 +37,12 @@ def test_early_close_is_dropped_and_not_used_as_previous_close():
     assert n == 1 and set(s["day"]) == {"2026-10-06"}
 
 
+def test_after_hours_bars_on_an_early_close_are_not_used():
+    q = P.replace({"day": {"2026-10-02": "2026-11-27", "2026-10-05": "2026-11-30", "2026-10-06": "2026-12-01"}})
+    s, _, n = R.panel(q, "2026-10-02")                             # every bar is present, as in the real download
+    assert n == 1 and set(s["day"]) == {"2026-12-01"}
+
+
 if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):
