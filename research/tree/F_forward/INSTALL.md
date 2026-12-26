@@ -26,7 +26,9 @@ git -C /Users/apollogodofthesun/test_trading_agent worktree add --detach \
 
 * It sits next to `.claude/worktrees/quant-tf`, which `panel400.py` and `sp_panel` find as `../quant-tf`.
 * weekly.sh links its `.cache` to the research data cache, `.claude/worktrees/tree-search/.cache` (`DATA=`).
-* Each run checks out `origin/research/tree-layer3` detached and commits only `F_forward/{RECORDS,WEIGHTS}.jsonl`
+* **Keep the branch `research/tree-layer3` on GitHub while this job is loaded.** It was deleted on 2026-12-21 after
+  PR 223 merged it; without it the job stops at preflight. Recreated 2026-12-26.
+* Each run checks out `origin/research/tree-layer3` detached and commits only `F_forward/{RECORDS,WEIGHTS,F2_COV_NAMES}.jsonl`
   and `CHECKS.json`, pushing `HEAD:research/tree-layer3`.
 * A run stops before it checks out anything if the worktree has local changes or an unpushed commit.
 * The coordinator's own branch must pull these commits before pushing.

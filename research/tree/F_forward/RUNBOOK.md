@@ -68,8 +68,10 @@ constructions' returns. `h9_forward.py` never prints a return.
    python3 research/tree/h9_forward.py status
    ```
 
-   * Takes about 10 minutes. Most of it is F2's covariance (about 6 s per week), recomputed from January 2025 on
-     every run.
+   * Takes under a minute at first, growing by about 6 s per recorded week (F2's covariance, recomputed as a check).
+   * F2 continues from its last recorded weights (Amendment 11). Each recorded week is recomputed from the previous
+     recorded weights and the names in `F2_COV_NAMES.jsonl`; 2026-11-19 and 2026-12-10 cannot be chained, so only
+     their gross return and holdings counts are rechecked.
    * Appends one line per (week, construction) to `RECORDS.jsonl`, and the forward weights of F0, F1 and F2 to
      `WEIGHTS.jsonl`. The weights are needed for the vol-matched F2 read.
    * Weeks up to 2026-11-12 go only to `BACKFILL_2025_2026.jsonl` (not forward; code check only).
@@ -78,7 +80,7 @@ constructions' returns. `h9_forward.py` never prints a return.
    * `--h7check` repeats the equality of F0 at flat 14 bp with `h7_read.broad_books()`, which needs H7_DRY-style use
      of its functions only.
 
-5. **Commit** `research/tree/F_forward/{RECORDS,WEIGHTS}.jsonl` and `CHECKS.json` on the research branch (never
+5. **Commit** `research/tree/F_forward/{RECORDS,WEIGHTS,F2_COV_NAMES}.jsonl` and `CHECKS.json` on the research branch (never
    `fund-data`; merge windows per CLAUDE.md rule 15). Push loops must fail loudly (rule 10).
 
 6. **Every 13 forward weeks:** report `status`. That is turnover, realised cost (spread, impact, bp per unit traded)
@@ -92,7 +94,8 @@ constructions' returns. `h9_forward.py` never prints a return.
 * **Constants:** half-spreads 9.4 / 6.2 / 4.2 bp by dollar-volume tercile (`COST_STUDY.json`), K 0.5, AUM $10M,
   σ = 60-session sd of `r`, ADV = 20-session median of daily unadjusted $ volume, flat 14 bp for the H7 extension,
   y5 clipped at ±1, at least 50 names a week, eligible broad names only.
-* **Books** are carried from January 2025 (Amendment 7a), so the first forward week enters already held.
+* **Books** are carried from January 2025 (Amendment 7a), so the first forward week enters already held. F2 is
+  carried from its recorded weights once it has any (Amendment 11).
 * **Data:** the fetched bars, frozen at first fetch. Recorded weeks are never recomputed or rewritten. A
   recomputation that differs is reported as drift, and the file keeps the first value.
 * **The read:** once, at forward week 104; no interim test of F1 − F0 or F2 − F0.

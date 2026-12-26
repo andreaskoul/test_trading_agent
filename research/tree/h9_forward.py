@@ -20,7 +20,7 @@ arm H7a: eligible broad names only):
   F0        deciles                     M1 build("decile")                        the H7a book
   F1        rank hysteresis             Q6 build("T1"): enter 10% tails, exit outside 30%
   F2        covariance book             Q4 mvnl_nt: LW2020 mean-variance, dollar- and beta-neutral target, L1 no-trade
-                                        region k 2, gross 1
+                                        region k 2, gross 1; continues from its recorded weights (Amendment 11)
   F0_flat14 F0 at a flat 14 bp a unit traded (the H7 extension; net identical to h7_read's H7a book)
 
 Registered cost (F0, F1, F2), per name and week, as a fraction of AUM:
@@ -65,6 +65,7 @@ RECORDS = os.path.join(FDIR, "RECORDS.jsonl")
 BACKFILL = os.path.join(FDIR, "BACKFILL_2025_2026.jsonl")
 WEIGHTS = os.path.join(FDIR, "WEIGHTS.jsonl")
 CHECKS = os.path.join(FDIR, "CHECKS.json")
+COV_NAMES = os.path.join(FDIR, "F2_COV_NAMES.jsonl")   # names behind each recorded F2 week's covariance (Amendment 11)
 sys.path.insert(0, HERE)
 
 END25 = pd.Timestamp("2025-12-31")
@@ -75,6 +76,10 @@ FLAT = 14e-4
 NT_K = 2.0
 MIN_NAMES = 50
 CONSTRUCTIONS = ("F0", "F1", "F2", "F0_flat14")
+# F2 weeks recorded before Amendment 11 whose previous book is not the previous recorded one: weights, turnover and
+# costs cannot be recomputed from the records; gross and the holdings counts still are.
+F2_UNCHAINED = ("2026-11-19", "2026-12-10")
+CHAINED_FIELDS = ("cost_spread", "cost_impact", "net", "turnover")
 NUMERIC = ("gross", "cost_spread", "cost_impact", "net", "turnover", "n_long", "n_short")
 BACKFILL_HEADER = {"_header": "NOT FORWARD; CODE CHECK ONLY. Weeks up to 2026-11-12, simulated to test h9_forward.py. "
                               "They are not part of the Amendment 9 forward test and no construction is to be "
@@ -299,6 +304,73 @@ def build_f2(scores, D, rows, q4, m1, progress=False):
     return W, np.array(tgt)
 
 
+def build_f2_chained(scores, D, rows, q4, m1, recorded, cov_names, unchained=F2_UNCHAINED, progress=False):
+    """F2 from its own records (Amendment 11). rows: forward Thursdays, ascending. recorded: date -> {name: weight};
+    cov_names: date -> names behind that week's covariance. A recorded week keeps its recorded weights and is
+    recomputed only as a check, from the previous recorded week and with its saved names. A new week starts from the
+    last recorded (or just built) week and uses every panel name; its names are returned to be saved.
+    Returns W, target neutrality per recomputed week, {date: names} for new weeks, problems [{date, field}]."""
+    S, names = D["S"], [str(x) for x in D["names"]]
+    pos = {k: i for i, k in enumerate(names)}
+    dates = [str(S[t].date()) for t in rows]
+    last = max(recorded)
+    W, tgt, fresh, bad = np.zeros((len(rows), len(names))), [], {}, []
+    for d in sorted(set(recorded) - set(dates)):
+        if d <= dates[-1]:
+            bad.append({"date": d, "field": "recorded week not in the panel's weeks"})
+    prev = None
+    for j, (t, d) in enumerate(zip(rows, dates)):
+        old = recorded.get(d)
+        if old is None and d < last:
+            bad.append({"date": d, "field": "forward week never recorded, before the last recorded week"})
+            continue
+        if old is not None:
+            miss = [k for k in old if k not in pos]
+            if miss:
+                bad.append({"date": d, "field": "recorded names not in the panel: %s" % miss[:5]})
+            for k, v in old.items():
+                if k in pos:
+                    W[j, pos[k]] = v
+            if d in unchained:
+                prev = W[j]
+                continue
+            if d not in cov_names or prev is None:
+                bad.append({"date": d, "field": "no saved covariance names" if d not in cov_names else "no previous week"})
+                prev = W[j]
+                continue
+            lost = [k for k in cov_names[d] if k not in pos]
+            if lost:
+                bad.append({"date": d, "field": "covariance names not in the panel: %s" % lost[:5]})
+        Dt = D
+        if old is not None:                                   # hide every name the week was not first computed with
+            use = np.zeros(len(names), bool)
+            use[[pos[k] for k in cov_names[d] if k in pos]] = True
+            lo = max(0, t - q4.COV_WIN + 1)
+            Dt = {"e": np.where(use, D["e"][lo:t + 1], np.nan), "beta": D["beta"][lo:t + 1]}
+            tt = t - lo
+        else:
+            tt = t
+        m = m1.mask(scores, D, t)
+        q4._COV.clear()
+        x = q4.t_mvnl(scores[t], m, Dt, tt)
+        idx = q4._COV[(tt, False)][0]
+        q4._COV.clear()
+        beta = np.nan_to_num(D["beta"][t].astype(np.float64), nan=1.0)
+        tgt.append((float(x.sum()), float(x @ beta), float(np.abs(x).sum())))
+        dl = NT_K * np.abs(x[x != 0]).mean()
+        x = np.where(m, np.clip(np.where(m, prev, 0.0), x - dl, x + dl), 0.0)
+        x = x / np.abs(x).sum()
+        if old is None:
+            W[j] = x
+            fresh[d] = [names[i] for i in idx]
+        elif np.abs(x - W[j]).max() > 1e-9:
+            bad.append({"date": d, "field": "weights (max |dw| %.2e)" % np.abs(x - W[j]).max()})
+        prev = W[j]
+        if progress:
+            log("F2 week", d, "new" if old is None else "recorded, rechecked")
+    return W, np.array(tgt).reshape(-1, 3), fresh, bad
+
+
 def build_all(through=None, progress=True):
     q6, q4, m1 = libs()
     D, isb = load_panel()
@@ -334,11 +406,19 @@ def build_all(through=None, progress=True):
     if progress:
         log("cost inputs built; dv reproduction", dvcheck)
     W = {"F0": m1.build("decile", s, Dc, rows), "F1": q6.build("T1", s, Dc, rows)}
-    W["F2"], tgt = build_f2(s, Dc, rows, q4, m1, progress)
-    sims = {k: simulate(W[k], Dc, rows, SIG, ADV, HSA, FB) for k in ("F0", "F1", "F2")}
+    sims = {k: simulate(W[k], Dc, rows, SIG, ADV, HSA, FB) for k in ("F0", "F1")}
+    recorded = {r["date"]: dict(zip(r["names"], r["w"])) for r in read_jsonl(WEIGHTS) if r["construction"] == "F2"}
+    fresh, f2_bad, f2rows = {}, [], np.arange(len(rows))
+    if recorded:                                              # Amendment 11: continue from the recorded weights
+        f2rows = np.where(S[rows] > FORWARD_AFTER)[0]
+        saved = {r["date"]: r["names"] for r in read_jsonl(COV_NAMES)}
+        W["F2"], tgt, fresh, f2_bad = build_f2_chained(s, Dc, rows[f2rows], q4, m1, recorded, saved, progress=progress)
+    else:
+        W["F2"], tgt = build_f2(s, Dc, rows, q4, m1, progress)
+    sims["F2"] = simulate(W["F2"], Dc, rows[f2rows], SIG[f2rows], ADV[f2rows], HSA[f2rows], FB[f2rows])
     sims["F0_flat14"] = simulate(W["F0"], Dc, rows, SIG, ADV, HSA, flat=FLAT)
     return {"D": Dc, "isb": isb, "rows": rows, "W": W, "sims": sims, "tgt": tgt, "dvcheck": dvcheck, "defects": defects,
-            "used": used, "scores": s}
+            "f2pos": {int(j): k for k, j in enumerate(f2rows)}, "f2_cov_fresh": fresh, "f2_bad": f2_bad, "used": used, "scores": s}
 
 
 # ------------------------------------------------------------------------------------------------ records
@@ -348,8 +428,8 @@ def read_jsonl(path):
     return [json.loads(l) for l in open(path) if l.strip()]
 
 
-def append_records(path, recs, header=None):
-    """Append the records whose (date, construction) is not in the file; never rewrite. Returns (appended, drift)."""
+def append_records(path, recs, header=None, skip=None):
+    """skip: {(date, construction): fields that cannot be recomputed}. Append the records whose (date, construction) is not in the file; never rewrite. Returns (appended, drift)."""
     old = {(r["date"], r["construction"]): r for r in read_jsonl(path) if "date" in r}
     new, drift = [], []
     for r in recs:
@@ -358,6 +438,8 @@ def append_records(path, recs, header=None):
             new.append(r)
             continue
         for f in NUMERIC:
+            if f in (skip or {}).get(k, ()):
+                continue
             if abs(float(old[k][f]) - float(r[f])) > 1e-9:
                 drift.append({"date": k[0], "construction": k[1], "field": f})
     if new or (header and not os.path.exists(path)):
@@ -381,20 +463,30 @@ def cmd_books(args):
         date = S[t]
         forward = date > FORWARD_AFTER
         for c in CONSTRUCTIONS:
+            if c == "F2" and j not in B["f2pos"]:              # backfill weeks: F2 now starts at its records
+                continue
             r = {"date": str(date.date()), "construction": c}
-            r.update(B["sims"][c][j])
+            r.update(B["sims"][c][B["f2pos"][j] if c == "F2" else j])
             r.update({"cost_model": "flat 14 bp" if c == "F0_flat14" else "tercile half-spread + sqrt impact (K 0.5, $10M)",
                       "phase": "forward" if forward else "backfill: not forward; code check only", "written": stamp})
             (fwd if forward else back).append(r)
         if forward:
             for c in ("F0", "F1", "F2"):
-                w = B["W"][c][j]
+                w = B["W"][c][B["f2pos"][j] if c == "F2" else j]
                 nz = np.where(w != 0)[0]
                 wts.append({"date": str(date.date()), "construction": c, "names": names[nz].tolist(),
                             "w": [float(x) for x in w[nz]]})
     os.makedirs(FDIR, exist_ok=True)
     nb, db = (0, []) if args.no_backfill else append_records(BACKFILL, back, BACKFILL_HEADER)
-    nf, df = append_records(RECORDS, fwd)
+    nf, df = append_records(RECORDS, fwd, skip={(d, "F2"): CHAINED_FIELDS for d in F2_UNCHAINED})
+    df += [{"date": x["date"], "construction": "F2", "field": x["field"]} for x in B["f2_bad"]]
+    named = {r["date"] for r in read_jsonl(COV_NAMES)}
+    cnew = [{"date": d, "names": v, "source": "first computation, run " + stamp}
+            for d, v in B["f2_cov_fresh"].items() if d not in named]
+    if cnew:
+        with open(COV_NAMES, "a") as fh:
+            for r in cnew:
+                fh.write(json.dumps(r) + "\n")
     have = {(r["date"], r["construction"]) for r in read_jsonl(WEIGHTS)}
     wnew = [w for w in wts if (w["date"], w["construction"]) not in have]
     if wnew:
@@ -414,13 +506,15 @@ def cmd_books(args):
            "beta_exposure_max_abs": {c: mx(c, "beta_exposure") for c in ("F0", "F1", "F2")},
            "gross_weight_min_max": {c: [float(min(r["gross_weight"] for r in sims[c])),
                                         float(max(r["gross_weight"] for r in sims[c]))] for c in ("F0", "F1", "F2")},
-           "F2_target_max_abs_net_weight": float(np.abs(tgt[:, 0]).max()),
-           "F2_target_max_abs_beta_exposure": float(np.abs(tgt[:, 1]).max()),
-           "F2_target_gross_min_max": [float(tgt[:, 2].min()), float(tgt[:, 2].max())],
+           "F2_target_max_abs_net_weight": float(np.abs(tgt[:, 0]).max() if len(tgt) else 0.0),
+           "F2_target_max_abs_beta_exposure": float(np.abs(tgt[:, 1]).max() if len(tgt) else 0.0),
+           "F2_target_gross_min_max": [float(tgt[:, 2].min()), float(tgt[:, 2].max())] if len(tgt) else None,
            "adv_fallback_share_of_traded_names": {
                c: float(sum(r["adv_fallback_traded"] for r in sims[c]) / max(1, sum(r["names_traded"] for r in sims[c])))
                for c in ("F0", "F1", "F2")},
-           "appended": {"forward_records": nf, "backfill_records": nb, "forward_weight_lines": len(wnew)},
+           "appended": {"forward_records": nf, "backfill_records": nb, "forward_weight_lines": len(wnew),
+                        "f2_cov_name_lines": len(cnew)},
+           "F2_weeks": {"from_records_or_new": len(B["f2pos"]), "recomputed": int(len(tgt)), "new": len(B["f2_cov_fresh"])},
            "drift_vs_recorded": {"forward": df[:20], "backfill": db[:20], "n_forward": len(df), "n_backfill": len(db)},
            "input_defects": B["defects"]}
     tol = 1e-9
@@ -576,6 +670,32 @@ def cmd_selftest(args):
             "\n".join(open(f).read().split("\n")[:5]).encode() + b"\n").hexdigest())
         res["drift_reported_not_overwritten"] = bool(a3[0] == 1 and len(a3[1]) == 4 and len(lines) == 6
                                                      and all(l["net"] == .07 for l in lines[1:5]))
+    # 9. Amendment 11 (2026-12-19 incident): a name that joins the panel later, with its whole history
+    D9 = dict(D, S=pd.bdate_range("2025-01-01", periods=T), names=["N%02d" % i for i in range(N)])
+    dts = [str(D9["S"][t].date()) for t in rows]
+    named = lambda w: {D9["names"][i]: float(w[i]) for i in np.where(w != 0)[0]}
+    k = len(rows) - 1                                          # every week recorded but the last
+    rec, cov = {dts[j]: named(W2[j]) for j in range(k)}, {d: D9["names"] for d in dts}
+    late = {a: np.insert(D[a], 7, v, axis=1) for a, v in (("y5", np.nan), ("elig", False), ("beta", 1.0),
+                                                       ("e", rng.normal(0, .02, T).astype(np.float32)))}
+    D10 = dict(late, S=D9["S"], names=D9["names"][:7] + ["LATE"] + D9["names"][7:])
+    sc10, old = np.insert(sc, 7, np.nan, axis=1), np.delete(np.arange(N + 1), 7)
+    Wr, _ = build_f2(sc10, D10, rows, q4, m1)
+    res["late_name_moves_a_full_rebuild"] = bool(np.abs(Wr[:k][:, old] - W2[:k]).max() > 1e-6)
+    A = dict(unchained=(dts[0],))
+    Wc, _, fr, bad = build_f2_chained(sc10, D10, rows, q4, m1, rec, cov, **A)
+    res["late_name_no_drift_when_chained"] = bool(not bad and np.array_equal(Wc[:k][:, old], W2[:k]))
+    res["new_week_saves_its_names"] = bool(list(fr) == [dts[k]] and "LATE" in fr[dts[k]] and len(fr[dts[k]]) == N + 1)
+    Wd, _, _, bad = build_f2_chained(sc, D9, rows, q4, m1, rec, cov, **A)
+    res["chained_equals_rebuild_on_same_panel"] = bool(not bad and np.abs(Wd - W2).max() < 1e-12)
+    De = dict(D9, e=D["e"].copy())
+    De["e"][rows[3] - 2, 4] += .05      # first inside week 3's window
+    bad = build_f2_chained(sc, De, rows, q4, m1, rec, cov, **A)[3]
+    res["revised_input_is_still_drift"] = bool(bad and bad[0]["date"] == dts[3])
+    bad = build_f2_chained(sc, D9, rows, q4, m1, rec, {d: v for d, v in cov.items() if d != dts[5]}, **A)[3]
+    res["missing_name_list_fails"] = [b["date"] for b in bad] == [dts[5]]
+    bad = build_f2_chained(sc, D9, rows, q4, m1, {d: v for d, v in rec.items() if d != dts[5]}, cov, **A)[3]
+    res["gap_in_records_fails"] = bool(bad and bad[0]["date"] == dts[5])
     print(json.dumps(res, indent=1))
     if not all(res.values()):
         sys.exit("SELFTEST FAILED: " + ", ".join(k for k, v in res.items() if not v))

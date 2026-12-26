@@ -863,3 +863,13 @@ runbook requires before the first forward fetch.
 * `books --through 2026-11-24` passed its quality gate with 0 forward records, as expected before 2026-12-05.
 * The launchd agent `com.andreaskoul.tree-forward` is loaded (hourly; runs Sat 14:00 UTC → Sun 23:59 UTC, once per
   ISO week). First scheduled run: Sat 2026-11-28. First forward record: Sat 2026-12-05.
+
+## Step 49 — F2 drift: cause, Amendment 11, fix (2026-12-26)
+
+* The 2026-12-19 run failed `no_drift` (F2 only). Five names joined the panel with full history and entered the
+  covariance of past weeks. Rebuilt four ways on weights and counts: same panel twice identical, new panel moves all
+  95 weeks, hiding the five names moves none.
+* The 2026-12-10 records are committed as that run saved them.
+* F2 now continues from its recorded weights and saves each week's covariance names. The panel that failed on
+  2026-12-19 passes; a revised old input, a missing name list and a gap in the records still fail (selftest, 23 of 23).
+* `research/tree-layer3` had been deleted on GitHub on 2026-12-21 after PR 223; recreated for the job.

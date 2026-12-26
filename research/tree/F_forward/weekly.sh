@@ -166,7 +166,7 @@ tail -n 8 "$LOG"
 STEP="5 push"
 if [ "$PUSH" = 1 ]; then
   files=""
-  for f in RECORDS.jsonl WEIGHTS.jsonl CHECKS.json; do [ -f "research/tree/F_forward/$f" ] && files="$files research/tree/F_forward/$f"; done
+  for f in RECORDS.jsonl WEIGHTS.jsonl F2_COV_NAMES.jsonl CHECKS.json; do [ -f "research/tree/F_forward/$f" ] && files="$files research/tree/F_forward/$f"; done
   run git add $files
   if git diff --cached --quiet; then
     say "nothing new to commit"
