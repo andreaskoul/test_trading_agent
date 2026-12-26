@@ -82,6 +82,14 @@ def test_weekly_runs_the_exit_shadow_after_the_snapshot():
     assert calls.index("forward.py") < calls.index("test_shadow.py") < calls.index("shadow.py")
 
 
+def test_weekly_runs_both_shadow_records():
+    out, rec = setup()
+    calls = []
+    run.step = fake(calls)
+    run.weekly([], out=out, records=rec)
+    assert calls.count("test_shadow.py") == 2 and calls.count("shadow.py") == 2      # research/exits, research/pricefactor
+
+
 def test_weekly_exit_shadow_test_failure_skips_it_and_exits_nonzero():
     out, rec = setup()
     calls = []
@@ -97,4 +105,5 @@ if __name__ == "__main__":
     test_weekly_snapshots_even_when_labelling_fails_then_exits_nonzero()
     test_weekly_runs_the_exit_shadow_after_the_snapshot()
     test_weekly_exit_shadow_test_failure_skips_it_and_exits_nonzero()
-    print("6 weekly-mode contract tests pass")
+    test_weekly_runs_both_shadow_records()
+    print("7 weekly-mode contract tests pass")
