@@ -2,8 +2,9 @@
 
 Synthetic data only (no market data is opened). Monthly excess returns are iid normal with UNEQUAL drifts and no
 timing, so a trend book's true timing value is zero and a fair placebo should leave E[book - placebo] at about 0.
-Compared: the registered placebo (market i trades market (i+k) mod K's score) and an own-time placebo (market i
-trades its OWN score, cyclically shifted in time by k x 37 months within its scored span).
+Compared: the cross-wired placebo (market i trades market (i+k) mod K's score), the review's own-time placebo (market
+i trades its OWN score, cyclically shifted in time by k x 37 months within its scored span) and, from 2026-12-26,
+the registered own-time placebo (read_m1.own_time_scores: shifts floor(k n / 14) over the scored span).
 Second scenario: the tests' 'trend' panel (timing, no drift): both placebos must leave a clearly positive gap.
 Costs 0, so only positions matter. Uses read_m1's own scores, vols, weights, run_book, net_excess, placebo_scores.
 """
@@ -66,18 +67,20 @@ def one(seed, kind):
     present = S.notna() & V.notna() & (V > 0)
     run = lambda W: D.net_excess(D.run_book(R, RF, W, ZERO), RF)  # noqa: E731
     x = run(D.weights(S, V, present))
-    cross, own = [], []
+    cross, own, reg = [], [], []
     for k in range(1, len(D.MARKETS)):
         cross.append(run(D.weights(D.placebo_scores(S, k), V, present)))
         own.append(run(D.weights(own_time_scores(S, k), V, present)))
+        reg.append(run(D.weights(D.own_time_scores(S, k), V, present)))
     pc, po = pd.concat(cross, axis=1).mean(axis=1), pd.concat(own, axis=1).mean(axis=1)
+    pr = pd.concat(reg, axis=1).mean(axis=1)
     # long bias per market: mean score, real vs the two placebos (averaged over k)
     bias = {m: {"book": float(S[m].mean()),
                 "cross": float(np.nanmean([D.placebo_scores(S, k)[m].where(present[m]).mean()
                                            for k in range(1, len(D.MARKETS))])),
                 "own": float(np.nanmean([own_time_scores(S, k)[m].mean() for k in range(1, len(D.MARKETS))]))}
             for m in D.MARKETS}
-    return {"book": 12e4 * x.mean(), "gap_cross": 12e4 * (x - pc).mean(), "gap_own": 12e4 * (x - po).mean(),
+    return {"book": 12e4 * x.mean(), "gap_cross": 12e4 * (x - pc).mean(), "gap_own": 12e4 * (x - po).mean(), "gap_registered": 12e4 * (x - pr).mean(),
             "sd_book": 1e4 * math.sqrt(12) * x.std(ddof=1), "bias": bias}
 
 
@@ -88,7 +91,7 @@ def main():
         rows = [one(1000 + s, kind) for s in range(seeds if kind == "drift" else 5)]
         g = lambda key: [r[key] for r in rows]  # noqa: E731
         summ = {key: {"mean": float(np.mean(g(key))), "se": float(np.std(g(key), ddof=1) / math.sqrt(len(rows)))}
-                for key in ("book", "gap_cross", "gap_own", "sd_book")}
+                for key in ("book", "gap_cross", "gap_own", "gap_registered", "sd_book")}
         summ["runs"] = len(rows)
         summ["bias_mean_score"] = {m: {k: float(np.mean([r["bias"][m][k] for r in rows])) for k in ("book", "cross", "own")}
                                    for m in D.MARKETS}

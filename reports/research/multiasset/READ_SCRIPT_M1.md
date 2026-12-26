@@ -99,6 +99,18 @@ reuses ids once a module is freed, so mutated modules were tested on stale panel
 run. The fault "entry after 11 months" changes nothing in the main book, because the 12-month lookback already waits
 12 months, so `t_entry` now also checks a single lookback. Both were fixed in the tests, not the script.
 
+## Amendment of 2026-12-26 (owner): placebo and verdict
+
+* **A3** uses `own_time_scores`: each market's own scores shifted cyclically by ⌊k·n/14⌋ of its n scored months,
+  k = 1 … 13; a shift under 12 months back or 13 forward is an input defect. The cross-wired placebo
+  (`placebo_scores`) is reported in S13.
+* **Precision verdict** (`decide`): stop if the upper bound of the L interval < 0; else propose if the lower bound of
+  the R interval (A2's series, same bootstrap draws) > 0; else measurement only. h_L and h_R are recorded only.
+* **Tests:** `t_placebo_own` (hand-written shift, own scores kept, refusals at n = 150 and 168, n = 182 passes),
+  `t_precision_path` (I_L and I_R come from the L and R series), `t_decision` rewritten, S13 and A3 checks in
+  `t_analyse_runs`; 11 new planted faults (the old lower-bound fault replaced). Clean run: 27 of 27 pass. The full run
+  with all 45 faults is recorded when it ends.
+
 ## Before the lock (still open)
 
 * **Done 2026-12-26:** the Alpaca status of the 14 ETFs (`ALPACA_M1.json`, read once on the owner's machine). Long-flat:

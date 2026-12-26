@@ -1,5 +1,10 @@
 # M-1 pre-lock review: four points, findings and proposed amendments (2026-12-26)
 
+**Decided 2026-12-26 (owner, in chat): "use the own-time placebo and realized net hurdles, rewrite section 12".**
+So 2b, 3a and 4a, recorded as a dated amendment in `PREREG_M1.md` (commit b3b7c23d). The registered own-time
+placebo spaces its shifts over each market's span (⌊k·n/14⌋), not at the fixed 37 months checked below; the check
+is re-run on the registered rule. Not chosen: 4b. Not decided: the S11 relabel and the D3 note.
+
 **Status.** A review of the four M-1 points in `reports/research/edge_lab/STATUS.md` ("M-1 pre-lock review for the
 testing session", written by another session on 2026-12-15). This note proposes; **the owner decides**, and nothing
 in `PREREG_M1.md` changes until a dated amendment records the decision. No return of the window was computed with

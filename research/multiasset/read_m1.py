@@ -53,6 +53,8 @@ ETF = {m[0]: m[2] for m in data_m1.MARKETS}
 LOOKBACKS = (1, 3, 12)
 HISTORY = 12                  # a market joins once it has 12 months of returns
 COM = 12                      # EWMA centre of mass, months
+OWN_MIN_BACK = 12             # own-time placebo: a shift back of at least the longest lookback (section 6, 2026-12-26)
+OWN_MIN_FWD = 13              # and, wrapped forward, past the month the score trades (no look-ahead)
 RHO = {"equity": 0.37, "bond": 0.38, "currency": 0.10, "commodity": 0.07}   # P1, within class
 RHO_X = 0.14                  # P1, across classes
 BUDGET = 0.015                # D3: 1.5% a year ex ante
@@ -190,9 +192,29 @@ def carry_scores(rates, idx):
 
 
 def placebo_scores(S, k):
-    """Market i trades the score of market (i + k) mod K, in the registered order."""
+    """Cross-wired placebo k (S13 from 2026-12-26): market i trades the score of market (i + k) mod K."""
     K = len(MARKETS)
     return pd.DataFrame({MARKETS[i]: S[MARKETS[(i + k) % K]] for i in range(K)}, index=S.index)
+
+
+def own_time_scores(S, k):
+    """Own-time placebo k (A3, section 6 as amended 2026-12-26). Each market's own scores on its n scored months, in
+    order, shifted cyclically by d_k = floor(k n / K): the placebo score at its j-th scored month is s[(j - d_k) mod n].
+    Months without a score keep none. A shift under OWN_MIN_BACK months back, or under OWN_MIN_FWD wrapped forward,
+    is an input defect."""
+    K = len(MARKETS)
+    P = pd.DataFrame(np.nan, index=S.index, columns=S.columns)
+    for m in S.columns:
+        s = S[m].dropna()
+        n = len(s)
+        if n == 0:
+            continue
+        d = (k * n) // K
+        if d < OWN_MIN_BACK or n - d < OWN_MIN_FWD:
+            raise InputDefect(f"own-time placebo {k} for {m}: shift {d} of {n} scored months is under "
+                              f"{OWN_MIN_BACK} back or {OWN_MIN_FWD} forward")
+        P.loc[s.index, m] = np.roll(s.to_numpy(), d)
+    return P
 
 
 # ------------------------------------------------------------------------------------------------------- the book
@@ -321,16 +343,16 @@ def a5_flag(x):
     return {"means_without_each_third": out, "flag": any(v <= 0 for v in out.values())}
 
 
-def decide(mode, a1_p, a2_mean, a3_diff, a4_alpha, sharpe_interval=None, h_L=None, h_R=None):
+def decide(mode, a1_p, a2_mean, a3_diff, a4_alpha, interval_L=None, interval_R=None, h_L=None, h_R=None):
     if mode == "pass_fail":
         cond = {"A1": a1_p <= P_BAR, "A2": a2_mean > 0, "A3": a3_diff > 0, "A4": a4_alpha > 0}
         return {"mode": mode, "conditions": cond, "admit": all(cond.values()), "p_bar": P_BAR}
     if mode == "precision":
-        lo, hi = sharpe_interval
-        verdict = "stop the line" if hi < h_L else ("propose a powered read on new data" if lo > h_R
-                                                       else "measurement only")
-        return {"mode": mode, "sharpe_interval_95": sharpe_interval, "h_L": h_L, "h_R": h_R, "verdict": verdict,
-                "counts_in_N": False}
+        # section 10 as amended 2026-12-26: realized net returns against zero; h_L and h_R are recorded only
+        verdict = ("stop the line" if interval_L[1] < 0.0 else
+                   "propose a powered read on new data" if interval_R[0] > 0.0 else "measurement only")
+        return {"mode": mode, "sharpe_interval_95_L": interval_L, "sharpe_interval_95_R": interval_R,
+                "h_L_recorded": h_L, "h_R_recorded": h_R, "verdict": verdict, "counts_in_N": False}
     raise InputDefect(f"lock mode {mode!r}: expected pass_fail or precision")
 
 
@@ -350,29 +372,34 @@ def analyse(R, RF, l_cost, long_flat=(), core=None, draws=DRAWS, seed=SEED, mode
     bp = bootstrap_p(x, idx)
     a1_p = max(nw["p"], bp)
     xr = net_excess(run_book(R, RF, W, rc), RF)
-    placebo = []
+    placebo, cross = [], []
     for k in range(1, len(MARKETS)):
-        Wp = weights(placebo_scores(S, k), V, present, long_flat=long_flat)
+        Wp = weights(own_time_scores(S, k), V, present, long_flat=long_flat)
         placebo.append(net_excess(run_book(R, RF, Wp, l_cost), RF))
-    pl = pd.concat(placebo, axis=1).mean(axis=1)
+        Wc = weights(placebo_scores(S, k), V, present, long_flat=long_flat)
+        cross.append(net_excess(run_book(R, RF, Wc, l_cost), RF))
+    pl = pd.concat(placebo, axis=1).mean(axis=1)          # A3: own-time placebo
+    plx = pd.concat(cross, axis=1).mean(axis=1)           # S13: cross-wired placebo
     a4 = alpha_on_core(x.loc[:month_index([A4_END])[0]], core) if core is not None else None
     res = {"window": list(WINDOW), "months": int(len(x)),
            "A1": {"L": stats(x), "newey_west": nw, "bootstrap_p": bp, "p": a1_p, "p_bar": P_BAR,
                   "draws": draws, "block": BLOCK, "seed": seed},
            "A2": {"R": stats(xr)},
-           "A3": {"book_minus_placebo_month": float((x - pl).mean()), "placebo": stats(pl)},
+           "A3": {"book_minus_placebo_month": float((x - pl).mean()), "placebo": stats(pl),
+                  "construction": "own-time (section 6, amended 2026-12-26)"},
            "A4": a4, "A5": a5_flag(x),
            "book": {"mean_gross": float(bk.daily["gross"].mean()), "max_gross": float(bk.daily["gross"].max()),
                     "turnover_month": float(bk.daily["turnover"].mean()),
                     "cost_year": float(12 * bk.daily["cost"].mean())}}
     res["decision"] = decide(mode, a1_p, xr.mean(), (x - pl).mean(), a4["alpha_month"] if a4 else float("nan"),
-                             sharpe_ci(x, idx) if mode == "precision" else None, h_L, h_R)
+                             sharpe_ci(x, idx) if mode == "precision" else None,
+                             sharpe_ci(xr, idx) if mode == "precision" else None, h_L, h_R)
     if secondaries:
-        res["secondary"] = secondary(R, RF, X, S, V, present, W, bk, x, pl, l_cost, long_flat, core, rates)
+        res["secondary"] = secondary(R, RF, X, S, V, present, W, bk, x, pl, l_cost, long_flat, core, rates, plx)
     return res, x
 
 
-def secondary(R, RF, X, S, V, present, W, bk, x, pl, l_cost, long_flat, core, rates=None):
+def secondary(R, RF, X, S, V, present, W, bk, x, pl, l_cost, long_flat, core, rates=None, plx=None):
     out = {}
     run = lambda W_, cost=l_cost, **kw: net_excess(run_book(R, RF, W_, cost, **kw), RF)  # noqa: E731
     out["S1_class_alone"] = {c: stats(run(weights(S[[m for m in MARKETS if CLASS[m] == c]].reindex(columns=MARKETS),
@@ -396,6 +423,8 @@ def secondary(R, RF, X, S, V, present, W, bk, x, pl, l_cost, long_flat, core, ra
     out["S11_gross_capped"] = stats(run(W, max_gross=GROSS_ROOM))
     out["S12_carry"] = s12(R, RF, V, W, x, l_cost, long_flat, rates) if rates is not None else "not run: no rates"
     out["S13"] = {"placebo": stats(pl),
+                  "cross_wired_placebo": stats(plx) if plx is not None else None,
+                  "book_minus_cross_wired_month": float((x - plx).mean()) if plx is not None else None,
                   "corr_with_core": float(pd.concat([x, core], axis=1).dropna().corr().iloc[0, 1])
                   if core is not None else None}
     out["S14_commodity"] = "not run: D7 bought no commodity history"

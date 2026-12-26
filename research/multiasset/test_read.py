@@ -232,13 +232,49 @@ def t_placebo_cross(D):
 
 
 def t_placebo_destroys_timing(D):
-    """On the trend panel the book beats the placebo by a wide margin, and the placebo earns about nothing."""
+    """On the trend panel the book beats both placebos by a wide margin, and each placebo earns little."""
     r, rf, R, RF, X, S, V, W = panel(D, "trend")
     x = D.net_excess(D.run_book(R, RF, W, COST), RF)
     present = S.notna() & V.notna() & (V > 0)
-    pl = pd.concat([D.net_excess(D.run_book(R, RF, D.weights(D.placebo_scores(S, k), V, present), COST), RF)
-                    for k in range(1, 14)], axis=1).mean(axis=1)
-    return bool(x.mean() > 0.0005 and x.mean() - pl.mean() > 0.0004 and abs(pl.mean()) < x.mean() / 3)
+    ok = x.mean() > 0.0005
+    for make in (D.placebo_scores, D.own_time_scores):
+        pl = pd.concat([D.net_excess(D.run_book(R, RF, D.weights(make(S, k), V, present), COST), RF)
+                        for k in range(1, 14)], axis=1).mean(axis=1)
+        ok &= x.mean() - pl.mean() > 0.0004 and abs(pl.mean()) < x.mean() / 3
+    return bool(ok)
+
+
+def t_placebo_own(D):
+    """Own-time placebo (section 6, 2026-12-26), written out by hand: at market m's j-th scored month, placebo k
+    holds m's score from scored month (j - floor(k n / 14)) mod n. Each market keeps its own scores (so its long
+    bias) and its own months. A span whose first shift is under 12 months back, or whose last is under 13 forward,
+    is refused: n = 150 (shift 10 back) and n = 168 (12 forward); n = 182 (13 and 13) passes."""
+    r, rf, R, RF, X, S, V, W = panel(D)
+    ok = True
+    for k in (1, 7, 13):
+        P = D.own_time_scores(S, k)
+        for m in S.columns:
+            s = S[m].dropna()
+            n, vals, idx = len(s), list(s.to_numpy()), list(s.index)
+            d = k * n // 14
+            want = pd.Series({idx[j]: vals[(j - d) % n] for j in range(n)})
+            ok &= bool((P[m].isna() == S[m].isna()).all())
+            ok &= bool((P[m].loc[idx] - want.loc[idx]).abs().max() == 0)
+            ok &= sorted(P[m].dropna()) == sorted(vals)
+    ok &= len(S["GOLD"].dropna()) * 7 // 14 >= 12           # the synthetic gold span is short, like the real one
+
+    def refused(n):
+        T = S[["US"]].copy()
+        T.iloc[:, 0] = np.nan
+        T.iloc[-n:, 0] = 1.0
+        T = T.reindex(columns=S.columns)
+        try:
+            D.own_time_scores(T, 1)
+            D.own_time_scores(T, 13)
+        except D.InputDefect:
+            return True
+        return False
+    return bool(ok and refused(150) and refused(168) and not refused(182))
 
 
 def t_panel_record(D):
@@ -306,10 +342,30 @@ def t_decision(D):
     ok &= not pf(0.0005, a2=-1e-4)["admit"] and not pf(0.0005, a3=-1e-4)["admit"]
     ok &= not pf(0.0005, a4=-1e-4)["admit"] and pf(0.0005)["conditions"] == {"A1": True, "A2": True, "A3": True,
                                                                               "A4": True}
-    pr = lambda lo, hi: D.decide("precision", 1, 0, 0, 0, [lo, hi], 0.066, 0.13)["verdict"]  # noqa: E731
-    ok &= pr(-0.4, 0.05) == "stop the line" and pr(0.2, 0.6) == "propose a powered read on new data"
-    ok &= pr(0.0, 0.5) == "measurement only" and pr(0.10, 0.5) == "measurement only"
+    # precision (section 10 as amended 2026-12-26): stop if I_L's upper < 0, else propose if I_R's lower > 0.
+    # h_L and h_R are set large, so a rule that still used them would give other verdicts.
+    pr = lambda IL, IR: D.decide("precision", 1, 0, 0, 0, IL, IR, 0.5, 0.5)["verdict"]  # noqa: E731
+    stop, prop, meas = "stop the line", "propose a powered read on new data", "measurement only"
+    ok &= pr([-0.4, -0.01], [-0.5, -0.05]) == stop and pr([-0.4, -0.01], [0.01, 0.2]) == stop
+    ok &= pr([-0.1, 0.3], [0.01, 0.25]) == prop and pr([0.2, 0.6], [0.1, 0.5]) == prop
+    ok &= pr([-0.4, 0.0], [-0.5, 0.3]) == meas and pr([0.05, 0.6], [0.0, 0.5]) == meas
+    ok &= pr([0.05, 0.6], [-0.02, 0.5]) == meas
+    d = D.decide("precision", 1, 0, 0, 0, [-0.1, 0.3], [0.01, 0.25], 0.062, 0.136)
+    ok &= d["h_L_recorded"] == 0.062 and d["h_R_recorded"] == 0.136 and d["counts_in_N"] is False
     return bool(ok) and abs(D.P_BAR - 0.10 / 98) < 1e-15
+
+
+def t_precision_path(D):
+    """analyse() in precision mode passes the L series' interval as I_L and the R series' as I_R, over the same
+    bootstrap draws, and A3 reports the own-time placebo, not the cross-wired one."""
+    r, rf, R, RF, X, S, V, W = panel(D, "trend")
+    res, x = D.analyse(R, RF, COST, mode="precision", h_L=0.062, h_R=0.136, draws=300, secondaries=False)
+    xr = D.net_excess(D.run_book(R, RF, W, D.r_cost(COST)), RF)
+    idx = D.boot_index(len(x), 300, D.BLOCK, D.SEED)
+    dec = res["decision"]
+    return bool(dec["sharpe_interval_95_L"] == D.sharpe_ci(x, idx) and dec["sharpe_interval_95_R"] == D.sharpe_ci(xr, idx)
+                and dec["sharpe_interval_95_L"] != dec["sharpe_interval_95_R"]
+                and res["A3"]["construction"].startswith("own-time"))
 
 
 def t_window_fold(D):
@@ -444,12 +500,17 @@ def t_analyse_runs(D):
     core = pd.Series(rng.normal(0.004, 0.04, 610), index=R.index[12:622])
     res, x = D.analyse(R, RF, COST, core=core, draws=300, rates=synth_rates())
     keys = {"A1", "A2", "A3", "A4", "A5", "decision", "secondary"}
+    s13 = res["secondary"]["S13"]
+    cross_ok = (isinstance(s13["cross_wired_placebo"], dict)
+                and abs(res["A3"]["placebo"]["mean_month"] - s13["cross_wired_placebo"]["mean_month"]) > 1e-9
+                and abs(s13["book_minus_cross_wired_month"]
+                        - (res["A1"]["L"]["mean_month"] - s13["cross_wired_placebo"]["mean_month"])) < 1e-12)
     sec = {"S1_class_alone", "S2_lookback_alone", "S3_subperiods", "S4_costs", "S5_borrow_fee",
            "S6_levered_financing", "S7_without_US", "S8_long_flat", "S10_deflated_sharpe", "S11_gross_capped",
            "S13", "S12_carry"}
     return (keys <= set(res) and sec <= set(res["secondary"]) and res["months"] == 611
             and res["decision"]["admit"] and res["A4"]["last"] == "2026-10"
-            and isinstance(res["secondary"]["S12_carry"], dict))
+            and isinstance(res["secondary"]["S12_carry"], dict) and cross_ok)
 
 
 def t_carry_hand(D):
@@ -538,9 +599,9 @@ def t_rates_record(D):
 
 
 TESTS = {f.__name__: f for f in [t_signal_hand, t_lookahead, t_weights_hand, t_entry, t_book_month_hand,
-                                 t_placebo_cross, t_placebo_destroys_timing, t_panel_record, t_nw_hand, t_bootstrap,
+                                 t_placebo_cross, t_placebo_own, t_placebo_destroys_timing, t_panel_record, t_nw_hand, t_bootstrap,
                                  t_boot_blocks, t_decision, t_window_fold, t_r_cost, t_long_flat, t_s6,
-                                 t_core_monthly, t_alpha, t_a5, t_lock, t_analyse_runs,
+                                 t_core_monthly, t_alpha, t_a5, t_lock, t_analyse_runs, t_precision_path,
                                  t_carry_hand, t_carry_lookahead, t_s12, t_rates_record]}
 
 FAULTS = [
@@ -567,7 +628,24 @@ FAULTS = [
     ("bar at 0.05 / 98", "P_BAR = ALPHA / N_DECISIONS", "P_BAR = 0.05 / N_DECISIONS", "t_decision"),
     ("A3 sign flipped", "\"A3\": a3_diff > 0", "\"A3\": a3_diff < 0", "t_decision"),
     ("admit on any condition", "\"admit\": all(cond.values())", "\"admit\": any(cond.values())", "t_decision"),
-    ("precision verdict on the lower bound", "if hi < h_L", "if lo < h_L", "t_decision"),
+    ("stop verdict on I_L's lower bound", "\"stop the line\" if interval_L[1] < 0.0", "\"stop the line\" if interval_L[0] < 0.0",
+     "t_decision"),
+    ("stop verdict against h_L", "if interval_L[1] < 0.0", "if interval_L[1] < h_L", "t_decision"),
+    ("propose verdict against h_R", "if interval_R[0] > 0.0", "if interval_R[0] > h_R", "t_decision"),
+    ("propose verdict on the L interval", "if interval_R[0] > 0.0", "if interval_L[0] > 0.0", "t_decision"),
+    ("I_R computed on the L series", "sharpe_ci(xr, idx) if mode == \"precision\"", "sharpe_ci(x, idx) if mode == \"precision\"",
+     "t_precision_path"),
+    ("own-time shift in the wrong direction", "np.roll(s.to_numpy(), d)", "np.roll(s.to_numpy(), -d)", "t_placebo_own"),
+    ("own-time shift fixed at 37 months", "d = (k * n) // K", "d = 37 * k", "t_placebo_own"),
+    ("own-time back limit not checked", "if d < OWN_MIN_BACK or n - d < OWN_MIN_FWD:", "if n - d < OWN_MIN_FWD:",
+     "t_placebo_own"),
+    ("own-time forward limit not checked", "if d < OWN_MIN_BACK or n - d < OWN_MIN_FWD:", "if d < OWN_MIN_BACK:",
+     "t_placebo_own"),
+    ("own-time shift over the whole index, not the scored span",
+     "        P.loc[s.index, m] = np.roll(s.to_numpy(), d)\n",
+     "        P[m] = np.roll(S[m].to_numpy(), d)\n", "t_placebo_own"),
+    ("A3 uses the cross-wired placebo", "Wp = weights(own_time_scores(S, k), V, present, long_flat=long_flat)",
+     "Wp = weights(placebo_scores(S, k), V, present, long_flat=long_flat)", "t_analyse_runs"),
     ("costs before the window dropped", "x.iloc[0] += float(pre.sum())", "pass", "t_window_fold"),
     ("R cost = L", "max(0.0005, 2 * v)", "max(0.0005, v)", "t_r_cost"),
     ("long-flat ignored", "W[m] = W[m].clip(lower=0.0)", "W[m] = W[m]", "t_long_flat"),
