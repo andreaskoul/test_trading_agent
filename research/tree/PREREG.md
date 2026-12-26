@@ -753,3 +753,34 @@ change that rule.
 **Disclosure.** On 2026-12-26, while checking the saved files, the assistant displayed the recorded weekly gross and
 net values of 2026-12-10 and part of 2026-12-03. No difference between constructions was computed, and neither the
 diagnosis nor this fix uses a return.
+
+## Layer 3, Amendment 12 (2026-12-26, forward week 3 of 104; which names enter F2's covariance, written before its code)
+
+**What is wrong.** The panel holds every name that is ever eligible, with its whole history, and Q4's covariance uses
+every panel name with enough residuals. A forward week is computed at least 6 sessions after its Thursday, so names
+first eligible in between enter that week's covariance: the choice of names looks ahead, and it depends on when the
+job runs. No residual after the Thursday is used, and no such name could be held that week. Amendment 11 left this
+as it was.
+
+**Size** (weights and counts only; no return was computed or read). Names not yet eligible on the Thursday, and the sum
+of |dw| at gross 1 when they are removed:
+
+| week | names used | not yet eligible | target | book |
+|---|---|---|---|---|
+| 2026-11-19 | 3,945 | 8 | 0.0018 | not measurable (previous book not recorded) |
+| 2026-12-03 | 3,947 | 4 | 0.0009 | 0.0002 |
+| 2026-12-10 | 3,954 | 7 | 0.0032 | 0.0007 |
+
+**Rule (F2 only), for every week not yet recorded, from 2026-12-17 on.** The covariance uses the names that were
+eligible under the panel's own rule (S&P 500 member that day, or the broad price and dollar-volume rule) on at least
+one session up to and including the Thursday, and that have at least 150 finite residuals in the last 252 sessions. A
+name that has since lost eligibility stays in. Everything else in F2 is unchanged, as are F0, F1, F0_flat14, the cost
+model, the hypotheses and the week-104 read.
+
+**Recorded weeks** 2026-11-19, 2026-12-03 and 2026-12-10 keep their weights and their saved name lists; the drift check
+recomputes them with those lists. They stay in the test, computed under the earlier rule.
+
+**Backtests, not changed.** On the panel of 2026-12-24, names not yet eligible were 5.5% of the covariance names in
+2025, 8.7% in 2024 and about 20-22% in 2018-2019. In 8 sampled Thursdays from 2025-01-02 to 2026-09-17, removing them moves
+the target by 0.015-0.025 at gross 1 (correlation at least 0.9997). The effect on weights before 2025 and on returns
+was not measured. A result that used this covariance on this panel carries this look-ahead in the choice of names.
