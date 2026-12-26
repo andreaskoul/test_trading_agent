@@ -882,3 +882,49 @@ runbook requires before the first forward fetch.
 * From 2026-12-17 a new week uses names eligible on some session up to its Thursday. Recorded weeks are unchanged.
 * Tests: a name eligible one session late is out and moves nothing; a name eligible on the Thursday is in (26 of 26).
 * Dry run with 2026-12-10 treated as new: exactly the 7 late names drop out; F0 and F1 are unchanged.
+
+## Step 51 — Effect of the covariance name rule on the backtests before 2025; as-of rule added to the Q4 library (2026-12-26)
+
+* **Status.** A correction check on samples already read (development 2013-2019; whole fund 2020-2025). It was asked for
+  and run before this entry was written, so it is not a pre-registered test. Nothing was selected or changed on it, and
+  the figures logged earlier stay as they are.
+* **Defect.** The backtests' covariance (Q4 `cov_at`) used every panel name with 150 residuals, including names first
+  eligible only after the Thursday. Share of such names, S&P 500 development panel: 31.2% in 2013, 29.8, 28.2, 24.6,
+  21.5, 19.3, 16.6% in 2019 (12.6-14.2% are never eligible in that file). Fund panel: 13.3% in 2020, 10.7, 8.8, 6.5,
+  4.1, 1.6% in 2025. Users of this covariance: Q4, Q5 (control), Q6, L4 and the forward job (already fixed, Step 50).
+* **Reproduction.** With the original names, the 12 Q4 configurations, 3 Q5 controls and 12 Q6 rows match their logged
+  net Sharpes to 4 decimals, and the 2020-2025 fund run matches its record.
+* **Development 2013-2019, net Sharpe** (t = paired Newey-West t of as-of minus logged):
+
+  | Q4 book | logged | as-of | t |
+  |---|---|---|---|
+  | band_legvol_trees | 0.3559 | 0.3560 | +0.04 |
+  | band_legvol_blend | 0.3110 | 0.3103 | −1.47 |
+  | mvnl_trees | −0.4375 | −0.4787 | −1.47 |
+  | mvnl_blend | −0.7060 | −0.7463 | −1.68 |
+  | mvnl_pa_trees | 0.0920 | 0.0769 | −0.82 |
+  | mvnl_pa_blend | −0.3537 | −0.3728 | −0.70 |
+  | **mvnl_nt_trees** | **0.6351** | **0.6224** | −0.38 |
+  | mvnl_nt_blend | 0.4250 | 0.3562 | −1.17 |
+  | mvlw_nt_trees | 0.0012 | −0.0162 | −1.17 |
+  | mvnl_ntx_trees | 0.3955 | 0.3807 | −0.33 |
+  | mvnl_ntx_ipca | 0.2015 | 0.2022 | −0.02 |
+  | mvnl_ntx_master | 0.0055 | −0.0301 | −1.47 |
+
+  10 of 12 are lower, none significantly. `mvnl_nt_trees`: 0.882 → 0.855 %/yr, max drawdown 2.75 → 3.00%, against the
+  band control at equal vol t 0.72 → 0.68; 2013-2016 0.31 → 0.27, 2017-2019 1.06 → 1.09. The tuned no-trade k is the
+  same under both rules for every book.
+* **Q5 control, 2014-2019:** trees 0.7441 → 0.7276, ipca 0.2914 → 0.2421, master −0.1775 → −0.2220.
+* **Q6, square-root cost at $10M:** (C2 / T4 / T5 / T6) trees 0.6974 → 0.6860 / 0.1674 → 0.1544 / 0.2156 → 0.1912 /
+  0.2167 → 0.1842; ipca 0.2720 → 0.2384 / 0.1834 → 0.1789 / −0.0768 → −0.1021 / −0.1870 → −0.2233; master
+  −0.0864 → −0.1289 / 0.0035 → 0.0097 / −0.4460 → −0.4400 / −0.5205 → −0.5260.
+* **Whole fund, covariance book on MASTER, 2020-2025:** 17.442 → 17.454 %/yr, Sharpe 0.8469 → 0.8477, book Sharpe
+  0.965 → 0.988; as-of minus logged +0.025 %/yr (t 0.53); against the incumbent −0.0902 → −0.0894 (one-sided p
+  0.805 → 0.803). 2020-2024 only: 17.522 → 17.539 %/yr, Sharpe 0.8276 → 0.8287, book Sharpe 1.026 → 1.051.
+* **Reading.** The look-ahead flattered most development figures slightly; no conclusion changes. Not rerun: the paired
+  tests of the rules that use no covariance (RL, hysteresis) against the covariance control; only their logged Sharpes
+  were compared with the corrected control. No return backtest of the broad panel before 2025 exists.
+* **Library.** `asof_names(D)` in `Q4_portfolio/lib.py` switches the as-of rule on; new backtests should use it. The
+  default is unchanged, so logged figures still reproduce. The figures above came from a run-time patch of the same
+  rule; the library option was checked on `mvnl_nt_trees` (default 0.6351, as-of 0.6224).
+* Tests: `Q4_portfolio/test_asof.py` (fails on the library before this change, passes now); forward job selftest 26 of 26.

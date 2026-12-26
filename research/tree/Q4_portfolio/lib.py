@@ -12,6 +12,8 @@ Constructions (all from data <= t):
                mu_i = sigma_i z_i (Grinold, z = normal score of the rank; the IC scale cancels at fixed gross);
                Sigma = Ledoit-Wolf (2020) analytical nonlinear shrinkage of the correlation of the last 252
                sessions of D["e"] (each name standardised by its own residual vol), rescaled by those vols x 5.
+               New backtests: pass asof_names(D), so that names first eligible after t stay out of Sigma. Results
+               logged before 2026-12-26 used plain D, which lets them in (LAYER3_LOG.md, Step 51).
 * pa(tau)      partial adjustment toward any target (Garleanu-Pedersen style): x_t = (1-tau) x_{t-1} + tau x*_t on the
                names still in the mask, then rescaled to the target's gross (and, for mvnl, re-projected neutral).
 * nt(k)        L1 no-trade region (the exact rule under a linear cost and a diagonal risk approximation): each weight
@@ -120,13 +122,27 @@ def lw_nonlinear(X):
 _COV = {}
 
 
+def asof_names(D):
+    """Copy of D whose covariance uses, at each Thursday t, only names eligible on some session up to t.
+    Use it for every new backtest: run(spec, scores, asof_names(D), rows). The default (plain D) also lets in names that
+    first became eligible after t; it is kept only so that results logged before 2026-12-26 can be reproduced
+    (LAYER3_LOG.md, Step 51). D["elig"] must start at the panel's first session, before any later restriction."""
+    el = np.asarray(D["elig"], bool)
+    return dict(D, cov_first=np.where(el.any(0), el.argmax(0), len(el)))
+
+
 def cov_at(D, t, linear=False):
     """Shrunk 5-session residual covariance at Thursday t over names with >= 150 finite e in the last 252 sessions.
-    Returns (index of names, covariance, residual 5-session vol of all names). Cached per t."""
-    if (t, linear) in _COV:
-        return _COV[(t, linear)]
+    Returns (index of names, covariance, residual 5-session vol of all names). Cached per t and name rule (clear _COV
+    when the panel changes). With D from asof_names, names first eligible after t are left out."""
+    first = D.get("cov_first")
+    key = (t, linear) if first is None else (t, linear, "asof")
+    if key in _COV:
+        return _COV[key]
     e = D["e"][max(0, t - COV_WIN + 1):t + 1].astype(np.float64)
     ok = np.isfinite(e).sum(0) >= 150
+    if first is not None:
+        ok &= first <= t
     idx = np.where(ok)[0]
     E = e[:, idx]
     sd = np.nanstd(E, 0)
@@ -141,8 +157,8 @@ def cov_at(D, t, linear=False):
     C = R * np.outer(sd, sd) * 5
     vol = np.full(e.shape[1], np.nan)
     vol[idx] = sd * np.sqrt(5)
-    _COV[(t, linear)] = (idx, C, vol)
-    return _COV[(t, linear)]
+    _COV[key] = (idx, C, vol)
+    return _COV[key]
 
 
 def sub_cov(D, t, names, linear=False):
