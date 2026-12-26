@@ -1,0 +1,416 @@
+{
+ "retrieved_utc": "2026-12-26T19:11:50Z",
+ "base": "https://paper-api.alpaca.markets",
+ "auth": "environment (redacting wrapper)",
+ "expected": [
+  "SPY",
+  "EWJ",
+  "EWG",
+  "EWU",
+  "EWQ",
+  "EWA",
+  "EWC",
+  "IEF",
+  "FXY",
+  "FXB",
+  "FXF",
+  "FXC",
+  "FXA",
+  "IAU"
+ ],
+ "etfs": {
+  "SPY": {
+   "verdict": "both",
+   "why": "active, tradable, shortable, easy to borrow",
+   "http": 200,
+   "asset": {
+    "id": "b28f4066-5c6d-479b-a2af-85dc1a8f16fb",
+    "class": "us_equity",
+    "exchange": "ARCA",
+    "symbol": "SPY",
+    "name": "State Street SPDR S&P 500 ETF Trust",
+    "status": "active",
+    "tradable": true,
+    "marginable": true,
+    "maintenance_margin_requirement": 30,
+    "margin_requirement_long": "30",
+    "margin_requirement_short": "30",
+    "shortable": true,
+    "easy_to_borrow": true,
+    "borrow_status": "easy_to_borrow",
+    "fractionable": true,
+    "attributes": [
+     "fractional_eh_enabled",
+     "has_options",
+     "has_options_extended_hours",
+     "options_late_close",
+     "overnight_tradable"
+    ]
+   }
+  },
+  "EWJ": {
+   "verdict": "both",
+   "why": "active, tradable, shortable, easy to borrow",
+   "http": 200,
+   "asset": {
+    "id": "6a362121-fe9b-4a7f-991e-5da1d1c9be18",
+    "class": "us_equity",
+    "exchange": "ARCA",
+    "symbol": "EWJ",
+    "name": "iShares MSCI Japan ETF",
+    "status": "active",
+    "tradable": true,
+    "marginable": true,
+    "maintenance_margin_requirement": 30,
+    "margin_requirement_long": "30",
+    "margin_requirement_short": "30",
+    "shortable": true,
+    "easy_to_borrow": true,
+    "borrow_status": "easy_to_borrow",
+    "fractionable": true,
+    "attributes": [
+     "fractional_eh_enabled",
+     "has_options",
+     "overnight_tradable"
+    ]
+   }
+  },
+  "EWG": {
+   "verdict": "long_flat",
+   "why": "not shortable",
+   "http": 200,
+   "asset": {
+    "id": "8cbdc7b6-a9ac-4751-9f59-f6862c194bc7",
+    "class": "us_equity",
+    "exchange": "ARCA",
+    "symbol": "EWG",
+    "name": "iShares MSCI Germany ETF",
+    "status": "active",
+    "tradable": true,
+    "marginable": true,
+    "maintenance_margin_requirement": 30,
+    "margin_requirement_long": "30",
+    "margin_requirement_short": "30",
+    "shortable": false,
+    "easy_to_borrow": false,
+    "borrow_status": "hard_to_borrow",
+    "fractionable": true,
+    "attributes": [
+     "fractional_eh_enabled",
+     "has_options",
+     "overnight_tradable"
+    ]
+   }
+  },
+  "EWU": {
+   "verdict": "long_flat",
+   "why": "not shortable",
+   "http": 200,
+   "asset": {
+    "id": "2ef40e5c-c51d-4104-a51e-cf6af176257f",
+    "class": "us_equity",
+    "exchange": "ARCA",
+    "symbol": "EWU",
+    "name": "iShares MSCI United Kingdom ETF",
+    "status": "active",
+    "tradable": true,
+    "marginable": true,
+    "maintenance_margin_requirement": 30,
+    "margin_requirement_long": "30",
+    "margin_requirement_short": "30",
+    "shortable": false,
+    "easy_to_borrow": false,
+    "borrow_status": "hard_to_borrow",
+    "fractionable": true,
+    "attributes": [
+     "fractional_eh_enabled",
+     "has_options",
+     "overnight_tradable"
+    ]
+   }
+  },
+  "EWQ": {
+   "verdict": "long_flat",
+   "why": "not shortable",
+   "http": 200,
+   "asset": {
+    "id": "5a47695a-b281-4458-88c4-549ccef3ce60",
+    "class": "us_equity",
+    "exchange": "ARCA",
+    "symbol": "EWQ",
+    "name": "iShares MSCI France ETF",
+    "status": "active",
+    "tradable": true,
+    "marginable": true,
+    "maintenance_margin_requirement": 30,
+    "margin_requirement_long": "30",
+    "margin_requirement_short": "30",
+    "shortable": false,
+    "easy_to_borrow": false,
+    "borrow_status": "hard_to_borrow",
+    "fractionable": true,
+    "attributes": [
+     "fractional_eh_enabled",
+     "has_options",
+     "overnight_tradable"
+    ]
+   }
+  },
+  "EWA": {
+   "verdict": "both",
+   "why": "active, tradable, shortable, easy to borrow",
+   "http": 200,
+   "asset": {
+    "id": "abcfa1f7-9165-4355-befa-020704b22351",
+    "class": "us_equity",
+    "exchange": "ARCA",
+    "symbol": "EWA",
+    "name": "iShares MSCI Australia ETF",
+    "status": "active",
+    "tradable": true,
+    "marginable": true,
+    "maintenance_margin_requirement": 30,
+    "margin_requirement_long": "30",
+    "margin_requirement_short": "30",
+    "shortable": true,
+    "easy_to_borrow": true,
+    "borrow_status": "easy_to_borrow",
+    "fractionable": true,
+    "attributes": [
+     "fractional_eh_enabled",
+     "has_options",
+     "overnight_tradable"
+    ]
+   }
+  },
+  "EWC": {
+   "verdict": "both",
+   "why": "active, tradable, shortable, easy to borrow",
+   "http": 200,
+   "asset": {
+    "id": "ad57f946-f4ab-41a9-856b-0368f0c77383",
+    "class": "us_equity",
+    "exchange": "ARCA",
+    "symbol": "EWC",
+    "name": "iShares MSCI Canada ETF",
+    "status": "active",
+    "tradable": true,
+    "marginable": true,
+    "maintenance_margin_requirement": 30,
+    "margin_requirement_long": "30",
+    "margin_requirement_short": "30",
+    "shortable": true,
+    "easy_to_borrow": true,
+    "borrow_status": "easy_to_borrow",
+    "fractionable": true,
+    "attributes": [
+     "fractional_eh_enabled",
+     "has_options",
+     "overnight_tradable"
+    ]
+   }
+  },
+  "IEF": {
+   "verdict": "both",
+   "why": "active, tradable, shortable, easy to borrow",
+   "http": 200,
+   "asset": {
+    "id": "8846a9ea-d0b7-41c7-893e-1139b218e837",
+    "class": "us_equity",
+    "exchange": "NASDAQ",
+    "symbol": "IEF",
+    "name": "iShares 7-10 Year Treasury Bond ETF",
+    "status": "active",
+    "tradable": true,
+    "marginable": true,
+    "maintenance_margin_requirement": 30,
+    "margin_requirement_long": "30",
+    "margin_requirement_short": "30",
+    "shortable": true,
+    "easy_to_borrow": true,
+    "borrow_status": "easy_to_borrow",
+    "fractionable": true,
+    "attributes": [
+     "fractional_eh_enabled",
+     "has_options",
+     "options_late_close",
+     "overnight_tradable"
+    ]
+   }
+  },
+  "FXY": {
+   "verdict": "long_flat",
+   "why": "not shortable",
+   "http": 200,
+   "asset": {
+    "id": "f6230255-1a16-4163-aba4-895163e605b9",
+    "class": "us_equity",
+    "exchange": "ARCA",
+    "symbol": "FXY",
+    "name": "Invesco CurrencyShares Japanese Yen Trust",
+    "status": "active",
+    "tradable": true,
+    "marginable": true,
+    "maintenance_margin_requirement": 30,
+    "margin_requirement_long": "30",
+    "margin_requirement_short": "30",
+    "shortable": false,
+    "easy_to_borrow": false,
+    "borrow_status": "hard_to_borrow",
+    "fractionable": true,
+    "attributes": [
+     "fractional_eh_enabled",
+     "has_options",
+     "overnight_tradable"
+    ]
+   }
+  },
+  "FXB": {
+   "verdict": "long_flat",
+   "why": "not shortable",
+   "http": 200,
+   "asset": {
+    "id": "5050ba14-0162-489e-9874-757171313361",
+    "class": "us_equity",
+    "exchange": "ARCA",
+    "symbol": "FXB",
+    "name": "Invesco CurrencyShares British Pound Sterling Trust",
+    "status": "active",
+    "tradable": true,
+    "marginable": true,
+    "maintenance_margin_requirement": 30,
+    "margin_requirement_long": "30",
+    "margin_requirement_short": "30",
+    "shortable": false,
+    "easy_to_borrow": false,
+    "borrow_status": "hard_to_borrow",
+    "fractionable": true,
+    "attributes": [
+     "fractional_eh_enabled",
+     "has_options",
+     "overnight_tradable"
+    ]
+   }
+  },
+  "FXF": {
+   "verdict": "both",
+   "why": "active, tradable, shortable, easy to borrow",
+   "http": 200,
+   "asset": {
+    "id": "196400fc-a202-4e4f-8232-15f41c311cee",
+    "class": "us_equity",
+    "exchange": "ARCA",
+    "symbol": "FXF",
+    "name": "Invesco CurrencyShares Swiss Franc Trust",
+    "status": "active",
+    "tradable": true,
+    "marginable": true,
+    "maintenance_margin_requirement": 30,
+    "margin_requirement_long": "30",
+    "margin_requirement_short": "30",
+    "shortable": true,
+    "easy_to_borrow": true,
+    "borrow_status": "easy_to_borrow",
+    "fractionable": true,
+    "attributes": [
+     "fractional_eh_enabled",
+     "has_options",
+     "overnight_tradable"
+    ]
+   }
+  },
+  "FXC": {
+   "verdict": "long_flat",
+   "why": "not shortable",
+   "http": 200,
+   "asset": {
+    "id": "da12652c-294e-4e77-a72f-7052be43fc4b",
+    "class": "us_equity",
+    "exchange": "ARCA",
+    "symbol": "FXC",
+    "name": "Invesco CurrencyShares Canadian Dollar Trust",
+    "status": "active",
+    "tradable": true,
+    "marginable": true,
+    "maintenance_margin_requirement": 30,
+    "margin_requirement_long": "30",
+    "margin_requirement_short": "30",
+    "shortable": false,
+    "easy_to_borrow": false,
+    "borrow_status": "hard_to_borrow",
+    "fractionable": true,
+    "attributes": [
+     "fractional_eh_enabled",
+     "has_options",
+     "overnight_tradable"
+    ]
+   }
+  },
+  "FXA": {
+   "verdict": "long_flat",
+   "why": "not shortable",
+   "http": 200,
+   "asset": {
+    "id": "f6207506-96ca-4d9c-90e2-ae4ad6a58f74",
+    "class": "us_equity",
+    "exchange": "ARCA",
+    "symbol": "FXA",
+    "name": "Invesco CurrencyShares Australian Dollar Trust",
+    "status": "active",
+    "tradable": true,
+    "marginable": true,
+    "maintenance_margin_requirement": 30,
+    "margin_requirement_long": "30",
+    "margin_requirement_short": "30",
+    "shortable": false,
+    "easy_to_borrow": false,
+    "borrow_status": "hard_to_borrow",
+    "fractionable": true,
+    "attributes": [
+     "fractional_eh_enabled",
+     "has_options",
+     "overnight_tradable"
+    ]
+   }
+  },
+  "IAU": {
+   "verdict": "both",
+   "why": "active, tradable, shortable, easy to borrow",
+   "http": 200,
+   "asset": {
+    "id": "dc4892e7-d1d2-428f-a9a5-e44c7f4c09aa",
+    "class": "us_equity",
+    "exchange": "ARCA",
+    "symbol": "IAU",
+    "name": "iShares Gold Trust",
+    "status": "active",
+    "tradable": true,
+    "marginable": true,
+    "maintenance_margin_requirement": 30,
+    "margin_requirement_long": "30",
+    "margin_requirement_short": "30",
+    "shortable": true,
+    "easy_to_borrow": true,
+    "borrow_status": "easy_to_borrow",
+    "fractionable": true,
+    "attributes": [
+     "fractional_eh_enabled",
+     "has_options",
+     "overnight_tradable"
+    ]
+   }
+  }
+ },
+ "coverage": "14/14",
+ "long_flat": [
+  "EWG",
+  "EWU",
+  "EWQ",
+  "FXY",
+  "FXB",
+  "FXC",
+  "FXA"
+ ],
+ "defects": [],
+ "status": "ok"
+}
