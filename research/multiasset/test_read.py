@@ -247,8 +247,10 @@ def t_placebo_destroys_timing(D):
 def t_placebo_own(D):
     """Own-time placebo (section 6, 2026-12-26), written out by hand: at market m's j-th scored month, placebo k
     holds m's score from scored month (j - floor(k n / 14)) mod n. Each market keeps its own scores (so its long
-    bias) and its own months. A span whose first shift is under 12 months back, or whose last is under 13 forward,
-    is refused: n = 150 (shift 10 back) and n = 168 (12 forward); n = 182 (13 and 13) passes."""
+    bias) and its own months. A span whose last shift leaves under 13 months forward is refused: n = 150 and n = 168
+    (12 forward); n = 182 (13 forward, 13 back) passes. The back limit (12) cannot fail on its own: with K = 14 the
+    last shift leaves ceil(n/14) months forward and the first goes floor(n/14) back, so 13 forward implies n >= 169
+    and at least 12 back. read_m1 keeps both checks, as PREREG section 6 states them."""
     r, rf, R, RF, X, S, V, W = panel(D)
     ok = True
     for k in (1, 7, 13):
@@ -637,8 +639,9 @@ FAULTS = [
      "t_precision_path"),
     ("own-time shift in the wrong direction", "np.roll(s.to_numpy(), d)", "np.roll(s.to_numpy(), -d)", "t_placebo_own"),
     ("own-time shift fixed at 37 months", "d = (k * n) // K", "d = 37 * k", "t_placebo_own"),
-    ("own-time back limit not checked", "if d < OWN_MIN_BACK or n - d < OWN_MIN_FWD:", "if n - d < OWN_MIN_FWD:",
-     "t_placebo_own"),
+    # Not a planted fault: dropping the back limit ("if n - d < OWN_MIN_FWD:") is an equivalent mutation. With K = 14,
+    # n - floor(13 n / 14) = ceil(n / 14) >= 13 implies n >= 169, so d_1 = floor(n / 14) >= 12 (2026-12-26 run: caught
+    # by nothing, as this predicts).
     ("own-time forward limit not checked", "if d < OWN_MIN_BACK or n - d < OWN_MIN_FWD:", "if d < OWN_MIN_BACK:",
      "t_placebo_own"),
     ("own-time shift over the whole index, not the scored span",
