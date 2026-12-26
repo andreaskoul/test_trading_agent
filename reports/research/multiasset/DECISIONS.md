@@ -249,6 +249,7 @@ Papers:
 * 2026-12-15 (in chat): "switch M-1 to the precision estimate". Recomputed power with the measured currency spreads is 0.49 for the book without gold (below 0.5 at D5b), so M-1 is section 10's precision estimate: it admits nothing and N stays 97 (PREREG_M1 change log).
 * 2026-12-26 (in chat): "write the amendment" (option a). The Alpaca read of 2026-12-26 (`ALPACA_M1.json`) puts 7 of the 14 ETFs long-flat (EWG, EWU, EWQ, FXY, FXB, FXC, FXA). The lock carries that list; h_L 0.062 and h_R 0.136 stay as fixed on 2026-12-15 (long-short drags, a long-flat cost model not added); D2 stays open (PREREG_M1 change log).
 * 2026-12-26 (in chat): "use the own-time placebo and realized net hurdles, rewrite section 12". From the pre-lock review (`PRELOCK_REVIEW_M1.md`): A3's placebo is the own-time placebo; the precision verdict is on realized net returns against zero (stop if the L interval's upper bound < 0, propose if the R interval's lower bound > 0; h_L, h_R recorded only); section 12 lists the prior reads of 1990–2026. N stays 97 (PREREG_M1 change log).
+* 2026-12-26 (in chat): "relabel S11 as average room and add the D3 note". S11 is labelled as the average-room cap (0.36, applied monthly); a live sleeve is capped at each rebalance on the fund's netted gross (D3 row). D3 stays open (PREREG_M1 change log).
 
 ## Research update · 2026-12-15 · no owner decision
 

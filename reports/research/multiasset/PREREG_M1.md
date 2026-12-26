@@ -24,7 +24,7 @@ bar and their "all must hold" rule no longer decide anything.
 |---|---|---|---|
 | D1 instruments | **Decided 2026-12-15 (owner, in chat): the 14-market book.** **14 markets from free data:** 7 equity indices, the US 10-year Treasury, 5 currencies and gold. No broad commodities, no dollar index, no crypto. | The memo's 6-market book (D1a) has power 0.35 at the paper's ratio (section 9). Free commodity data fail the overlap study. The 5 currency trusts replace UUP and add 4 markets. | D1(a) makes M-1 a precision estimate (section 10). |
 | D2 direction | Long-short. | P1 and P2 are long-short; rule 5. | A long-flat book is the secondary S8; its power is not computed. |
-| D3 budget | The sleeve runs at 1.5% ex-ante volatility, with no gross cap inside the read. | The memo's largest budget that fits with E2. Sharpe barely depends on the budget (section 5). | Only the budget changes; the test does not. |
+| D3 budget | The sleeve runs at 1.5% ex-ante volatility, with no gross cap inside the read. **Note 2026-12-26 (owner):** a live sleeve is capped at each rebalance on the fund's netted gross (core and sleeve positions in the same instrument netted, e.g. SPY), not on average room; the read cannot apply that cap, since the fund's other books did not exist before 2020. | The memo's largest budget that fits with E2. Sharpe barely depends on the budget (section 5). | Only the budget changes; the test does not. |
 | D4 read budget | M-1 is the only 2027 read; one decision, so N = 98. **2026-12-15: precision estimate, not counted; N stays 97.** | Memo. | — |
 | D5 haircut | **Decided 2026-12-15 (owner, in chat): option (b).** Power at least 0.5 at the paper's own 2010–16 ratio of 0.55. | Memo recommendation; no number of our own. | At (a) every book passes; at (c), half, none does (section 9). |
 | D6 crypto | Not in M-1. | Memo finding 3. | — |
@@ -262,7 +262,9 @@ executable; a "propose" verdict is reported together with S9's lag-0 vs lag-1 ga
 * **S9** ETF era 2007-04 – 2026-11 on daily ETF closes, monthly signal, fill one session after the signal (lag 1),
   against the same months at lag 0.
 * **S10** deflated Sharpe ratio at N = 98, as a diagnostic.
-* **S11** the sleeve's gross capped at 0.36 (the room with E2, D3).
+* **S11** the sleeve's gross capped at 0.36: the fund's **average** room with E2 (1.9 − 1.54, D3), applied as a fixed
+  cap every month. Relabelled 2026-12-26 (owner): it measures the sleeve under the average room, not under the room
+  at each decision, which is smaller when the core is at 1.3×.
 * **S12** carry, where data exist: bond term spread (10-year minus 3-month) and currency rate gaps. Construction
   written 2026-12-15, before any carry signal or carry return was computed (change log):
   * **US 3-month rate:** FRED `DTB3` (daily 3-month bill, discount basis), each day converted to a bond-equivalent
@@ -496,3 +498,8 @@ executable; a "propose" verdict is reported together with S9's lag-0 vs lag-1 ga
   5. **Seen for this amendment:** each market's first and last scored month and the count of scored months (to
      check the shift limits), from the real panel. No score value, weight or return was printed or examined.
   Not locked. N stays 97.
+
+* 2026-12-26: owner, in chat: "relabel S11 as average room and add the D3 note" (pre-lock review, point 4). S11's
+  text now says its 0.36 cap is the fund's average room with E2, applied as a fixed monthly cap; the computation is
+  unchanged (`read_m1.py` key `S11_gross_capped`). D3's row records that a live sleeve is capped at each rebalance on
+  the fund's netted gross. D3 itself (the budget) stays open. No outcome seen. Not locked; N stays 97.

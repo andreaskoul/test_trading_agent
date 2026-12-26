@@ -3,7 +3,8 @@
 **Decided 2026-12-26 (owner, in chat): "use the own-time placebo and realized net hurdles, rewrite section 12".**
 So 2b, 3a and 4a, recorded as a dated amendment in `PREREG_M1.md` (commit b3b7c23d). The registered own-time
 placebo spaces its shifts over each market's span (⌊k·n/14⌋), not at the fixed 37 months checked below; the check
-is re-run on the registered rule. Not chosen: 4b. Not decided: the S11 relabel and the D3 note.
+is re-run on the registered rule. Not chosen: 4b. The S11 relabel and the D3 note: decided later on 2026-12-26 (owner, in chat), recorded in
+`PREREG_M1.md`.
 **Re-run on the registered rule (2026-12-26, `PRELOCK_PLACEBO_M1_REGISTERED.json`, same seeds):** book −
 own-time placebo -1.6 ± 3.1 bp a year on the drift panel (zero within noise) and +334.4 ± 2.5
 on the trend panel; the book and cross-wired figures reproduce the first run exactly.
