@@ -41,8 +41,9 @@ DATA_RECORD = HERE / "data_m1.json"
 LOCKED_FILES = ["research/multiasset/read_m1.py", "research/multiasset/book.py", "research/multiasset/data_m1.py",
                 "research/multiasset/data_m1.json", "research/multiasset/data/m1_20261215/manifest.json",
                 "reports/research/multiasset/PREREG_M1.md", "research/multiasset/power_m1.py",
-                "research/multiasset/power_m1.json"]
+                "research/multiasset/power_m1.json", "reports/research/multiasset/ALPACA_M1.json"]
 POWER = "research/multiasset/power_m1.json"   # its lock_row holds the h_L and h_R the lock must copy (section 10)
+ALPACA = "reports/research/multiasset/ALPACA_M1.json"   # its long_flat ETFs fix the lock's long_flat (2026-12-26)
 PHI = NormalDist()
 
 # ---------------------------------------------------------------- registered constants (PREREG sections 2, 4-7)
@@ -488,6 +489,12 @@ def check_lock(lock_path=LOCK, root=ROOT):
     row = json.loads((root / POWER).read_text())["lock_row"]
     if abs(lock["h_L"] - row["h_L"]) > 1e-12 or abs(lock["h_R"] - row["h_R"]) > 1e-12:
         raise SystemExit(f"lock h_L {lock['h_L']}, h_R {lock['h_R']} differ from {POWER} lock_row {row}")
+    alp = json.loads((root / ALPACA).read_text())
+    if alp.get("status") != "ok":
+        raise SystemExit(f"{ALPACA} status is {alp.get('status')!r}, not ok: the owner decides (section 13, item 4)")
+    want = [m for m in MARKETS if ETF[m] in alp["long_flat"]]
+    if list(lock["long_flat"]) != want:
+        raise SystemExit(f"lock long_flat {lock['long_flat']} differs from {ALPACA}: {want}")
     return lock
 
 

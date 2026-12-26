@@ -208,6 +208,8 @@ The `DATA_USE.md` row is `data-m1` (data preparation, N unchanged).
   To run it in a cloud session: an Alpaca paper key saved as a network secret for `paper-api.alpaca.markets` (Basic:
   key ID as username, secret as password), then `--check --proxy-auth`. The test answers are shaped on Alpaca's
   documented asset schema; the first real answers become the fixture.
+  **Run 2026-12-26** on the owner's machine (wrapper): `reports/research/multiasset/ALPACA_M1.json`, status ok,
+  14 of 14, 7 long-flat (EWG, EWU, EWQ, FXY, FXB, FXC, FXA). Frozen; not to be read again without an amendment.
 
 ## S12 rates (added 2026-12-15; PREREG section 11)
 

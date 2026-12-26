@@ -101,7 +101,10 @@ run. The fault "entry after 11 months" changes nothing in the main book, because
 
 ## Before the lock (still open)
 
-* Alpaca status of the 14 ETFs, which sets the long-flat list (`alpaca_m1.py`, written, not run). The currency
+* **Done 2026-12-26:** the Alpaca status of the 14 ETFs (`ALPACA_M1.json`, read once on the owner's machine). Long-flat:
+  DE, UK, FR, JPY, GBP, CAD, AUD (ETFs EWG, EWU, EWQ, FXY, FXB, FXC, FXA). By the amendment of 2026-12-26 the lock's
+  `long_flat` is that list, `ALPACA_M1.json` is a locked file, and h_L, h_R stay at the 2026-12-15 `lock_row`.
+* (2026-12-15 text) Alpaca status of the 14 ETFs, which sets the long-flat list (`alpaca_m1.py`, written, not run). The currency
   trusts' spreads are read (`SPREADS_M1.md`), and the power table is recomputed with them. **The mode is set: the
   owner switched M-1 to the precision estimate on 2026-12-15**, so the lock file's `mode` is `precision`. h_L and
   h_R are fixed at the lock.

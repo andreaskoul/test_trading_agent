@@ -9,6 +9,7 @@ splice months differ from data_m1.json, and bills a month off), and a placebo th
 """
 import json
 import math
+import shutil
 import sys
 import tempfile
 import types
@@ -380,31 +381,56 @@ def t_a5(D):
 
 
 def t_lock(D):
-    """--read refuses without a lock, with a changed file, with a key missing, or with an h_L that is not the power
-    table's lock row; a lock that matches passes."""
+    """--read refuses without a lock, with a changed file, with a key missing, with an h_L that is not the power
+    table's lock row, with a long_flat that is not the Alpaca record's (2026-12-26), with a changed Alpaca record,
+    or with an Alpaca record that is not ok (even when its hash is in the lock); a lock that matches passes."""
     tmp = Path(tempfile.mkdtemp(dir=SCRATCH))
+    root = tmp / "root"                                    # a copy of the locked files, for the Alpaca cases
+    for f in D.LOCKED_FILES:
+        (root / f).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / f, root / f)
     row = json.loads((ROOT / "research/multiasset/power_m1.json").read_text())["lock_row"]
+    flat = ["DE", "UK", "FR", "JPY", "GBP", "CAD", "AUD"]  # by hand from ALPACA_M1.json (EWG EWU EWQ FXY FXB FXC FXA)
     lock = {"files": {f: D.sha(ROOT / f) for f in D.LOCKED_FILES}, "mode": "pass_fail", "cost_L": {},
-            "long_flat": [], "h_L": row["h_L"], "h_R": row["h_R"], "owner_signoff": "test"}
+            "long_flat": flat, "h_L": row["h_L"], "h_R": row["h_R"], "owner_signoff": "test"}
+    alp = json.loads((ROOT / D.ALPACA).read_text())
     refused = 0
-    for case in ("missing", "changed", "key", "h"):
+    cases = ("missing", "changed", "key", "h", "flat_short", "flat_order", "alpaca_changed", "alpaca_status")
+    for case in cases:
         p = tmp / f"{case}.json"
         L = json.loads(json.dumps(lock))
+        r = ROOT
         if case == "changed":
             L["files"]["research/multiasset/book.py"] = "0" * 64
         if case == "key":
             del L["owner_signoff"]
         if case == "h":
             L["h_L"] = row["h_L"] + 0.001
+        if case == "flat_short":
+            L["long_flat"] = flat[:-1]
+        if case == "flat_order":
+            L["long_flat"] = sorted(flat)
+        if case in ("alpaca_changed", "alpaca_status"):
+            a = json.loads(json.dumps(alp))
+            if case == "alpaca_changed":
+                a["long_flat"] = a["long_flat"][:-1]
+            else:
+                a["status"] = "defect"
+            (root / D.ALPACA).write_text(json.dumps(a))
+            if case == "alpaca_status":
+                L["files"][D.ALPACA] = D.sha(root / D.ALPACA)
+            r = root
         if case != "missing":
             p.write_text(json.dumps(L))
         try:
-            D.check_lock(p, ROOT)
+            D.check_lock(p, r)
         except SystemExit:
             refused += 1
+        shutil.copyfile(ROOT / D.ALPACA, root / D.ALPACA)
     good = tmp / "good.json"
     good.write_text(json.dumps(lock))
-    return refused == 4 and D.check_lock(good, ROOT)["mode"] == "pass_fail"
+    return (refused == len(cases) and D.check_lock(good, ROOT)["mode"] == "pass_fail"
+            and D.check_lock(good, root)["long_flat"] == flat)
 
 
 def t_analyse_runs(D):
@@ -559,6 +585,15 @@ FAULTS = [
      "    if False and abs(lock[\"h_L\"] - row[\"h_L\"]) > 1e-12 or", "t_lock"),
     ("lock hashes not checked", "bad = [f for f in LOCKED_FILES if lock.get(\"files\", {}).get(f) != sha(root / f)]",
      "bad = []", "t_lock"),
+    ("lock long_flat not checked against the Alpaca record", "    if list(lock[\"long_flat\"]) != want:\n",
+     "    if False:\n", "t_lock"),
+    ("Alpaca status not checked", "    if alp.get(\"status\") != \"ok\":\n", "    if False:\n", "t_lock"),
+    ("Alpaca record not among the locked files", "\"research/multiasset/power_m1.json\", \"reports/research/multiasset/ALPACA_M1.json\"]",
+     "\"research/multiasset/power_m1.json\"]", "t_lock"),
+    ("long_flat taken as ETF tickers", "want = [m for m in MARKETS if ETF[m] in alp[\"long_flat\"]]",
+     "want = list(alp[\"long_flat\"])", "t_lock"),
+    ("long_flat order not checked", "    if list(lock[\"long_flat\"]) != want:\n",
+     "    if sorted(lock[\"long_flat\"]) != sorted(want):\n", "t_lock"),
 ]
 
 

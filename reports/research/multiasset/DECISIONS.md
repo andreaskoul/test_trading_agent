@@ -247,6 +247,7 @@ Papers:
     estimate (PREREG_M1 section 10).
   * Open: D2, D3, D6 (by 2027-01-15), D7 (by 2027-01-22).
 * 2026-12-15 (in chat): "switch M-1 to the precision estimate". Recomputed power with the measured currency spreads is 0.49 for the book without gold (below 0.5 at D5b), so M-1 is section 10's precision estimate: it admits nothing and N stays 97 (PREREG_M1 change log).
+* 2026-12-26 (in chat): "write the amendment" (option a). The Alpaca read of 2026-12-26 (`ALPACA_M1.json`) puts 7 of the 14 ETFs long-flat (EWG, EWU, EWQ, FXY, FXB, FXC, FXA). The lock carries that list; h_L 0.062 and h_R 0.136 stay as fixed on 2026-12-15 (long-short drags, a long-flat cost model not added); D2 stays open (PREREG_M1 change log).
 
 ## Research update · 2026-12-15 · no owner decision
 
