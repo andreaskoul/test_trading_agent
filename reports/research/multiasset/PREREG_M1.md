@@ -284,6 +284,9 @@ data; otherwise measurement only. `read_m1.py` refuses a lock whose h_L or h_R d
    `test_alpaca.py`). Rule: both directions if active, tradable, shortable and easy to borrow; long-flat if
    tradable but not shortable or hard to borrow; a defect (owner's decision) if inactive, not tradable or a typed
    field is missing. The first read is frozen in `ALPACA_M1.json`. No Alpaca key could be given to the cloud session.
+   **Read 2026-12-26 19:11:50 UTC** (owner's machine, redacting wrapper; `ALPACA_M1.json`, commit `e8ac5aed`):
+   status ok, 14 of 14 answered, no defect. Long-flat (not shortable, hard to borrow): EWG, EWU, EWQ, FXY, FXB,
+   FXC, FXA. Both directions: SPY, EWJ, EWA, EWC, IEF, FXF, IAU. Use at the lock: change log, 2026-12-26.
 5. The currency trusts' spreads, read from a source that opens. L and the power table are recomputed before the
    lock, never after. **Read 2026-12-15:** `SPREADS_M1.md`, status ok 5 of 5. Median spreads (window not
    stated by Invesco) FXY 0.02%, FXB 0.10%, FXF 0.04%, FXC 0.09%, FXA 0.11%; L 2.0, 6.0, 3.0, 5.5, 6.5 bp (mean
@@ -402,3 +405,32 @@ data; otherwise measurement only. `read_m1.py` refuses a lock whose h_L or h_R d
   of 5 bp and 2 × L per ETF) and names that row `lock_row`. `read_m1.py` adds `power_m1.py` and `power_m1.json` to
   the locked files and refuses a lock whose h_L or h_R differ from `lock_row`. Today's values: h_L 0.062, h_R 0.136.
   No window return was computed. Not locked.
+
+* 2026-12-26: owner, in chat: "write the amendment" (option (a): keep h_L and h_R, carry the long-flat list into the
+  lock). Written after the Alpaca read (section 13, item 4) and before the lock. No signal, weight or return of the
+  window was computed for it.
+  1. **The record.** `ALPACA_M1.json` (read 2026-12-26 19:11:50 UTC, first and only read, frozen): 7 of the 14 ETFs
+     run long-flat under item 4's rule: EWG, EWU, EWQ (equity: DE, UK, FR) and FXY, FXB, FXC, FXA (currency: JPY,
+     GBP, CAD, AUD). The read was made on a Saturday of a holiday week; borrow status changes from day to day, and
+     by rule 4 this first read is the one used. A second read needs its own dated amendment.
+  2. **The lock's `long_flat`** is the list of market names (section 3 table) whose ETF `ALPACA_M1.json` lists as
+     long-flat, in the registered order: DE, UK, FR, JPY, GBP, CAD, AUD. `read_m1.py` sets those markets' negative
+     targets to zero in the trend book, the placebos and every secondary that uses the book's weights (as written
+     since 2026-12-15). `read_m1.py` adds `ALPACA_M1.json` to the locked files and refuses a lock whose `long_flat`
+     differs from that list, or whose Alpaca record is not status ok.
+  3. **h_L and h_R stay as fixed on 2026-12-15:** 0.062 and 0.136, the `lock_row` (B13 without gold) of
+     `power_m1.json`, computed for a long-short book. `power_m1.py` gets no long-flat model, and the power table
+     is not recomputed for the long-flat list: in precision mode (section 10) power decides nothing, and a
+     long-flat cost model would be a new modelling choice.
+  4. **What this leaves unproven (disclosed).** Clipping a position at zero never increases its change
+     (|max(a,0) - max(b,0)| <= |a - b|), so the long-flat book's cost per unit of capital is at most the long-short
+     book's. h_L and h_R are in Sharpe units, though, and the long-flat book's volatility is also lower. The drag
+     per unit of volatility is therefore expected to be lower, since cost scales about with the time a position is
+     held and volatility with its square root, but this is not proven. If it is lower, the thresholds lean towards
+     "stop" and against "propose a powered read". The power of the long-flat book is not computed; it is lower
+     than the table's long-short figures.
+  5. **What does not change:** mode (precision), N (97), the book's rules, data, costs L and R, placebo, inference,
+     S1-S14. D2 (direction) stays open with the owner. Before the lock, the points of the pre-lock review in
+     `reports/research/edge_lab/STATUS.md` (placebo, hurdle units, prior windows, power of the joint decision) are
+     still to be answered.
+  Not locked.
