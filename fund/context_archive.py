@@ -45,6 +45,8 @@ from datetime import datetime, timedelta, timezone
 
 import pandas as pd
 
+from membership import latest_members
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOCAL = os.path.join(ROOT, "fund_context")
 LOCAL_ONLY = os.environ.get("CONTEXT_LOCAL_ONLY") == "1"
@@ -210,9 +212,7 @@ def edgar():
     if not UA:
         return "skipped: SEC_USER_AGENT not set"
     h = {"User-Agent": UA}
-    mem = pd.read_csv(io.BytesIO(get("https://raw.githubusercontent.com/fja05680/sp500/master/"
-                                     "S%26P%20500%20Historical%20Components%20%26%20Changes%20(Updated).csv", raw=True)))
-    universe = sorted(mem.iloc[-1].tickers.split(","))
+    universe, _ = latest_members()
     cik = {v["ticker"]: int(v["cik_str"]) for v in get("https://www.sec.gov/files/company_tickers.json", h).values()}
     lo = (now - timedelta(days=100)).isoformat()
     miss, seen = [], set()
@@ -246,9 +246,7 @@ def options():
     if not (k and sk):
         return "skipped: no ALPACA_API_KEY"
     h = {"APCA-API-KEY-ID": k, "APCA-API-SECRET-KEY": sk}
-    mem = pd.read_csv(io.BytesIO(get("https://raw.githubusercontent.com/fja05680/sp500/master/"
-                                     "S%26P%20500%20Historical%20Components%20%26%20Changes%20(Updated).csv", raw=True)))
-    universe = sorted(mem.iloc[-1].tickers.split(","))
+    universe, _ = latest_members()
     universe = universe[:int(os.environ.get("CONTEXT_OPTIONS_LIMIT", "0")) or None]     # a test on a few names
     spot = {}
     for i in range(0, len(universe), 100):

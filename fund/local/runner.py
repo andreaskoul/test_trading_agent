@@ -612,6 +612,18 @@ JOBS = {"archive": job_archive, "weekly": job_weekly, "execute": job_execute, "f
         "spxmark": job_spxmark, "postmortem": job_postmortem}
 
 
+def clone_main(work, env, waits=(30, 60, 120)):
+    """Clone origin/main into `work`, retrying: on 2026-12-22 the network was not up yet when the Mac booted, and a slot
+    gets one attempt, so one failed clone lost the day's archive."""
+    for wait in (*waits, None):
+        if not subprocess.run(["git", "clone", "-q", "--depth", "1", "--branch", "main", REPO, work], env=env).returncode:
+            return True
+        shutil.rmtree(work, ignore_errors=True)
+        if wait is not None:
+            log(f"clone failed; retrying in {wait} s"); time.sleep(wait)
+    return False
+
+
 def run(args):
     name = args.job
     if name in ("trade", "reconcile"):              # scheduled names for the execution modes
@@ -637,8 +649,13 @@ def run(args):
                 "RUN_LOG": os.environ.get("RUNNER_LOG", "terminal")})
     env.pop("PYTHONHOME", None)
     log(f"{name} {args.mode or ''}: cloning main into {work}")
-    if subprocess.run(["git", "clone", "-q", "--depth", "1", "--branch", "main", REPO, work], env=env).returncode:
-        log("clone failed"); sys.exit(1)
+    if not clone_main(work, env):
+        log("clone failed")
+        to = load_secrets().get("IMESSAGE_TO")
+        if to:
+            r = imessage(to, f"⚠ Fund {name} {args.mode or ''} did not start at {now_utc():%H:%M}Z: GitHub unreachable")
+            log("alert texted" if r.returncode == 0 else f"alert NOT texted: {r.stderr.strip()}")
+        sys.exit(1)
     os.makedirs(env["RUNNER_TMP"], exist_ok=True); open(env["GITHUB_OUTPUT"], "w").close()
     # the dashboard repo clone survives between runs (ideation fetches it every run)
     os.makedirs(os.path.join(HOME, "cache", "site"), exist_ok=True)

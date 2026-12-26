@@ -4,6 +4,20 @@ Operational changes during the protocol window that cannot change a decision
 (crashes, retries, logging) are recorded here. Anything that could change a
 decision restarts the clock under a new protocol number (PROTOCOL_fund.md).
 
+- 2026-12-24: **The archive survives a missing member list, and a job survives a network that is not up yet.**
+  * Incident 1: from 2026-12-21 the upstream S&P 500 member file answered HTTP 404. The news archive stopped before its
+    first query on 12-21, 12-23 and 12-24, and the context archive lost its 8-K and option sources (issues #228, #230,
+    #231). The weekly research desk of 12-23 found the archive window incomplete and used its own backfill.
+  * Incident 2: on 2026-12-22 the Mac came back at about 23:39 UTC. The archive and S&P mark jobs started at 23:41,
+    could not reach GitHub, and exited without an alert. A slot gets one attempt, so neither ran again.
+  * Fix 1, `membership.py`: both archives read the upstream list, check its content (480-520 tickers), and otherwise use
+    the checked-in copy the screen desk already falls back to. The source is printed and kept in the news manifest.
+  * Fix 2, `runner.py`: the clone is retried after 30, 60 and 120 s, and a final failure is texted to the owner.
+  * Recovery: the archive's ordinary backfill fetches the missing news days on its next run. Option snapshots for the
+    failed days are point in time and stay missing. So do the trade of 12-10 and the research records of that night.
+  * Could this change a decision? No rule, price or order path changes. With the archive complete the research desk reads
+    it instead of its own backfill, which is its normal path. A trade that would have been lost to a failed clone now runs.
+  * Contract tests: `fund/tests/test_archive_recovery.py`.
 - 2026-12-20: **External runner heartbeat monitoring.** A scheduled GitHub job checks the existing heartbeat, reports an
   unavailable or disabled runner in one issue that mentions the owner, and closes its own issue on recovery. Prompted
   by the 2026-12-10/11 outage (the Mac was off from after 19:45 UTC to 18:36 UTC; the S&P forecast and mark, archive,
