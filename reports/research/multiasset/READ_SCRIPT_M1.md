@@ -108,8 +108,12 @@ run. The fault "entry after 11 months" changes nothing in the main book, because
   the R interval (A2's series, same bootstrap draws) > 0; else measurement only. h_L and h_R are recorded only.
 * **Tests:** `t_placebo_own` (hand-written shift, own scores kept, refusals at n = 150 and 168, n = 182 passes),
   `t_precision_path` (I_L and I_R come from the L and R series), `t_decision` rewritten, S13 and A3 checks in
-  `t_analyse_runs`; 11 new planted faults (the old lower-bound fault replaced). Clean run: 27 of 27 pass. The full run
-  with all 45 faults is recorded when it ends.
+  `t_analyse_runs`; 11 new planted faults (the old lower-bound fault replaced). Clean run: 27 of 27 pass.
+  Full run (2026-12-26): "27 tests on synthetic panels, 45 planted faults: 1 problem(s)" (exit 1). 27 of 27 clean tests
+  pass and 44 faults are caught. The one miss, "own-time back limit not checked", is an equivalent mutation: with
+  K = 14 the 13-month forward limit implies the 12-month back limit (checked for every n < 5000). It was removed from
+  the list with that proof (fa2135b7); `read_m1.py` keeps both checks. A final full run on the 44 faults is recorded
+  when it ends.
 
 ## Before the lock (still open)
 
