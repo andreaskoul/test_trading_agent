@@ -112,8 +112,8 @@ run. The fault "entry after 11 months" changes nothing in the main book, because
   Full run (2026-12-26): "27 tests on synthetic panels, 45 planted faults: 1 problem(s)" (exit 1). 27 of 27 clean tests
   pass and 44 faults are caught. The one miss, "own-time back limit not checked", is an equivalent mutation: with
   K = 14 the 13-month forward limit implies the 12-month back limit (checked for every n < 5000). It was removed from
-  the list with that proof (fa2135b7); `read_m1.py` keeps both checks. A final full run on the 44 faults is recorded
-  when it ends.
+  the list with that proof (fa2135b7); `read_m1.py` keeps both checks. Final full run (2026-12-26, tests at
+  fa2135b7): "27 tests on synthetic panels, 44 planted faults: all tests pass and every fault is caught" (exit 0).
 
 ## Before the lock (still open)
 
