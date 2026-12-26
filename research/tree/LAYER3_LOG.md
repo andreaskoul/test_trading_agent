@@ -928,3 +928,83 @@ runbook requires before the first forward fetch.
   default is unchanged, so logged figures still reproduce. The figures above came from a run-time patch of the same
   rule; the library option was checked on `mvnl_nt_trees` (default 0.6351, as-of 0.6224).
 * Tests: `Q4_portfolio/test_asof.py` (fails on the library before this change, passes now); forward job selftest 26 of 26.
+
+## Step 52 — Paired tests against the covariance control, rerun with the as-of name rule (2026-12-26)
+
+* **Status.** The rerun that Step 51 left open. A correction check on development samples already read (Q6 2013-2019, Q5
+  2014-2019), asked for and run before this entry was written: not pre-registered, not out of sample. Nothing was
+  selected or changed on it. The figures logged in Q5 and Q6 stay as they are.
+* **Method.** The logged comparisons, with the covariance control (`mvnl_nt`; `C2` in Q6) built under `asof_names(D)`.
+  In Q6, T4-T6 use the covariance too, so both sides were corrected. The Q5 weekly returns had not been saved, so the
+  policies were retrained at their selected lengths and seeds.
+* **Reproduction with the original names.** Q6: all 24 rows equal the log exactly. Q5: 26 of 27 rows match the logged
+  comparisons (worst gap 8e-11). † `e2e_master` does not: net Sharpe −0.636 retrained, −0.526 logged.
+* **† `e2e_master`** (end-to-end network, not reinforcement learning). Three retrains, one with the full length grid, gave
+  identical results. Against the November tuning log the seeds agree at 25 steps except for the last digit, differ
+  at 100 and more at 300. This fits a rounding difference growing over long training; what caused the rounding
+  difference was not found. Its row describes the retrained policy, not the logged one (logged, equal vol: −0.52, t −0.74).
+* **Q6, rule minus control**, %/yr (Newey-West t), original → as-of names, square-root cost at $10M:
+
+  | rule | raw | equal volatility | flat 5 bp |
+  |---|---|---|---|
+  | C0_trees | +0.148 (+0.06) → +0.174 (+0.07) | −3.224 (−1.29) → −3.146 (−1.24) | +0.103 (+0.04) → +0.129 (+0.05) |
+  | C1_trees | +1.423 (+0.61) → +1.449 (+0.62) | −1.902 (−0.75) → −1.824 (−0.71) | +1.321 (+0.57) → +1.348 (+0.58) |
+  | T1_trees | +1.765 (+0.79) → +1.791 (+0.80) | −1.411 (−0.55) → −1.334 (−0.51) | +1.687 (+0.76) → +1.714 (+0.77) |
+  | T2_trees | +1.222 (+0.49) → +1.248 (+0.50) | −2.200 (−0.85) → −2.122 (−0.81) | +1.207 (+0.48) → +1.233 (+0.49) |
+  | T3_trees | +1.528 (+0.69) → +1.553 (+0.70) | −1.613 (−0.61) → −1.535 (−0.57) | +1.488 (+0.67) → +1.515 (+0.68) |
+  | T4_trees | −0.743 (−1.52) → −0.736 (−1.51) | −3.538 (−1.55) → −3.549 (−1.54) | −0.915 (−1.87) → −0.908 (−1.86) |
+  | T5_trees | −0.690 (−1.47) → −0.698 (−1.50) | −3.770 (−1.68) → −3.868 (−1.72) | −1.049 (−2.23) → −1.057 (−2.27) |
+  | T6_trees | −0.685 (−1.38) → −0.704 (−1.43) | −4.283 (−1.81) → −4.445 (−1.88) | −1.157 (−2.32) → −1.177 (−2.39) |
+  | C0_ipca | +1.089 (+0.51) → +1.147 (+0.55) | −0.042 (−0.02) → +0.170 (+0.08) | +1.134 (+0.54) → +1.192 (+0.57) |
+  | C1_ipca | +1.965 (+1.00) → +2.023 (+1.04) | +0.894 (+0.43) → +1.105 (+0.54) | +1.910 (+0.97) → +1.969 (+1.01) |
+  | T1_ipca | +2.107 (+1.13) → +2.165 (+1.18) | +1.168 (+0.56) → +1.379 (+0.67) | +2.044 (+1.10) → +2.103 (+1.14) |
+  | T2_ipca | +2.817 (+1.31) → +2.875 (+1.35) | +1.561 (+0.75) → +1.773 (+0.87) | +2.855 (+1.33) → +2.914 (+1.37) |
+  | T3_ipca | +2.652 (+1.39) → +2.710 (+1.43) | +1.735 (+0.85) → +1.946 (+0.97) | +2.615 (+1.37) → +2.674 (+1.41) |
+  | T4_ipca | +0.018 (+0.02) → +0.062 (+0.07) | −0.494 (−0.20) → −0.312 (−0.13) | −0.139 (−0.16) → −0.095 (−0.11) |
+  | T5_ipca | −0.562 (−1.11) → −0.538 (−1.07) | −2.930 (−1.44) → −2.902 (−1.44) | −0.947 (−1.87) → −0.924 (−1.85) |
+  | T6_ipca | −0.710 (−1.21) → −0.697 (−1.20) | −4.287 (−1.79) → −4.350 (−1.81) | −1.216 (−2.08) → −1.205 (−2.07) |
+  | C0_master | −1.602 (−0.76) → −1.538 (−0.71) | −0.799 (−0.32) → −0.546 (−0.20) | −1.514 (−0.71) → −1.450 (−0.67) |
+  | C1_master | +0.029 (+0.01) → +0.094 (+0.05) | +0.652 (+0.26) → +0.905 (+0.33) | −0.015 (−0.01) → +0.049 (+0.02) |
+  | T1_master | −0.204 (−0.10) → −0.140 (−0.07) | +0.370 (+0.14) → +0.623 (+0.23) | −0.272 (−0.14) → −0.208 (−0.10) |
+  | T2_master | −0.785 (−0.34) → −0.721 (−0.31) | −0.007 (−0.00) → +0.246 (+0.09) | −0.711 (−0.31) → −0.647 (−0.28) |
+  | T3_master | −0.970 (−0.46) → −0.906 (−0.42) | −0.394 (−0.15) → −0.141 (−0.05) | −1.019 (−0.49) → −0.955 (−0.45) |
+  | T4_master | +0.139 (+0.12) → +0.223 (+0.20) | +0.704 (+0.27) → +0.994 (+0.37) | +0.006 (+0.00) → +0.089 (+0.08) |
+  | T5_master | −0.614 (−1.07) → −0.535 (−0.89) | −2.613 (−1.18) → −2.334 (−1.00) | −0.994 (−1.73) → −0.917 (−1.53) |
+  | T6_master | −0.707 (−1.17) → −0.642 (−1.03) | −3.546 (−1.48) → −3.357 (−1.36) | −1.215 (−2.00) → −1.153 (−1.85) |
+
+* **Q5, candidate minus control**, %/yr (Newey-West t), original → as-of names:
+
+  | candidate | raw | scaled to the control's volatility |
+  |---|---|---|
+  | C_band_trees | +0.962 (+0.39) → +0.995 (+0.40) | −0.615 (−1.09) → −0.586 (−1.03) |
+  | C_band_master | −0.592 (−0.26) → −0.523 (−0.22) | +0.064 (+0.10) → +0.132 (+0.18) |
+  | C_band_ipca | +1.759 (+0.81) → +1.844 (+0.85) | +0.088 (+0.16) → +0.171 (+0.32) |
+  | rrl_bs_trees | −0.904 (−0.49) → −0.871 (−0.47) | −1.009 (−1.74) → −0.976 (−1.68) |
+  | rrl_dsr_trees | +1.431 (+0.65) → +1.464 (+0.67) | −0.438 (−0.75) → −0.410 (−0.70) |
+  | rrl_bs_ipca | +1.147 (+0.72) → +1.232 (+0.78) | +0.158 (+0.24) → +0.240 (+0.37) |
+  | rrl_bs_master | −1.357 (−0.79) → −1.287 (−0.75) | −0.257 (−0.36) → −0.193 (−0.26) |
+  | rrl_dsr_ipca | +2.182 (+1.02) → +2.268 (+1.07) | +0.224 (+0.40) → +0.306 (+0.56) |
+  | rrl_dsr_master | −1.208 (−0.55) → −1.138 (−0.51) | −0.094 (−0.14) → −0.028 (−0.04) |
+  | ppo_trees | +0.345 (+0.20) → +0.378 (+0.22) | −0.631 (−1.14) → −0.602 (−1.08) |
+  | ppo_master | −0.836 (−0.46) → −0.766 (−0.41) | −0.077 (−0.11) → −0.011 (−0.01) |
+  | ppo_ipca | +0.546 (+0.34) → +0.631 (+0.39) | −0.141 (−0.26) → −0.058 (−0.11) |
+  | eiie_pvm_trees | −2.583 (−1.82) → −2.550 (−1.78) | −1.619 (−2.65) → −1.580 (−2.56) |
+  | eiie_pvm_master | −0.157 (−0.11) → −0.088 (−0.06) | +0.109 (+0.17) → +0.177 (+0.29) |
+  | eiie_pvm_ipca | −1.264 (−0.89) → −1.179 (−0.83) | −0.832 (−1.11) → −0.745 (−1.01) |
+  | e2e_trees | −1.358 (−0.85) → −1.324 (−0.82) | −1.151 (−1.93) → −1.116 (−1.83) |
+  | e2e_ipca | −0.610 (−0.41) → −0.524 (−0.35) | −0.537 (−0.87) → −0.452 (−0.75) |
+  | e2e_master † | −1.912 (−1.42) → −1.842 (−1.37) | −0.685 (−1.00) → −0.624 (−0.90) |
+  | rrl_dsr_book_trees | +1.201 (+0.50) → +1.234 (+0.51) | −0.550 (−0.96) → −0.521 (−0.91) |
+  | rrl_dsr_exp_trees | +0.892 (+0.51) → +0.925 (+0.53) | −0.457 (−0.77) → −0.429 (−0.73) |
+  | band15_trees | +0.947 (+0.40) → +0.981 (+0.42) | −0.592 (−1.03) → −0.563 (−0.98) |
+  | rrl_dsr_book_ipca | +2.179 (+0.96) → +2.264 (+1.01) | +0.181 (+0.33) → +0.263 (+0.49) |
+  | rrl_dsr_exp_ipca | +1.431 (+0.88) → +1.516 (+0.94) | +0.141 (+0.24) → +0.223 (+0.40) |
+  | band15_ipca | +1.675 (+0.83) → +1.760 (+0.88) | +0.096 (+0.17) → +0.179 (+0.34) |
+  | rrl_dsr_book_master | −1.232 (−0.53) → −1.163 (−0.49) | −0.082 (−0.12) → −0.016 (−0.02) |
+  | rrl_dsr_exp_master | −1.134 (−0.55) → −1.064 (−0.51) | −0.104 (−0.16) → −0.038 (−0.05) |
+  | band15_master | −1.093 (−0.50) → −1.023 (−0.45) | −0.072 (−0.11) → −0.005 (−0.01) |
+
+* **Reading.** The corrected control is slightly weaker, so every rule that uses no covariance moves up a little against
+  it, by at most 0.25 %/yr at equal volatility. On trees every rule is still behind the control at equal volatility. No rule beats the control
+  significantly on any signal, before or after. The significant rows are all worse than the control: `eiie_pvm_trees`
+  at equal volatility, and T5 and T6 on trees and T6 on ipca at flat 5 bp. No conclusion changes.
