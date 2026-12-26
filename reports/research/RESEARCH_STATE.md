@@ -238,6 +238,7 @@ should start from.
 | Prediction-market limits | — | 2027-02-13 if ≥ 30 events |
 | Trade post-mortem rules | 2026-11-30 | On or after 2027-03-06 |
 | LLM thesis forward predictions (R5 → R3) | 2026-10-15 | About March 2027, after the Q4 season |
+| Price-factor ideas: half size when opposed; weekly reversal in volatile names (precision estimates) | 2026-12-30 cohort, once merged | Once, on or after 2028-01-08 (`research/pricefactor/PREREG.md`) |
 | Shadow books | 2026-10 | First judgement mid-April 2027 (3× the longest horizon) |
 | Lifecycle book 26-week look; intraday-beta hedge reversion check | 2026-10-28 / 2026-11-16 | About 2027-04-28 / at 26 scored weeks |
 | S&P forward AI books (MASTER h5, h20, Chronos-2, ensemble, ridge control) | 2026-10-29 | Stop rule at 26 weeks, review at 52 |

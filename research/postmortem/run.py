@@ -65,6 +65,13 @@ def weekly(state_args, out=OUT, records=REC):
         bad += step(os.path.join(exits, "shadow.py"), *state_args, "--out", os.path.join(records, "exits"), check=False) != 0
     else:
         bad += 1
+    # price-factor shadow record (research/pricefactor/PREREG.md, registered 2026-12-26): its own tests, then the record
+    pf = os.path.join(REPO, "research", "pricefactor")
+    if step(os.path.join(pf, "test_shadow.py"), check=False) == 0:
+        bad += step(os.path.join(pf, "shadow.py"), *state_args, "--out", os.path.join(os.path.dirname(records), "pricefactor"),
+                    check=False) != 0
+    else:
+        bad += 1
     return 1 if bad else 0
 
 
