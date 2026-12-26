@@ -72,6 +72,8 @@ constructions' returns. `h9_forward.py` never prints a return.
    * F2 continues from its last recorded weights (Amendment 11). Each recorded week is recomputed from the previous
      recorded weights and the names in `F2_COV_NAMES.jsonl`; 2026-11-19 and 2026-12-10 cannot be chained, so only
      their gross return and holdings counts are rechecked.
+   * A new week's covariance uses only names eligible on some session up to its Thursday (Amendment 12, from
+     2026-12-17), so the list does not depend on the day the job runs.
    * Appends one line per (week, construction) to `RECORDS.jsonl`, and the forward weights of F0, F1 and F2 to
      `WEIGHTS.jsonl`. The weights are needed for the vol-matched F2 read.
    * Weeks up to 2026-11-12 go only to `BACKFILL_2025_2026.jsonl` (not forward; code check only).

@@ -873,3 +873,12 @@ runbook requires before the first forward fetch.
 * F2 now continues from its recorded weights and saves each week's covariance names. The panel that failed on
   2026-12-19 passes; a revised old input, a missing name list and a gap in the records still fail (selftest, 23 of 23).
 * `research/tree-layer3` had been deleted on GitHub on 2026-12-21 after PR 223; recreated for the job.
+
+## Step 50 — F2 covariance names limited to those eligible by the Thursday (2026-12-26, Amendment 12)
+
+* Names first eligible between a week's Thursday and the run entered its covariance (8, 4 and 7 of about 3,950 names on
+  the three recorded weeks; target moves 0.0009-0.0032 of gross). Older weeks of the panel carry more (5.5% of names in
+  2025, about 20% in 2018-2019).
+* From 2026-12-17 a new week uses names eligible on some session up to its Thursday. Recorded weeks are unchanged.
+* Tests: a name eligible one session late is out and moves nothing; a name eligible on the Thursday is in (26 of 26).
+* Dry run with 2026-12-10 treated as new: exactly the 7 late names drop out; F0 and F1 are unchanged.

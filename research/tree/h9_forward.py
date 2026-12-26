@@ -118,11 +118,17 @@ def libs():
 
 
 # ------------------------------------------------------------------------------------------------ inputs
+def first_eligible(elig):
+    """First session each name is eligible (panel rule: S&P 500 member or broad); len(elig) if never."""
+    return np.where(elig.any(0), elig.argmax(0), len(elig))
+
+
 def load_panel():
     z = np.load(os.path.join(Y, "broad_panel.npz"), allow_pickle=False)
     D = {k: z[k] for k in ("y5", "elig", "e", "r", "beta", "dv")}
     D["S"] = pd.DatetimeIndex(z["S"])
     D["names"] = [str(n) for n in z["names"]]
+    D["first_elig"] = first_eligible(D["elig"])              # before the broad-only restriction (Amendment 12)
     return D, z["isb"].astype(bool)
 
 
@@ -308,7 +314,8 @@ def build_f2_chained(scores, D, rows, q4, m1, recorded, cov_names, unchained=F2_
     """F2 from its own records (Amendment 11). rows: forward Thursdays, ascending. recorded: date -> {name: weight};
     cov_names: date -> names behind that week's covariance. A recorded week keeps its recorded weights and is
     recomputed only as a check, from the previous recorded week and with its saved names. A new week starts from the
-    last recorded (or just built) week and uses every panel name; its names are returned to be saved.
+    last recorded (or just built) week and uses the names eligible on some session up to its Thursday (Amendment 12);
+    its names are returned to be saved.
     Returns W, target neutrality per recomputed week, {date: names} for new weeks, problems [{date, field}]."""
     S, names = D["S"], [str(x) for x in D["names"]]
     pos = {k: i for i, k in enumerate(names)}
@@ -341,15 +348,14 @@ def build_f2_chained(scores, D, rows, q4, m1, recorded, cov_names, unchained=F2_
             lost = [k for k in cov_names[d] if k not in pos]
             if lost:
                 bad.append({"date": d, "field": "covariance names not in the panel: %s" % lost[:5]})
-        Dt = D
         if old is not None:                                   # hide every name the week was not first computed with
             use = np.zeros(len(names), bool)
             use[[pos[k] for k in cov_names[d] if k in pos]] = True
-            lo = max(0, t - q4.COV_WIN + 1)
-            Dt = {"e": np.where(use, D["e"][lo:t + 1], np.nan), "beta": D["beta"][lo:t + 1]}
-            tt = t - lo
-        else:
-            tt = t
+        else:                                                 # a new week: names eligible by its Thursday (Amendment 12)
+            use = D["first_elig"] <= t
+        lo = max(0, t - q4.COV_WIN + 1)
+        Dt = {"e": np.where(use, D["e"][lo:t + 1], np.nan), "beta": D["beta"][lo:t + 1]}
+        tt = t - lo
         m = m1.mask(scores, D, t)
         q4._COV.clear()
         x = q4.t_mvnl(scores[t], m, Dt, tt)
@@ -671,21 +677,35 @@ def cmd_selftest(args):
         res["drift_reported_not_overwritten"] = bool(a3[0] == 1 and len(a3[1]) == 4 and len(lines) == 6
                                                      and all(l["net"] == .07 for l in lines[1:5]))
     # 9. Amendment 11 (2026-12-19 incident): a name that joins the panel later, with its whole history
-    D9 = dict(D, S=pd.bdate_range("2025-01-01", periods=T), names=["N%02d" % i for i in range(N)])
+    D9 = dict(D, S=pd.bdate_range("2025-01-01", periods=T), names=["N%02d" % i for i in range(N)],
+              first_elig=first_eligible(D["elig"]))
     dts = [str(D9["S"][t].date()) for t in rows]
     named = lambda w: {D9["names"][i]: float(w[i]) for i in np.where(w != 0)[0]}
     k = len(rows) - 1                                          # every week recorded but the last
     rec, cov = {dts[j]: named(W2[j]) for j in range(k)}, {d: D9["names"] for d in dts}
     late = {a: np.insert(D[a], 7, v, axis=1) for a, v in (("y5", np.nan), ("elig", False), ("beta", 1.0),
                                                        ("e", rng.normal(0, .02, T).astype(np.float32)))}
-    D10 = dict(late, S=D9["S"], names=D9["names"][:7] + ["LATE"] + D9["names"][7:])
+    D10 = dict(late, S=D9["S"], names=D9["names"][:7] + ["LATE"] + D9["names"][7:],
+               first_elig=first_eligible(late["elig"]))
     sc10, old = np.insert(sc, 7, np.nan, axis=1), np.delete(np.arange(N + 1), 7)
     Wr, _ = build_f2(sc10, D10, rows, q4, m1)
     res["late_name_moves_a_full_rebuild"] = bool(np.abs(Wr[:k][:, old] - W2[:k]).max() > 1e-6)
     A = dict(unchained=(dts[0],))
     Wc, _, fr, bad = build_f2_chained(sc10, D10, rows, q4, m1, rec, cov, **A)
     res["late_name_no_drift_when_chained"] = bool(not bad and np.array_equal(Wc[:k][:, old], W2[:k]))
-    res["new_week_saves_its_names"] = bool(list(fr) == [dts[k]] and "LATE" in fr[dts[k]] and len(fr[dts[k]]) == N + 1)
+    res["new_week_saves_its_names"] = bool(list(fr) == [dts[k]] and fr[dts[k]] == D9["names"])
+    # Amendment 12: a name first eligible after the Thursday stays out of a new week's covariance; on the day, it is in
+    res["late_eligible_name_does_not_move_a_new_week"] = bool(np.abs(Wc[k][old] - W2[k]).max() < 1e-12)
+
+    def with_late_from(t0):
+        el = D10["elig"].copy()
+        el[t0:, 7] = True
+        Dx = dict(D10, elig=el, first_elig=first_eligible(el))
+        w, _, f, b = build_f2_chained(sc10, Dx, rows, q4, m1, rec, cov, **A)
+        return "LATE" in f[dts[k]], np.abs(w[k][old] - W2[k]).max(), b
+    x1, x0 = with_late_from(rows[k] + 1), with_late_from(rows[k])
+    res["eligible_one_session_late_is_out"] = bool(not x1[0] and x1[1] < 1e-12 and not x1[2])
+    res["eligible_on_the_thursday_is_in"] = bool(x0[0] and x0[1] > 1e-9 and not x0[2])
     Wd, _, _, bad = build_f2_chained(sc, D9, rows, q4, m1, rec, cov, **A)
     res["chained_equals_rebuild_on_same_panel"] = bool(not bad and np.abs(Wd - W2).max() < 1e-12)
     De = dict(D9, e=D["e"].copy())
