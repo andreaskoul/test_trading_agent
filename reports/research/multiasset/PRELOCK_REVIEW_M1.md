@@ -4,6 +4,9 @@
 So 2b, 3a and 4a, recorded as a dated amendment in `PREREG_M1.md` (commit b3b7c23d). The registered own-time
 placebo spaces its shifts over each market's span (⌊k·n/14⌋), not at the fixed 37 months checked below; the check
 is re-run on the registered rule. Not chosen: 4b. Not decided: the S11 relabel and the D3 note.
+**Re-run on the registered rule (2026-12-26, `PRELOCK_PLACEBO_M1_REGISTERED.json`, same seeds):** book −
+own-time placebo -1.6 ± 3.1 bp a year on the drift panel (zero within noise) and +334.4 ± 2.5
+on the trend panel; the book and cross-wired figures reproduce the first run exactly.
 
 **Status.** A review of the four M-1 points in `reports/research/edge_lab/STATUS.md` ("M-1 pre-lock review for the
 testing session", written by another session on 2026-12-15). This note proposes; **the owner decides**, and nothing
