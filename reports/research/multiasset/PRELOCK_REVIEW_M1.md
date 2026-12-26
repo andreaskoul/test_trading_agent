@@ -50,7 +50,28 @@ monthly returns only, no market data. Two panels:
 Read with `read_m1.py`'s own scores, volatilities, weights, book engine and placebo function, at zero trading cost
 (the 0.5% borrow fee and the zero short rebate still apply, as in section 5).
 
-**Results: the 20-seed run is still running at this commit; this table is filled in the next commit.**
+Results (`PRELOCK_PLACEBO_M1.json`; mean ± standard error across runs, bp a year of the net excess return):
+
+| panel | runs | book | book − cross-wired placebo | book − own-time placebo | book volatility |
+|---|---|---|---|---|---|
+| drift (no timing) | 20 | -15.7 ± 3.3 | **+13.4 ± 3.2** | -1.6 ± 3.0 | 84.7 |
+| trend (timing, no drift) | 5 | +284.0 ± 2.6 | +308.9 ± 2.8 | +334.4 ± 2.6 | 83.7 |
+
+* With drift and no timing, the cross-wired placebo leaves a gap of 13.4 bp a year, about
+  0.16 in Sharpe units: more than twice h_L (0.062). A3 would credit it
+  as timing. The own-time placebo (option 2b below) leaves -1.6 ± 3.0: zero within noise.
+* With timing, both placebos leave a large gap, so both still detect timing.
+* On the trend panel the own-time placebo itself returns about −50 bp a year (284.0 − 334.4): the panel's
+  regimes are periodic (18–44 months), so a 37-month shift can land in the opposite phase. Real trends are not
+  periodic, but a shifted own score is not guaranteed to have zero timing either.
+* Mean score, drift panel (book / cross-wired / own-time): UST10 0.278 /
+  0.087 / 0.278; GOLD
+  0.258 / 0.095 / 0.258;
+  JPY -0.109 / 0.117 / -0.109.
+  The cross-wired placebo pulls every market's long bias towards the cross-market average (about 0.1).
+* The book's own mean is negative at zero trading cost because shorts pay the 0.5% fee and their proceeds earn
+  nothing (section 5). Both placebos bear the same terms.
+* The drift sizes are illustrative, not estimates of the real markets' drifts.
 
 **Missing markets.** Canada starts in 1977-01 and gold in 2005-02. Before then, the markets paired with them in
 the placebo have no score that month: they get weight 0, but still count in their class's risk budget (as coded

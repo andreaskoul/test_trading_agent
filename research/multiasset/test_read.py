@@ -412,8 +412,8 @@ def t_lock(D):
             L["long_flat"] = sorted(flat)
         if case in ("alpaca_changed", "alpaca_status"):
             a = json.loads(json.dumps(alp))
-            if case == "alpaca_changed":
-                a["long_flat"] = a["long_flat"][:-1]
+            if case == "alpaca_changed":           # a field no rule reads: only the hash check can refuse it
+                a["retrieved_utc"] = "2026-12-27T00:00:00Z"
             else:
                 a["status"] = "defect"
             (root / D.ALPACA).write_text(json.dumps(a))
@@ -429,8 +429,11 @@ def t_lock(D):
         shutil.copyfile(ROOT / D.ALPACA, root / D.ALPACA)
     good = tmp / "good.json"
     good.write_text(json.dumps(lock))
-    return (refused == len(cases) and D.check_lock(good, ROOT)["mode"] == "pass_fail"
-            and D.check_lock(good, root)["long_flat"] == flat)
+    try:
+        ok = D.check_lock(good, ROOT)["mode"] == "pass_fail" and D.check_lock(good, root)["long_flat"] == flat
+    except SystemExit:
+        return False
+    return refused == len(cases) and ok
 
 
 def t_analyse_runs(D):
@@ -603,7 +606,7 @@ def run_tests(D):
     for name, f in TESTS.items():
         try:
             res[name] = bool(f(D))
-        except Exception as e:  # a crash is a failure of that test
+        except (Exception, SystemExit) as e:  # a crash or an exit is a failure of that test
             res[name] = False
             res[name + "_error"] = f"{type(e).__name__}: {e}"
     return res
