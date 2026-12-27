@@ -389,3 +389,27 @@ No rule, weight or formula changes.
 * **No row has been booked yet**, so nothing recorded changes. Rows are computed with a closing price about 45 minutes
   old instead of a week old; a later revision of that close would change a row only before its first computation,
   as before.
+
+## Operational note to Amendment 4 (2026-12-27): "today's list" is refreshed
+
+Written at the owner's request ("move the S&P forecast to the new list too"). No forward return or IC was examined for it.
+No model, weight, cost or evaluation rule changes.
+* **Why:** Amendment 4 sets the universe after 2026-08-18 to today's S&P 500 list. The checked-in list was still
+  August's. The refreshed one is `data/raw/stocks/sp500_archive_members.csv` (503 names, SPY holdings of 2026-12-23).
+  * In: BE, ILMN, LNG, OKTA, P, RKT, ROIV, SKYD, SN, TWLO, VYLR.
+  * Out: AES, ARE, BLDR, CTVA, KVUE, MOS, PSKY, TAP, TECH, TTD, WBD.
+* **From when:** sessions from **Monday 2026-12-28**, the first after the last recorded Thursday (2026-12-24). The first
+  record on the new list is Thursday 2026-12-31. Records to 2026-12-24 keep the old list, also for outcomes not yet
+  booked, because eligibility is read at the decision date.
+* **Entrants phase in.** MASTER needs 8 sessions of eligible signals, so MASTER and the ensemble first score the entrants
+  in the record of 2027-01-07. Ridge and Chronos-2 score them from 2026-12-31. A name without 60 sessions of prices stays
+  excluded and listed (VYLR at present).
+* **Leavers** get no score from 2026-12-31. The band books close them at that decision; the books that move part of the
+  way each week run them down under the existing rule.
+* **Also moved, from the same date:** the momentum panic-switch records and the intraday-beta records, which read the
+  same panel.
+* **Known limit:** the index changes happened between August and December, but the books take them all on one date.
+* **Checked before the change:** on the same prices, the old and new code give identical panels on every session through
+  2026-12-24.
+* **Later refreshes** append a dated row to that file, dated after the last recorded Thursday. A row is never replaced.
+* **Contract test:** `research/quant_trials/test_spx_live.py`.

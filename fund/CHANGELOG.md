@@ -4,6 +4,12 @@ Operational changes during the protocol window that cannot change a decision
 (crashes, retries, logging) are recorded here. Anything that could change a
 decision restarts the clock under a new protocol number (PROTOCOL_fund.md).
 
+- 2026-12-27: **The never-traded S&P 500 forecast moves to the refreshed member list**, from the record of 2026-12-31
+  (owner). The momentum panic-switch and intraday-beta records read the same panel and move with it. This supersedes the
+  "keep their own lists" line of Protocol 13 for the forecast. Recorded weeks keep the August list. Details: note of
+  2026-12-27 in `reports/research/PREREG_quant_transformers.md`.
+  * *Could this change a decision?* No. No traded desk reads these records.
+  * Contract test: `research/quant_trials/test_spx_live.py`.
 - 2026-12-27: **Protocol 13: the weekly screen reads the current S&P 500 members** (owner; from the as-of 2026-12-30;
   PROTOCOL_fund.md). 11 names enter and 11 leave; the newest list on or before the as-of wins.
   * With it, the archive backfills a newly added name over its whole 91-day window (about 1,000 extra Finnhub calls, once).
