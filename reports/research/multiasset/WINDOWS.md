@@ -111,3 +111,9 @@ Consequence stated plainly: for BTC/ETH nothing between 2020-04-01 and 2026-11-3
 ## 8. Cross-branch evidence · 2026-12-15 · outside the ledger
 
 The ledger-only summary above is incomplete for independence. [PR 200, SCOPE §1](https://github.com/andreaskoul/test_trading_agent/blob/1773a60491c08b2940b88f9477252396af9f9d9b/research/xasset/SCOPE.md) identifies 13 prior uses. In particular S1 covers X1 trend on IEF, TLT, GLD, DBC and UUP in development 2003–19 and evaluation 2020–25. S6 covers FX including 1990–2003 confirmation and a 2016–26 holdout. S7 covers GC and GLD including trend from 2006 and a 2019–26 holdout. Different proxies or strategies can overlap in information. Reconcile these with PREREG_M1 §12 before claiming independent history. No inference about additional counted cells is made here. No new outcome window was opened. See [handoff](../edge_lab/STATUS.md).
+
+## 9. M-1 read · 2026-12-27
+
+M-1 (`RESULTS_M1.md`) read monthly returns of the 14 markets (US, JP, DE, UK, FR, AU, CA equity; UST10; JPY, GBP, CHF,
+CAD, AUD; gold) over 1976-01 – 2026-11, and their ETFs on daily closes over 2007-04 – 2026-11 (S9). None of these
+spans is a fresh window for a later trend, carry or cross-asset read on these markets.
