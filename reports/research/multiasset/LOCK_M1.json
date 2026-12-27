@@ -1,0 +1,71 @@
+{
+ "read": "M-1, diversified trend overlay, 1976-01 - 2026-11 (PREREG_M1.md)",
+ "locked_utc": "2026-12-27T13:58:16Z",
+ "locked_at_commit": "9cb6a277a74f0f91d5559200e4a3f6700d5ff6c6",
+ "owner_signoff": "2026-12-27, owner in chat: \"yes, write the lock with my sign-off\"",
+ "mode": "precision",
+ "verdict_rule": "section 10 as amended 2026-12-26: stop if the upper bound of the 95% interval of the annual Sharpe of the net excess return at L < 0; else propose a powered read on new data if the lower bound of the same at R > 0; else measurement only",
+ "placebo_A3": "own-time (section 6 as amended 2026-12-26); cross-wired reported in S13",
+ "h_L": 0.06216642858635817,
+ "h_R": 0.13604804996578598,
+ "h_note": "recorded from power_m1.json lock_row (B13 without gold); not used in the verdict since 2026-12-26",
+ "cost_L": {
+  "SPY": 0.0002,
+  "EWJ": 0.0002,
+  "EWG": 0.0002,
+  "EWU": 0.0002,
+  "EWQ": 0.0002,
+  "EWA": 0.00030000000000000003,
+  "EWC": 0.0002,
+  "IEF": 0.0002,
+  "FXY": 0.0002,
+  "FXB": 0.0006000000000000001,
+  "FXF": 0.00030000000000000003,
+  "FXC": 0.00055,
+  "FXA": 0.0006500000000000001,
+  "IAU": 0.0002
+ },
+ "cost_L_source": "PREREG section 5: half the median spread + 1 bp, at least 2 bp (OVERLAP.md, SPREADS_M1.json)",
+ "long_flat": [
+  "DE",
+  "UK",
+  "FR",
+  "JPY",
+  "GBP",
+  "CAD",
+  "AUD"
+ ],
+ "long_flat_etfs": [
+  "EWG",
+  "EWU",
+  "EWQ",
+  "FXY",
+  "FXB",
+  "FXC",
+  "FXA"
+ ],
+ "settings_signed_while_open": {
+  "D2": "long-short, Alpaca long-flat list applies",
+  "D3": "1.5% volatility budget",
+  "D6": "no crypto",
+  "D7": "no commodity index; S14 not run"
+ },
+ "counts_in_N": false,
+ "N": 97,
+ "files": {
+  "research/multiasset/read_m1.py": "d17d8da77e28c42fd68b5f0c65ceb9415f36583e0f5826f09a0bd6fde51235cf",
+  "research/multiasset/book.py": "a861fd617228d4ca006291f4678f93481af7eb4a32173f39a28ba7516300d2c4",
+  "research/multiasset/data_m1.py": "6554b6cb787e29a4bfbc44bdef85f1799802c70335ab4e4963bb8cbe2ef91b71",
+  "research/multiasset/data_m1.json": "a8067ebd45fb7204381c1e23282758222317fd841215a1db4e2023812d6bd17a",
+  "research/multiasset/data/m1_20261215/manifest.json": "4e17c708c5bd70f2a2788a381a62869cbc06cfbddf79dc75ccda160b7b6e3e5b",
+  "reports/research/multiasset/PREREG_M1.md": "60505d98cd1286e3c9146e432a11ac187ee3c81ceeb138caa92997ac82292c6f",
+  "research/multiasset/power_m1.py": "7d5d484e6bb93eedae064b1aa4f03a3289d6a5fc887fa2d41bf576b92cd25246",
+  "research/multiasset/power_m1.json": "b82dbc56d173f58ca5fcb713f55a85d5ba3916c3373548374ce56ca5cae8efbc",
+  "reports/research/multiasset/ALPACA_M1.json": "bad53fcef3e783593e3d6d3a7d8f1edea488e164c0bdcc8e2304fc22280392be"
+ },
+ "checks_before_lock": [
+  "test_read.py: 27 tests, 44 planted faults, all caught (a1626d8e record)",
+  "power_m1.py --check passed",
+  "data_m1.py --check: status ok, reproduces from the frozen files"
+ ]
+}

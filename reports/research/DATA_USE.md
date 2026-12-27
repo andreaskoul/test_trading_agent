@@ -94,6 +94,8 @@ s12-scores (2026-12-15): M-1 S12 carry scores (PREREG section 11, construction c
 
 spreads-m1 (2026-12-15): M-1 currency trusts' median bid/ask spreads (Invesco data service, as of 2026-12-14) and Yahoo closes for 2026-11-30 – 2026-12-15, frozen in `research/multiasset/data/spreads_20261215/` for the cost input L. No signal, no strategy return; N unchanged at 97. Record: `reports/research/multiasset/SPREADS_M1.md`.
 
+m-1-lock (2026-12-27): M-1 locked with the owner's sign-off (`reports/research/multiasset/LOCK_M1.json`): precision estimate on 1976-01 – 2026-11, 14 markets, 7 long-flat from the Alpaca read of 2026-12-26 (`ALPACA_M1.json`). Not yet read: no return of the window has been computed with any signal. It can admit nothing and does not count; N unchanged at 97. Record: `reports/research/multiasset/PREREG_M1.md`.
+
 edge-lab audit (2026-12-15) · [Testing handoff](edge_lab/STATUS.md). Prior summary statistics, published evidence and artificial fixtures only. No raw outcome window opened. No new admission hypothesis or lock. N remains 97. D6 is an unsigned measurement proposal separate from M-1.
 
 microstructure design (2026-12-15) · [Stock breakout and execution audit](edge_lab/MICROSTRUCTURE.md). Published tables, archived summaries, prospective power examples and fictional ticks only. Two unsigned research ideas. No market window read, lock or admission decision. N unchanged at 97.
