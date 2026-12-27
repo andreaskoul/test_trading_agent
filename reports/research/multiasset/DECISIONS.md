@@ -266,6 +266,9 @@ Papers:
   * **D7 · Paid futures history: free sources only.** Nothing is bought. Reopened only if a future pre-registration
     shows that free data cannot power it, with a named vendor and price.
   * D1–D7 are all answered. N stays 97.
+* 2026-12-27 (in chat): "use the draft defaults and drop L2". Crypto lab (`reports/research/crypto_lab/PLAN_LAB.md`):
+  L2 (funding carry) dropped; L1 γ = 3 and a 20% volatility target; L3 4-week lookback, long-flat; hurdles as drafted
+  (h_L measured from Alpaca quotes, h_R 70 bp). Measurement only; N stays 97.
 
 ## Research update · 2026-12-15 · no owner decision
 

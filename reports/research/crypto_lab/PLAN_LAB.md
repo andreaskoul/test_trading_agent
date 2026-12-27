@@ -1,6 +1,7 @@
 # Crypto lab (action 23): draft plan, unsigned
 
-**Status on 2026-12-27.** This is a draft for the owner, not a pre-registration, a lock or a signature. No return of any strategy in
+**Status on 2026-12-27.** This is a draft for the owner, not a pre-registration, a lock or a signature. The owner's choices of
+2026-12-27 are recorded in section 7: the draft defaults, and L2 dropped. No return of any strategy in
 it has been computed. No data was opened to write it beyond the file manifest
 (`reports/research/crypto_news/BINANCE_MANIFEST.json`). The fund is unchanged. N stays 97.
 
@@ -42,7 +43,7 @@ BTCUSDT perpetual started in 2019-09) and after 2026-10 is not on hand; data.bin
 allowlist, so new downloads run on the Mac or from the research store. Each series gets the usual content contract before use
 (CLAUDE.md rules 1–4): expected-calendar coverage, no stale runs, funding at its documented settlement times.
 
-## 4. The three measurements
+## 4. The measurements (L1 and L3; L2 dropped by the owner on 2026-12-27)
 
 All three: Alpaca crypto costs (0.15% maker / 0.25% taker at the lowest tier, DECISIONS.md), signal at a UTC close, fill at the
 next bar, cash earns the 3-month bill (DTB3, frozen as in M-1). Annualization 365 days. Inference: Newey–West (lag fixed in
@@ -65,7 +66,7 @@ restated in each measurement's annual units via its turnover.
 * **Precision (illustration, assumed inputs).** Gains from better volatility timing are small next to BTC's ~60% volatility;
   over 3–5 years the interval on ΔCE will be several percentage points wide. The power table at lock uses measured inputs.
 
-### L2 · Funding carry (informational only)
+### L2 · Funding carry (dropped by the owner, 2026-12-27; kept here as written for the record)
 
 * **Book.** Long spot, short perpetual in equal units, held continuously (the "continuous carry" control of the unsigned basis
   draft, `research/edge_lab/DRAFT.md`), plus a gated version that holds only when the trailing 7-day funding exceeds its cost.
@@ -100,16 +101,19 @@ The unsigned premium-convergence design (`research/edge_lab/DRAFT.md`) needs bid
 a verified venue and fee tier, and a perpetual short. None is available under D6 (no derivatives venue) and D7 (no spend), so it
 stays parked.
 
-## 7. Choices before a lock (yours)
+## 7. Owner choices (2026-12-27, in chat: "use the draft defaults and drop L2")
 
-1. Keep all three measurements, or drop L2 because the fund cannot act on it.
-2. L1: γ for ΔCE (draft: 3) and the volatility target (draft: 20% a year per coin).
-3. L3: the 4-week lookback and the long-flat form.
-4. The hurdles in section 4.
+1. **L2 dropped.** The fund cannot act on funding carry without a derivatives venue. The lab keeps L1 and L3.
+2. **L1:** γ = 3 for ΔCE; volatility target 20% a year per coin.
+3. **L3:** 4-week lookback, long-flat.
+4. **Hurdles:** h_L = 2 × (25 bp taker fee + the one-sided 95% upper bound of the measured half-spread), measured from Alpaca's
+   quotes before any read; h_R = 70 bp per round trip.
+
+These fix the design for the lock. The lock itself still needs the steps in section 8 and your sign-off.
 
 ## 8. Next steps (Claude, no outcome opened)
 
 1. Check that D-vol-1's model files and forecasts are in the store, and whether it can forecast after 2024.
-2. Content contracts and tests with planted faults for the three series.
+2. Content contracts and tests with planted faults for the spot candles (and D-vol-1's inputs); funding is no longer needed.
 3. A power and precision table from measured inputs that are not outcomes (cost quotes, turnover), committed before a lock.
 4. A dry run on the first year of each span, showing positions and costs only.
