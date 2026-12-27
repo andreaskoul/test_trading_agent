@@ -1,7 +1,7 @@
 """The January retrain of the forward S&P models (PREREG_quant_transformers.md Amendment 4, note of 2026-12-27).
 
     python spx_retrain.py train     # fresh prices, then the three model parts, all in a staging directory
-    python spx_retrain.py check     # the staged set loads and scores >= 95% of names; no return or IC is read
+    python spx_retrain.py check     # the staged set loads and scores >= 95% of names; no return or IC decides
     python spx_retrain.py install   # move the checked set to where the Friday job looks
 
 The Friday job uses the newest set that looks complete, so nothing is written there before `install`.
@@ -27,6 +27,16 @@ PARTS = ("master_h5", "master_h20", "chronos2_ft")
 OK = os.path.join(STAGE, "check.json")
 
 
+def validation(folder):
+    """Each MASTER fit's best validation IC and the epoch kept (from 0), as training stored them. Reported only: it decides nothing."""
+    import torch
+    rep = {}
+    for f in sorted(glob.glob(os.path.join(folder, "master_h*_seed*.pt"))):
+        c = torch.load(f, map_location="cpu", weights_only=False)          # our own files
+        rep[os.path.basename(f)[:-3]] = {"val_ic": round(float(c["val_ic"]), 4), "best_epoch": int(c["best_epoch"])}
+    return rep
+
+
 def train():
     import pandas_market_calendars as mcal
     if glob.glob(os.path.join(STAGE, "models", "live_*")):
@@ -49,7 +59,10 @@ def train():
     bad = {p: j.returncode for p, j in jobs.items() if j.wait()}
     if bad:
         sys.exit(f"training failed: {bad}; see {STAGE}/logs")
-    print("training done", flush=True)
+    print("training done; validation IC of each MASTER fit (decides nothing):", flush=True)
+    for folder in glob.glob(os.path.join(STAGE, "models", "live_*")):
+        for k, v in validation(folder).items():
+            print(f"  {k}: {v['val_ic']:+.4f}, epoch {v['best_epoch']}", flush=True)
 
 
 def check():
@@ -71,6 +84,7 @@ def check():
                             "rank_corr_with_old": round(float(pd.Series(a[k]).corr(pd.Series(b[k]), method="spearman")), 3)}
     bad = [k for k, v in rep["models"].items() if v["scored"] < FW.MIN_COVERAGE * expected or v["distinct"] < v["scored"] / 2]
     rep["failed"] = bad
+    rep["validation"] = {"new": validation(new), "old": validation(olds[-1])}       # after `bad`: decides nothing
     print(json.dumps(rep, indent=1))
     if bad:
         sys.exit(f"not installable: {bad}")

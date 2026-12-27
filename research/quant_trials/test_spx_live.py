@@ -73,6 +73,18 @@ def test_ridge_changes_only_at_a_retrain():
         assert all(np.array_equal(x, y) for x, y in zip(rows("2026-12-24", "live_2026-10-26", h), old))
 
 
+def test_every_master_fit_reports_its_validation_ic():
+    import torch
+    import spx_retrain as R
+    with tempfile.TemporaryDirectory() as tmp:
+        for h in (5, 20):
+            for seed in range(5):
+                torch.save({"state": {}, "mu": np.zeros(2), "sd": np.ones(2), "cfg": {}, "best_epoch": seed,
+                            "val_ic": np.float64(h / 1000 - seed / 100)}, os.path.join(tmp, f"master_h{h}_seed{seed}.pt"))
+        rep = R.validation(tmp)
+    assert len(rep) == 10 and rep["master_h5_seed4"] == {"val_ic": -0.035, "best_epoch": 4}
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):
