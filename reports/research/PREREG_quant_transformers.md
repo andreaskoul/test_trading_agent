@@ -413,3 +413,32 @@ No model, weight, cost or evaluation rule changes.
   2026-12-24.
 * **Later refreshes** append a dated row to that file, dated after the last recorded Thursday. A row is never replaced.
 * **Contract test:** `research/quant_trials/test_spx_live.py`.
+
+## Operational note to Amendment 4 (2026-12-27): the January retrain, and ridge's refit schedule
+
+Approved by the owner in session, 2026-12-27. No forward return or IC was examined for it. The frozen settings, books and
+evaluation rules do not change.
+
+**1. Deviation found: ridge has been refit every week.** Amendment 4 registers ridge "on the same schedule" as the models,
+which is each January.
+* **What happened:** the code let ridge's training rows grow with the price data. For the 20-session target, the record of
+  2026-10-29 used rows to 2026-09-30 and that of 2026-12-24 used rows to 2026-11-24.
+* **No look-ahead:** every training target had ended by the decision date.
+* **Affected:** the ridge scores (h5, h10, h20) and the `fw_ridge_h20` control book. The other books do not use ridge.
+* **Fix:** from the first model set of 2027, ridge's data stop at that set's training date, so it changes only at a
+  retrain. Records made with the 2026-10-26 set keep the rows they used. Nothing is recomputed.
+* **For the review:** the control's records up to the change come from a weekly refit. This is to be stated wherever they
+  are compared with the models.
+
+**2. The retrain of January 2027.** No job started it; it is run by hand with `research/quant_trials/spx_retrain.py`.
+* **When:** Saturday 2027-01-09, on prices to the close of Friday 2027-01-08. The first record with the new set is
+  Thursday 2027-01-14. The record of 2027-01-07 is the entrants' first MASTER score and keeps the old set.
+* **What:** MASTER h5 and h20 (five seeds each) and the Chronos-2 fine-tune, with the `FINAL` settings.
+* **Where:** a staging directory. The Friday job uses the newest set that looks complete, so an unfinished set must never
+  be visible to it.
+* **Installed only if** every part finishes and, on the last Thursday before the training date, every model scores at least
+  95% of the expected names without mostly tied scores. The rank correlation with the old set is reported and decides
+  nothing. No return or IC is read.
+* **If it fails or is late:** the 2026-10-26 set stays in use, and the retrain is repeated on a later weekend in January
+  under the same rules.
+* **Contract test:** `research/quant_trials/test_spx_live.py::test_ridge_changes_only_at_a_retrain`.

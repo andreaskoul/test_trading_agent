@@ -91,6 +91,16 @@ def zs(v):
     return out
 
 
+def ridge_rows(S, tag, h):
+    """Ridge's training and validation rows for a model set: the same rows as the models trained with it. From the first
+    set of 2027 the data stop at the set's training date, so ridge changes only at a retrain, as registered. The set of
+    2026-10-26 keeps the rows its records used: they grew each week (PREREG_quant_transformers.md, note 2026-12-27)."""
+    end = pd.Timestamp(os.path.basename(tag).split("_")[1])
+    if end >= pd.Timestamp("2027-01-01"):
+        S = S[S <= end]
+    return X.windows(S, end.year + 1, h)[:3]
+
+
 def scores_at(d, t, tag):
     """Every model's score at session t, plus Chronos-2's q10-q90 width; coverage per model."""
     from chronos import Chronos2Pipeline
@@ -104,9 +114,8 @@ def scores_at(d, t, tag):
     w = {}
     cs = X.chronos_scores(d, [t], sector, pipe=pipe, widths=w)
     sc["c2ft_h20"] = cs[20][t]
-    year = int(os.path.basename(tag).split("_")[1][:4]) + 1            # the refit year train_final used
     for h in X.HS:                                                     # ridge: refit on the same rows as the models
-        tr, va, train, _ = X.windows(d["S"], year, h)
+        tr, va, train = ridge_rows(d["S"], tag, h)
         sc[f"ridge_h{h}"] = X.ridge_fit_predict(d, d[f"y{h}"], tr, va, train, [t])[0][t]
     zz = np.stack([zs(sc[k]) for k in ENSEMBLE])
     sc["ensemble"] = np.where(np.isfinite(zz).all(0), zz.mean(0), np.nan)    # only names all three members score
