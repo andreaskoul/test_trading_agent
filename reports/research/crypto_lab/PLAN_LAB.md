@@ -1,0 +1,115 @@
+# Crypto lab (action 23): draft plan, unsigned
+
+**Status on 2026-12-27.** This is a draft for the owner, not a pre-registration, a lock or a signature. No return of any strategy in
+it has been computed. No data was opened to write it beyond the file manifest
+(`reports/research/crypto_news/BINANCE_MANIFEST.json`). The fund is unchanged. N stays 97.
+
+**Mandate (owner, D6, 2026-12-27):** "the lab, measurement only". Precision estimates under DESIGN_RULES rule 6, no capital,
+not counted in N, no derivatives venue (DECISIONS.md, commit fc48cfce). D4 (commit 70cab482): no admission read is planned for
+2027, so a "propose" outcome here can only lead to a proposal you would have to sign separately. D7: free data only, no spend.
+
+## 1. What the lab can and cannot inform
+
+| Activity | Tradable for the fund? | Why |
+|---|---|---|
+| Long BTC/ETH spot, sized by a volatility forecast | Yes, on Alpaca, long only | Alpaca trades crypto spot; it does not short it (DECISIONS.md D1, D2) |
+| Long-flat weekly momentum on BTC/ETH | Yes, long only | as above |
+| Long-short momentum | No | no crypto shorts on Alpaca |
+| Funding carry or basis (long spot, short perpetual) | No | needs a perpetual short; D6 plans no derivatives venue |
+
+So L2 below is informational only: whatever it shows, the fund cannot act on it unless you later choose a venue.
+
+## 2. Windows: nothing fresh remains for BTC/ETH
+
+From WINDOWS.md section 3 (applied 2026-12-14): for BTC and ETH "nothing between 2020-04-01 and 2026-11-30 is a fresh window;
+only 2018-01 – 2020-03 has no registered read". xa-1 read hourly BTC/ETH (and the altcoin panel) on 2022–24; xa-2 read
+2025-01 – 2026-11; vol-1 read 8 coins' volatility through 2026-11-27.
+
+Rule 6 allows a precision estimate on all the data when nothing is selected on it. Every estimate below therefore uses the
+full available span, states which parts were read before, and cannot count as fresh evidence. Its "propose" branch can only
+lead to a read on data after the lock.
+
+## 3. Data on hand (manifest fetched 2026-12-06 from data.binance.vision, stored in the private research store)
+
+| Series | Files | Span |
+|---|---|---|
+| Spot 1-minute candles, BTCUSDT and ETHUSDT | 111 monthly each | 2017-08 – 2026-10 |
+| USD-M funding rate, BTCUSDT and ETHUSDT | 82 monthly each | 2020-01 – 2026-10 |
+| USD-M 5-minute metrics (open interest, ratios) | daily | BTC 2020-09-01, ETH 2021-12-01 – 2026-11-30 |
+
+Gaps: no perpetual prices (klines, mark or index), so a basis or carry P&L needs a mark proxy; funding before 2020-01 (the
+BTCUSDT perpetual started in 2019-09) and after 2026-10 is not on hand; data.binance.vision is not on this environment's
+allowlist, so new downloads run on the Mac or from the research store. Each series gets the usual content contract before use
+(CLAUDE.md rules 1–4): expected-calendar coverage, no stale runs, funding at its documented settlement times.
+
+## 4. The three measurements
+
+All three: Alpaca crypto costs (0.15% maker / 0.25% taker at the lowest tier, DECISIONS.md), signal at a UTC close, fill at the
+next bar, cash earns the 3-month bill (DTB3, frozen as in M-1). Annualization 365 days. Inference: Newey–West (lag fixed in
+advance) and a stationary block bootstrap; the decision uses the wider interval.
+
+**Hurdles (draft).** h_L = 2 × (25 bp taker fee + the one-sided 95% upper bound of the measured half-spread), measured before
+the read from Alpaca's own quotes. h_R = 2 × 35 bp = 70 bp per round trip (taker fee plus 10 bp stress per side). Both are
+restated in each measurement's annual units via its turnover.
+
+### L1 · Does D-vol sizing beat a simple volatility forecast for a long BTC/ETH position?
+
+* **Forecasts.** D-vol-1, the xa-1 cell that passed (QLIKE ratio 0.9576 against HAR V0 on 2022–24, RESULTS_xa1.md), against V0
+  itself and against a 30-day trailing realized volatility. Measured only after D-vol-1's training window (it was fitted on
+  2020-02 – 2021-12).
+* **Book.** One long position per coin, rebalanced daily to a fixed volatility target, each forecast sizing its own copy.
+* **Quantity.** The annual certainty-equivalent gain of D over V0, net of the extra turnover cost: ΔCE = Δmean − (γ/2)·Δvariance,
+  with γ fixed before the read.
+* **Span.** 2022-01 – 2026-10 (4.8 years) if D-vol-1's code and weights can still produce forecasts after 2024; otherwise
+  2022–24 only (3 years). To check before anything else: whether the model files from xa-1 are in the store.
+* **Precision (illustration, assumed inputs).** Gains from better volatility timing are small next to BTC's ~60% volatility;
+  over 3–5 years the interval on ΔCE will be several percentage points wide. The power table at lock uses measured inputs.
+
+### L2 · Funding carry (informational only)
+
+* **Book.** Long spot, short perpetual in equal units, held continuously (the "continuous carry" control of the unsigned basis
+  draft, `research/edge_lab/DRAFT.md`), plus a gated version that holds only when the trailing 7-day funding exceeds its cost.
+* **Quantity.** Annual excess over cash on committed capital: funding received less entry/exit and rebalancing costs, with the
+  spot–perpetual price gap marked through a stated proxy, since perpetual prices are not on hand.
+* **Span.** 2020-01 – 2026-10, 6.8 years.
+* **Precision (illustration).** With an assumed 4% annual volatility and design effect 2 (the edge-lab assumption), SE ≈
+  4% × √(2/6.8) ≈ 2.2 pp, so a 95% half-width of about 4.2 pp.
+
+### L3 · Long-flat weekly momentum on BTC/ETH
+
+* **Rule (fixed now, nothing fitted).** Each Monday 00:00 UTC, hold a coin long at a fixed volatility target if its trailing
+  4-week return is positive, else hold cash; equal risk across the two coins. The 4-week lookback is the draft's single choice,
+  stated before any outcome. No grid.
+* **Quantity.** Annual excess over cash, net of costs; Sharpe as a secondary.
+* **Span.** 2017-09 – 2026-10 (about 9.1 years after the 4-week warm-up).
+* **Precision (illustration).** A Sharpe estimate over 9 years has a standard error of about 1/√9 ≈ 0.33, so a 95% half-width
+  near 0.65; BTC and ETH move together, so the second coin adds little.
+
+## 5. Decision rule (rule 6), for each measurement separately
+
+* Upper 95% bound below h_L: stop or limit the activity.
+* Lower 95% bound above h_R: propose a powered read on data after the lock. Under D4 that proposal needs your separate
+  signature, and in L2's case also a venue decision.
+* Otherwise: measurement only, no change in capital.
+
+None of them can admit anything, so none counts in N.
+
+## 6. Deferred: basis convergence
+
+The unsigned premium-convergence design (`research/edge_lab/DRAFT.md`) needs bid/ask quote archives with local receipt times,
+a verified venue and fee tier, and a perpetual short. None is available under D6 (no derivatives venue) and D7 (no spend), so it
+stays parked.
+
+## 7. Choices before a lock (yours)
+
+1. Keep all three measurements, or drop L2 because the fund cannot act on it.
+2. L1: γ for ΔCE (draft: 3) and the volatility target (draft: 20% a year per coin).
+3. L3: the 4-week lookback and the long-flat form.
+4. The hurdles in section 4.
+
+## 8. Next steps (Claude, no outcome opened)
+
+1. Check that D-vol-1's model files and forecasts are in the store, and whether it can forecast after 2024.
+2. Content contracts and tests with planted faults for the three series.
+3. A power and precision table from measured inputs that are not outcomes (cost quotes, turnover), committed before a lock.
+4. A dry run on the first year of each span, showing positions and costs only.
