@@ -30,7 +30,7 @@ import re
 import pandas as pd
 from huggingface_hub import CommitOperationAdd, CommitOperationDelete, HfApi, hf_hub_download
 
-from membership import latest_members
+from membership import flag_new_names, latest_members
 
 WINDOW, KEEP = 91, 121                           # dashboard window; fetch.py keeps window + 30 days
 REPO_NAME = "fund-news-archive"
@@ -160,10 +160,13 @@ for day, complete in ((yday, True), (today, False)):
     man["days"][day.isoformat()] = {"complete": complete and not failed, "missing": failed}
     changed.add(day.isoformat())
     print(f"{day}: +{n} articles, {len(failed)} symbols failed", flush=True)
+window = [today - timedelta(days=i) for i in range(2, WINDOW + 2)]
+added = flag_new_names(man, universe, [d.isoformat() for d in window])
+if added:
+    print(f"new names, backfilled over the window: {added}", flush=True)
 push(f"daily {today}")
 
 # 2. backfill, newest first: whole days never done, then symbols that failed on a day
-window = [today - timedelta(days=i) for i in range(2, WINDOW + 2)]
 todo = [d.isoformat() for d in window if not man["days"].get(d.isoformat(), {}).get("complete")]
 for k, day in enumerate(todo):
     if time.time() > t_end:

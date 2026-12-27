@@ -1443,3 +1443,36 @@ above its 200-session mean.
 
 **Could this change a decision? Yes, by design.** It is why this is a protocol. It changes only when a halted account
 invests again; it changes nothing while the account is not halted.
+
+## Protocol 13 (owner, 2026-12-27; from the weekly as-of 2026-12-30): the screen reads the current S&P 500 members
+
+**Decision.** The owner, 2026-12-27: "move the weekly screen to the new list too."
+* The upstream member file answers HTTP 404 since 2026-12-21. The screen fell back to the checked-in copy of 2026-08-18.
+* The upstream file had not carried the later index changes either: no weekly screen up to 2026-12-23 contains any of
+  the 11 members added since August.
+
+**The rule** (`fund/membership.py: screen_members`). The screen's universe is the newest member list dated on or before
+the as-of, among the upstream file, `sp500_archive_members.csv` (2026-12-23) and `sp500_membership.csv` (2026-08-18).
+* An upstream file that returns with an older list cannot undo the refresh.
+* As-of dates before 2026-12-30 do not use the refreshed list, so a recorded week is reproduced on its own list.
+* **Enter:** BE, ILMN, LNG, OKTA, P, RKT, ROIV, SKYD, SN, TWLO, VYLR. A name without the signals' price history is left
+  out, as before; `screen.json` now lists such names (`members_without_signals`) and the list used (`members_source`).
+* **Leave:** AES, ARE, BLDR, CTVA, KVUE, MOS, PSKY, TAP, TECH, TTD, WBD. Five of them (AES, KVUE, PSKY, TECH, WBD) already
+  had no signals on 2026-12-23. None of the 11 is held on 2026-12-24.
+* **Sectors** of the 11 entrants: `sp500_added_sectors.csv` (GICS, from Wikipedia's list). No other name's sector changes.
+
+**News history.** The archive marks a name it has not covered before as missing on every day of its 91-day window, and the
+ordinary backfill fetches it (`flag_new_names`). Otherwise the research desk would read a few days of news for an entrant
+as if they were the full window. Until the backfill is complete, the desk uses its own backfill, its existing fallback.
+
+**Known effect, unchanged rule.** `attention_shock` subtracts a name's own mean only after 4 weekly observations. For an
+entrant's first 4 weeks it is the raw attention z-score, so an entrant with much news ranks higher than it later will.
+
+**Unchanged.** Signals, ridge coefficients, prompts, sizing, risk limits, the core, the hedge and the order path. Also the
+S&P 500 forecast, the 8-K research desk and every research script: they keep their own lists.
+
+**Scoring.** The 7B gate keeps its 2026-10-28 clock, as with Protocol 10: the live book and its control take the same
+weekly cohorts. Statistics that pool weeks across 2026-12-30 mix two universes that differ by 11 names.
+
+**Could this change a decision? Yes, by design.** The cross-section behind the z-scores and ranks changes, and so do the
+names the desks can pick.

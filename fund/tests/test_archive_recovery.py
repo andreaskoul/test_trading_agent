@@ -36,7 +36,44 @@ def test_upstream_404_uses_the_checked_in_list_and_says_so():
 def test_good_upstream_is_used():
     raw = open(M.BUNDLED, "rb").read()
     names, source = M.latest_members(lambda: raw)
-    assert source.startswith("upstream ") and names == M.parse(raw)[1]
+    assert source.startswith("upstream ") and set(M.parse(raw)[1]) <= set(names)
+    assert set(M.parse(open(M.REFRESHED, "rb").read())[1]) <= set(names)       # an older upstream drops no new member
+
+
+def test_screen_takes_the_newest_list_on_or_before_the_asof():
+    down = _raises(OSError("down"))
+    new, old = (M.parse(open(p, "rb").read())[1] for p in (M.REFRESHED, M.BUNDLED))
+    names, source = M.screen_members("2026-12-30", down)
+    assert names == new and source.startswith("refreshed 2026-12-23") and "down" in source
+    assert M.screen_members("2026-12-23", down)[0] == old                       # recorded weeks keep their list
+    stale = open(M.BUNDLED, "rb").read()                                        # upstream returns, still behind
+    assert M.screen_members("2026-12-30", lambda: stale)[0] == new
+    later = ('date,tickers\n2026-12-29,"' + ",".join(sorted(set(new) - {"BE"} | {"ZZZ"})) + '"\n').encode()
+    assert "ZZZ" in M.screen_members("2026-12-30", lambda: later)[0]
+    assert "ZZZ" not in M.screen_members("2026-12-28", lambda: later)[0]        # never a list from after the as-of
+
+
+def test_a_new_name_is_backfilled_over_the_whole_window_once():
+    names, _ = M.latest_members(_raises(OSError("down")))
+    days = {"2026-12-24": {"complete": True, "missing": []}, "2026-12-23": {"complete": False, "missing": ["AAPL"]},
+            "2026-09-01": {"complete": True, "missing": []}}
+    man = {"days": dict(days)}
+    window = ["2026-12-24", "2026-12-23", "2026-12-22"]
+    new = M.flag_new_names(man, names, window)
+    assert len(new) == 11 and "TWLO" in new and "AAPL" not in new
+    assert man["days"]["2026-12-24"] == {"complete": False, "missing": new}
+    assert man["days"]["2026-12-23"]["missing"] == sorted(new + ["AAPL"])       # an earlier failure is kept
+    assert "2026-12-22" not in man["days"] and man["days"]["2026-09-01"]["complete"]
+    man["days"] = dict(days)
+    assert M.flag_new_names(man, names, window) == [] and man["days"] == days   # once: the next run flags nothing
+
+
+def test_every_screened_name_has_a_sector():
+    import csv
+    have = set()
+    for p in (M.ADDED_SECTORS, os.path.join(os.path.dirname(M.BUNDLED), "sp500_current.csv")):
+        have |= {r["Symbol"] for r in csv.DictReader(open(p)) if r["Security"] and r["GICS Sector"] and r["GICS Sub-Industry"]}
+    assert set(M.screen_members("2026-12-30", _raises(OSError("down")))[0]) <= have
 
 
 def test_the_fallback_adds_new_members_and_keeps_every_name_the_screen_can_pick():
