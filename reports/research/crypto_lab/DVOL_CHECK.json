@@ -1,0 +1,126 @@
+{
+ "code_sha256": "ae08d780797a9d92929ce9159b5ed2b5e43ced60d564bb6f9696049407a79c7e",
+ "recorded_code_sha256": "ae08d780797a9d92929ce9159b5ed2b5e43ced60d564bb6f9696049407a79c7e",
+ "checks": {
+  "reproduces D-vol-1": {
+   "ok": true,
+   "got": {
+    "mean": 0.011573784848971105,
+    "ratio": 0.9575559325964395
+   },
+   "recorded": {
+    "mean": 0.011573784848971105,
+    "ratio": 0.9575559325964395
+   }
+  },
+  "reproduces D-vol-4": {
+   "ok": true,
+   "got": {
+    "mean": 0.00895224861169186,
+    "ratio": 0.9624582617873824
+   },
+   "recorded": {
+    "mean": 0.00895224861169186,
+    "ratio": 0.9624582617873824
+   }
+  },
+  "reproduces D-vol-24": {
+   "ok": true,
+   "got": {
+    "mean": 0.010303832481644125,
+    "ratio": 0.9469391931336189
+   },
+   "recorded": {
+    "mean": 0.010303832481644125,
+    "ratio": 0.9469391931336189
+   }
+  },
+  "failure control: one quarter's D-vol-1 x 1.05 must not match": {
+   "ok": true,
+   "got": 0.011329627998535454
+  }
+ },
+ "failures": [],
+ "refit_files": [
+  "refit_2022-01-01.pkl",
+  "refit_2022-04-01.pkl",
+  "refit_2022-07-01.pkl",
+  "refit_2022-10-01.pkl",
+  "refit_2023-01-01.pkl",
+  "refit_2023-04-01.pkl",
+  "refit_2023-07-01.pkl",
+  "refit_2023-10-01.pkl",
+  "refit_2024-01-01.pkl",
+  "refit_2024-04-01.pkl",
+  "refit_2024-07-01.pkl",
+  "refit_2024-10-01.pkl"
+ ],
+ "btc_eth_rows": {
+  "BTCUSDT": {
+   "vol1": {
+    "2022": {
+     "rows": 8760,
+     "finite_positive": 8760
+    },
+    "2023": {
+     "rows": 8759,
+     "finite_positive": 8759
+    },
+    "2024": {
+     "rows": 8784,
+     "finite_positive": 8784
+    }
+   },
+   "vol24": {
+    "2022": {
+     "rows": 8760,
+     "finite_positive": 8760
+    },
+    "2023": {
+     "rows": 8759,
+     "finite_positive": 8759
+    },
+    "2024": {
+     "rows": 8784,
+     "finite_positive": 8784
+    }
+   }
+  },
+  "ETHUSDT": {
+   "vol1": {
+    "2022": {
+     "rows": 8760,
+     "finite_positive": 8760
+    },
+    "2023": {
+     "rows": 8759,
+     "finite_positive": 8759
+    },
+    "2024": {
+     "rows": 8784,
+     "finite_positive": 8784
+    }
+   },
+   "vol24": {
+    "2022": {
+     "rows": 8760,
+     "finite_positive": 8760
+    },
+    "2023": {
+     "rows": 8759,
+     "finite_positive": 8759
+    },
+    "2024": {
+     "rows": 8784,
+     "finite_positive": 8784
+    }
+   }
+  }
+ },
+ "saved_forecasts": {
+  "file": "reports/research/crypto_lab/dvol_forecasts_btc_eth_2022_2024.npz",
+  "rows": 52606,
+  "note": "forecast values only: decision time, symbol, D vol1/vol24 and V0 F1/F24 as xa-1 stored them; no realized values or returns"
+ },
+ "passed": true
+}

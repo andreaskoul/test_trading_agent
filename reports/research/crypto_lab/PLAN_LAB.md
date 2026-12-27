@@ -113,7 +113,9 @@ These fix the design for the lock. The lock itself still needs the steps in sect
 
 ## 8. Next steps (Claude, no outcome opened)
 
-1. Check that D-vol-1's model files and forecasts are in the store, and whether it can forecast after 2024.
+1. ~~Check D-vol-1's model files.~~ Done 2026-12-27 (`DVOL_CHECK.md`): no weights exist; the read's cached 2022–24 forecasts
+   reproduce xa-1's recorded statistics exactly, cover BTC and ETH every hour, and are saved in this folder. After 2024 needs
+   refits with xa-1's code and new 2025–26 inputs. A horizon choice (D-vol-1 or D-vol-24 for daily sizing) is open.
 2. Content contracts and tests with planted faults for the spot candles (and D-vol-1's inputs); funding is no longer needed.
 3. A power and precision table from measured inputs that are not outcomes (cost quotes, turnover), committed before a lock.
 4. A dry run on the first year of each span, showing positions and costs only.
