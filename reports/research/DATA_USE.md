@@ -98,6 +98,8 @@ m-1-lock (2026-12-27): M-1 locked with the owner's sign-off (`reports/research/m
 
 m-1-read (2026-12-27): M-1 read under LOCK_M1.json (commit d7d1b586, `RESULTS_M1.json`, note `RESULTS_M1.md`). Verdict "propose a powered read on new data" (precision mode). The window 1976-01 – 2026-11 is now read for the 14 markets. Admits nothing; N unchanged at 97.
 
+m-1-closed (2026-12-27): the owner closed the M-1 line (in chat: "close the M-1 line in the ledger"). The read's verdict was "propose a powered read on new data"; no such read will be made for this design. The record stands as read: full-span Sharpe at L 0.41 (95% interval 0.15 to 0.68), below zero from 2010 (−0.08) and flat on ETF closes 2007–2026 (S9). Nothing reaches the fund. 1976-01 – 2026-11 stays read for the 14 markets; a later trend or carry read on them is a new line with its own pre-registration. N unchanged at 97.
+
 edge-lab audit (2026-12-15) · [Testing handoff](edge_lab/STATUS.md). Prior summary statistics, published evidence and artificial fixtures only. No raw outcome window opened. No new admission hypothesis or lock. N remains 97. D6 is an unsigned measurement proposal separate from M-1.
 
 microstructure design (2026-12-15) · [Stock breakout and execution audit](edge_lab/MICROSTRUCTURE.md). Published tables, archived summaries, prospective power examples and fictional ticks only. Two unsigned research ideas. No market window read, lock or admission decision. N unchanged at 97.

@@ -82,3 +82,7 @@ Other secondaries (Sharpe at L unless named):
 * The 12-month lookback carries most of the result (S2); the 1-month lookback alone is near zero.
 * Not claimed: that trend has an edge on these ETFs now; that the post-2010 weakness is or is not noise (no test of
   a break was registered); anything about the fund, whose D2, D3, D6 and D7 are still open.
+
+## Owner decision (2026-12-27)
+
+The owner closed the line (in chat: "close the M-1 line in the ledger"). No powered read on new data will be made for this design, and nothing changes in the fund. The results above stand as read. DATA_USE row m-1-closed; N stays 97.
