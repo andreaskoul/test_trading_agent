@@ -36,6 +36,8 @@
   .m1-tip-h { font-weight: var(--cds-font-weight-medium); margin-bottom: 4px; }
   .m1-tip-r { display: flex; align-items: center; gap: 6px; color: var(--cds-text-secondary); }
   .m1-tip-r b { margin-left: auto; padding-left: 12px; color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+  .m1-closed { border-left: 4px solid var(--cds-chart-muted); background: var(--color-panel); border-radius: var(--cds-radius); padding: var(--cds-pad-md, 12px) var(--cds-pad-lg); margin: var(--cds-gap-md) 0 0; max-width: 820px; }
+  .m1-closed p { margin: 0; }
   .m1-err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
   .m1-wrap { overflow-x: auto; margin-top: var(--cds-gap-sm); }
   .m1-tbl { border-collapse: collapse; width: 100%; min-width: 600px; font-size: var(--cds-font-size-caption); }
@@ -58,13 +60,16 @@
     <h1>M-1: a diversified trend overlay, 1976–2026</h1>
     <p class="m1-sub">Locked read of 2026-12-27 under LOCK_M1.json · 14 markets in four classes · monthly, 12-month blocks, 20,000 bootstrap draws · precision estimate, admits nothing, N stays at <b data-draw="v" data-source="summary" data-field="value" data-where="key=n" class="dash-skeleton">—</b>. An in-project read run by an AI session (Claude); it is not an outside review.</p>
     <p class="m1-take" id="takeaway">The registered rule says <b data-draw="v" data-source="summary" data-field="value" data-where="key=verdict" class="dash-skeleton">—</b>: over the full span the book's Sharpe is <b data-draw="v" data-source="intervals" data-field="sharpe" data-where="key=L" data-fmt="f2" class="dash-skeleton">—</b> net at L, and its interval at R, <b data-draw="v" data-source="intervals" data-field="lo" data-where="key=R" data-fmt="f2" class="dash-skeleton">—</b> to <b data-draw="v" data-source="intervals" data-field="hi" data-where="key=R" data-fmt="f2" class="dash-skeleton">—</b>, stays above zero. But all of that return was earned before 2010. From 2010 the Sharpe is <b data-draw="v" data-source="periods" data-field="sharpe" data-where="key=2010-01..2026-11" data-fmt="s2" class="dash-skeleton">—</b>, and on the ETFs a sleeve would trade it is <b data-draw="v" data-source="periods" data-field="sharpe" data-where="key=s9_lag0" data-fmt="s2" class="dash-skeleton">—</b> filled at the signal's close and <b data-draw="v" data-source="periods" data-field="sharpe" data-where="key=s9_lag1" data-fmt="s2" class="dash-skeleton">—</b> filled one session later.</p>
+    <div class="m1-closed" id="closed" data-embeddable>
+      <p><strong>Line closed on 2026-12-27.</strong> The owner closed the M-1 line after the read. No powered read on new data will be made for this design, and nothing changes in the fund. The results below stand as read; N stays at 97 (ledger row m-1-closed).</p>
+    </div>
   </header>
 
   <section class="m1-tiles" id="tiles">
     <div class="m1-card m1-tile" id="tile-verdict" data-embeddable>
       <div class="m1-k">Verdict, registered rule (section 10)</div>
       <b class="m1-big m1-verdict dash-skeleton" data-draw="v" data-source="summary" data-field="value" data-where="key=verdict">—</b>
-      <p class="m1-note">Stop if the L interval lies below zero; propose if the R interval lies above zero; else measurement only.</p>
+      <p class="m1-note">Stop if the L interval lies below zero; propose if the R interval lies above zero; else measurement only. The owner then closed the line on 2026-12-27.</p>
     </div>
     <div class="m1-card m1-tile" id="tile-sharpe" data-embeddable>
       <div class="m1-k">Sharpe, net at L, 1976-01 – 2026-11</div>
@@ -185,6 +190,7 @@
       <summary>Reading: what this does and does not show</summary>
       <ul>
         <li>The registered verdict is "propose a powered read on new data": the full-span interval at R lies above zero. In precision mode that is a proposal for a new pre-registered read, not a decision to trade.</li>
+        <li>The owner did not take up the proposal: the line was closed on 2026-12-27. A later trend or carry read on these 14 markets would be a new line with its own pre-registration, and 1976–2026 is no longer a fresh window for it.</li>
         <li>The interval rests on 1976–2009. From 2010 the book has earned nothing at L, and on ETF closes it is flat whichever fill is used. A powered read on new data would meet the regime of the last 17 years, not the one that produced the interval.</li>
         <li>Not claimed: that trend has an edge on these ETFs now; that the post-2010 weakness is, or is not, noise (no break test was registered); anything about the fund, whose D2, D3, D6 and D7 are still open.</li>
         <li>The lock fixed the draft's settings for those open decisions: long-short with the Alpaca long-flat list (EWG, EWU, EWQ, FXY, FXB, FXC, FXA), a 1.5% ex-ante volatility budget, no crypto, no commodity index (S14 not run).</li>
@@ -204,6 +210,7 @@
       <ul>
         <li>Pre-registration: reports/research/multiasset/PREREG_M1.md (amendments of 2026-12-15 and 2026-12-26; signed 2026-12-27).</li>
         <li>Lock: LOCK_M1.json, commit 7d4d1803. Results: RESULTS_M1.json, commit d7d1b586. Note: RESULTS_M1.md, commit 03339c0c.</li>
+        <li>Line closed: DATA_USE row m-1-closed, an owner line in DECISIONS.md and a note in RESULTS_M1.md (commit 410733bb).</li>
         <li>Branch local/elegant-thompson-cqowrb of andreaskoul/test_trading_agent. DATA_USE row m-1-read; windows register section 9.</li>
       </ul>
     </details>
