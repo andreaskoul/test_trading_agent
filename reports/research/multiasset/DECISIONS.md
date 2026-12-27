@@ -252,6 +252,14 @@ Papers:
 * 2026-12-26 (in chat): "relabel S11 as average room and add the D3 note". S11 is labelled as the average-room cap (0.36, applied monthly); a live sleeve is capped at each rebalance on the fund's netted gross (D3 row). D3 stays open (PREREG_M1 change log).
 * 2026-12-27 (in chat): "yes, write the lock with my sign-off". M-1 locked (`LOCK_M1.json`): precision, 7 long-flat markets, verdict on realized net returns against zero. Signed with the draft's settings for the still-open D2 (long-short), D3 (1.5%), D6 (no crypto) and D7 (no commodity index); those stay open for the fund. N stays 97.
 * 2026-12-27 (in chat): "close the M-1 line in the ledger". After the read (`RESULTS_M1.md`): action 20 is "stop". No powered read on new data is proposed; no protocol change; actions 21 and 22 are not needed. DATA_USE row m-1-closed. N stays 97.
+* 2026-12-27 (owner, in chat, answering Claude's three questions):
+  * **D2 · Direction: closed with M-1.** No sleeve exists, so no direction is chosen; a later multi-asset line decides
+    direction in its own pre-registration. M-1's lock used long-short with the Alpaca long-flat list for that read only.
+  * **D3 · Room under the gross cap: closed, no change.** E2 is not adopted and the stock book's λ stays at 1/3; the
+    fund's gross runs as now (`fund/` unchanged).
+  * **D6 · Crypto: the lab, measurement only.** Precision estimates under DESIGN_RULES rule 6 (D-vol sizing, funding
+    carry, weekly momentum); no capital, not counted in N. No derivatives venue is planned.
+  * Still open: D4 (read budget for 2027) and D7 (paid futures history), neither answered so far. N stays 97.
 
 ## Research update · 2026-12-15 · no owner decision
 
