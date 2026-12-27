@@ -6,6 +6,11 @@ data are frozen (actions 7 and 8), the dry run is inspected (action 16), and the
 (actions 15 and 17). Until then every number and rule here may change; each change is dated in the change log at the end.
 An in-project draft by an AI session; nobody outside the project has reviewed it.
 
+**Locked 2026-12-27 with the owner's sign-off** (section 13, item 8; `LOCK_M1.json`). D2, D3, D6 and D7 were still
+open; the owner signed the read with the draft's settings for them: D2 long-short (the Alpaca long-flat list
+applies), D3 a 1.5% volatility budget, D6 no crypto, D7 no commodity index (S14 not run). From here a change is a
+new dated amendment and a new lock, before any return of the window is computed.
+
 **Mode: precision estimate (section 10), decided by the owner on 2026-12-15** (change log). M-1 admits nothing and
 does not count in N, which stays at 97. Sections 2 and 7 still define what the read computes and reports; their
 bar and their "all must hold" rule no longer decide anything.
@@ -342,6 +347,13 @@ executable; a "propose" verdict is reported together with S9's lag-0 vs lag-1 ga
    against the source prices. **Done 2026-12-15:** `DRY_M1.md`; 20 of 20 targets agree with an independent
    recomputation from the source files (`research/multiasset/dry_check_m1.py`).
 8. Lock (action 17): sha256 of code, data and this file; the owner's sign-off.
+   **Signed 2026-12-27 (owner, in chat: "yes, write the lock with my sign-off").** `LOCK_M1.json` holds the sha256 of
+   this file as it stands with this paragraph, of the code, data, power table and Alpaca record; mode precision; the
+   L cost per ETF (section 5); the 7 long-flat markets; h_L and h_R as recorded. For this read the sign-off fixes the
+   settings the draft assumes where the owner's roadmap decisions are still open: D2 long-short (with the Alpaca
+   long-flat list), D3 a 1.5% volatility budget, D6 no crypto and D7 no commodity index. Those decisions stay open
+   for the fund. Before the lock: the
+   read-script tests (27 tests, 44 planted faults, all caught), `power_m1.py --check` and `data_m1.py --check` passed.
 
 ## 14. Records and gate
 
