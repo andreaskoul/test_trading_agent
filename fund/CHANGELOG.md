@@ -4,6 +4,17 @@ Operational changes during the protocol window that cannot change a decision
 (crashes, retries, logging) are recorded here. Anything that could change a
 decision restarts the clock under a new protocol number (PROTOCOL_fund.md).
 
+- 2026-12-27: **The archive jobs' fallback member list is refreshed.** The upstream file is still gone and the checked-in
+  copy is of 2026-08-18. New file `data/raw/stocks/sp500_archive_members.csv` (503 symbols on Wikipedia's list, all of
+  them in the SPY holdings of 2026-12-23), read only by `membership.py`.
+  * Added: BE, ILMN, LNG, OKTA, P, RKT, ROIV, SKYD, SN, TWLO, VYLR. Left the index: AES, ARE, BLDR, CTVA, KVUE, MOS,
+    PSKY, TAP, TECH, TTD, WBD. The archives keep covering those 11, because the screen still reads the August list, can
+    pick them, and the lifecycle desk sees only archived headlines.
+  * Not changed: `sp500_membership.csv` and `sp500_current.csv`, read by the screen, the S&P forecast and research.
+  * Not recovered: news on the 11 added names for days already marked complete.
+  * *Could this change a decision?* No rule, price, order path or screened name changes, and no name loses coverage.
+    The archive only gains rows for 11 names that the screen cannot pick from the August list.
+  * Contract test: `fund/tests/test_archive_recovery.py`.
 - 2026-12-24: **The archive survives a missing member list, and a job survives a network that is not up yet.**
   * Incident 1: from 2026-12-21 the upstream S&P 500 member file answered HTTP 404. The news archive stopped before its
     first query on 12-21, 12-23 and 12-24, and the context archive lost its 8-K and option sources (issues #228, #230,
