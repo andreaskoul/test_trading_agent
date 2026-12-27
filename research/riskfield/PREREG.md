@@ -380,3 +380,9 @@ fixed effects and a DK t (5 lags).
 * development: sessions 2016-02-01 .. 2019-12-31; gate t ≥ 1.5 and a positive slope;
 * OOS: 2020-01-02 .. 2025-12-31, one read (`OOS5_READ.lock`);
 * Holm across the finalists; pass = Holm p < 0.05 with a positive slope.
+
+### Note to Amendment 5 (2026-12-27): the member list of the forward beta records is refreshed
+
+The records cover the members in the forward S&P books' panel, which uses the refreshed S&P 500 list for sessions from
+2026-12-28 (`reports/research/PREREG_quant_transformers.md`, note of 2026-12-27). The first record on it is 2026-12-31.
+Earlier records keep the old list. The frozen coefficients do not change, and no forward error was examined for this note.

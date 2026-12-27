@@ -94,7 +94,7 @@ def zs(v):
 def scores_at(d, t, tag):
     """Every model's score at session t, plus Chronos-2's q10-q90 width; coverage per model."""
     from chronos import Chronos2Pipeline
-    M, sector = X.market(d), X.sectors(d)
+    M, sector = X.market(d), L.sectors(d)
     sc = {}
     for m in ("master_h5", "master_h20"):
         runs = [X.master_predict(d, M, os.path.join(tag, f"{m}_seed{s}.pt"), [t])[t] for s in X.SEEDS["master"]]
@@ -281,7 +281,7 @@ def weekly(asof=None, dry=False):
     sc, width = scores_at(d, t, tag)
     cov = {k: int(np.isfinite(v).sum()) for k, v in sc.items()}
     # members without 60 days of prices: listed, never silently dropped
-    members = L.current_members()
+    members = L.current_members(S[t])
     excluded = sorted(n for n in members if n not in names or not np.isfinite(d["e"][max(0, t - 59): t + 1,
                                                                                      names.index(n)]).all())
     spy = pd.Series(d["spy"])

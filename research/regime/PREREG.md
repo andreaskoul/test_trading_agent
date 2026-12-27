@@ -251,3 +251,9 @@ costs are those of the forward S&P books (PREREG_quant_transformers.md Amendment
 **Evaluation.** No verdict on returns: the switch acts only in panic weeks, which come rarely (2000–2025: about 16% of
 weeks). In each panic episode (consecutive panic weeks) the page reports the loss avoided, `mom_panic − mom` and
 `ens_panic − ens`. A proposal to use the switch in any traded or registered book would need its own protocol.
+
+### Note to Amendment 6 (2026-12-27): the member list is refreshed
+
+The books' universe is that of the forward S&P books, which use the refreshed S&P 500 list for sessions from 2026-12-28
+(`reports/research/PREREG_quant_transformers.md`, note of 2026-12-27). The first record on it is 2026-12-31. Earlier
+records keep the old list. No rule changes, and no forward return was examined for this note.
