@@ -442,3 +442,13 @@ which is each January.
 * **If it fails or is late:** the 2026-10-26 set stays in use, and the retrain is repeated on a later weekend in January
   under the same rules.
 * **Contract test:** `research/quant_trials/test_spx_live.py::test_ridge_changes_only_at_a_retrain`.
+
+**3. Validation IC is reported (added 2026-12-27, before the retrain; requested by the owner in session).**
+* **What:** the retrain script prints each MASTER fit's validation IC and the epoch kept, and adds them to the check report
+  beside those of the 2026-10-26 set. Training already computed and stored both; training does not change.
+* **It decides nothing:** the install rule in point 2 stands. No seed is dropped, reweighted or retrained because of it.
+* **How to read it:** it is a development figure, biased upward because the epoch is chosen on it. The two sets'
+  validation periods differ, so their values are not a like-for-like comparison.
+* **Seen before this note:** the values of the 2026-10-26 set. h5: 0.028, 0.032, 0.034, 0.027, 0.037 (seeds 0–4).
+  h20: 0.012, 0.025, −0.004, 0.007, 0.012.
+* This replaces "No return or IC is read" in point 2: a validation IC is read, no live or forward one.
