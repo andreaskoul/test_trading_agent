@@ -1,0 +1,208 @@
+{
+"rows": [
+{
+"key": "A1",
+"group": "Registered",
+"variant": "Net at L (the book)",
+"months": 611,
+"mean_year": 0.0044880940361344355,
+"vol_year": 0.010822292057843933,
+"sharpe": 0.41470827179178654
+},
+{
+"key": "A2",
+"group": "Registered",
+"variant": "Net at R (twice the spread)",
+"months": 611,
+"mean_year": 0.0039061871501324466,
+"vol_year": 0.010860524990186549,
+"sharpe": 0.3596683543071844
+},
+{
+"key": "A3",
+"group": "Registered",
+"variant": "Own-time placebo, mean of 13",
+"months": 611,
+"mean_year": -0.0010834750065420295,
+"vol_year": 0.005915110978392042,
+"sharpe": -0.18317069798013497
+},
+{
+"key": "S1_equity",
+"group": "S1 class alone",
+"variant": "Equity alone",
+"months": 611,
+"mean_year": 0.0029372230287587745,
+"vol_year": 0.009867774737750048,
+"sharpe": 0.2976580948409946
+},
+{
+"key": "S1_bond",
+"group": "S1 class alone",
+"variant": "Bond alone",
+"months": 611,
+"mean_year": 0.0024305270175630435,
+"vol_year": 0.012026267404619933,
+"sharpe": 0.20210152791292063
+},
+{
+"key": "S1_currency",
+"group": "S1 class alone",
+"variant": "Currency alone",
+"months": 611,
+"mean_year": 0.002190328083150374,
+"vol_year": 0.009846328107269348,
+"sharpe": 0.22245125891481296
+},
+{
+"key": "S1_commodity",
+"group": "S1 class alone",
+"variant": "Commodity alone",
+"months": 251,
+"mean_year": 0.0031216437371449916,
+"vol_year": 0.01168903697371514,
+"sharpe": 0.26705739268038564
+},
+{
+"key": "S2_1",
+"group": "S2 lookback alone",
+"variant": "1-month lookback alone",
+"months": 611,
+"mean_year": 0.0014536492190205422,
+"vol_year": 0.013403136775485313,
+"sharpe": 0.10845589680762673
+},
+{
+"key": "S2_3",
+"group": "S2 lookback alone",
+"variant": "3-month lookback alone",
+"months": 611,
+"mean_year": 0.0020278046754246323,
+"vol_year": 0.01418862652880427,
+"sharpe": 0.14291761583180687
+},
+{
+"key": "S2_12",
+"group": "S2 lookback alone",
+"variant": "12-month lookback alone",
+"months": 611,
+"mean_year": 0.0061787976690610815,
+"vol_year": 0.014397869470622254,
+"sharpe": 0.4291466651832372
+},
+{
+"key": "S4_2R",
+"group": "S4 costs",
+"variant": "At 2R costs",
+"months": 611,
+"mean_year": 0.0028470186911122453,
+"vol_year": 0.010929086552875222,
+"sharpe": 0.2604992354428058
+},
+{
+"key": "S5_0",
+"group": "S5 borrow fee",
+"variant": "Borrow fee 0%",
+"months": 611,
+"mean_year": 0.004727738436804027,
+"vol_year": 0.010811717155238081,
+"sharpe": 0.4372791452940963
+},
+{
+"key": "S5_2",
+"group": "S5 borrow fee",
+"variant": "Borrow fee 2%",
+"months": 611,
+"mean_year": 0.0037691608040149355,
+"vol_year": 0.010856711221258556,
+"sharpe": 0.347173349939946
+},
+{
+"key": "S6",
+"group": "S6 financing",
+"variant": "Levered, financed",
+"months": 611,
+"mean_year": 0.0032106992302110837,
+"vol_year": 0.010799219430907267,
+"sharpe": 0.29730845370380116
+},
+{
+"key": "S7",
+"group": "S7 without US",
+"variant": "Without US equity",
+"months": 611,
+"mean_year": 0.0044579040080193295,
+"vol_year": 0.010807542177812839,
+"sharpe": 0.4124808337247212
+},
+{
+"key": "S8",
+"group": "S8 long-flat",
+"variant": "Long-flat (no shorts)",
+"months": 611,
+"mean_year": 0.00607645649828655,
+"vol_year": 0.009777370276992875,
+"sharpe": 0.621481679238952
+},
+{
+"key": "S11",
+"group": "S11 average room",
+"variant": "Gross capped at 0.36",
+"months": 611,
+"mean_year": 0.0045028990964827865,
+"vol_year": 0.010812674219746007,
+"sharpe": 0.41644638550744767
+},
+{
+"key": "S12a",
+"group": "S12 carry",
+"variant": "Carry alone",
+"months": 611,
+"mean_year": 0.0018895832990049406,
+"vol_year": 0.014768699160531524,
+"sharpe": 0.12794514117091235
+},
+{
+"key": "S12d",
+"group": "S12 carry",
+"variant": "50/50 trend and carry",
+"months": 611,
+"mean_year": 0.003909540097755809,
+"vol_year": 0.01024896734850124,
+"sharpe": 0.38145697657311023
+},
+{
+"key": "S13x",
+"group": "S13 placebo",
+"variant": "Cross-wired placebo",
+"months": 611,
+"mean_year": -0.003489052205935695,
+"vol_year": 0.008449930105564092,
+"sharpe": -0.412909001890824
+}
+],
+"meta": [
+{
+"label": "page_m1.py",
+"value": "#!/usr/bin/env python3\n\"\"\"Data files for the M-1 results page, from the locked read.\n\nPresentation only: no new test. The monthly series are rebuilt with the locked code's own functions (read_m1.py at\nthe lock), under the lock's costs and long-flat list, and each must reproduce its summary in RESULTS_M1.json\nexactly (months, mean, volatility, Sharpe to 1e-12), or nothing is written. Summary rows are copied from\nRESULTS_M1.json by field. Rolling Sharpe ratios and cumulative sums are derived here, for drawing, and labelled so.\n\nWrites reports/research/multiasset/page/*.json, each {rows, meta}; meta carries this script's text and the hashes.\n\n    python3 -I -W ignore research/multiasset/page_m1.py\n\"\"\"\nimport hashlib\nimport json\nimport math\nimport sys\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\n\nROOT = Path(__file__).resolve().parents[2]\nsys.path.insert(0, str(ROOT / \"research\" / \"multiasset\"))\nimport data_m1  # noqa: E402\nimport read_m1 as D  # noqa: E402\n\nOUT = ROOT / \"reports\" / \"research\" / \"multiasset\" / \"page\"\nROLL = 60      # months in the rolling Sharpe drawn on the page (presentation, not registered)\nTOL = 1e-12\n\n\ndef sha(p):\n    return hashlib.sha256(Path(p).read_bytes()).hexdigest()\n\n\ndef same(got, want, what):\n    for k in (\"months\", \"mean_month\", \"mean_year\", \"vol_year\", \"sharpe\"):\n        g, w = got[k], want[k]\n        if (g is None) != (w is None) or (g is not None and abs(g - w) > TOL):\n            raise SystemExit(f\"{what}: {k} {g!r} != RESULTS_M1.json {w!r}; nothing written\")\n\n\ndef month(t):\n    return str(t.date())[:7]\n\n\ndef main():\n    lock = D.check_lock()\n    res = json.loads(D.RESULTS.read_text())\n    if res.get(\"status\") != \"ok\" or res.get(\"lock_sha256\") != D.sha(D.LOCK):\n        raise SystemExit(\"RESULTS_M1.json is not an ok read under this lock\")\n    lf, lc = tuple(lock[\"long_flat\"]), lock[\"cost_L\"]\n\n    # the read's own steps (read_m1.analyse and read_m1.s9), unchanged, keeping the series\n    R, RF = D.load()\n    X = D.excess(R, RF)\n    S, V = D.scores(X), D.vols(X)\n    present = S.notna() & V.notna() & (V > 0)\n    W = D.weights(S, V, present, long_flat=lf)\n    bk = D.run_book(R, RF, W, lc)\n    x = D.net_excess(bk, RF)\n    xr = D.net_excess(D.run_book(R, RF, W, D.r_cost(lc)), RF)\n    pls = [D.net_excess(D.run_book(R, RF, D.weights(D.own_time_scores(S, k), V, present, long_flat=lf), lc), RF)\n           for k in range(1, len(D.MARKETS))]\n    pl = pd.concat(pls, axis=1).mean(axis=1)\n    same(D.stats(x), res[\"A1\"][\"L\"], \"A1 L\")\n    same(D.stats(xr), res[\"A2\"][\"R\"], \"A2 R\")\n    same(D.stats(pl), res[\"A3\"][\"placebo\"], \"A3 placebo\")\n    for k, v in res[\"secondary\"][\"S3_subperiods\"].items():\n        a, b = k.split(\"..\")\n        same(D.stats(x.loc[D.month_index([a])[0]:D.month_index([b])[0]]), v, f\"S3 {k}\")\n\n    keep = {}\n    real_stats = D.stats\n    D.stats = lambda v: keep.setdefault(len(keep), v) is None or real_stats(v)   # noqa: E731  keep s9's series\n    try:\n        D.s9(lc, D.weights(S, V, long_flat=lf), lf)\n    finally:\n        D.stats = real_stats\n    s9 = {\"lag0\": keep[0], \"lag1\": keep[1]}\n    for k in s9:\n        same(D.stats(s9[k]), res[\"secondary\"][\"S9_daily\"][k], f\"S9 {k}\")\n\n    code = Path(__file__).read_text()\n    meta = [{\"label\": \"page_m1.py\", \"value\": code, \"type\": \"code\", \"lang\": \"python\"},\n            {\"label\": \"Input\", \"value\": \"reports/research/multiasset/RESULTS_M1.json and the frozen M-1 data\"},\n            {\"label\": \"RESULTS_M1.json sha256\", \"value\": sha(D.RESULTS)},\n            {\"label\": \"LOCK_M1.json sha256\", \"value\": sha(D.LOCK)},\n            {\"label\": \"Check\", \"value\": \"each series reproduces its RESULTS_M1.json summary to 1e-12, or nothing is written\"}]\n    OUT.mkdir(exist_ok=True)\n\n    def write(name, rows, extra=()):\n        (OUT / f\"{name}.json\").write_text(json.dumps({\"rows\": rows, \"meta\": meta + list(extra)}, indent=0) + \"\\n\")\n\n    def roll(s):\n        m, sd = s.rolling(ROLL).mean(), s.rolling(ROLL).std(ddof=1)\n        return m / sd * math.sqrt(12)\n\n    rl, rp = roll(x), roll(pl)\n    cl, cr, cp = x.cumsum(), xr.cumsum(), pl.cumsum()\n    r4 = lambda v: None if v is None or not np.isfinite(v) else round(float(v), 8)  # noqa: E731\n    write(\"monthly\", [{\"month\": month(t), \"net_L\": r4(x[t]), \"net_R\": r4(xr[t]), \"placebo\": r4(pl[t]),\n                       \"cum_L\": r4(cl[t]), \"cum_R\": r4(cr[t]), \"cum_placebo\": r4(cp[t]),\n                       \"roll_sharpe_L\": r4(rl[t]), \"roll_sharpe_placebo\": r4(rp[t]),\n                       \"gross\": r4(bk.daily[\"gross\"].get(t))} for t in x.index],\n          [{\"label\": \"Derived for drawing\", \"value\": f\"cum_* are running sums of monthly net excess returns; \"\n                                                    f\"roll_sharpe_* are {ROLL}-month rolling annual Sharpe ratios\"}])\n    a, b = s9[\"lag0\"].cumsum(), s9[\"lag1\"].cumsum()\n    write(\"s9\", [{\"month\": month(t), \"lag0\": r4(s9[\"lag0\"][t]), \"lag1\": r4(s9[\"lag1\"][t]),\n                  \"cum_lag0\": r4(a[t]), \"cum_lag1\": r4(b[t])} for t in s9[\"lag0\"].index],\n          [{\"label\": \"Derived for drawing\", \"value\": \"cum_* are running sums of monthly net excess returns\"}])\n\n    d, A1, A4 = res[\"decision\"], res[\"A1\"], res[\"A4\"]\n    write(\"intervals\", [\n        {\"series\": \"Net at L (A1)\", \"key\": \"L\", \"sharpe\": A1[\"L\"][\"sharpe\"], \"lo\": d[\"sharpe_interval_95_L\"][0],\n         \"hi\": d[\"sharpe_interval_95_L\"][1], \"h_recorded\": d[\"h_L_recorded\"]},\n        {\"series\": \"Net at R (A2)\", \"key\": \"R\", \"sharpe\": res[\"A2\"][\"R\"][\"sharpe\"], \"lo\": d[\"sharpe_interval_95_R\"][0],\n         \"hi\": d[\"sharpe_interval_95_R\"][1], \"h_recorded\": d[\"h_R_recorded\"]}])\n\n    def period(label, group, v, key, short):\n        return {\"key\": key, \"period\": label, \"short\": short, \"group\": group, \"months\": v[\"months\"], \"mean_year\": v[\"mean_year\"],\n                \"vol_year\": v[\"vol_year\"], \"sharpe\": v[\"sharpe\"]}\n    sub = res[\"secondary\"][\"S3_subperiods\"]\n    s9r = res[\"secondary\"][\"S9_daily\"]\n    write(\"periods\", [period(\"1976\u20132026, full span\", \"Monthly panel\", A1[\"L\"], \"full\", \"Full span\")]\n          + [period(k.replace(\"..\", \" \u2013 \"), \"Monthly panel\", v, k, f\"{k[:4]}\u2013{k[-7:-3]}\") for k, v in sub.items()]\n          + [period(\"2007-04 \u2013 2026-11, ETF closes, fill at the signal's close (lag 0)\", \"ETF closes (S9)\", s9r[\"lag0\"], \"s9_lag0\",\n                    \"ETFs, lag 0\"),\n             period(\"2007-04 \u2013 2026-11, ETF closes, fill next session (lag 1)\", \"ETF closes (S9)\", s9r[\"lag1\"], \"s9_lag1\",\n                    \"ETFs, lag 1\")])\n\n    sec = res[\"secondary\"]\n    rows = [(\"A1\", \"Registered\", \"Net at L (the book)\", A1[\"L\"]),\n            (\"A2\", \"Registered\", \"Net at R (twice the spread)\", res[\"A2\"][\"R\"]),\n            (\"A3\", \"Registered\", \"Own-time placebo, mean of 13\", res[\"A3\"][\"placebo\"])]\n    rows += [(f\"S1_{k}\", \"S1 class alone\", f\"{k.capitalize()} alone\", v) for k, v in sec[\"S1_class_alone\"].items()]\n    rows += [(f\"S2_{k}\", \"S2 lookback alone\", f\"{k}-month lookback alone\", v) for k, v in sec[\"S2_lookback_alone\"].items()]\n    rows += [(\"S4_2R\", \"S4 costs\", \"At 2R costs\", sec[\"S4_costs\"][\"2R\"]),\n             (\"S5_0\", \"S5 borrow fee\", \"Borrow fee 0%\", sec[\"S5_borrow_fee\"][\"0%\"]),\n             (\"S5_2\", \"S5 borrow fee\", \"Borrow fee 2%\", sec[\"S5_borrow_fee\"][\"2%\"]),\n             (\"S6\", \"S6 financing\", \"Levered, financed\", sec[\"S6_levered_financing\"]),\n             (\"S7\", \"S7 without US\", \"Without US equity\", sec[\"S7_without_US\"]),\n             (\"S8\", \"S8 long-flat\", \"Long-flat (no shorts)\", sec[\"S8_long_flat\"]),\n             (\"S11\", \"S11 average room\", \"Gross capped at 0.36\", sec[\"S11_gross_capped\"]),\n             (\"S12a\", \"S12 carry\", \"Carry alone\", sec[\"S12_carry\"][\"S12a_carry\"]),\n             (\"S12d\", \"S12 carry\", \"50/50 trend and carry\", sec[\"S12_carry\"][\"S12d_50_50\"]),\n             (\"S13x\", \"S13 placebo\", \"Cross-wired placebo\", sec[\"S13\"][\"cross_wired_placebo\"])]\n    write(\"variants\", [{\"key\": k, \"group\": g, \"variant\": n, \"months\": v[\"months\"], \"mean_year\": v[\"mean_year\"],\n                        \"vol_year\": v[\"vol_year\"], \"sharpe\": v[\"sharpe\"]} for k, g, n, v in rows])\n\n    A5 = res[\"A5\"][\"means_without_each_third\"]\n    bkr = res[\"book\"]\n    facts = [\n        (\"verdict\", \"Verdict (section 10)\", d[\"verdict\"], \"decision.verdict\"),\n        (\"mode\", \"Mode\", \"precision estimate\", \"decision.mode\"),\n        (\"window\", \"Window\", f\"{res['window'][0]} \u2013 {res['window'][1]}\", \"window\"),\n        (\"months\", \"Months\", res[\"months\"], \"months\"),\n        (\"sharpe_L\", \"Sharpe, net at L\", A1[\"L\"][\"sharpe\"], \"A1.L.sharpe\"),\n        (\"mean_year_L\", \"Mean a year, net at L\", A1[\"L\"][\"mean_year\"], \"A1.L.mean_year\"),\n        (\"vol_year_L\", \"Volatility a year, net at L\", A1[\"L\"][\"vol_year\"], \"A1.L.vol_year\"),\n        (\"nw_t\", \"Newey\u2013West t (A1)\", A1[\"newey_west\"][\"t\"], \"A1.newey_west.t\"),\n        (\"boot_p\", \"Block-bootstrap p (A1)\", A1[\"bootstrap_p\"], \"A1.bootstrap_p\"),\n        (\"draws\", \"Bootstrap draws\", A1[\"draws\"], \"A1.draws\"),\n        (\"book_minus_placebo_year\", \"Book minus own-time placebo, a year\", 12 * res[\"A3\"][\"book_minus_placebo_month\"],\n         \"12 \u00d7 A3.book_minus_placebo_month\"),\n        (\"alpha_year\", \"Alpha on the core, a year (A4)\", A4[\"alpha_year\"], \"A4.alpha_year\"),\n        (\"beta\", \"Beta on the core (A4)\", A4[\"beta\"], \"A4.beta\"),\n        (\"t_alpha\", \"Alpha t, Newey\u2013West (A4)\", A4[\"t_alpha_nw\"], \"A4.t_alpha_nw\"),\n        (\"a5_flag\", \"A5 flag (one third carries the mean)\", res[\"A5\"][\"flag\"], \"A5.flag\"),\n        (\"mean_gross\", \"Mean gross exposure\", bkr[\"mean_gross\"], \"book.mean_gross\"),\n        (\"max_gross\", \"Largest gross exposure\", bkr[\"max_gross\"], \"book.max_gross\"),\n        (\"turnover\", \"Turnover a month\", bkr[\"turnover_month\"], \"book.turnover_month\"),\n        (\"cost_year\", \"Cost a year\", bkr[\"cost_year\"], \"book.cost_year\"),\n        (\"dsr\", \"Deflated Sharpe (S10)\", sec[\"S10_deflated_sharpe\"][\"dsr\"], \"S10_deflated_sharpe.dsr\"),\n        (\"carry_corr\", \"Correlation of carry with trend (S12c)\", sec[\"S12_carry\"][\"S12c_corr_with_trend\"], \"S12c\"),\n        (\"core_corr\", \"Correlation with the core (S13)\", sec[\"S13\"][\"corr_with_core\"], \"S13.corr_with_core\"),\n        (\"s9_gap_year\", \"S9 lag 0 minus lag 1, a year\", s9r[\"lag0\"][\"mean_year\"] - s9r[\"lag1\"][\"mean_year\"],\n         \"S9_daily.lag0.mean_year \u2212 S9_daily.lag1.mean_year\"),\n        (\"budget\", \"Ex-ante volatility budget (D3, as signed)\", 0.015, \"PREREG_M1 section 1\"),\n        (\"n\", \"N (decisions counted)\", 97, \"LOCK_M1.json N\"),\n    ]\n    facts += [(f\"a5_{i}\", f\"A5 mean a month without {k.replace('without ', '')}\", v, f\"A5.means_without_each_third\")\n              for i, (k, v) in enumerate(A5.items())]\n    write(\"summary\", [{\"key\": k, \"label\": lab, \"value\": v, \"field\": f} for k, lab, v, f in facts])\n    print(f\"wrote {len(list(OUT.glob('*.json')))} files to {OUT.relative_to(ROOT)}; every series matched RESULTS_M1.json\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+"type": "code",
+"lang": "python"
+},
+{
+"label": "Input",
+"value": "reports/research/multiasset/RESULTS_M1.json and the frozen M-1 data"
+},
+{
+"label": "RESULTS_M1.json sha256",
+"value": "2e1851b5f850117968a1638ed5cd53b5bbeeb16204bd294581552893565c1aed"
+},
+{
+"label": "LOCK_M1.json sha256",
+"value": "84d80440e9dcd4196463a0de21cf98d975c1602b92930faa64aa8d1455482a92"
+},
+{
+"label": "Check",
+"value": "each series reproduces its RESULTS_M1.json summary to 1e-12, or nothing is written"
+}
+]
+}

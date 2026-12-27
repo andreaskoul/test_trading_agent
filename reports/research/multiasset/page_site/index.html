@@ -1,0 +1,212 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+  .m1 { font-family: var(--font-anthropic-sans); color: var(--color-fg); max-width: 1080px; }
+  .m1 h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 2rem; line-height: 1.2; margin: 0 0 var(--cds-gap-sm); }
+  .m1 h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .m1 p { line-height: 1.55; margin: 0 0 var(--cds-gap-sm); }
+  .m1-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .m1-take { font-size: 1.08rem; max-width: 820px; }
+  .m1 b[data-draw], .m1-num, .m1-fig { font-variant-numeric: tabular-nums; }
+  .m1-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--cds-gap-md); margin: var(--cds-gap-lg) 0; }
+  .m1-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+  .m1-tile .m1-k { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin-bottom: var(--cds-gap-xs); }
+  .m1-tile .m1-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 1.9rem; line-height: 1.15; display: block; min-height: 2.2rem; }
+  .m1-tile .m1-verdict { font-size: 1.25rem; }
+  .m1-tile .m1-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+  .m1-sec { margin: var(--cds-gap-lg) 0; }
+  .m1-chart { position: relative; min-height: 280px; margin-top: var(--cds-gap-sm); }
+  .m1-chart.m1-short { min-height: 110px; }
+  .m1-leg { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; padding: 0; list-style: none; }
+  .m1-leg li { display: flex; align-items: center; gap: 6px; }
+  .m1-sw { display: inline-block; width: 14px; height: 3px; border-radius: 2px; flex: none; }
+  .m1-sw.m1-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .m1-tick { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .m1-lab { fill: var(--color-fg); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .m1-val { fill: var(--color-fg); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); font-variant-numeric: tabular-nums; }
+  .m1-grid { stroke: var(--cds-chart-grid); }
+  .m1-axis { stroke: var(--cds-chart-axis); }
+  .m1-ref { stroke: var(--cds-chart-reference); stroke-width: 1.5; }
+  .m1-refd { stroke: var(--cds-chart-reference); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .m1-sep { stroke: var(--color-border-line); }
+  .m1-stem { stroke: var(--cds-chart-grid); stroke-width: 2; }
+  .m1-cross { stroke: var(--cds-chart-axis); stroke-width: 1; }
+  .m1-shade { fill: var(--cds-chart-muted); opacity: 0.12; }
+  .m1-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 8px 10px; font-size: var(--cds-font-size-caption); min-width: 170px; }
+  .m1-tip-h { font-weight: var(--cds-font-weight-medium); margin-bottom: 4px; }
+  .m1-tip-r { display: flex; align-items: center; gap: 6px; color: var(--cds-text-secondary); }
+  .m1-tip-r b { margin-left: auto; padding-left: 12px; color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+  .m1-err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+  .m1-wrap { overflow-x: auto; margin-top: var(--cds-gap-sm); }
+  .m1-tbl { border-collapse: collapse; width: 100%; min-width: 600px; font-size: var(--cds-font-size-caption); }
+  .m1-tbl th { text-align: left; color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); border-bottom: 1px solid var(--color-border-line); padding: 6px 8px; white-space: nowrap; }
+  .m1-tbl td { border-bottom: 1px solid var(--color-border-line); padding: 6px 8px; }
+  .m1-tbl th.m1-num, .m1-tbl td.m1-num { text-align: right; }
+  .m1-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 var(--cds-gap-lg); margin: var(--cds-gap-sm) 0 0; }
+  .m1-facts div { display: flex; justify-content: space-between; gap: var(--cds-gap-md); border-bottom: 1px solid var(--color-border-line); padding: 6px 0; font-size: var(--cds-font-size-caption); }
+  .m1-facts dt { color: var(--color-fg-muted); }
+  .m1-facts dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; }
+  .m1-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--cds-gap-md); }
+  .m1 details { margin: var(--cds-gap-sm) 0; }
+  .m1 summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+  .m1 ul { padding-left: 1.2em; line-height: 1.55; margin: var(--cds-gap-xs) 0; }
+  .m1 code { font-size: 0.92em; }
+</style>
+
+<article class="m1">
+  <header id="top">
+    <h1>M-1: a diversified trend overlay, 1976–2026</h1>
+    <p class="m1-sub">Locked read of 2026-12-27 under LOCK_M1.json · 14 markets in four classes · monthly, 12-month blocks, 20,000 bootstrap draws · precision estimate, admits nothing, N stays at <b data-draw="v" data-source="summary" data-field="value" data-where="key=n" class="dash-skeleton">—</b>. An in-project read run by an AI session (Claude); it is not an outside review.</p>
+    <p class="m1-take" id="takeaway">The registered rule says <b data-draw="v" data-source="summary" data-field="value" data-where="key=verdict" class="dash-skeleton">—</b>: over the full span the book's Sharpe is <b data-draw="v" data-source="intervals" data-field="sharpe" data-where="key=L" data-fmt="f2" class="dash-skeleton">—</b> net at L, and its interval at R, <b data-draw="v" data-source="intervals" data-field="lo" data-where="key=R" data-fmt="f2" class="dash-skeleton">—</b> to <b data-draw="v" data-source="intervals" data-field="hi" data-where="key=R" data-fmt="f2" class="dash-skeleton">—</b>, stays above zero. But all of that return was earned before 2010. From 2010 the Sharpe is <b data-draw="v" data-source="periods" data-field="sharpe" data-where="key=2010-01..2026-11" data-fmt="s2" class="dash-skeleton">—</b>, and on the ETFs a sleeve would trade it is <b data-draw="v" data-source="periods" data-field="sharpe" data-where="key=s9_lag0" data-fmt="s2" class="dash-skeleton">—</b> filled at the signal's close and <b data-draw="v" data-source="periods" data-field="sharpe" data-where="key=s9_lag1" data-fmt="s2" class="dash-skeleton">—</b> filled one session later.</p>
+  </header>
+
+  <section class="m1-tiles" id="tiles">
+    <div class="m1-card m1-tile" id="tile-verdict" data-embeddable>
+      <div class="m1-k">Verdict, registered rule (section 10)</div>
+      <b class="m1-big m1-verdict dash-skeleton" data-draw="v" data-source="summary" data-field="value" data-where="key=verdict">—</b>
+      <p class="m1-note">Stop if the L interval lies below zero; propose if the R interval lies above zero; else measurement only.</p>
+    </div>
+    <div class="m1-card m1-tile" id="tile-sharpe" data-embeddable>
+      <div class="m1-k">Sharpe, net at L, 1976-01 – 2026-11</div>
+      <b class="m1-big dash-skeleton" data-draw="v" data-source="intervals" data-field="sharpe" data-where="key=L" data-fmt="f2">—</b>
+      <p class="m1-note">95% interval <b data-draw="v" data-source="intervals" data-field="lo" data-where="key=L" data-fmt="f2" class="dash-skeleton">—</b> to <b data-draw="v" data-source="intervals" data-field="hi" data-where="key=L" data-fmt="f2" class="dash-skeleton">—</b>; <b data-draw="v" data-source="summary" data-field="value" data-where="key=mean_year_L" data-fmt="spct2" class="dash-skeleton">—</b> a year at <b data-draw="v" data-source="summary" data-field="value" data-where="key=vol_year_L" data-fmt="pct2" class="dash-skeleton">—</b> volatility.</p>
+    </div>
+    <div class="m1-card m1-tile" id="tile-post2010" data-embeddable>
+      <div class="m1-k">Sharpe, net at L, 2010-01 – 2026-11</div>
+      <b class="m1-big dash-skeleton" data-draw="v" data-source="periods" data-field="sharpe" data-where="key=2010-01..2026-11" data-fmt="s2">—</b>
+      <p class="m1-note">Against <b data-draw="v" data-source="periods" data-field="sharpe" data-where="key=1976-01..1992-12" data-fmt="s2" class="dash-skeleton">—</b> in 1976–1992 and <b data-draw="v" data-source="periods" data-field="sharpe" data-where="key=1993-01..2009-12" data-fmt="s2" class="dash-skeleton">—</b> in 1993–2009.</p>
+    </div>
+    <div class="m1-card m1-tile" id="tile-etf" data-embeddable>
+      <div class="m1-k">Sharpe on ETF closes, fill next session (S9)</div>
+      <b class="m1-big dash-skeleton" data-draw="v" data-source="periods" data-field="sharpe" data-where="key=s9_lag1" data-fmt="s2">—</b>
+      <p class="m1-note">2007-04 – 2026-11. Filled at the signal's own close it is <b data-draw="v" data-source="periods" data-field="sharpe" data-where="key=s9_lag0" data-fmt="s2" class="dash-skeleton">—</b>.</p>
+    </div>
+  </section>
+
+  <section class="m1-sec m1-card" id="verdict" data-embeddable>
+    <h2>The verdict: 95% intervals of the Sharpe ratio</h2>
+    <p>Both intervals come from the same 20,000 block-bootstrap draws of the monthly net excess returns. The registered rule compares them with zero. The diamonds mark the hurdles h_L and h_R, which the 2026-12-26 amendment kept in the lock as recorded values only; they no longer decide anything.</p>
+    <div class="m1-chart m1-short dash-skeleton" data-draw="ivl" data-source="intervals"></div>
+    <ul class="m1-leg">
+      <li><span class="m1-sw m1-dot" data-swatch="0"></span>Sharpe and its 95% interval</li>
+      <li><span class="m1-sw m1-dot" data-swatch="muted"></span>Hurdle, recorded only</li>
+    </ul>
+  </section>
+
+  <section class="m1-sec m1-card" id="growth" data-embeddable>
+    <h2>The book over 51 years: running sum of monthly net excess returns</h2>
+    <p>The line rises to <b data-draw="v" data-source="monthly" data-field="cum_L" data-where="month=2009-12" data-fmt="pct1" class="dash-skeleton">—</b> by 2009-12, peaks at <b data-draw="v" data-source="monthly" data-field="cum_L" data-where="month=2013-12" data-fmt="pct1" class="dash-skeleton">—</b> in 2013-12, and falls back after, ending below its 2009 level. The own-time placebo trades each market's own scores shifted in time, so it keeps each market's average position and loses its timing; it ends at <b data-draw="v" data-source="monthly" data-field="cum_placebo" data-where="month=2026-11" data-fmt="pct1" class="dash-skeleton">—</b>, against <b data-draw="v" data-source="monthly" data-field="cum_L" data-where="month=2026-11" data-fmt="pct1" class="dash-skeleton">—</b> for the book at L.</p>
+    <div class="m1-chart dash-skeleton" data-draw="cum" data-source="monthly"></div>
+    <ul class="m1-leg">
+      <li><span class="m1-sw" data-swatch="0"></span>Book, net at L</li>
+      <li><span class="m1-sw" data-swatch="1"></span>Book, net at R (dashed)</li>
+      <li><span class="m1-sw" data-swatch="muted"></span>Own-time placebo, mean of 13</li>
+    </ul>
+  </section>
+
+  <section class="m1-sec m1-card" id="rolling" data-embeddable>
+    <h2>Rolling five-year Sharpe ratio</h2>
+    <p>Each point is the annual Sharpe ratio of the previous 60 months. This chart is drawn for this page only; no rolling statistic was registered. The last value, for 2021-12 – 2026-11, is <b data-draw="v" data-source="monthly" data-field="roll_sharpe_L" data-where="month=2026-11" data-fmt="s2" class="dash-skeleton">—</b>.</p>
+    <div class="m1-chart dash-skeleton" data-draw="roll" data-source="monthly"></div>
+    <ul class="m1-leg">
+      <li><span class="m1-sw" data-swatch="0"></span>Book, net at L</li>
+      <li><span class="m1-sw" data-swatch="muted"></span>Own-time placebo</li>
+    </ul>
+  </section>
+
+  <section class="m1-sec m1-card" id="periods" data-embeddable>
+    <h2>Sharpe ratio by period, and on the ETFs</h2>
+    <p>The thirds are A5's; 2013–2026 is the span after the publication of P1, the trend paper whose sample ends in 2009. The last two rows rebuild the book on daily ETF closes (S9), the instruments a sleeve would hold. PREREG section 10 requires them beside any "propose": the read itself fills at the signal's own month-end close, which cannot be traded. The gap between the two fills is <b data-draw="v" data-source="summary" data-field="value" data-where="key=s9_gap_year" data-fmt="spct2" class="dash-skeleton">—</b> a year.</p>
+    <div class="m1-chart dash-skeleton" data-draw="periods" data-source="periods"></div>
+    <ul class="m1-leg">
+      <li><span class="m1-sw m1-dot" data-swatch="0"></span>Monthly panel, 1976–2026</li>
+      <li><span class="m1-sw m1-dot" data-swatch="1"></span>Daily ETF closes, 2007–2026</li>
+    </ul>
+    <div class="m1-wrap">
+      <table class="m1-tbl dash-skeleton" data-source="periods" data-row-key="key">
+        <thead><tr><th data-field="period">Period</th><th data-field="months" data-fmt="int" class="m1-num">Months</th><th data-field="mean_year" data-fmt="spct2" class="m1-num">Mean a year</th><th data-field="vol_year" data-fmt="pct2" class="m1-num">Vol a year</th><th data-field="sharpe" data-fmt="s2" class="m1-num">Sharpe</th></tr></thead>
+        <tbody data-draw="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="m1-sec m1-card" id="s9" data-embeddable>
+    <h2>On ETF prices the book is flat at either fill (S9)</h2>
+    <p>The same monthly targets, filled on daily ETF closes from 2007-04, with the lock's costs and borrow terms. The running sum ends at <b data-draw="v" data-source="s9" data-field="cum_lag0" data-where="month=2026-11" data-fmt="pct2" class="dash-skeleton">—</b> at lag 0 and <b data-draw="v" data-source="s9" data-field="cum_lag1" data-where="month=2026-11" data-fmt="pct2" class="dash-skeleton">—</b> at lag 1, after <b data-draw="v" data-source="periods" data-field="months" data-where="key=s9_lag1" data-fmt="int" class="dash-skeleton">—</b> months.</p>
+    <div class="m1-chart dash-skeleton" data-draw="s9" data-source="s9"></div>
+    <ul class="m1-leg">
+      <li><span class="m1-sw" data-swatch="0"></span>Fill at the signal's close (lag 0)</li>
+      <li><span class="m1-sw" data-swatch="1"></span>Fill next session (lag 1, dashed)</li>
+    </ul>
+  </section>
+
+  <section class="m1-sec m1-card" id="variants" data-embeddable>
+    <h2>Registered rows and secondary variants</h2>
+    <p>Secondaries are measurement only: none decides anything, and none is a test. The dashed line is the book at L (A1). The 12-month lookback carries most of the result; the 1-month lookback alone is near zero. Long-flat (no shorts) scores higher than the registered long-short book.</p>
+    <div class="m1-chart dash-skeleton" data-draw="variants" data-source="variants"></div>
+    <ul class="m1-leg">
+      <li><span class="m1-sw m1-dot" data-swatch="0"></span>The book at L (A1)</li>
+      <li><span class="m1-sw m1-dot" data-swatch="muted"></span>Other registered rows</li>
+      <li><span class="m1-sw m1-dot" data-swatch="1"></span>Secondary variants</li>
+    </ul>
+    <div class="m1-wrap">
+      <table class="m1-tbl dash-skeleton" data-source="variants" data-row-key="key">
+        <thead><tr><th data-field="group">Group</th><th data-field="variant">Variant</th><th data-field="months" data-fmt="int" class="m1-num">Months</th><th data-field="mean_year" data-fmt="spct2" class="m1-num">Mean a year</th><th data-field="vol_year" data-fmt="pct2" class="m1-num">Vol a year</th><th data-field="sharpe" data-fmt="s2" class="m1-num">Sharpe</th></tr></thead>
+        <tbody data-draw="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="m1-sec m1-card" id="facts" data-embeddable>
+    <h2>The rest of the read</h2>
+    <p>Precision mode reports these rows without a bar; the "all must hold" rule of sections 2 and 7 no longer decides.</p>
+    <dl class="m1-facts">
+      <div><dt>Newey–West t of the mean (A1)</dt><dd><b data-draw="v" data-source="summary" data-field="value" data-where="key=nw_t" data-fmt="f2" class="dash-skeleton">—</b></dd></div>
+      <div><dt>Block-bootstrap p (A1)</dt><dd><b data-draw="v" data-source="summary" data-field="value" data-where="key=boot_p" data-fmt="f4" class="dash-skeleton">—</b></dd></div>
+      <div><dt>Book minus own-time placebo, a year (A3)</dt><dd><b data-draw="v" data-source="summary" data-field="value" data-where="key=book_minus_placebo_year" data-fmt="spct2" class="dash-skeleton">—</b></dd></div>
+      <div><dt>Alpha on the 1.3×/0.7× core, a year (A4)</dt><dd><b data-draw="v" data-source="summary" data-field="value" data-where="key=alpha_year" data-fmt="spct2" class="dash-skeleton">—</b></dd></div>
+      <div><dt>Beta on the core (A4)</dt><dd><b data-draw="v" data-source="summary" data-field="value" data-where="key=beta" data-fmt="f3" class="dash-skeleton">—</b></dd></div>
+      <div><dt>Alpha t, Newey–West (A4)</dt><dd><b data-draw="v" data-source="summary" data-field="value" data-where="key=t_alpha" data-fmt="f2" class="dash-skeleton">—</b></dd></div>
+      <div><dt>A5: dropping one third turns the mean to zero or below</dt><dd><b data-draw="v" data-source="summary" data-field="value" data-where="key=a5_flag" class="dash-skeleton">—</b></dd></div>
+      <div><dt>Deflated Sharpe ratio (S10)</dt><dd><b data-draw="v" data-source="summary" data-field="value" data-where="key=dsr" data-fmt="f2" class="dash-skeleton">—</b></dd></div>
+      <div><dt>Correlation with the core (S13)</dt><dd><b data-draw="v" data-source="summary" data-field="value" data-where="key=core_corr" data-fmt="f2" class="dash-skeleton">—</b></dd></div>
+      <div><dt>Correlation of carry with trend (S12c)</dt><dd><b data-draw="v" data-source="summary" data-field="value" data-where="key=carry_corr" data-fmt="f2" class="dash-skeleton">—</b></dd></div>
+      <div><dt>Mean gross exposure</dt><dd><b data-draw="v" data-source="summary" data-field="value" data-where="key=mean_gross" data-fmt="f2" class="dash-skeleton">—</b></dd></div>
+      <div><dt>Largest gross exposure</dt><dd><b data-draw="v" data-source="summary" data-field="value" data-where="key=max_gross" data-fmt="f2" class="dash-skeleton">—</b></dd></div>
+      <div><dt>Turnover a month</dt><dd><b data-draw="v" data-source="summary" data-field="value" data-where="key=turnover" data-fmt="f2" class="dash-skeleton">—</b></dd></div>
+      <div><dt>Cost a year</dt><dd><b data-draw="v" data-source="summary" data-field="value" data-where="key=cost_year" data-fmt="pct3" class="dash-skeleton">—</b></dd></div>
+      <div><dt>Realized volatility a year</dt><dd><b data-draw="v" data-source="summary" data-field="value" data-where="key=vol_year_L" data-fmt="pct2" class="dash-skeleton">—</b></dd></div>
+      <div><dt>Ex-ante volatility budget (D3, as signed)</dt><dd><b data-draw="v" data-source="summary" data-field="value" data-where="key=budget" data-fmt="pct1" class="dash-skeleton">—</b></dd></div>
+    </dl>
+  </section>
+
+  <section class="m1-sec" id="notes">
+    <details>
+      <summary>Reading: what this does and does not show</summary>
+      <ul>
+        <li>The registered verdict is "propose a powered read on new data": the full-span interval at R lies above zero. In precision mode that is a proposal for a new pre-registered read, not a decision to trade.</li>
+        <li>The interval rests on 1976–2009. From 2010 the book has earned nothing at L, and on ETF closes it is flat whichever fill is used. A powered read on new data would meet the regime of the last 17 years, not the one that produced the interval.</li>
+        <li>Not claimed: that trend has an edge on these ETFs now; that the post-2010 weakness is, or is not, noise (no break test was registered); anything about the fund, whose D2, D3, D6 and D7 are still open.</li>
+        <li>The lock fixed the draft's settings for those open decisions: long-short with the Alpaca long-flat list (EWG, EWU, EWQ, FXY, FXB, FXC, FXA), a 1.5% ex-ante volatility budget, no crypto, no commodity index (S14 not run).</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Method in brief</summary>
+      <ul>
+        <li>Fourteen markets: US, Japan, Germany, UK, France, Australia and Canada equity; 10-year Treasuries; yen, pound, franc, Canadian and Australian dollar; gold (from 2006). Signal: the mean of the signs of the 1-, 3- and 12-month summed excess returns, divided by each market's volatility, with equal risk per class and per market within its class, scaled to the 1.5% budget.</li>
+        <li>Costs: L is half the median quoted spread plus 1 bp, at least 2 bp, per ETF; R is twice the spread (A2). Short legs pay bills plus 1% to borrow and a 0.5% fee; the seven Alpaca hard-to-borrow ETFs are long-flat.</li>
+        <li>A3's placebo shifts each market's own scores by ⌊k·n/14⌋ months, k = 1…13, and averages the 13 books. Intervals: percentile, 20,000 draws of 12-month blocks, seed 20261214.</li>
+        <li>The running sums and the rolling Sharpe ratio are drawn for this page from the locked code's monthly series; each series reproduces its summary in RESULTS_M1.json to 1e-12 before the page's files are written (research/multiasset/page_m1.py).</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Records</summary>
+      <ul>
+        <li>Pre-registration: reports/research/multiasset/PREREG_M1.md (amendments of 2026-12-15 and 2026-12-26; signed 2026-12-27).</li>
+        <li>Lock: LOCK_M1.json, commit 7d4d1803. Results: RESULTS_M1.json, commit d7d1b586. Note: RESULTS_M1.md, commit 03339c0c.</li>
+        <li>Branch local/elegant-thompson-cqowrb of andreaskoul/test_trading_agent. DATA_USE row m-1-read; windows register section 9.</li>
+      </ul>
+    </details>
+  </section>
+</article>
+<script src="charts.js"></script>
