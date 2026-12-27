@@ -29,7 +29,7 @@ def _raises(exc):
 
 def test_upstream_404_uses_the_checked_in_list_and_says_so():
     names, source = M.latest_members(_raises(urllib.error.HTTPError(M.URL, 404, "Not Found", {}, None)))
-    assert 480 <= len(names) <= 520 and "AAPL" in names and "BRK.B" in names
+    assert 480 <= len(names) <= 540 and "AAPL" in names and "BRK.B" in names
     assert source.startswith("checked-in copy 20") and "404" in source
 
 
@@ -37,6 +37,15 @@ def test_good_upstream_is_used():
     raw = open(M.BUNDLED, "rb").read()
     names, source = M.latest_members(lambda: raw)
     assert source.startswith("upstream ") and names == M.parse(raw)[1]
+
+
+def test_the_fallback_adds_new_members_and_keeps_every_name_the_screen_can_pick():
+    """2026-12-27: the checked-in list was of 2026-08-18, 11 members behind."""
+    (day, new), (old_day, old) = (M.parse(open(p, "rb").read()) for p in (M.REFRESHED, M.BUNDLED))
+    names, _ = M.latest_members(_raises(OSError("down")))
+    assert day >= old_day and set(names) == set(new) | set(old) and names == sorted(set(names))
+    assert {"BE", "ILMN", "LNG", "OKTA", "P", "RKT", "ROIV", "SKYD", "SN", "TWLO", "VYLR"} <= set(new)
+    assert all(t.replace(".", "").isalpha() for t in new)       # no cash or placeholder line of a holdings file
 
 
 def test_an_upstream_page_that_is_not_the_list_is_a_defect():
