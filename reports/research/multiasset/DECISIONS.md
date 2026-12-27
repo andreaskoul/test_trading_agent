@@ -260,6 +260,12 @@ Papers:
   * **D6 · Crypto: the lab, measurement only.** Precision estimates under DESIGN_RULES rule 6 (D-vol sizing, funding
     carry, weekly momentum); no capital, not counted in N. No derivatives venue is planned.
   * Still open: D4 (read budget for 2027) and D7 (paid futures history), neither answered so far. N stays 97.
+* 2026-12-27 (owner, in chat, answering Claude's two questions):
+  * **D4 · Read budget for 2027: none planned.** No admission read is budgeted for 2027; any new one needs the
+    owner's sign-off on its own pre-registration first. Precision estimates (the D6 lab) do not count and stay allowed.
+  * **D7 · Paid futures history: free sources only.** Nothing is bought. Reopened only if a future pre-registration
+    shows that free data cannot power it, with a named vendor and price.
+  * D1–D7 are all answered. N stays 97.
 
 ## Research update · 2026-12-15 · no owner decision
 
