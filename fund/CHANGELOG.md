@@ -4,6 +4,12 @@ Operational changes during the protocol window that cannot change a decision
 (crashes, retries, logging) are recorded here. Anything that could change a
 decision restarts the clock under a new protocol number (PROTOCOL_fund.md).
 
+- 2026-12-27: **S&P 500 forecast (never traded): ridge refit only at a retrain, and a staged January retrain** (owner).
+  Ridge was refit weekly, against its registration; from the first 2027 model set its data stop at the training date.
+  `research/quant_trials/spx_retrain.py` trains and checks a set apart before the Friday job can see it. Details: second
+  note of 2026-12-27 in `reports/research/PREREG_quant_transformers.md`.
+  * *Could this change a decision?* No. No traded desk reads these records.
+  * Contract test: `research/quant_trials/test_spx_live.py`.
 - 2026-12-27: **The never-traded S&P 500 forecast moves to the refreshed member list**, from the record of 2026-12-31
   (owner). The momentum panic-switch and intraday-beta records read the same panel and move with it. This supersedes the
   "keep their own lists" line of Protocol 13 for the forecast. Recorded weeks keep the August list. Details: note of

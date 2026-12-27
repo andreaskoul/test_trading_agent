@@ -9,7 +9,9 @@ import numpy as np
 import pandas as pd
 
 import panel as P
+import spx_forward as FW
 import spx_live as L
+import sp500_transformers as X
 
 ADDED = "BE ILMN LNG OKTA P RKT ROIV SKYD SN TWLO VYLR".split()
 LEFT = "AES ARE BLDR CTVA KVUE MOS PSKY TAP TECH TTD WBD".split()
@@ -57,6 +59,18 @@ def test_every_member_has_a_sector():
     assert not [n for n, s in zip(names, sec) if s == "unknown"]
     old = sorted(L.current_members("2026-12-24"))
     assert np.array_equal(L.sectors({"names": old}), L._SECTORS({"names": old}))
+
+
+def test_ridge_changes_only_at_a_retrain():
+    S = pd.bdate_range("2007-01-01", "2027-06-30")
+    rows = lambda asof, tag, h=20: FW.ridge_rows(S[S <= asof], f"/x/{tag}", h)
+    for h in X.HS:
+        a, b = rows("2027-01-14", "live_2027-01-08", h), rows("2027-06-24", "live_2027-01-08", h)
+        assert all(np.array_equal(x, y) for x, y in zip(a, b))
+        q = len(S[S <= "2027-01-08"])
+        assert a[2][-1] + 1 + h == q - 1                       # the last target ends on the training date, as train_final
+        old = X.windows(S[S <= "2026-12-24"], 2027, h)[:3]     # records already made keep the rows they used
+        assert all(np.array_equal(x, y) for x, y in zip(rows("2026-12-24", "live_2026-10-26", h), old))
 
 
 if __name__ == "__main__":
