@@ -4,6 +4,12 @@ Operational changes during the protocol window that cannot change a decision
 (crashes, retries, logging) are recorded here. Anything that could change a
 decision restarts the clock under a new protocol number (PROTOCOL_fund.md).
 
+- 2026-12-27: **Protocol 13: the weekly screen reads the current S&P 500 members** (owner; from the as-of 2026-12-30;
+  PROTOCOL_fund.md). 11 names enter and 11 leave; the newest list on or before the as-of wins.
+  * With it, the archive backfills a newly added name over its whole 91-day window (about 1,000 extra Finnhub calls, once).
+    A new name's days were already marked complete, so its history would have stayed missing without notice.
+  * *Could this change a decision?* Yes, by design; hence a protocol and not an operational fix.
+  * Contract tests: `fund/tests/test_archive_recovery.py`.
 - 2026-12-27: **The archive jobs' fallback member list is refreshed.** The upstream file is still gone and the checked-in
   copy is of 2026-08-18. New file `data/raw/stocks/sp500_archive_members.csv` (503 symbols on Wikipedia's list, all of
   them in the SPY holdings of 2026-12-23), read only by `membership.py`.

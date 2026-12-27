@@ -19,26 +19,23 @@ import pandas as pd
 import yfinance as yf
 
 from common import MODE, ROOT, STATE, asof_from_env, require, save
+from membership import ADDED_SECTORS, screen_members
 from newsio import finnhub_symbol
 
 require("FINNHUB_API_KEY")
 asof = asof_from_env()
-MEMBERSHIP_URL = ("https://raw.githubusercontent.com/fja05680/sp500/master/"
-                  "S%26P%20500%20Historical%20Components%20%26%20Changes%20(Updated).csv")
 CURRENT_URL = "https://raw.githubusercontent.com/fja05680/sp500/master/sp500.csv"
 
-try:
-    with urllib.request.urlopen(MEMBERSHIP_URL, timeout=60) as r:
-        mem = pd.read_csv(io.BytesIO(r.read()), parse_dates=["date"])
-except Exception:
-    mem = pd.read_csv(os.path.join(ROOT, "data/raw/stocks/sp500_membership.csv"), parse_dates=["date"])
-members = sorted(mem[mem.date <= asof].iloc[-1].tickers.split(","))
+members, members_source = screen_members(asof.date())
+print(f"screen: {len(members)} members, {members_source}")
 try:
     with urllib.request.urlopen(CURRENT_URL, timeout=60) as r:
         meta = pd.read_csv(io.BytesIO(r.read()))
 except Exception:
     meta = pd.read_csv(os.path.join(ROOT, "data/raw/stocks/sp500_current.csv"))
 meta = meta.set_index("Symbol")[["Security", "GICS Sector", "GICS Sub-Industry"]]
+added = pd.read_csv(ADDED_SECTORS).set_index("Symbol")
+meta = pd.concat([meta, added[~added.index.isin(meta.index)]])        # names that joined after the sector file was made
 
 # ---- prices, signals (definitions identical to scripts/xs/stock_ladder.py on the legacy-gold-agent branch)
 ymap = {t: t.replace(".", "-") for t in members}
@@ -155,7 +152,8 @@ except Exception as exc:
 Z["earnings_in_holding_week"] = pd.Series(earn, dtype=object).reindex(Z.index).fillna("none")
 print(f"screen: {int((Z['earnings_in_holding_week'] != 'none').sum())} members report earnings in the holding week")
 
-save(asof, "screen.json", {"asof": str(asof.date()), "n": int(len(Z)), "news_window": [str(lo), str(hi)], "beta_b1_status": b1_status,
+save(asof, "screen.json", {"asof": str(asof.date()), "n": int(len(Z)), "members_source": members_source,
+                           "members_without_signals": sorted(set(members) - set(Z.index)), "news_window": [str(lo), str(hi)], "beta_b1_status": b1_status,
                            "ridge_spec": spec, "rows": json.loads(Z.reset_index(names="ticker").to_json(orient="records"))})
 print(f"screen {asof.date()}: {len(Z)} members, attention for {Z.news_7d.notna().sum()}, "
       f"median beta60 {Z.beta60.median():.2f}, hedge beta {Z.beta_hedge.median():.2f}")
