@@ -269,6 +269,9 @@ Papers:
 * 2026-12-27 (in chat): "use the draft defaults and drop L2". Crypto lab (`reports/research/crypto_lab/PLAN_LAB.md`):
   L2 (funding carry) dropped; L1 γ = 3 and a 20% volatility target; L3 4-week lookback, long-flat; hurdles as drafted
   (h_L measured from Alpaca quotes, h_R 70 bp). Measurement only; N stays 97.
+* 2026-12-28 (in chat): "use D-vol-24 and keep L1 to 2022–24". Crypto lab L1 sizes with xa-1's 24-hour forecast instead of
+  D-vol-1, on 2022–24 only. D-vol-24 did not pass in xa-1 and was chosen after its result on that window was known;
+  PLAN_LAB.md discloses it. Measurement only; N stays 97.
 
 ## Research update · 2026-12-15 · no owner decision
 

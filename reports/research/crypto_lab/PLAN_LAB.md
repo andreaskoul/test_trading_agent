@@ -55,16 +55,21 @@ restated in each measurement's annual units via its turnover.
 
 ### L1 · Does D-vol sizing beat a simple volatility forecast for a long BTC/ETH position?
 
-* **Forecasts.** D-vol-1, the xa-1 cell that passed (QLIKE ratio 0.9576 against HAR V0 on 2022–24, RESULTS_xa1.md), against V0
-  itself and against a 30-day trailing realized volatility. Measured only after D-vol-1's training window (it was fitted on
-  2020-02 – 2021-12).
+* **Forecasts (owner, 2026-12-28).** D-vol-24, xa-1's 24-hour forecast, against V0 at the same 24-hour horizon and against a
+  30-day trailing realized volatility. It replaces the draft's D-vol-1 because its horizon matches a daily rebalance. The
+  values are the read's own, saved in `dvol_forecasts_btc_eth_2022_2024.npz` (D_vol24, V0_F24). xa-1 refitted each quarter on
+  data before that quarter, so every forecast is out of sample. (The first draft said "fitted on 2020-02 – 2021-12"; that was
+  the development window, not the only training window.)
+* **Disclosure: the choice was made on seen data.** D-vol-24 did not pass in xa-1 (not confirmatory; Holm p 0.0034 against a
+  bar of 0.00095). It was chosen after its QLIKE ratio on 2022–24 (0.947, D-vol-1 0.958) was known, and L1 measures the same
+  window. L1 therefore reports what the forecast was worth on data where it is known to forecast well. It is not fresh
+  evidence, and its interval does not allow for the choice.
 * **Book.** One long position per coin, rebalanced daily to a fixed volatility target, each forecast sizing its own copy.
 * **Quantity.** The annual certainty-equivalent gain of D over V0, net of the extra turnover cost: ΔCE = Δmean − (γ/2)·Δvariance,
   with γ fixed before the read.
-* **Span.** 2022-01 – 2026-10 (4.8 years) if D-vol-1's code and weights can still produce forecasts after 2024; otherwise
-  2022–24 only (3 years). To check before anything else: whether the model files from xa-1 are in the store.
+* **Span (owner, 2026-12-28).** 2022-01-01 – 2024-12-31, 3 years. No refit on 2025–26.
 * **Precision (illustration, assumed inputs).** Gains from better volatility timing are small next to BTC's ~60% volatility;
-  over 3–5 years the interval on ΔCE will be several percentage points wide. The power table at lock uses measured inputs.
+  over 3 years the interval on ΔCE will be several percentage points wide. The power table at lock uses measured inputs.
 
 ### L2 · Funding carry (dropped by the owner, 2026-12-27; kept here as written for the record)
 
@@ -109,13 +114,15 @@ stays parked.
 4. **Hurdles:** h_L = 2 × (25 bp taker fee + the one-sided 95% upper bound of the measured half-spread), measured from Alpaca's
    quotes before any read; h_R = 70 bp per round trip.
 
+5. **L1 forecast and span** (2026-12-28, in chat: "use D-vol-24 and keep L1 to 2022–24"): D-vol-24 replaces D-vol-1; 2022–24 only.
+
 These fix the design for the lock. The lock itself still needs the steps in section 8 and your sign-off.
 
 ## 8. Next steps (Claude, no outcome opened)
 
 1. ~~Check D-vol-1's model files.~~ Done 2026-12-27 (`DVOL_CHECK.md`): no weights exist; the read's cached 2022–24 forecasts
-   reproduce xa-1's recorded statistics exactly, cover BTC and ETH every hour, and are saved in this folder. After 2024 needs
-   refits with xa-1's code and new 2025–26 inputs. A horizon choice (D-vol-1 or D-vol-24 for daily sizing) is open.
-2. Content contracts and tests with planted faults for the spot candles (and D-vol-1's inputs); funding is no longer needed.
+   reproduce xa-1's recorded statistics exactly, cover BTC and ETH every hour, and are saved in this folder. The owner then
+   chose D-vol-24 and 2022–24 only (section 7), so no refit is needed.
+2. Content contracts and tests with planted faults for the spot candles and the saved forecast file; funding is no longer needed.
 3. A power and precision table from measured inputs that are not outcomes (cost quotes, turnover), committed before a lock.
 4. A dry run on the first year of each span, showing positions and costs only.
