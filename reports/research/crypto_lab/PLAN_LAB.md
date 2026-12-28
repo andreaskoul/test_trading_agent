@@ -123,6 +123,7 @@ These fix the design for the lock. The lock itself still needs the steps in sect
 1. ~~Check D-vol-1's model files.~~ Done 2026-12-27 (`DVOL_CHECK.md`): no weights exist; the read's cached 2022–24 forecasts
    reproduce xa-1's recorded statistics exactly, cover BTC and ETH every hour, and are saved in this folder. The owner then
    chose D-vol-24 and 2022–24 only (section 7), so no refit is needed.
-2. Content contracts and tests with planted faults for the spot candles and the saved forecast file; funding is no longer needed.
+2. Content contracts and tests with planted faults. **Spot candles: done 2026-12-28** (`LAB_DATA.md`): all 222 files pass, and
+   the midnight decision and fill prices are defined there. **Open:** the saved forecast file. Funding is no longer needed.
 3. A power and precision table from measured inputs that are not outcomes (cost quotes, turnover), committed before a lock.
 4. A dry run on the first year of each span, showing positions and costs only.
