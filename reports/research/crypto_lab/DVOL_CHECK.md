@@ -36,3 +36,4 @@ Every statistic below is one xa-1 already published.
 * **A horizon point for you.** L1 rebalances daily. D-vol-24 forecasts the next 24 hours, which matches a daily rebalance;
   D-vol-1 forecasts one hour. Only D-vol-1 was confirmatory and passed in xa-1; D-vol-24 had a lower QLIKE ratio (0.947) but was
   not confirmatory. The draft names D-vol-1; using D-vol-24 for daily sizing would be a change to record before the lock.
+  *Answered 2026-12-28:* the owner chose D-vol-24, on 2022–24 only (PLAN_LAB.md, section 7).

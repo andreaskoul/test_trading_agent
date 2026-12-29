@@ -64,6 +64,11 @@ restated in each measurement's annual units via its turnover.
   bar of 0.00095). It was chosen after its QLIKE ratio on 2022–24 (0.947, D-vol-1 0.958) was known, and L1 measures the same
   window. L1 therefore reports what the forecast was worth on data where it is known to forecast well. It is not fresh
   evidence, and its interval does not allow for the choice.
+* **Disclosure: a close relative has been read (added 2026-12-29).** xa-1's S4 sized a 30-coin basket, BTC and ETH included, to
+  a 60% target with the same forecasts on the same years: −3.4% a year with D, −2.0% with V0, +16.9% unsized.
+* **Open, for the owner before the lock (2026-12-29; `LAB_FORECASTS.md`).** (a) Whether L1 still runs, given S4. (b) If it does:
+  compare D and V0 at equal average position (D's is 5–6% larger), the scale taken from the forecasts only. (c) Cap positions at
+  100%, since Alpaca does not lend on crypto. Proposed: (b) and (c) as written.
 * **Book.** One long position per coin, rebalanced daily to a fixed volatility target, each forecast sizing its own copy.
 * **Quantity.** The annual certainty-equivalent gain of D over V0, net of the extra turnover cost: ΔCE = Δmean − (γ/2)·Δvariance,
   with γ fixed before the read.
@@ -124,6 +129,8 @@ These fix the design for the lock. The lock itself still needs the steps in sect
    reproduce xa-1's recorded statistics exactly, cover BTC and ETH every hour, and are saved in this folder. The owner then
    chose D-vol-24 and 2022–24 only (section 7), so no refit is needed.
 2. Content contracts and tests with planted faults. **Spot candles: done 2026-12-28** (`LAB_DATA.md`): all 222 files pass, and
-   the midnight decision and fill prices are defined there. **Open:** the saved forecast file. Funding is no longer needed.
-3. A power and precision table from measured inputs that are not outcomes (cost quotes, turnover), committed before a lock.
+   the midnight decision and fill prices are defined there. **Forecast file: done 2026-12-29** (`LAB_FORECASTS.md`): passed;
+   it raised the open points now listed under L1. Funding is no longer needed.
+3. A power and precision table from measured inputs that are not outcomes (cost quotes, turnover), committed before a lock. It
+   must also restate h_L and h_R, set per round trip, in L1's and L3's annual units through the measured turnover.
 4. A dry run on the first year of each span, showing positions and costs only.
