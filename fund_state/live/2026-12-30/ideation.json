@@ -1,0 +1,402 @@
+{
+ "asof": "2026-12-30",
+ "status": "ok",
+ "error": null,
+ "meta": {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "provider": "DeepInfra",
+  "usage": {
+   "prompt_tokens": 40735,
+   "completion_tokens": 35152,
+   "total_tokens": 75887,
+   "cost": 0.02046674,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.02046674,
+    "upstream_inference_prompt_cost": 0.0057029,
+    "upstream_inference_completions_cost": 0.01476384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 34248,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "raw": "{\"long_ideas\":[{\"ticker\":\"OKTA\",\"hypothesis\":\"Google breach spotlighted employee logins; stock jumped 8.5% and unusual news flow points to continued cybersecurity demand next week.\"},{\"ticker\":\"PANW\",\"hypothesis\":\"Cybersecurity peers climbing on breach headlines; stock at 52-week high with strong 1-month momentum and elevated news flow.\"},{\"ticker\":\"CRWD\",\"hypothesis\":\"Riding cybersecurity rally as Google breach drives sector interest; near 52-week high with high news count.\"},{\"ticker\":\"FTNT\",\"hypothesis\":\"Quantum-safe security headline and 45% one-month gain; unusual attention supports cyber momentum into next week.\"},{\"ticker\":\"ABT\",\"hypothesis\":\"CMS hiked Cologuard Plus reimbursement 26%, best day in two months; clear positive catalyst may extend.\"},{\"ticker\":\"MRNA\",\"hypothesis\":\"Secured $1.3bn patent dispute reprieve; high news flow and large prior move suggest legal catalyst still driving.\"},{\"ticker\":\"BIIB\",\"hypothesis\":\"Headline says Biogen finally growing beyond MS; 17% one-month rally near 52-week high on positive story.\"},{\"ticker\":\"GNRC\",\"hypothesis\":\"Upgraded to Buy; attention shock near 1 and 6% weekly gain suggest upgrade catalyst can drive further interest.\"},{\"ticker\":\"AXON\",\"hypothesis\":\"$1.1 billion Skydio drone acquisition headline; attention and 22% one-month move flag potential catalyst.\"},{\"ticker\":\"NRG\",\"hypothesis\":\"Signed hyperscaler power supply deal for Texas project; attention shock and AI power demand theme.\"},{\"ticker\":\"AVGO\",\"hypothesis\":\"Custom AI chip race and $15.7B AI loan headline; elevated attention and strong 1-month momentum.\"},{\"ticker\":\"DELL\",\"hypothesis\":\"Headline says $132B AI server backlog and Wall Street sees 30% upside; elevated news flow supports AI infrastructure demand.\"}],\"short_ideas\":[{\"ticker\":\"COIN\",\"hypothesis\":\"TAO hack forced deposit/withdrawal suspensions; high attention and 5% weekly drop point to crypto regulatory/security overhang.\"},{\"ticker\":\"HOOD\",\"hypothesis\":\"Judge halted stock perpetuals, finding CFTC overstepped; 7% weekly drop and regulatory headline pressure.\"},{\"ticker\":\"UBER\",\"hypothesis\":\"Fund manager says UBER, LYFT disrupted by autonomous driving; 12% monthly drop and high news flow.\"},{\"ticker\":\"UNP\",\"hypothesis\":\"Merger scrutiny headline says stock could be 11% overvalued; attention shock and negative rail catalyst.\"},{\"ticker\":\"HRL\",\"hypothesis\":\"Weak results and guidance headline; 16% monthly decline and elevated attention suggest further downside.\"},{\"ticker\":\"BE\",\"hypothesis\":\"Bloom Energy cash warning headline; attention shock 1.22 and negative fuel-cell narrative may pressure shares.\"},{\"ticker\":\"NCLH\",\"hypothesis\":\"Cuba strikes hit cruise lines as ships change course; high attention and weakest cruise weekly move.\"},{\"ticker\":\"SNDK\",\"hypothesis\":\"TrendForce sees NAND prices falling 3-8%; high news flow and extreme prior gain make memory pricing risk.\"},{\"ticker\":\"RF\",\"hypothesis\":\"Regional bank stocks worst month since 2023; attention shock and 11% monthly drop flag sector stress.\"},{\"ticker\":\"COF\",\"hypothesis\":\"Capital One credit card write-off rate rose to 4.64% in November; negative consumer credit headline.\"},{\"ticker\":\"NFLX\",\"hypothesis\":\"Cut 2026 ad revenue forecast; 3.8% weekly drop and high news count suggest ad growth concerns.\"},{\"ticker\":\"ANET\",\"hypothesis\":\"Headline says Arista prices in growth management expects to slow; near 52-week high, negative catalyst.\"}],\"themes\":[\"Cybersecurity breach drives demand for Okta, Palo Alto, CrowdStrike, Fortinet.\",\"AI infrastructure and custom chips boost Broadcom, Dell, NRG power deals.\",\"Biotech catalysts: Moderna patent win, Abbott reimbursement, Biogen growth.\",\"Regional bank stress and consumer credit deterioration pressure RF, COF.\",\"Memory NAND price cuts and crypto regulatory crackdown hit SNDK, COIN, HOOD.\"]}"
+ },
+ "llm": {
+  "long_ideas": [
+   {
+    "ticker": "OKTA",
+    "hypothesis": "Google breach spotlighted employee logins; stock jumped 8.5% and unusual news flow points to continued cybersecurity demand next week."
+   },
+   {
+    "ticker": "PANW",
+    "hypothesis": "Cybersecurity peers climbing on breach headlines; stock at 52-week high with strong 1-month momentum and elevated news flow."
+   },
+   {
+    "ticker": "CRWD",
+    "hypothesis": "Riding cybersecurity rally as Google breach drives sector interest; near 52-week high with high news count."
+   },
+   {
+    "ticker": "FTNT",
+    "hypothesis": "Quantum-safe security headline and 45% one-month gain; unusual attention supports cyber momentum into next week."
+   },
+   {
+    "ticker": "ABT",
+    "hypothesis": "CMS hiked Cologuard Plus reimbursement 26%, best day in two months; clear positive catalyst may extend."
+   },
+   {
+    "ticker": "MRNA",
+    "hypothesis": "Secured $1.3bn patent dispute reprieve; high news flow and large prior move suggest legal catalyst still driving."
+   },
+   {
+    "ticker": "BIIB",
+    "hypothesis": "Headline says Biogen finally growing beyond MS; 17% one-month rally near 52-week high on positive story."
+   },
+   {
+    "ticker": "GNRC",
+    "hypothesis": "Upgraded to Buy; attention shock near 1 and 6% weekly gain suggest upgrade catalyst can drive further interest."
+   },
+   {
+    "ticker": "AXON",
+    "hypothesis": "$1.1 billion Skydio drone acquisition headline; attention and 22% one-month move flag potential catalyst."
+   },
+   {
+    "ticker": "NRG",
+    "hypothesis": "Signed hyperscaler power supply deal for Texas project; attention shock and AI power demand theme."
+   },
+   {
+    "ticker": "AVGO",
+    "hypothesis": "Custom AI chip race and $15.7B AI loan headline; elevated attention and strong 1-month momentum."
+   },
+   {
+    "ticker": "DELL",
+    "hypothesis": "Headline says $132B AI server backlog and Wall Street sees 30% upside; elevated news flow supports AI infrastructure demand."
+   }
+  ],
+  "short_ideas": [
+   {
+    "ticker": "COIN",
+    "hypothesis": "TAO hack forced deposit/withdrawal suspensions; high attention and 5% weekly drop point to crypto regulatory/security overhang."
+   },
+   {
+    "ticker": "HOOD",
+    "hypothesis": "Judge halted stock perpetuals, finding CFTC overstepped; 7% weekly drop and regulatory headline pressure."
+   },
+   {
+    "ticker": "UBER",
+    "hypothesis": "Fund manager says UBER, LYFT disrupted by autonomous driving; 12% monthly drop and high news flow."
+   },
+   {
+    "ticker": "UNP",
+    "hypothesis": "Merger scrutiny headline says stock could be 11% overvalued; attention shock and negative rail catalyst."
+   },
+   {
+    "ticker": "HRL",
+    "hypothesis": "Weak results and guidance headline; 16% monthly decline and elevated attention suggest further downside."
+   },
+   {
+    "ticker": "BE",
+    "hypothesis": "Bloom Energy cash warning headline; attention shock 1.22 and negative fuel-cell narrative may pressure shares."
+   },
+   {
+    "ticker": "NCLH",
+    "hypothesis": "Cuba strikes hit cruise lines as ships change course; high attention and weakest cruise weekly move."
+   },
+   {
+    "ticker": "SNDK",
+    "hypothesis": "TrendForce sees NAND prices falling 3-8%; high news flow and extreme prior gain make memory pricing risk."
+   },
+   {
+    "ticker": "RF",
+    "hypothesis": "Regional bank stocks worst month since 2023; attention shock and 11% monthly drop flag sector stress."
+   },
+   {
+    "ticker": "COF",
+    "hypothesis": "Capital One credit card write-off rate rose to 4.64% in November; negative consumer credit headline."
+   },
+   {
+    "ticker": "NFLX",
+    "hypothesis": "Cut 2026 ad revenue forecast; 3.8% weekly drop and high news count suggest ad growth concerns."
+   },
+   {
+    "ticker": "ANET",
+    "hypothesis": "Headline says Arista prices in growth management expects to slow; near 52-week high, negative catalyst."
+   }
+  ],
+  "themes": [
+   "Cybersecurity breach drives demand for Okta, Palo Alto, CrowdStrike, Fortinet.",
+   "AI infrastructure and custom chips boost Broadcom, Dell, NRG power deals.",
+   "Biotech catalysts: Moderna patent win, Abbott reimbursement, Biogen growth.",
+   "Regional bank stress and consumer credit deterioration pressure RF, COF.",
+   "Memory NAND price cuts and crypto regulatory crackdown hit SNDK, COIN, HOOD."
+  ]
+ },
+ "core": [
+  "NVDA",
+  "AAPL",
+  "MSFT",
+  "GOOGL",
+  "AMZN",
+  "META",
+  "AVGO",
+  "TSLA",
+  "AMD",
+  "INTC",
+  "TSM",
+  "JPM",
+  "LLY",
+  "WMT",
+  "BRK.B",
+  "ORCL",
+  "CRM",
+  "NFLX",
+  "BA",
+  "XOM"
+ ],
+ "nominated": [
+  "OKTA",
+  "PANW",
+  "CRWD",
+  "FTNT",
+  "ABT",
+  "MRNA",
+  "BIIB",
+  "GNRC",
+  "AXON",
+  "NRG",
+  "AVGO",
+  "DELL",
+  "COIN",
+  "HOOD",
+  "UBER",
+  "UNP",
+  "HRL",
+  "BE",
+  "NCLH",
+  "SNDK",
+  "RF",
+  "COF",
+  "NFLX",
+  "ANET"
+ ],
+ "rule_based": [
+  "COHR",
+  "MU",
+  "CIEN",
+  "HOOD",
+  "RDDT",
+  "BE",
+  "FTNT",
+  "GEN",
+  "AKAM",
+  "OKTA",
+  "TPR",
+  "CSCO",
+  "BRK.B",
+  "BF.B",
+  "BE",
+  "ARES",
+  "CCL",
+  "OKTA"
+ ],
+ "coverage": [
+  "NVDA",
+  "AAPL",
+  "MSFT",
+  "GOOGL",
+  "AMZN",
+  "META",
+  "AVGO",
+  "TSLA",
+  "AMD",
+  "INTC",
+  "TSM",
+  "JPM",
+  "LLY",
+  "WMT",
+  "BRK.B",
+  "ORCL",
+  "CRM",
+  "NFLX",
+  "BA",
+  "XOM",
+  "OKTA",
+  "PANW",
+  "CRWD",
+  "FTNT",
+  "ABT",
+  "MRNA",
+  "BIIB",
+  "GNRC",
+  "AXON",
+  "NRG",
+  "DELL",
+  "COIN",
+  "HOOD",
+  "UBER",
+  "UNP",
+  "HRL",
+  "BE",
+  "NCLH",
+  "SNDK",
+  "RF",
+  "COF",
+  "ANET",
+  "COHR",
+  "MU",
+  "CIEN"
+ ],
+ "why": {
+  "NVDA": [
+   "core"
+  ],
+  "AAPL": [
+   "core"
+  ],
+  "MSFT": [
+   "core"
+  ],
+  "GOOGL": [
+   "core"
+  ],
+  "AMZN": [
+   "core"
+  ],
+  "META": [
+   "core"
+  ],
+  "AVGO": [
+   "core",
+   "nominated"
+  ],
+  "TSLA": [
+   "core"
+  ],
+  "AMD": [
+   "core"
+  ],
+  "INTC": [
+   "core"
+  ],
+  "TSM": [
+   "core"
+  ],
+  "JPM": [
+   "core"
+  ],
+  "LLY": [
+   "core"
+  ],
+  "WMT": [
+   "core"
+  ],
+  "BRK.B": [
+   "core",
+   "rule"
+  ],
+  "ORCL": [
+   "core"
+  ],
+  "CRM": [
+   "core"
+  ],
+  "NFLX": [
+   "core",
+   "nominated"
+  ],
+  "BA": [
+   "core"
+  ],
+  "XOM": [
+   "core"
+  ],
+  "OKTA": [
+   "nominated",
+   "rule"
+  ],
+  "PANW": [
+   "nominated"
+  ],
+  "CRWD": [
+   "nominated"
+  ],
+  "FTNT": [
+   "nominated",
+   "rule"
+  ],
+  "ABT": [
+   "nominated"
+  ],
+  "MRNA": [
+   "nominated"
+  ],
+  "BIIB": [
+   "nominated"
+  ],
+  "GNRC": [
+   "nominated"
+  ],
+  "AXON": [
+   "nominated"
+  ],
+  "NRG": [
+   "nominated"
+  ],
+  "DELL": [
+   "nominated"
+  ],
+  "COIN": [
+   "nominated"
+  ],
+  "HOOD": [
+   "nominated",
+   "rule"
+  ],
+  "UBER": [
+   "nominated"
+  ],
+  "UNP": [
+   "nominated"
+  ],
+  "HRL": [
+   "nominated"
+  ],
+  "BE": [
+   "nominated",
+   "rule"
+  ],
+  "NCLH": [
+   "nominated"
+  ],
+  "SNDK": [
+   "nominated"
+  ],
+  "RF": [
+   "nominated"
+  ],
+  "COF": [
+   "nominated"
+  ],
+  "ANET": [
+   "nominated"
+  ],
+  "COHR": [
+   "rule"
+  ],
+  "MU": [
+   "rule"
+  ],
+  "CIEN": [
+   "rule"
+  ]
+ },
+ "prompt_chars": 111530
+}
