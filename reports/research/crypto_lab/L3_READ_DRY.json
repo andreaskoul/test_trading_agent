@@ -1,0 +1,57 @@
+{
+ "note": "simulated prices only; the real fill prices were not used",
+ "weeks": 475,
+ "scenarios": {
+  "no drift": {
+   "runs": 1000,
+   "drift_on_off": [
+    0.0,
+    0.0
+   ],
+   "stop": 0.077,
+   "propose": 0.001,
+   "measurement only": 0.922,
+   "excess condition met": 0.008,
+   "timing condition met": 0.01
+  },
+  "crypto rises, no timing": {
+   "runs": 1000,
+   "drift_on_off": [
+    0.6,
+    0.6
+   ],
+   "stop": 0.0,
+   "propose": 0.009,
+   "measurement only": 0.991,
+   "excess condition met": 0.523,
+   "timing condition met": 0.009
+  },
+  "rises only when on": {
+   "runs": 1000,
+   "drift_on_off": [
+    1.0,
+    0.0
+   ],
+   "stop": 0.0,
+   "propose": 0.661,
+   "measurement only": 0.339,
+   "excess condition met": 0.958,
+   "timing condition met": 0.668
+  },
+  "falls when on": {
+   "runs": 1000,
+   "drift_on_off": [
+    -1.2,
+    0.0
+   ],
+   "stop": 1.0,
+   "propose": 0.0,
+   "measurement only": 0.0,
+   "excess condition met": 0.0,
+   "timing condition met": 0.0
+  }
+ },
+ "gate_on_one_simulated_run": [],
+ "code_sha256": "f63daaad2cf6555ca23b0b813703d69df6df48aaf2cb50a96cc58d20a9b55929",
+ "seconds": 31.1
+}

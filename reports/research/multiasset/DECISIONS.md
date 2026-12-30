@@ -274,6 +274,8 @@ Papers:
   PLAN_LAB.md discloses it. Measurement only; N stays 97.
 * 2026-12-30 (in chat): "drop L1 and go on with L3". Crypto lab L1 (D-vol sizing) is dropped before any of its returns was
   computed; L3 (weekly momentum) goes on. Measurement only; N stays 97.
+* 2026-12-30 (in chat): "keep the stricter bar and write the read script". L3 is proposed for a powered read only if it also beats an
+  always-long book with the same average position (PREREG_L3.md, section 4).
 
 ## Research update · 2026-12-15 · no owner decision
 
