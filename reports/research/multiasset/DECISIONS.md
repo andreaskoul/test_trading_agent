@@ -272,6 +272,8 @@ Papers:
 * 2026-12-28 (in chat): "use D-vol-24 and keep L1 to 2022–24". Crypto lab L1 sizes with xa-1's 24-hour forecast instead of
   D-vol-1, on 2022–24 only. D-vol-24 did not pass in xa-1 and was chosen after its result on that window was known;
   PLAN_LAB.md discloses it. Measurement only; N stays 97.
+* 2026-12-30 (in chat): "drop L1 and go on with L3". Crypto lab L1 (D-vol sizing) is dropped before any of its returns was
+  computed; L3 (weekly momentum) goes on. Measurement only; N stays 97.
 
 ## Research update · 2026-12-15 · no owner decision
 

@@ -1,7 +1,7 @@
 # Crypto lab (action 23): draft plan, unsigned
 
 **Status on 2026-12-27.** This is a draft for the owner, not a pre-registration, a lock or a signature. The owner's choices of
-2026-12-27 are recorded in section 7: the draft defaults, and L2 dropped. No return of any strategy in
+2026-12-27 to 12-30 are recorded in section 7: the draft defaults, and L2 and L1 dropped. Only L3 remains (`PREREG_L3.md`). No return of any strategy in
 it has been computed. No data was opened to write it beyond the file manifest
 (`reports/research/crypto_news/BINANCE_MANIFEST.json`). The fund is unchanged. N stays 97.
 
@@ -43,7 +43,7 @@ BTCUSDT perpetual started in 2019-09) and after 2026-10 is not on hand; data.bin
 allowlist, so new downloads run on the Mac or from the research store. Each series gets the usual content contract before use
 (CLAUDE.md rules 1–4): expected-calendar coverage, no stale runs, funding at its documented settlement times.
 
-## 4. The measurements (L1 and L3; L2 dropped by the owner on 2026-12-27)
+## 4. The measurements (L3 only; the owner dropped L2 on 2026-12-27 and L1 on 2026-12-30)
 
 All three: Alpaca crypto costs (0.15% maker / 0.25% taker at the lowest tier, DECISIONS.md), signal at a UTC close, fill at the
 next bar, cash earns the 3-month bill (DTB3, frozen as in M-1). Annualization 365 days. Inference: Newey–West (lag fixed in
@@ -53,7 +53,7 @@ advance) and a stationary block bootstrap; the decision uses the wider interval.
 the read from Alpaca's own quotes. h_R = 2 × 35 bp = 70 bp per round trip (taker fee plus 10 bp stress per side). Both are
 restated in each measurement's annual units via its turnover.
 
-### L1 · Does D-vol sizing beat a simple volatility forecast for a long BTC/ETH position?
+### L1 · D-vol sizing of a long BTC/ETH position (dropped by the owner, 2026-12-30; kept here as written for the record)
 
 * **Forecasts (owner, 2026-12-28).** D-vol-24, xa-1's 24-hour forecast, against V0 at the same 24-hour horizon and against a
   30-day trailing realized volatility. It replaces the draft's D-vol-1 because its horizon matches a daily rebalance. The
@@ -120,6 +120,8 @@ stays parked.
    quotes before any read; h_R = 70 bp per round trip.
 
 5. **L1 forecast and span** (2026-12-28, in chat: "use D-vol-24 and keep L1 to 2022–24"): D-vol-24 replaces D-vol-1; 2022–24 only.
+6. **L1 dropped** (2026-12-30, in chat: "drop L1 and go on with L3"), before any of its returns was computed. Reasons put to the owner:
+   xa-1's S4 is a close relative already read, D holds 5–6% more than V0, and daily resizing costs 5–7% a year in fees.
 
 These fix the design for the lock. The lock itself still needs the steps in section 8 and your sign-off.
 
@@ -131,6 +133,6 @@ These fix the design for the lock. The lock itself still needs the steps in sect
 2. Content contracts and tests with planted faults. **Spot candles: done 2026-12-28** (`LAB_DATA.md`): all 222 files pass, and
    the midnight decision and fill prices are defined there. **Forecast file: done 2026-12-29** (`LAB_FORECASTS.md`): passed;
    it raised the open points now listed under L1. Funding is no longer needed.
-3. A power and precision table from measured inputs that are not outcomes (cost quotes, turnover), committed before a lock. It
-   must also restate h_L and h_R, set per round trip, in L1's and L3's annual units through the measured turnover.
-4. A dry run on the first year of each span, showing positions and costs only.
+3. ~~L3's costs, turnover and precision table.~~ Done 2026-12-30 (`PREREG_L3.md`, section 6; `L3_COSTS.json`, `L3_BOOK.json`).
+4. ~~Dry run on the first year, positions and costs only.~~ Done 2026-12-30 (`L3_DRY.md`).
+5. The read script with tests on synthetic returns, then the lock with the owner's sign-off on `PREREG_L3.md`.
