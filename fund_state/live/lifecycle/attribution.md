@@ -1,6 +1,6 @@
 # Decision ledger: what followed each decision
 
-Updated 2026-12-30T01:13:41+00:00. Reporting only. y = the position side x the stock's residual return after the decision's close; for exits, y > 0 means the stock kept moving the position's way after we left. t is clustered by week. Small samples: read n before the mean.
+Updated 2026-12-31T01:15:26+00:00. Reporting only. y = the position side x the stock's residual return after the decision's close; for exits, y > 0 means the stock kept moving the position's way after we left. t is clustered by week. Small samples: read n before the mean.
 
 ## 5 sessions after the decision
 
@@ -16,8 +16,8 @@ Updated 2026-12-30T01:13:41+00:00. Reporting only. y = the position side x the s
 | control | flip_close | hard | 4 | 3 | +539 | +481 |  | 100% |
 | control | flip_close | other | 2 | 2 | -60 | -60 |  | 50% |
 | control | flip_close | soft | 2 | 2 | +551 | +551 |  | 100% |
-| control | horizon | hard | 37 | 8 | -105 | +34 | -0.72 | 54% |
-| control | horizon | other | 8 | 4 | -310 | -294 |  | 38% |
+| control | horizon | hard | 42 | 9 | -137 | -61 | -1.02 | 48% |
+| control | horizon | other | 9 | 5 | -295 | -274 | -1.50 | 33% |
 | control | horizon | soft | 19 | 6 | -158 | -114 | -0.84 | 32% |
 | control | horizon_extend | hard | 6 | 4 | -149 | -19 |  | 33% |
 | control | horizon_extend | other | 1 | 1 | +679 | +679 |  | 100% |
@@ -27,8 +27,8 @@ Updated 2026-12-30T01:13:41+00:00. Reporting only. y = the position side x the s
 | control | news_exit | soft | 2 | 2 | -323 | -323 |  | 50% |
 | control | news_increase | hard | 46 | 11 | -80 | -127 | -0.94 | 46% |
 | control | news_increase | other | 8 | 6 | +181 | +2 | +1.23 | 50% |
-| control | news_increase | soft | 7 | 6 | +388 | +342 | +2.42 | 86% |
-| control | news_reduce | hard | 16 | 8 | -53 | -82 | -0.24 | 50% |
+| control | news_increase | soft | 8 | 7 | +345 | +233 | +2.30 | 88% |
+| control | news_reduce | hard | 17 | 9 | -44 | +32 | -0.21 | 53% |
 | control | news_reduce | other | 4 | 3 | +38 | +20 |  | 50% |
 | control | news_reduce | soft | 4 | 4 | +298 | +184 |  | 100% |
 | control | stop | other | 1 | 1 | +529 | +529 |  | 100% |
@@ -42,16 +42,16 @@ Updated 2026-12-30T01:13:41+00:00. Reporting only. y = the position side x the s
 | live | horizon | hard | 17 | 8 | -429 | -414 | -1.98 | 35% |
 | live | horizon | other | 9 | 5 | -335 | -314 | -1.66 | 33% |
 | live | horizon | soft | 16 | 4 | -237 | -146 |  | 19% |
-| live | horizon_extend | hard | 5 | 3 | -416 | -89 |  | 20% |
+| live | horizon_extend | hard | 7 | 4 | -305 | -89 |  | 29% |
 | live | horizon_extend | other | 3 | 3 | +143 | +32 |  | 67% |
 | live | horizon_extend | soft | 1 | 1 | -361 | -361 |  | 0% |
-| live | news_exit | hard | 7 | 6 | +126 | -64 | +0.62 | 43% |
+| live | news_exit | hard | 8 | 7 | +140 | +88 | +0.79 | 50% |
 | live | news_exit | other | 2 | 2 | -537 | -537 |  | 0% |
 | live | news_exit | soft | 1 | 1 | +40 | +40 |  | 100% |
 | live | news_increase | hard | 29 | 10 | -25 | -196 | -0.34 | 41% |
 | live | news_increase | other | 6 | 5 | +249 | +305 | +1.13 | 67% |
 | live | news_increase | soft | 3 | 2 | +516 | +766 |  | 67% |
-| live | news_reduce | hard | 12 | 8 | -6 | -158 | -0.03 | 42% |
+| live | news_reduce | hard | 13 | 8 | +3 | -130 | +0.01 | 46% |
 | live | news_reduce | other | 3 | 3 | +226 | +523 |  | 67% |
 | live | stop | other | 1 | 1 | +529 | +529 |  | 100% |
 | not_entered | a3_soft | soft | 15 | 6 | -126 | +54 | -0.90 | 53% |
@@ -76,7 +76,7 @@ Updated 2026-12-30T01:13:41+00:00. Reporting only. y = the position side x the s
 | control | flip_close | hard | 4 | 3 | +60 | +188 |  | 75% |
 | control | flip_close | other | 2 | 2 | -407 | -407 |  | 50% |
 | control | flip_close | soft | 1 | 1 | -265 | -265 |  | 0% |
-| control | horizon | hard | 33 | 8 | +20 | -46 | +0.10 | 48% |
+| control | horizon | hard | 37 | 8 | -14 | -70 | -0.08 | 46% |
 | control | horizon | other | 8 | 4 | -290 | -233 |  | 25% |
 | control | horizon | soft | 18 | 5 | +18 | -221 | +0.07 | 44% |
 | control | horizon_extend | hard | 6 | 4 | -100 | +28 |  | 50% |
@@ -87,7 +87,7 @@ Updated 2026-12-30T01:13:41+00:00. Reporting only. y = the position side x the s
 | control | news_exit | soft | 2 | 2 | +48 | +48 |  | 50% |
 | control | news_increase | hard | 42 | 10 | -299 | -193 | -1.38 | 33% |
 | control | news_increase | other | 8 | 6 | -65 | -97 | -0.29 | 50% |
-| control | news_increase | soft | 6 | 5 | +593 | +421 | +3.21 | 83% |
+| control | news_increase | soft | 7 | 6 | +516 | +353 | +2.90 | 86% |
 | control | news_reduce | hard | 13 | 7 | -69 | +105 | -0.20 | 69% |
 | control | news_reduce | other | 4 | 3 | +16 | +24 |  | 50% |
 | control | news_reduce | soft | 2 | 2 | +1333 | +1333 |  | 100% |
@@ -103,7 +103,7 @@ Updated 2026-12-30T01:13:41+00:00. Reporting only. y = the position side x the s
 | live | horizon | other | 9 | 5 | -349 | -277 | -1.83 | 22% |
 | live | horizon | soft | 16 | 4 | -133 | -221 |  | 38% |
 | live | horizon_extend | hard | 5 | 3 | -145 | -411 |  | 40% |
-| live | horizon_extend | other | 2 | 2 | +220 | +220 |  | 50% |
+| live | horizon_extend | other | 3 | 3 | +14 | -398 |  | 33% |
 | live | horizon_extend | soft | 1 | 1 | +4 | +4 |  | 100% |
 | live | news_exit | hard | 7 | 6 | +67 | -74 | +0.25 | 29% |
 | live | news_exit | other | 2 | 2 | -434 | -434 |  | 0% |
@@ -134,13 +134,13 @@ Share of names whose side equals the sign of the residual move on the news sessi
 | live | entry | hard | 42/67 | 63% | 51%-73% |
 | live | entry | other | 14/23 | 61% | 41%-78% |
 | live | entry | soft | 11/17 | 65% | 41%-83% |
-| not_entered | a3_soft | soft | 10/17 | 59% | 36%-78% |
-| not_entered | not_entered | hard | 41/58 | 71% | 58%-81% |
-| not_entered | not_entered | other | 2/5 | 40% | 12%-77% |
+| not_entered | a3_soft | soft | 10/18 | 56% | 34%-75% |
+| not_entered | not_entered | hard | 52/72 | 72% | 61%-81% |
+| not_entered | not_entered | other | 3/6 | 50% | 19%-81% |
 | not_entered | not_entered | soft | 1/1 | 100% | 21%-100% |
-| not_entered | stale | hard | 4/8 | 50% | 22%-78% |
-| not_entered | stale | other | 8/12 | 67% | 39%-86% |
-| not_entered | stale | soft | 21/30 | 70% | 52%-83% |
+| not_entered | stale | hard | 5/9 | 56% | 27%-81% |
+| not_entered | stale | other | 8/13 | 62% | 36%-82% |
+| not_entered | stale | soft | 23/32 | 72% | 55%-84% |
 
 ## Where the result comes from: residual return per session held
 
@@ -151,35 +151,35 @@ Per unit of position, side x (r - beta x r_SPY), bp per lot-session. 'before ent
 | control | before entry | all | 166 | 166 | 12 | +6.0 | +0.25 |
 | control | before entry | long | 82 | 82 | 12 | +6.0 | +0.18 |
 | control | before entry | short | 84 | 84 | 12 | +6.0 | +0.24 |
-| control | 1-3 | all | 476 | 166 | 13 | -0.4 | -0.04 |
-| control | 1-3 | long | 236 | 82 | 13 | +2.1 | +0.10 |
-| control | 1-3 | short | 240 | 84 | 13 | -2.9 | -0.41 |
-| control | 4-15 | all | 444 | 105 | 12 | -27.8 | -1.89 |
+| control | 1-3 | all | 489 | 166 | 13 | +0.8 | +0.08 |
+| control | 1-3 | long | 242 | 82 | 13 | +1.2 | +0.06 |
+| control | 1-3 | short | 247 | 84 | 13 | +0.5 | +0.07 |
+| control | 4-15 | all | 449 | 105 | 12 | -27.3 | -1.88 |
 | control | 4-15 | earnings | 3 | 3 | 2 | +372.7 |  |
-| control | 4-15 | other | 441 | 104 | 12 | -30.5 | -2.05 |
-| control | 4-15 | long | 210 | 49 | 12 | -30.9 | -1.59 |
-| control | 4-15 | short | 234 | 56 | 12 | -25.0 | -1.26 |
-| control | 16+ | all | 29 | 4 | 6 | -105.4 | -1.72 |
+| control | 4-15 | other | 446 | 104 | 12 | -30.0 | -2.03 |
+| control | 4-15 | long | 212 | 49 | 12 | -30.6 | -1.59 |
+| control | 4-15 | short | 237 | 56 | 12 | -24.4 | -1.24 |
+| control | 16+ | all | 30 | 4 | 6 | -104.3 | -1.76 |
 | control | 16+ | earnings | 1 | 1 | 1 | -324.3 |  |
-| control | 16+ | other | 28 | 4 | 6 | -97.6 | -1.77 |
-| control | 16+ | long | 25 | 3 | 5 | -47.7 | -3.68 |
+| control | 16+ | other | 29 | 4 | 6 | -96.7 | -1.82 |
+| control | 16+ | long | 26 | 3 | 5 | -48.7 | -4.05 |
 | control | 16+ | short | 4 | 1 | 1 | -465.7 |  |
 | live | before entry | all | 107 | 107 | 11 | -20.8 | -0.56 |
 | live | before entry | long | 50 | 50 | 11 | -20.6 | -0.37 |
 | live | before entry | short | 57 | 57 | 11 | -21.0 | -0.79 |
-| live | 1-3 | all | 310 | 107 | 13 | +8.9 | +0.85 |
-| live | 1-3 | long | 146 | 50 | 13 | +12.2 | +0.57 |
-| live | 1-3 | short | 164 | 57 | 13 | +6.0 | +0.67 |
-| live | 4-15 | all | 469 | 79 | 12 | -25.8 | -1.44 |
+| live | 1-3 | all | 314 | 107 | 13 | +10.1 | +0.97 |
+| live | 1-3 | long | 148 | 50 | 13 | +11.0 | +0.52 |
+| live | 1-3 | short | 166 | 57 | 13 | +9.3 | +1.00 |
+| live | 4-15 | all | 475 | 79 | 12 | -24.7 | -1.40 |
 | live | 4-15 | earnings | 3 | 3 | 3 | +456.5 |  |
-| live | 4-15 | other | 466 | 79 | 12 | -28.9 | -1.65 |
-| live | 4-15 | long | 226 | 35 | 12 | -25.3 | -1.06 |
-| live | 4-15 | short | 243 | 44 | 12 | -26.3 | -1.08 |
-| live | 16+ | all | 190 | 19 | 8 | +22.1 | +0.77 |
+| live | 4-15 | other | 472 | 79 | 12 | -27.7 | -1.61 |
+| live | 4-15 | long | 228 | 35 | 12 | -23.5 | -0.99 |
+| live | 4-15 | short | 247 | 44 | 12 | -25.8 | -1.07 |
+| live | 16+ | all | 199 | 19 | 8 | +25.2 | +0.92 |
 | live | 16+ | earnings | 1 | 1 | 1 | -179.4 |  |
-| live | 16+ | other | 189 | 19 | 8 | +23.1 | +0.79 |
-| live | 16+ | long | 108 | 11 | 8 | +47.0 | +1.70 |
-| live | 16+ | short | 82 | 8 | 7 | -10.7 | -0.30 |
+| live | 16+ | other | 198 | 19 | 8 | +26.2 | +0.95 |
+| live | 16+ | long | 113 | 11 | 8 | +49.1 | +1.88 |
+| live | 16+ | short | 86 | 8 | 7 | -6.3 | -0.18 |
 
 ## Entries by structural label and 'priced in' at entry
 

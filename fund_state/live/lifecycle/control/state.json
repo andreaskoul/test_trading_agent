@@ -968,6 +968,23 @@
 "hedge": 0.09270337519535672,
 "net_beta": 0.005604513295752405,
 "traded": false
+},
+{
+"date": "2026-12-30",
+"nav": 93582.79009080594,
+"pnl_lots": 260.1565331055801,
+"pnl_hedge": -78.32324470703308,
+"cash_income": 10.294713298839891,
+"cost": 11.730281659611029,
+"r_gross": 0.001946773351123014,
+"r_cost": 0.0001255886638646979,
+"r_cash": 0.00011021894661942078,
+"n_long": 6,
+"n_short": 6,
+"stock_gross": 0.3751368317790568,
+"hedge": 0.028733759585324894,
+"net_beta": 0.023373379463857483,
+"traded": true
 }
 ],
 "lots": [
@@ -992,9 +1009,9 @@
 "entry_close_ts": 1796331600,
 "driving_event": "Walmart Q3 beat and raised FY27 outlook",
 "news_session": "2026-11-19",
-"n": 4495.025578518389,
-"R": -0.009074411265035772,
-"days": 17,
+"n": 4447.770273905124,
+"R": -0.01634218129122072,
+"days": 18,
 "e": [
 0.01109956,
 -0.00478499,
@@ -1012,9 +1029,10 @@
 0.00050914,
 0.00819738,
 -0.00224742,
-0.00337408
+0.00337408,
+-0.00726777
 ],
-"news_until": 1798576800,
+"news_until": 1798663200,
 "increased": true
 },
 {
@@ -1038,9 +1056,9 @@
 "entry_close_ts": 1796936400,
 "driving_event": "Q3 earnings beat and FY26 guidance raise",
 "news_session": "2026-12-04",
-"n": 3814.831372267825,
-"R": -0.07746209132421805,
-"days": 12,
+"n": 3702.445993509623,
+"R": -0.10053945204271975,
+"days": 13,
 "e": [
 -0.00102562,
 -0.0007857,
@@ -1053,9 +1071,10 @@
 -0.00203846,
 -0.00642741,
 -0.01219131,
-0.00924299
+0.00924299,
+-0.02307736
 ],
-"news_until": 1798576800,
+"news_until": 1798663200,
 "increased": true
 },
 {
@@ -1079,9 +1098,9 @@
 "entry_close_ts": 1796936400,
 "driving_event": "Q4 beat overshadowed by FY27 revenue guidance below consensus",
 "news_session": "2026-12-09",
-"n": -4597.366117908588,
-"R": 0.02066970120787947,
-"days": 12,
+"n": -4523.392212846917,
+"R": 0.031753941776450426,
+"days": 13,
 "e": [
 -0.0175855,
 0.00807049,
@@ -1094,9 +1113,10 @@
 0.0083908,
 -0.01631374,
 0.0085609,
-0.00869122
+0.00869122,
+0.01108424
 ],
-"news_until": 1798576800,
+"news_until": 1798663200,
 "increased": true,
 "reduced": true
 },
@@ -1121,9 +1141,9 @@
 "entry_close_ts": 1797541200,
 "driving_event": "EU approves Tesla assisted driving across 27 countries",
 "news_session": "2026-12-15",
-"n": 3449.8206633234377,
-"R": -0.019773885402729605,
-"days": 7,
+"n": 3479.4490419122553,
+"R": 0.003094634241863136,
+"days": 8,
 "e": [
 0.02268349,
 -0.01342758,
@@ -1131,9 +1151,10 @@
 -0.0076924,
 -0.01371462,
 -0.01602263,
-0.00081654
+0.00081654,
+0.02286852
 ],
-"news_until": 1798576800,
+"news_until": 1798663200,
 "increased": true
 },
 {
@@ -1157,9 +1178,9 @@
 "entry_close_ts": 1797541200,
 "driving_event": "Nscale pauses 2GW Anthropic data-center project, threatening Caterpillar's AI power backlog",
 "news_session": "2026-12-11",
-"n": -2900.1485504473376,
-"R": 0.014751825754664202,
-"days": 7,
+"n": -2851.0843934637423,
+"R": 0.018224745069858814,
+"days": 8,
 "e": [
 0.0193787,
 -0.00973009,
@@ -1167,9 +1188,10 @@
 -0.00932556,
 0.00765904,
 0.00088199,
--0.00070884
+-0.00070884,
+0.00347292
 ],
-"news_until": 1798576800
+"news_until": 1798663200
 },
 {
 "id": "2026-12-16|BA",
@@ -1192,9 +1214,9 @@
 "entry_close_ts": 1797541200,
 "driving_event": "GE9X engine seal fix fails validation, threatening Boeing's 777X timeline and recovery",
 "news_session": "2026-12-15",
-"n": -3850.4614443426617,
-"R": -0.028719539745993217,
-"days": 7,
+"n": -3843.759578212147,
+"R": -0.03621037761340243,
+"days": 8,
 "e": [
 -0.01212363,
 -0.02521984,
@@ -1202,71 +1224,12 @@
 0.00698305,
 0.0016555,
 0.00068413,
-0.00218714
+0.00218714,
+-0.00749084
 ],
-"news_until": 1798576800,
+"news_until": 1798663200,
 "reduced": true,
 "increased": true
-},
-{
-"id": "2026-12-23|TT",
-"ticker": "TT",
-"side": 1,
-"w0": 0.03,
-"beta": 1.0965218663,
-"sigma_e": 0.014521398948549126,
-"H": 3,
-"W": 0.025151800775864357,
-"kill_conditions": [
-"Trane terminates or fails to close Baltimore Aircoil acquisition",
-"Trane cuts FY guidance or reports backlog decline YoY",
-"Data-center cooling demand slows or major order cancellations"
-],
-"first_reported": "2026-12-21",
-"score": 1,
-"cohort": "2026-12-23",
-"entry_day": "2026-12-24",
-"entry_close_ts": 1798135200,
-"driving_event": "Trane announces $6.75B Baltimore Aircoil acquisition",
-"news_session": "2026-12-21",
-"n": 2769.4181729989846,
-"R": -0.006489393089823286,
-"days": 2,
-"e": [
--0.00646528,
--2.411e-05
-],
-"news_until": 1798576800
-},
-{
-"id": "2026-12-23|VST",
-"ticker": "VST",
-"side": 1,
-"w0": 0.0275,
-"beta": 1.2215477257,
-"sigma_e": 0.03238005798490118,
-"H": 3,
-"W": 0.056083905581875156,
-"kill_conditions": [
-"Amazon or X-Energy terminates the 20-year PPA/JDA for the 960 MW Beaver Valley SMR project",
-"Vistra's Beaver Valley SMR project is cancelled or regulatory approval is denied",
-"Amazon cuts or withdraws its nuclear power purchase commitment"
-],
-"first_reported": "2026-12-20",
-"score": 1,
-"cohort": "2026-12-23",
-"entry_day": "2026-12-24",
-"entry_close_ts": 1798135200,
-"driving_event": "Amazon/X-Energy 20-year PPA and JDA for 960 MW SMRs at Vistra's Beaver Valley",
-"news_session": "2026-12-21",
-"n": 2536.9797179057728,
-"R": -0.006472451430106238,
-"days": 2,
-"e": [
--0.00231948,
--0.00415297
-],
-"news_until": 1798576800
 },
 {
 "id": "2026-12-23|SLB",
@@ -1289,14 +1252,15 @@
 "entry_close_ts": 1798135200,
 "driving_event": "SLB awarded multi-year well construction contracts for Chevron joint ventures' drilling in Venezuela",
 "news_session": "2026-12-08",
-"n": 2604.762872689754,
-"R": 0.017934051730756795,
-"days": 2,
+"n": 2572.517591638832,
+"R": 0.013291309770790006,
+"days": 3,
 "e": [
 0.00977379,
-0.00816026
+0.00816026,
+-0.00464274
 ],
-"news_until": 1798576800
+"news_until": 1798663200
 },
 {
 "id": "2026-12-23|GOOGL",
@@ -1319,14 +1283,15 @@
 "entry_close_ts": 1798135200,
 "driving_event": "Google launches Gemini Helium lower-cost AI model, reigniting AI optimism; Oracle cloud results validate AI-infra demand",
 "news_session": "2026-12-18",
-"n": 2277.951190444878,
-"R": -0.019366762867350236,
-"days": 2,
+"n": 2250.030233811865,
+"R": -0.021644533242699826,
+"days": 3,
 "e": [
 -0.00692943,
--0.01243733
+-0.01243733,
+-0.00227777
 ],
-"news_until": 1798576800
+"news_until": 1798663200
 },
 {
 "id": "2026-12-23|LLY",
@@ -1349,75 +1314,15 @@
 "entry_close_ts": 1798135200,
 "driving_event": "EU approves Lilly's Foundayo as Europe's first obesity pill",
 "news_session": "2026-12-16",
-"n": 1870.135212282203,
-"R": 0.003467637503642758,
-"days": 2,
+"n": 1854.707590436052,
+"R": 0.0003344708687652519,
+"days": 3,
 "e": [
 -0.00138405,
-0.00485168
+0.00485168,
+-0.00313317
 ],
-"news_until": 1798576800
-},
-{
-"id": "2026-12-23|BRK.B",
-"ticker": "BRK.B",
-"side": 1,
-"w0": 0.018,
-"beta": 0.4309315463,
-"sigma_e": 0.009393643271185774,
-"H": 3,
-"W": 0.01627026741387127,
-"kill_conditions": [
-"Berkshire discloses it sold or reduced its Delta stake below 10%",
-"Greg Abel announces Berkshire will pause new equity investments",
-"Berkshire's next 13F shows no new capital deployment"
-],
-"first_reported": "2026-12-18",
-"score": 1,
-"cohort": "2026-12-23",
-"entry_day": "2026-12-24",
-"entry_close_ts": 1798135200,
-"driving_event": "Berkshire bought ~$308M Delta stake, lifting stake above 10%, disclosed Dec 18-20",
-"news_session": "2026-12-18",
-"n": 2522.32388742438,
-"R": 0.007473241815824022,
-"days": 2,
-"e": [
-0.00325711,
-0.00421614
-],
-"news_until": 1798576800,
-"increased": true
-},
-{
-"id": "2026-12-23|LEN",
-"ticker": "LEN",
-"side": -1,
-"w0": -0.04728,
-"beta": 0.744255454,
-"sigma_e": 0.0300836926016963,
-"H": 3,
-"W": 0.05210648406542193,
-"kill_conditions": [
-"Lennar raises FY2027 gross margin guidance above 11% or delivery targets",
-"Lennar reports orders or pending sales returning to year-over-year growth",
-"Analysts upgrade Lennar or raise price targets on improving demand"
-],
-"first_reported": "2026-12-17",
-"score": -2,
-"cohort": "2026-12-23",
-"entry_day": "2026-12-24",
-"entry_close_ts": 1798135200,
-"driving_event": "Lennar Q4 earnings miss and FY2027 guidance cut on housing downturn",
-"news_session": "2026-12-17",
-"n": -4428.196477237786,
-"R": -0.006177670965483247,
-"days": 2,
-"e": [
--0.01432522,
-0.00814755
-],
-"news_until": 1798576800
+"news_until": 1798663200
 },
 {
 "id": "2026-12-23|NKE",
@@ -1440,45 +1345,16 @@
 "entry_close_ts": 1798135200,
 "driving_event": "Nike Q2 FY27 revenue miss, down 11%, Greater China -32%, weak FY27 guidance",
 "news_session": "2026-12-18",
-"n": -1901.5472406167182,
-"R": -0.008558819928248699,
-"days": 2,
+"n": -1847.4936835076255,
+"R": 0.012171279130204361,
+"days": 3,
 "e": [
 -0.01391209,
-0.00535327
+0.00535327,
+0.0207301
 ],
-"news_until": 1798576800,
+"news_until": 1798663200,
 "reduced": true
-},
-{
-"id": "2026-12-23|AMAT",
-"ticker": "AMAT",
-"side": -1,
-"w0": -0.02195,
-"beta": 1.993381825,
-"sigma_e": 0.031459665389462904,
-"H": 3,
-"W": 0.054489738843665876,
-"kill_conditions": [
-"Trump vetoes Export Controls Modernization Act or bill fails to become law",
-"U.S. exempts chip equipment sales or servicing to China from new export curbs",
-"Applied Materials raises China revenue guidance despite the export controls"
-],
-"first_reported": "2026-12-15",
-"score": -1,
-"cohort": "2026-12-23",
-"entry_day": "2026-12-24",
-"entry_close_ts": 1798135200,
-"driving_event": "Congress passes Export Controls Modernization Act curbing China chip equipment sales/servicing",
-"news_session": "2026-12-15",
-"n": -2055.1775813717663,
-"R": -0.01285129402567073,
-"days": 2,
-"e": [
--0.02618976,
-0.01333846
-],
-"news_until": 1798576800
 },
 {
 "id": "2026-12-23|NVDA",
@@ -1501,14 +1377,15 @@
 "entry_close_ts": 1798135200,
 "driving_event": "Senate export-control bill and S&P AA- downgrade extend Nvidia China-smuggling overhang.",
 "news_session": "2026-12-21",
-"n": -1933.4553509182053,
-"R": 0.002638513542141228,
-"days": 2,
+"n": -1885.984889087082,
+"R": 0.011170386173331577,
+"days": 3,
 "e": [
 -0.00408877,
-0.00672728
+0.00672728,
+0.00853187
 ],
-"news_until": 1798576800
+"news_until": 1798663200
 },
 {
 "id": "2026-12-23|GIS",
@@ -1531,74 +1408,15 @@
 "entry_close_ts": 1798135200,
 "driving_event": "Q2 sales miss and cost warning; negative analyst revisions and dividend safety concerns",
 "news_session": "2026-12-17",
-"n": -1896.694454098614,
-"R": -0.002824012345870021,
-"days": 2,
+"n": -1847.7159013781848,
+"R": 0.02124457981751041,
+"days": 3,
 "e": [
 -0.01433471,
-0.0115107
+0.0115107,
+0.02406859
 ],
-"news_until": 1798576800
-},
-{
-"id": "2026-12-23|KLAC",
-"ticker": "KLAC",
-"side": -1,
-"w0": -0.02026,
-"beta": 1.9626389624,
-"sigma_e": 0.03276679459647996,
-"H": 3,
-"W": 0.05675375304227663,
-"kill_conditions": [
-"Trump vetoes or refuses to sign the Export Controls Modernization Act.",
-"Bill amended to exempt semiconductor equipment sales to China or implementation delayed.",
-"KLA raises guidance or says export controls have no material impact on China revenue."
-],
-"first_reported": "2026-12-15",
-"score": -1,
-"cohort": "2026-12-23",
-"entry_day": "2026-12-24",
-"entry_close_ts": 1798135200,
-"driving_event": "Export Controls Modernization Act clears Congress, heads to Trump, negative for China-exposed chip-equipment names",
-"news_session": "2026-12-15",
-"n": -1904.9732341962965,
-"R": -0.0168763825641584,
-"days": 2,
-"e": [
--0.02717422,
-0.01029783
-],
-"news_until": 1798576800
-},
-{
-"id": "2026-12-23|AMD",
-"ticker": "AMD",
-"side": -1,
-"w0": -0.01857,
-"beta": 2.0813608438,
-"sigma_e": 0.042329885884355226,
-"H": 3,
-"W": 0.07331751303029588,
-"kill_conditions": [
-"Senate rejects or stalls the House AI chip export-control bill",
-"Trump administration exempts AMD chips from China export controls",
-"AMD raises China AI-chip revenue guidance or outlook"
-],
-"first_reported": "2026-12-22",
-"score": -1,
-"cohort": "2026-12-23",
-"entry_day": "2026-12-24",
-"entry_close_ts": 1798135200,
-"driving_event": "House passes sweeping AI chip export-control bill 331-0, hitting AMD and chip stocks",
-"news_session": "2026-12-22",
-"n": -1720.7026987326549,
-"R": -0.0026164824357343287,
-"days": 2,
-"e": [
--0.0109375,
-0.00832101
-],
-"news_until": 1798576800
+"news_until": 1798663200
 }
 ],
 "events": [
@@ -6363,6 +6181,91 @@
 "R": -0.013912,
 "W": 0.070234,
 "days_held": 1
+},
+{
+"day": "2026-12-30",
+"id": "2026-12-23|TT",
+"ticker": "TT",
+"action": "horizon",
+"from": 2750.65,
+"to": 0.0,
+"R": -0.003349,
+"W": 0.025152,
+"days_held": 3
+},
+{
+"day": "2026-12-30",
+"id": "2026-12-23|VST",
+"ticker": "VST",
+"action": "horizon",
+"from": 2462.15,
+"to": 0.0,
+"R": -0.024917,
+"W": 0.056084,
+"days_held": 3
+},
+{
+"day": "2026-12-30",
+"id": "2026-12-23|BRK.B",
+"ticker": "BRK.B",
+"action": "horizon",
+"from": 2524.37,
+"to": 0.0,
+"R": 0.012184,
+"W": 0.01627,
+"days_held": 3
+},
+{
+"day": "2026-12-30",
+"id": "2026-12-23|LEN",
+"ticker": "LEN",
+"action": "horizon",
+"from": -4242.08,
+"to": 0.0,
+"R": 0.029119,
+"W": 0.052106,
+"days_held": 3
+},
+{
+"day": "2026-12-30",
+"id": "2026-12-23|AMAT",
+"ticker": "AMAT",
+"action": "news_exit",
+"from": -2007.53,
+"to": 0.0,
+"R": -0.007698,
+"W": 0.05449,
+"days_held": 3
+},
+{
+"day": "2026-12-30",
+"id": "2026-12-23|KLAC",
+"ticker": "KLAC",
+"action": "horizon",
+"from": -1875.74,
+"to": 0.0,
+"R": -0.019281,
+"W": 0.056754,
+"days_held": 3
+},
+{
+"day": "2026-12-30",
+"id": "2026-12-23|AMD",
+"ticker": "AMD",
+"action": "horizon",
+"from": -1706.63,
+"to": 0.0,
+"R": -0.013267,
+"W": 0.073318,
+"days_held": 3
+},
+{
+"day": "2026-12-30",
+"id": "SPY",
+"ticker": "SPY",
+"action": "hedge",
+"from": 8580.39,
+"to": 2688.99
 }
 ],
 "cohorts": [
@@ -6377,7 +6280,8 @@
 "2026-12-02",
 "2026-12-09",
 "2026-12-16",
-"2026-12-23"
+"2026-12-23",
+"2026-12-30"
 ],
 "live": null,
 "reviews": [
@@ -8046,5 +7950,5 @@
 ],
 "variant": "control",
 "p7b": "2026-10-28",
-"updated": "2026-12-30T01:13:09+00:00"
+"updated": "2026-12-31T01:14:56+00:00"
 }
