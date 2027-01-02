@@ -67,6 +67,9 @@ SCHEDULE = {
     # Trade post-mortem (research/postmortem/PREREG.md; never traded): Saturday after Friday's reconcile, a snapshot of
     # what the registered management rules would have done on the forward lots; records on `research-data`
     "postmortem": {"days": "5",      "at": "03:00", "late": 600},
+    # Crypto lab L3 forward record (reports/research/crypto_lab/PREREG_L3_FORWARD.md; no capital, no orders): the weekly
+    # BTC/ETH positions at Monday 00:00 UTC; the recorder itself refuses any other day, so a start until 23:20 is enough
+    "l3":        {"days": "0",       "at": "00:20", "late": 1380},
 }
 # weekday(): Mon=0 ... Sun=6
 NEEDS = {
@@ -82,10 +85,11 @@ NEEDS = {
     "spx": ["ALPACA_API_KEY", "ALPACA_SECRET_KEY"],                      # 30-minute bars for the beta records
     "spxmark": [],
     "postmortem": ["OPENROUTER_API_KEY"],                                # novelty labels of new news increases
+    "l3": [],                                                            # public data only
 }
 GROUP = {"archive": "archive", "weekly": "weekly", "execute": "execute", "filltest": "filltest",
          "lifecycle": "execute", "prices": "prices", "r5": "r5", "qshadow": "r5", "spx": "r5", "spxmark": "r5",
-         "postmortem": "r5"}   # research-data pushes in turn
+         "postmortem": "r5", "l3": "r5"}   # research-data pushes in turn
 # minutes, as the workflows; trade and review wait for the last minute before the close
 TIMEOUT = {"archive": 350, "weekly": 340, "execute": 330, "filltest": 330, "lifecycle": 330, "prices": 20, "r5": 240, "spx": 240, "spxmark": 60}
 PAGES_AFTER = {"weekly", "execute", "filltest", "lifecycle"}         # the prices job deploys only when it refreshed                               # fund_pages.yml's workflow_run list
@@ -607,9 +611,32 @@ def job_postmortem(j, a):
           'echo "The weekly post-mortem snapshot needs attention (research only; the fund is not affected)."')
 
 
+L3_DIR = "fund_state/live/research/l3"
+# Strict, unlike R5_RESTORE: without the earlier records the recorder would start a second chain of records
+L3_RESTORE = f"""ok=""
+for attempt in 1 2 3; do
+  if git fetch -q origin +refs/heads/{R5_DATA}:refs/remotes/origin/{R5_DATA}; then ok=1; break; fi
+  echo "{R5_DATA} fetch failed (attempt $attempt)"; sleep "${{RESTORE_RETRY_SLEEP:-15}}"
+done
+if [ -z "$ok" ]; then echo "{R5_DATA} fetch failed 3 times: nothing is recorded"; exit 1; fi
+if [ -n "$(git ls-tree origin/{R5_DATA} -- {L3_DIR})" ]; then git checkout origin/{R5_DATA} -- {L3_DIR}; else echo "no L3 records yet"; fi"""
+L3_COMMIT = QS_COMMIT.replace('git commit -q -m "qshadow research books', 'git commit -q -m "l3 forward record')
+# the cloud session's copy: read first, so that a Monday recorded there is not recorded twice
+L3_CLOUD = "local/elegant-thompson-cqowrb:reports/research/crypto_lab/l3_forward"
+
+
+def job_l3(j, a):
+    j.step("Restore the L3 records", L3_RESTORE)
+    j.step("L3 forward record: BTC and ETH positions, no capital (research only)",
+           f"python research/crypto_lab/l3_forward.py --record --folder {L3_DIR} --also {L3_CLOUD}")
+    j.step("Commit to research-data", L3_COMMIT, when="always")
+    issue(j, "Fund research: L3 forward record problem",
+          'echo "The Monday BTC/ETH record needs attention (research only, no capital). A Monday not recorded by 24:00 UTC stays missed."')
+
+
 JOBS = {"archive": job_archive, "weekly": job_weekly, "execute": job_execute, "filltest": job_filltest,
         "lifecycle": job_lifecycle, "prices": job_prices, "r5": job_r5, "qshadow": job_qshadow, "spx": job_spx,
-        "spxmark": job_spxmark, "postmortem": job_postmortem}
+        "spxmark": job_spxmark, "postmortem": job_postmortem, "l3": job_l3}
 
 
 def clone_main(work, env, waits=(30, 60, 120)):
@@ -939,7 +966,7 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     t = sub.add_parser("tick"); t.add_argument("--init", action="store_true"); t.set_defaults(f=tick)
     r = sub.add_parser("run")
-    r.add_argument("job", choices=["archive", "weekly", "trade", "reconcile", "execute", "filltest", "lifecycle", "prices", "r5", "qshadow", "spx", "spxmark", "postmortem"])
+    r.add_argument("job", choices=["archive", "weekly", "trade", "reconcile", "execute", "filltest", "lifecycle", "prices", "r5", "qshadow", "spx", "spxmark", "postmortem", "l3"])
     r.add_argument("--test", nargs=3, metavar=("SIDE", "SYMBOL", "QTY"), help="filltest: e.g. buy SPY 1")
     r.add_argument("--mode", choices=["plan", "trade", "reconcile"], help="execute: plan|trade|reconcile")
     r.add_argument("--asof", help="as-of Wednesday YYYY-MM-DD (weekly, execute)")
