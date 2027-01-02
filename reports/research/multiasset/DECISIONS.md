@@ -276,6 +276,7 @@ Papers:
   computed; L3 (weekly momentum) goes on. Measurement only; N stays 97.
 * 2026-12-30 (in chat): "keep the stricter bar and write the read script". L3 is proposed for a powered read only if it also beats an
   always-long book with the same average position (PREREG_L3.md, section 4).
+* 2027-01-02 (in chat): "yes, write the lock with my sign-off and run the read". L3 locked (`crypto_lab/LOCK_L3.json`).
 
 ## Research update · 2026-12-15 · no owner decision
 
