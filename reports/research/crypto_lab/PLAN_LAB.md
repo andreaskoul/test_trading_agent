@@ -137,4 +137,4 @@ These fix the design for the lock. The lock itself still needs the steps in sect
 4. ~~Dry run on the first year, positions and costs only.~~ Done 2026-12-30 (`L3_DRY.md`).
 5. ~~The read script with tests on synthetic returns.~~ Done 2026-12-30 (`l3_read.py`; `PREREG_L3.md`, section 8).
 6. ~~The lock with the owner's sign-off, then the read.~~ Done 2027-01-02: verdict "propose" (`RESULTS_L3.md`).
-7. The owner decides what follows L3.
+7. ~~The owner decides what follows L3.~~ 2027-01-02: a forward record with no capital (`PREREG_L3_FORWARD.md`), first review January 2028.
