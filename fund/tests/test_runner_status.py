@@ -81,6 +81,30 @@ def test_postmortem_job_scheduled_and_saves_loudly():
     assert R.JOBS["postmortem"] is R.job_postmortem
 
 
+def test_l3_job_scheduled_and_saves_loudly():
+    """The Monday BTC/ETH forward record (research only, no capital): no secret, serialised with the other research-data
+    pushes, a strict restore (a silent one would start a second chain), and no push to main."""
+    assert R.SCHEDULE["l3"] == {"days": "0", "at": "00:20", "late": 1380} and R.NEEDS["l3"] == [] and R.GROUP["l3"] == "r5"
+    assert R.JOBS["l3"] is R.job_l3
+    mon = dt.datetime(2027, 1, 4, 0, 21, tzinfo=dt.timezone.utc)
+    assert R.last_slot("l3", mon) == mon.replace(minute=20)
+    assert R.last_slot("l3", mon.replace(minute=19)) == mon.replace(minute=20) - dt.timedelta(days=7)
+    for cmd in (R.L3_RESTORE, R.L3_COMMIT):
+        assert "|| true" not in cmd and "exit 1" in cmd and "HEAD:main" not in cmd and "2>/dev/null" not in R.L3_RESTORE
+    assert 'if [ -z "$pushed" ]' in R.L3_COMMIT and 'git commit -q -m "l3 forward record' in R.L3_COMMIT
+    steps = []
+
+    class J:
+        env = {"RUN_LOG": "x"}
+
+        def step(self, title, cmd, when="success", allow_fail=False, timeout_min=None):
+            steps.append((cmd, when, allow_fail))
+    R.job_l3(J(), None)
+    assert [s[0] for s in steps[:1]] == [R.L3_RESTORE] and steps[2] == (R.L3_COMMIT, "always", False)
+    assert steps[1][1:] == ("success", False) and "--record --folder fund_state/live/research/l3 --also " in steps[1][0]
+    assert steps[3][1] == "failure" and "gh issue create" in steps[3][0]
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

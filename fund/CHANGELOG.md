@@ -4,6 +4,14 @@ Operational changes during the protocol window that cannot change a decision
 (crashes, retries, logging) are recorded here. Anything that could change a
 decision restarts the clock under a new protocol number (PROTOCOL_fund.md).
 
+- 2027-01-02: **Weekly BTC/ETH forward record, no capital** (`runner.py`: `l3`, Monday 00:20 UTC, research-data lock group; owner).
+  * It records the positions of one frozen rule (`reports/research/crypto_lab/PREREG_L3_FORWARD.md`) from public prices, in
+    `fund_state/live/research/l3/` on `research-data`. It needs no key and sends no order.
+  * The restore is strict: if `research-data` cannot be fetched, the job stops, because a missing history would start a second
+    chain of records.
+  * *Could this change a decision?* No. No desk reads these records, and the job shares only the research-data lock.
+  * Contract tests: `fund/tests/test_runner_status.py::test_l3_job_scheduled_and_saves_loudly`, `research/crypto_lab/test_l3_forward.py`.
+
 - 2027-01-02: **Beta records (never traded): the ensemble book is scored when a few held names have no realised beta**
   (owner). One such name blanked the book in both weeks scored so far (AES and TECH stopped trading). The book is now
   scored over the names with all three betas, if they hold at least 95% of its gross weight; below that the figures stay
