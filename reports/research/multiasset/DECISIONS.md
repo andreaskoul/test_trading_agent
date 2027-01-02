@@ -278,6 +278,7 @@ Papers:
   always-long book with the same average position (PREREG_L3.md, section 4).
 * 2027-01-02 (in chat): "yes, write the lock with my sign-off and run the read". L3 locked (`crypto_lab/LOCK_L3.json`).
 * 2027-01-02 (in chat): "start the forward record for L3 with no capital". Registered (`crypto_lab/PREREG_L3_FORWARD.md`).
+* 2027-01-02 (in chat): "prepare the Mac runner job for the Monday record". Prepared (Amendment 1; `research/crypto_lab/mac_runner/`), not merged.
 
 ## Research update · 2026-12-15 · no owner decision
 

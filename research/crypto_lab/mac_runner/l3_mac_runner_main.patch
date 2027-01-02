@@ -1,0 +1,2255 @@
+From cbbb930fa712235d2d05d93b54d98998f1cbfa76 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 2 Jan 2027 15:43:51 +0000
+Subject: [PATCH] Runner: weekly BTC/ETH forward record (L3), no capital,
+ research-data only
+
+Monday 00:20 UTC. Public prices, no key, no order, no desk reads it. Strict restore, loud commit, contract tests.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_019mcjbNHQt3p4897tt71xnJ
+---
+ fund/CHANGELOG.md                             |   7 +
+ fund/local/runner.py                          |  33 +-
+ fund/tests/test_runner_status.py              |  24 +
+ reports/research/crypto_lab/L3_COSTS.json     | 155 +++++
+ .../research/crypto_lab/L3_FORWARD_LOCK.json  |  29 +
+ reports/research/crypto_lab/PREREG_L3.md      |  96 +++
+ .../research/crypto_lab/PREREG_L3_FORWARD.md  |  60 ++
+ reports/research/crypto_lab/RESULTS_L3.md     |  39 ++
+ research/crypto_lab/l3_book.py                | 144 +++++
+ research/crypto_lab/l3_forward.py             | 370 ++++++++++++
+ research/crypto_lab/l3_read.py                | 362 ++++++++++++
+ research/crypto_lab/lab_data.py               | 226 +++++++
+ research/crypto_lab/test_l3_forward.py        | 552 ++++++++++++++++++
+ 13 files changed, 2094 insertions(+), 3 deletions(-)
+ create mode 100644 reports/research/crypto_lab/L3_COSTS.json
+ create mode 100644 reports/research/crypto_lab/L3_FORWARD_LOCK.json
+ create mode 100644 reports/research/crypto_lab/PREREG_L3.md
+ create mode 100644 reports/research/crypto_lab/PREREG_L3_FORWARD.md
+ create mode 100644 reports/research/crypto_lab/RESULTS_L3.md
+ create mode 100644 research/crypto_lab/l3_book.py
+ create mode 100644 research/crypto_lab/l3_forward.py
+ create mode 100644 research/crypto_lab/l3_read.py
+ create mode 100644 research/crypto_lab/lab_data.py
+ create mode 100644 research/crypto_lab/test_l3_forward.py
+
+diff --git a/fund/CHANGELOG.md b/fund/CHANGELOG.md
+index 8209d9ec..3bb25c6b 100644
+--- a/fund/CHANGELOG.md
++++ b/fund/CHANGELOG.md
+@@ -4,6 +4,13 @@ Operational changes during the protocol window that cannot change a decision
+ (crashes, retries, logging) are recorded here. Anything that could change a
+ decision restarts the clock under a new protocol number (PROTOCOL_fund.md).
+ 
++- 2027-01-02: **Weekly BTC/ETH forward record, no capital** (`runner.py`: `l3`, Monday 00:20 UTC, research-data lock group; owner).
++  * It records the positions of one frozen rule (`reports/research/crypto_lab/PREREG_L3_FORWARD.md`) from public prices, in
++    `fund_state/live/research/l3/` on `research-data`. It needs no key and sends no order.
++  * The restore is strict: if `research-data` cannot be fetched, the job stops, because a missing history would start a second
++    chain of records.
++  * *Could this change a decision?* No. No desk reads these records, and the job shares only the research-data lock.
++  * Contract tests: `fund/tests/test_runner_status.py::test_l3_job_scheduled_and_saves_loudly`, `research/crypto_lab/test_l3_forward.py`.
+ - 2026-12-27: **S&P 500 forecast (never traded): ridge refit only at a retrain, and a staged January retrain** (owner).
+   Ridge was refit weekly, against its registration; from the first 2027 model set its data stop at the training date.
+   `research/quant_trials/spx_retrain.py` trains and checks a set apart before the Friday job can see it. Details: second
+diff --git a/fund/local/runner.py b/fund/local/runner.py
+index ec2cd917..a4ec19d7 100755
+--- a/fund/local/runner.py
++++ b/fund/local/runner.py
+@@ -67,6 +67,9 @@ SCHEDULE = {
+     # Trade post-mortem (research/postmortem/PREREG.md; never traded): Saturday after Friday's reconcile, a snapshot of
+     # what the registered management rules would have done on the forward lots; records on `research-data`
+     "postmortem": {"days": "5",      "at": "03:00", "late": 600},
++    # Crypto lab L3 forward record (reports/research/crypto_lab/PREREG_L3_FORWARD.md; no capital, no orders): the weekly
++    # BTC/ETH positions at Monday 00:00 UTC; the recorder itself refuses any other day, so a start until 23:20 is enough
++    "l3":        {"days": "0",       "at": "00:20", "late": 1380},
+ }
+ # weekday(): Mon=0 ... Sun=6
+ NEEDS = {
+@@ -82,10 +85,11 @@ NEEDS = {
+     "spx": ["ALPACA_API_KEY", "ALPACA_SECRET_KEY"],                      # 30-minute bars for the beta records
+     "spxmark": [],
+     "postmortem": ["OPENROUTER_API_KEY"],                                # novelty labels of new news increases
++    "l3": [],                                                            # public data only
+ }
+ GROUP = {"archive": "archive", "weekly": "weekly", "execute": "execute", "filltest": "filltest",
+          "lifecycle": "execute", "prices": "prices", "r5": "r5", "qshadow": "r5", "spx": "r5", "spxmark": "r5",
+-         "postmortem": "r5"}   # research-data pushes in turn
++         "postmortem": "r5", "l3": "r5"}   # research-data pushes in turn
+ # minutes, as the workflows; trade and review wait for the last minute before the close
+ TIMEOUT = {"archive": 350, "weekly": 340, "execute": 330, "filltest": 330, "lifecycle": 330, "prices": 20, "r5": 240, "spx": 240, "spxmark": 60}
+ PAGES_AFTER = {"weekly", "execute", "filltest", "lifecycle"}         # the prices job deploys only when it refreshed                               # fund_pages.yml's workflow_run list
+@@ -607,9 +611,32 @@ def job_postmortem(j, a):
+           'echo "The weekly post-mortem snapshot needs attention (research only; the fund is not affected)."')
+ 
+ 
++L3_DIR = "fund_state/live/research/l3"
++# Strict, unlike R5_RESTORE: without the earlier records the recorder would start a second chain of records
++L3_RESTORE = f"""ok=""
++for attempt in 1 2 3; do
++  if git fetch -q origin +refs/heads/{R5_DATA}:refs/remotes/origin/{R5_DATA}; then ok=1; break; fi
++  echo "{R5_DATA} fetch failed (attempt $attempt)"; sleep "${{RESTORE_RETRY_SLEEP:-15}}"
++done
++if [ -z "$ok" ]; then echo "{R5_DATA} fetch failed 3 times: nothing is recorded"; exit 1; fi
++if [ -n "$(git ls-tree origin/{R5_DATA} -- {L3_DIR})" ]; then git checkout origin/{R5_DATA} -- {L3_DIR}; else echo "no L3 records yet"; fi"""
++L3_COMMIT = QS_COMMIT.replace('git commit -q -m "qshadow research books', 'git commit -q -m "l3 forward record')
++# the cloud session's copy: read first, so that a Monday recorded there is not recorded twice
++L3_CLOUD = "local/elegant-thompson-cqowrb:reports/research/crypto_lab/l3_forward"
++
++
++def job_l3(j, a):
++    j.step("Restore the L3 records", L3_RESTORE)
++    j.step("L3 forward record: BTC and ETH positions, no capital (research only)",
++           f"python research/crypto_lab/l3_forward.py --record --folder {L3_DIR} --also {L3_CLOUD}")
++    j.step("Commit to research-data", L3_COMMIT, when="always")
++    issue(j, "Fund research: L3 forward record problem",
++          'echo "The Monday BTC/ETH record needs attention (research only, no capital). A Monday not recorded by 24:00 UTC stays missed."')
++
++
+ JOBS = {"archive": job_archive, "weekly": job_weekly, "execute": job_execute, "filltest": job_filltest,
+         "lifecycle": job_lifecycle, "prices": job_prices, "r5": job_r5, "qshadow": job_qshadow, "spx": job_spx,
+-        "spxmark": job_spxmark, "postmortem": job_postmortem}
++        "spxmark": job_spxmark, "postmortem": job_postmortem, "l3": job_l3}
+ 
+ 
+ def clone_main(work, env, waits=(30, 60, 120)):
+@@ -939,7 +966,7 @@ def main():
+     sub = p.add_subparsers(dest="cmd", required=True)
+     t = sub.add_parser("tick"); t.add_argument("--init", action="store_true"); t.set_defaults(f=tick)
+     r = sub.add_parser("run")
+-    r.add_argument("job", choices=["archive", "weekly", "trade", "reconcile", "execute", "filltest", "lifecycle", "prices", "r5", "qshadow", "spx", "spxmark", "postmortem"])
++    r.add_argument("job", choices=["archive", "weekly", "trade", "reconcile", "execute", "filltest", "lifecycle", "prices", "r5", "qshadow", "spx", "spxmark", "postmortem", "l3"])
+     r.add_argument("--test", nargs=3, metavar=("SIDE", "SYMBOL", "QTY"), help="filltest: e.g. buy SPY 1")
+     r.add_argument("--mode", choices=["plan", "trade", "reconcile"], help="execute: plan|trade|reconcile")
+     r.add_argument("--asof", help="as-of Wednesday YYYY-MM-DD (weekly, execute)")
+diff --git a/fund/tests/test_runner_status.py b/fund/tests/test_runner_status.py
+index 2a500916..48d3a545 100644
+--- a/fund/tests/test_runner_status.py
++++ b/fund/tests/test_runner_status.py
+@@ -81,6 +81,30 @@ def test_postmortem_job_scheduled_and_saves_loudly():
+     assert R.JOBS["postmortem"] is R.job_postmortem
+ 
+ 
++def test_l3_job_scheduled_and_saves_loudly():
++    """The Monday BTC/ETH forward record (research only, no capital): no secret, serialised with the other research-data
++    pushes, a strict restore (a silent one would start a second chain), and no push to main."""
++    assert R.SCHEDULE["l3"] == {"days": "0", "at": "00:20", "late": 1380} and R.NEEDS["l3"] == [] and R.GROUP["l3"] == "r5"
++    assert R.JOBS["l3"] is R.job_l3
++    mon = dt.datetime(2027, 1, 4, 0, 21, tzinfo=dt.timezone.utc)
++    assert R.last_slot("l3", mon) == mon.replace(minute=20)
++    assert R.last_slot("l3", mon.replace(minute=19)) == mon.replace(minute=20) - dt.timedelta(days=7)
++    for cmd in (R.L3_RESTORE, R.L3_COMMIT):
++        assert "|| true" not in cmd and "exit 1" in cmd and "HEAD:main" not in cmd and "2>/dev/null" not in R.L3_RESTORE
++    assert 'if [ -z "$pushed" ]' in R.L3_COMMIT and 'git commit -q -m "l3 forward record' in R.L3_COMMIT
++    steps = []
++
++    class J:
++        env = {"RUN_LOG": "x"}
++
++        def step(self, title, cmd, when="success", allow_fail=False, timeout_min=None):
++            steps.append((cmd, when, allow_fail))
++    R.job_l3(J(), None)
++    assert [s[0] for s in steps[:1]] == [R.L3_RESTORE] and steps[2] == (R.L3_COMMIT, "always", False)
++    assert steps[1][1:] == ("success", False) and "--record --folder fund_state/live/research/l3 --also " in steps[1][0]
++    assert steps[3][1] == "failure" and "gh issue create" in steps[3][0]
++
++
+ if __name__ == "__main__":
+     for name, fn in list(globals().items()):
+         if name.startswith("test_"):
+diff --git a/reports/research/crypto_lab/L3_COSTS.json b/reports/research/crypto_lab/L3_COSTS.json
+new file mode 100644
+index 00000000..af2efa0f
+--- /dev/null
++++ b/reports/research/crypto_lab/L3_COSTS.json
+@@ -0,0 +1,155 @@
++{
++ "mondays": 52,
++ "coins": {
++  "BTCUSDT": {
++   "mondays_used": 52,
++   "missing": [],
++   "mean_bp": 4.632,
++   "median_bp": 4.749,
++   "max_bp": 54.443,
++   "upper95_bp": 6.32,
++   "median_top_of_book_usd": 50154.0,
++   "by_monday": {
++    "2026-01-05": 5.822,
++    "2026-01-12": 4.701,
++    "2026-01-19": 54.443,
++    "2026-01-26": 5.187,
++    "2026-02-02": 6.612,
++    "2026-02-09": 4.981,
++    "2026-02-16": 5.538,
++    "2026-02-23": 5.232,
++    "2026-03-02": 4.94,
++    "2026-03-09": 5.082,
++    "2026-03-16": 4.721,
++    "2026-03-23": 5.078,
++    "2026-03-30": 5.054,
++    "2026-04-06": 4.881,
++    "2026-04-13": 4.802,
++    "2026-04-20": 4.693,
++    "2026-04-27": 5.03,
++    "2026-05-04": 4.904,
++    "2026-05-11": 4.325,
++    "2026-05-18": 4.634,
++    "2026-05-25": 4.788,
++    "2026-06-01": 5.162,
++    "2026-06-08": 5.131,
++    "2026-06-15": 4.777,
++    "2026-06-22": 5.216,
++    "2026-06-29": 5.095,
++    "2026-07-06": 4.88,
++    "2026-07-13": 5.098,
++    "2026-07-20": 4.992,
++    "2026-07-27": 5.361,
++    "2026-08-03": 4.627,
++    "2026-08-10": 4.307,
++    "2026-08-17": 4.809,
++    "2026-08-24": 1.353,
++    "2026-08-31": 1.344,
++    "2026-09-07": 1.228,
++    "2026-09-14": 1.451,
++    "2026-09-21": 1.303,
++    "2026-09-28": 1.328,
++    "2026-10-05": 1.387,
++    "2026-10-12": 1.298,
++    "2026-10-19": 1.328,
++    "2026-10-26": 1.358,
++    "2026-11-02": 1.414,
++    "2026-11-09": 1.376,
++    "2026-11-16": 1.415,
++    "2026-11-23": 1.396,
++    "2026-11-30": 1.355,
++    "2026-12-07": 1.382,
++    "2026-12-14": 1.441,
++    "2026-12-21": 1.371,
++    "2026-12-28": 1.414
++   }
++  },
++  "ETHUSDT": {
++   "mondays_used": 52,
++   "missing": [],
++   "mean_bp": 3.586,
++   "median_bp": 4.276,
++   "max_bp": 5.944,
++   "upper95_bp": 4.004,
++   "median_top_of_book_usd": 18859.0,
++   "by_monday": {
++    "2026-01-05": 5.241,
++    "2026-01-12": 5.716,
++    "2026-01-19": 5.373,
++    "2026-01-26": 4.412,
++    "2026-02-02": 5.132,
++    "2026-02-09": 4.183,
++    "2026-02-16": 4.06,
++    "2026-02-23": 5.593,
++    "2026-03-02": 4.985,
++    "2026-03-09": 5.045,
++    "2026-03-16": 4.713,
++    "2026-03-23": 5.041,
++    "2026-03-30": 5.119,
++    "2026-04-06": 4.566,
++    "2026-04-13": 4.994,
++    "2026-04-20": 5.084,
++    "2026-04-27": 4.002,
++    "2026-05-04": 3.95,
++    "2026-05-11": 5.126,
++    "2026-05-18": 4.165,
++    "2026-05-25": 5.396,
++    "2026-06-01": 5.525,
++    "2026-06-08": 5.694,
++    "2026-06-15": 5.944,
++    "2026-06-22": 4.73,
++    "2026-06-29": 5.071,
++    "2026-07-06": 5.133,
++    "2026-07-13": 4.68,
++    "2026-07-20": 4.118,
++    "2026-07-27": 4.538,
++    "2026-08-03": 5.651,
++    "2026-08-10": 4.214,
++    "2026-08-17": 4.337,
++    "2026-08-24": 1.174,
++    "2026-08-31": 1.176,
++    "2026-09-07": 1.091,
++    "2026-09-14": 1.365,
++    "2026-09-21": 1.264,
++    "2026-09-28": 1.281,
++    "2026-10-05": 1.009,
++    "2026-10-12": 1.473,
++    "2026-10-19": 1.357,
++    "2026-10-26": 1.407,
++    "2026-11-02": 1.298,
++    "2026-11-09": 1.45,
++    "2026-11-16": 1.426,
++    "2026-11-23": 1.355,
++    "2026-11-30": 1.423,
++    "2026-12-07": 1.294,
++    "2026-12-14": 1.445,
++    "2026-12-21": 1.327,
++    "2026-12-28": 1.305
++   }
++  }
++ },
++ "snapshot": {
++  "BTCUSDT": {
++   "time": "2026-12-30T12:31:18.074977608Z",
++   "cost_from_mid_bp": {
++    "1000": 4.63,
++    "10000": 5.03,
++    "50000": 5.07
++   }
++  },
++  "ETHUSDT": {
++   "time": "2026-12-30T12:31:18.857454243Z",
++   "cost_from_mid_bp": {
++    "1000": 5.22,
++    "10000": 5.76,
++    "50000": 7.12
++   }
++  }
++ },
++ "h_L_round_trip_bp": 62.64,
++ "h_R_round_trip_bp": 70.0,
++ "quotes_sha256": "b0cf442969720480b2a227cf9d8f997246ca08c62a74f593378ffb91ffe7382b",
++ "code_sha256": "d639ecc2bf8e6e1a1fbfa40827889044aae64666602476657789805080dcfedc",
++ "failures": [],
++ "passed": true
++}
+diff --git a/reports/research/crypto_lab/L3_FORWARD_LOCK.json b/reports/research/crypto_lab/L3_FORWARD_LOCK.json
+new file mode 100644
+index 00000000..e9d63262
+--- /dev/null
++++ b/reports/research/crypto_lab/L3_FORWARD_LOCK.json
+@@ -0,0 +1,29 @@
++{
++ "record": "L3 forward record, no capital (PREREG_L3_FORWARD.md)",
++ "registered_utc": "2027-01-02T15:33:21Z",
++ "owner": "2027-01-02, in chat: \"start the forward record for L3 with no capital\"",
++ "first_monday": "2027-01-04",
++ "counts_in_N": false,
++ "N": 97,
++ "files": {
++  "research/crypto_lab/l3_forward.py": "c9ce9e49b44166965beb59f746a3053d28c2094f1e5a877da42e28433594efd4",
++  "research/crypto_lab/l3_read.py": "f63daaad2cf6555ca23b0b813703d69df6df48aaf2cb50a96cc58d20a9b55929",
++  "research/crypto_lab/l3_book.py": "1e7331e2479021cf5a257fb86bc1c4bbfbfa09c869e22175877a31ec1fee9d39",
++  "reports/research/crypto_lab/L3_COSTS.json": "3d8f5b635f1d879d35cb9a8771635af3720acc37cd1cca0344e1c841ae8f9a95",
++  "reports/research/crypto_lab/PREREG_L3_FORWARD.md": "7a530a4f2d4dd714e1356de268fd251a6ccd4605f7d12fb5bb17c821fc3954c6"
++ },
++ "amendments": [
++  {
++   "utc": "2027-01-02T15:42:48Z",
++   "what": "Amendment 1: Mac runner as first writer, two places, one chain; before any record",
++   "owner": "2027-01-02, in chat: \"prepare the Mac runner job for the Monday record\"",
++   "files_before": {
++    "research/crypto_lab/l3_forward.py": "afe0fa04a5f53f15f28d1debe227362fbaa1117e4980ef3f51237633ae9164d9",
++    "research/crypto_lab/l3_read.py": "f63daaad2cf6555ca23b0b813703d69df6df48aaf2cb50a96cc58d20a9b55929",
++    "research/crypto_lab/l3_book.py": "1e7331e2479021cf5a257fb86bc1c4bbfbfa09c869e22175877a31ec1fee9d39",
++    "reports/research/crypto_lab/L3_COSTS.json": "3d8f5b635f1d879d35cb9a8771635af3720acc37cd1cca0344e1c841ae8f9a95",
++    "reports/research/crypto_lab/PREREG_L3_FORWARD.md": "7ab7f8c88f789f243a1d0f99f95f5f11944e3ab25533788ab6bd2f6afdc903fd"
++   }
++  }
++ ]
++}
+diff --git a/reports/research/crypto_lab/PREREG_L3.md b/reports/research/crypto_lab/PREREG_L3.md
+new file mode 100644
+index 00000000..743f3d54
+--- /dev/null
++++ b/reports/research/crypto_lab/PREREG_L3.md
+@@ -0,0 +1,96 @@
++# L3: long-flat weekly momentum on BTC and ETH (draft pre-registration, unsigned)
++
++Written 2026-12-30, before any position or return of this rule was computed. A precision estimate under DESIGN_RULES rule 6: no
++capital, not counted in N (97). It needs the owner's sign-off and a lock before the read.
++
++## 1. Question
++
++After costs, how much a year did this rule earn above cash, and how much of that came from timing rather than from owning crypto?
++
++## 2. Rule (one version, nothing fitted)
++
++* **When.** Every Monday 00:00 UTC. Entries 2017-09-18 – 2026-10-19 (475 weeks); the last week ends 2026-10-26.
++* **Signal.** A coin is on if its price is above its price 28 days earlier, otherwise off (cash). Owner's choice of 2026-12-27.
++* **Size.** Each coin has half of the capital. If on, it holds min(100%, 20% / volatility) of its half. Volatility: hourly log returns
++  over the last 30 days, annualised. The 20% target is the one the owner chose for L1, carried over. No borrowing (Alpaca does
++  not lend on crypto).
++* **Prices.** As fixed in `LAB_DATA.md`: decide on the last trade before 00:00, fill at the close of the first bar after it.
++* **Cash.** The 3-month bill (DTB3, the copy frozen for M-1), on everything not invested: the last rate dated before the Monday, as a
++  bond-equivalent yield, times 7/365 for the week.
++* **Booking.** A week runs from one Monday's fill to the next. Targets are shares of the whole capital just before the trade, so the two
++  halves are evened out weekly. Every trade to target pays the cost on its full size, including the trades that undo price drift.
++  The first purchase and the final sale on 2026-10-26 pay too. The final sale's cost falls in the last week.
++* **Costs.** Live: half of h_L per side, measured (`L3_COSTS.json`). Stress: 35 bp per side.
++
++## 3. What is measured
++
++* **Main: excess.** Annual mean of weekly returns above cash, after costs.
++* **Timing.** The same minus an always-long book with the same volatility sizing, each coin scaled so that its average position
++  equals L3's. Both after their own costs. The scale comes from positions only (the targets of all 475 Mondays).
++* **Interval.** 95%, from Newey–West (8 weekly lags) and a stationary block bootstrap of the mean (mean block 8 weeks, 10,000 draws,
++  seed 20261230). The lower end used is the lower of the two, the upper end the higher of the two. Annual = weekly mean × 365/7.
++* **Secondary, no decision:** Sharpe ratio, worst drawdown, each coin, each calendar year, and the span from 2019 on.
++
++## 4. Decision rule
++
++Costs are inside the returns, so the bar is zero, as in M-1's signed verdict. Comparing net returns with h_L again would count costs
++twice.
++
++* **Stop** if the upper bound of the excess at live cost is below 0.
++* **Propose** a powered read on data after the lock if the lower bound of the excess at stress cost is above 0 **and** the lower bound
++  of the timing difference, also at stress cost, is above 0. The owner accepted the second condition on 2026-12-30 ("keep the stricter
++  bar"): without it, crypto's rise since 2017 alone could trigger a proposal. Any proposal still needs the owner's separate
++  signature (D4).
++* **Otherwise** measurement only.
++
++## 5. What is already known, and what this cannot show
++
++* No earlier read here tested a multi-week trend on BTC or ETH (searched on 2026-12-30; L1's lesson). xa-1 and others read these prices
++  at horizons up to one day (WINDOWS.md), and xa-1's S4 showed a sized long crypto basket on 2022–24.
++* **The span is not fresh.** That BTC and ETH rose strongly over 2017–2026 is common knowledge, so a positive excess is expected and says
++  little about the rule. Crypto momentum over one to four weeks is also a published pattern, so the 28-day choice was made
++  knowing that literature.
++* Only two coins, both survivors. The result does not carry to other coins.
++* Binance USDT prices stand in for Alpaca USD prices. Early prices are weaker: Yahoo differed by up to 11% in 2017-12.
++* Today's costs are applied to all years. Alpaca did not offer crypto in 2017.
++
++## 6. Costs, turnover and precision (computed 2026-12-30 after sections 1–5 were written; no return was computed)
++
++* **Costs** (`L3_COSTS.json`, Alpaca's public quotes, 52 Mondays of 2026, 00:00–00:02 UTC). Half-spread, average and 95% upper bound:
++  BTC 4.6 and 6.3 bp, ETH 3.6 and 4.0 bp. h_L = 2 × (25 + 6.32) = **62.6 bp** a round trip, so 31.3 bp per side live and 35 bp in
++  stress. One book snapshot priced a $50,000 order at 5.1 bp (BTC) and 7.1 bp (ETH) from the middle.
++  The first run failed its own coverage gate on 4 quiet ETH Mondays because it ignored the quote already standing at midnight. That
++  was corrected; no threshold was changed. BTC on 2026-01-19 (54 bp) is real and stays in.
++* **Positions** (`L3_BOOK.json`; first year in `L3_DRY.md`). BTC is on in 258 of 475 weeks, ETH in 257. On average 19% of the capital is
++  invested, because the coins' volatility averages 63% and 80%. The 100% limit is never reached.
++* **Turnover** 4.75 × capital a year, before price drift within the week: about 1.5% a year at live cost, 1.7% in stress. The
++  always-long comparison trades 1.0 × and costs 0.3%.
++* **Precision** from expected volatility (positions, past volatility and past correlation, average 0.83):
++
++  | | expected volatility | 95% interval | needed for an even chance of a lower bound above 0 |
++  |---|---|---|---|
++  | Excess over cash | 13.5% | ± 8.8 points a year | 8.8% a year |
++  | Timing difference | 8.9% | ± 5.7 points a year | 5.7% a year |
++
++  With an average of 19% invested, a timing gain of 5.7% of capital a year would be very large. **"Measurement only" is the likely
++  outcome**; "stop" is likely only if the rule truly loses more than about 9% a year.
++
++## 7. Clarified on 2026-12-30, before the read script was run and before any return was computed
++
++Four points the first draft left open, now written into sections 2–4: the bill rate's date, how a week is booked, the exact meaning of the
++wider interval (the outer ends of the two), and the cost used for the timing condition (stress).
++
++## 8. The read script and its trial on simulated prices (2026-12-30)
++
++`research/crypto_lab/l3_read.py`. It runs once, only with the owner's lock, and saves and pushes its record before a failed quality gate
++stops it. The gate re-books the whole run in dollars with separate code. The trial used the real calendar, positions and bill rates
++with made-up prices (1,000 runs each; `L3_READ_DRY.json`). The real fill prices were not used.
++
++| Simulated world | excess condition met | timing condition met | propose | stop |
++|---|---|---|---|---|
++| Crypto goes nowhere | 0.8% | 1.0% | 0.1% | 7.7% |
++| Crypto rises 60% a year, no timing | 52.3% | 0.9% | 0.9% | 0% |
++| Rises 100% a year only while the rule is on | 95.8% | 66.8% | 66.1% | 0% |
++| Falls 120% a year only while the rule is on | 0% | 0% | 0% | 100% |
++
++(Drifts are simple yearly rates, spread evenly over the weeks.) The second row is why the owner's stricter bar matters.
+diff --git a/reports/research/crypto_lab/PREREG_L3_FORWARD.md b/reports/research/crypto_lab/PREREG_L3_FORWARD.md
+new file mode 100644
+index 00000000..28ff3896
+--- /dev/null
++++ b/reports/research/crypto_lab/PREREG_L3_FORWARD.md
+@@ -0,0 +1,60 @@
++# L3 forward record: the weekly BTC/ETH rule on new data, no capital
++
++Registered 2027-01-02, before the first recorded Monday (2027-01-04). Owner, in chat: "start the forward record for L3 with no capital".
++Not counted in N (97). It admits nothing and orders nothing.
++
++## 1. Why
++
++L3's locked read said "propose" (`RESULTS_L3.md`), on a span that was not fresh. Only weeks after the lock are new evidence. This records
++them as they come, with the rule frozen.
++
++## 2. The rule (as locked in `PREREG_L3.md`)
++
++Every Monday 00:00 UTC, each coin has half of the capital. It is on if its price is above its price 28 days earlier. If on, it holds
++min(100%, 20% / volatility) of its half; volatility is annualised from the last 720 hourly log returns. The rest is in 3-month bills. Costs at the
++review: 31.32 bp per side live, 35 bp in stress (`L3_COSTS.json`).
++
++**What differs from the locked read, because the source is now Alpaca in USD instead of Binance in USDT:**
++
++* Alpaca has few trades, and its bars are built from quotes when none happens. Every bar counts here, not only bars with trades.
++* The decision price is the close of the hourly bar that ends at 00:00. The fill is the close of the first minute bar after it.
++* The bill rate is the last one published when the record is made, often Thursday's, because Friday's comes out on Monday.
++
++Check on 194 past Mondays (2023-02-06 – 2026-10-19), positions only (`L3_FORWARD_CHECK.json`): the signal is the same on 194 for BTC and 193
++for ETH (2023-06-05 differs). Volatility differs by 0.4% and 0.2% at the median, and by 18% and 14% at worst.
++
++## 3. The record (`l3_forward.py --record`)
++
++* One file per Monday in `l3_forward/`, written between 00:10 and 24:00 UTC that day: prices, signal, volatility, size, fill, bill rate and the
++  measured half-spread. The downloaded data is saved next to it.
++* A record is never rewritten. Each one names the sha256 of the one before, so a later change would show.
++* **A missed Monday is never filled in.** The book keeps its coins until the next record, as a real account would.
++* No price, or too few: no record, and the run fails. No bill rate or spread: the record is saved and pushed, then the run fails.
++* The code refuses to run if it or this text changed since the registration (`L3_FORWARD_LOCK.json`). A change needs a dated amendment.
++* The weekly report shows positions only, no return.
++* The weeks from 2026-10-26 to 2027-01-04 are in neither record and are not added.
++
++## 4. The yearly review (`l3_forward.py --review`), first in January 2028
++
++Over all records so far: excess above cash, and timing against the always-long book with the same average position, both with 95% intervals
++computed as in the locked read, at live and stress cost; worst drawdown; missed Mondays; measured half-spread. The always-long scale is
++computed from the recorded positions. A row that spans a missed Monday earns cash for all its days.
++
++**A review describes; it gives no verdict.** At the locked read's noise, one year gives about ±33 to ±40 points a year on the excess and
++±19 on timing, so it will almost surely settle nothing. The locked read put a real answer at 6–7 years or more. The quality gate
++fails if over 5% of the Mondays are missing or the book does not match a separate dollar ledger.
++
++The owner may stop the record at any time. Trading this rule would need a separate pre-registration and the owner's signature (D4).
++
++## Amendment 1 (2027-01-02, before any record existed)
++
++Owner, in chat: "prepare the Mac runner job for the Monday record". It changes where records are kept and who writes them, not the rule, the
++inputs or the review.
++
++* The Mac runner writes at 00:20 UTC on Mondays and keeps the records on `research-data` (`fund_state/live/research/l3/`). Until its
++  job is merged and installed, the cloud session writes alone.
++* The cloud session still runs at 05:17 UTC. It first copies what the Mac recorded. If the Monday is there, it only mirrors it to
++  this branch; if not, it records it. The Mac in turn copies what only the cloud recorded.
++* If a place cannot be reached, nothing is written, because it may already hold that Monday. Two different versions of one record stop
++  the run; the copy on `research-data` then counts, and the other is kept and named in a dated note.
++* The recorder refuses to commit on `main`.
+diff --git a/reports/research/crypto_lab/RESULTS_L3.md b/reports/research/crypto_lab/RESULTS_L3.md
+new file mode 100644
+index 00000000..20e9b1cd
+--- /dev/null
++++ b/reports/research/crypto_lab/RESULTS_L3.md
+@@ -0,0 +1,39 @@
++# L3 result: long-flat weekly momentum on BTC and ETH (read 2027-01-02)
++
++**Verdict by the locked rule: propose a powered read on data after the lock.** Both conditions were met at stress cost. Quality gate
++passed. This is a precision estimate on a span that is not fresh: it admits nothing, changes no capital and N stays 97. A further
++read needs the owner's separate signature, and none is planned for 2027 (D4).
++
++Lock `LOCK_L3.json` (commit 3c36b7ab); record `L3_READ.json` (commit 293560b1); rule `PREREG_L3.md`. 475 weeks, 2017-09-18 – 2026-10-26.
++
++| Points a year, share of the sleeve's capital | mean | 95% interval |
++|---|---|---|
++| L3 above cash, live cost | +19.5 | +6.3 to +33.1 |
++| **L3 above cash, stress cost (condition 1)** | **+19.3** | **+6.1 to +32.9** |
++| L3 minus always-long with the same average position, live cost | +10.4 | +4.2 to +16.6 |
++| **The same, stress cost (condition 2)** | **+10.3** | **+4.1 to +16.5** |
++
++Secondary, no decision: Sharpe 1.15 for L3 and 0.70 for the always-long book; worst drawdown −21% and −22%. BTC and ETH each add about
++half (+10.0 and +9.5). L3 was ahead of the always-long book in each of the ten calendar years, and it lost in 2018 (−15) and 2022 (−9).
++
++## Checks made after the read (`l3_after_read.py`, `L3_AFTER_READ.json`; they cannot change the verdict)
++
++* **Not an accounting or data error, as far as these checks reach.** A rebuild from Yahoo's daily closes with separate code gives, on the
++  462 weeks both cover, +16.7 above cash and +9.3 from timing, against +17.6 and +10.0 in the locked book. Weekly correlation 0.97.
++* **Trading a day late changes little:** +19.2 and +10.0. **A week late, the timing gain is no longer clear:** +2.6 (−3.5 to +8.9).
++* **The gains are concentrated.** Without its best 20 of 475 weeks the excess is +2.5 a year and the timing gain +1.1. That is usual for
++  trend rules, but it means a few weeks decide the result.
++* **The last three years alone are not conclusive:** +15.1 (−4.0 to +34.2) above cash, timing +7.7 (−1.0 to +16.4).
++
++## How far to trust it
++
++* **For it:** one rule, fixed in advance, no variants tried; costs measured and stressed; a comparison that removes crypto's rise.
++* **Against it:** the rule was not chosen blind. Momentum over one to four weeks in crypto is a published pattern, found partly on these years,
++  and everyone knows how BTC and ETH did. The interval does not allow for that. Only two coins, both survivors, moving closely together
++  (0.83). Binance USDT prices and today's costs stand in for years when the fund could not have traded.
++* A fair reading is that the true effect is probably smaller than measured.
++
++## What a confirmation would take
++
++On new data, if the true effect were as large as measured, an 80% chance of meeting each condition takes about 6 years (excess) and
++7 years (timing); if it is half as large, about four times as long. BTC and ETH alone therefore cannot confirm it soon.
+diff --git a/research/crypto_lab/l3_book.py b/research/crypto_lab/l3_book.py
+new file mode 100644
+index 00000000..fde7bdaa
+--- /dev/null
++++ b/research/crypto_lab/l3_book.py
+@@ -0,0 +1,144 @@
++"""Crypto lab L3: positions, turnover, precision and the first-year dry run. NO STRATEGY RETURN IS COMPUTED HERE.
++
++    CRYPTO_DATA=/home/user/crypto_data python3 -I -W ignore research/crypto_lab/l3_book.py     # writes L3_BOOK.json, L3_DRY.md
++
++Rule (reports/research/crypto_lab/PREREG_L3.md, fixed before this ran). Each Monday 00:00 UTC, per coin, each on half of the
++capital:
++  on   = decision price now / decision price 28 days earlier - 1 > 0            (prices: lab_data.daily)
++  vol  = sqrt(365/30 x sum of squared hourly log returns over the last 720 h)   (last traded price at each hour)
++  size = on x min(1, 20% / vol); the rest is cash. Traded at the fill price (about 00:01), held to the next Monday.
++Entries 2017-09-18 .. 2026-10-19; the last week ends 2026-10-26.
++"""
++import hashlib
++import importlib.util
++import json
++import sys
++from concurrent.futures import ProcessPoolExecutor
++from pathlib import Path
++
++import numpy as np
++import pandas as pd
++from scipy import stats
++
++HERE = Path(__file__).resolve().parent
++REP = HERE.parent.parent / "reports" / "research" / "crypto_lab"
++_s = importlib.util.spec_from_file_location("lab_data", HERE / "lab_data.py")
++LD = importlib.util.module_from_spec(_s)
++sys.modules["lab_data"] = LD
++_s.loader.exec_module(LD)
++InputDefect = LD.InputDefect
++
++FIRST, LAST_ENTRY = "2017-09-18", "2026-10-19"
++LOOKBACK_D, VOL_H, TARGET, CAP, SHARE = 28, 720, 0.20, 1.0, 0.5
++HOUR = 3_600_000
++
++
++def hourly_returns(k, T):
++    """Log returns over each of the VOL_H hours before each T (ms): array [len(T), VOL_H], and the share of fresh hours.
++    The price at an hour is the close of the last bar that traded and had ended by then."""
++    tr = k["volume"] > 0
++    end, c = k["open_ms"][tr] + LD.MIN, np.log(k["close"][tr])
++    g = np.asarray(T)[:, None] + HOUR * np.arange(-VOL_H, 1)[None, :]
++    i = np.searchsorted(end, g, side="right") - 1
++    if i.min() < 0:
++        raise InputDefect("volatility window starts before the first candle")
++    fresh = (g - end[i] < HOUR).mean(1)
++    return np.diff(c[i], axis=1), fresh
++
++
++def positions(candles, first=FIRST, last=LAST_ENTRY):
++    """Per Monday: signal, volatility and size for each coin (share of that coin's half), plus the hourly returns used."""
++    mon = pd.date_range(first, last, freq="W-MON", tz="UTC")
++    T = np.array([int(x.timestamp()) * 1000 for x in mon], dtype="int64")
++    out, R = {}, {}
++    for s in LD.SYMS:
++        d = LD.daily(candles[s], mon[0] - pd.Timedelta(days=LOOKBACK_D), mon[-1])
++        now, then = d.reindex(mon), d.reindex(mon - pd.Timedelta(days=LOOKBACK_D))
++        if not (now["tradable"].all() and then["tradable"].all()):
++            raise InputDefect(f"{s}: a Monday without a usable price")
++        r, fresh = hourly_returns(candles[s], T)
++        if fresh.min() < 0.9:
++            raise InputDefect(f"{s}: under 90% of the volatility window's hours have a fresh price")
++        vol = np.sqrt((r ** 2).sum(1) * 365 * 24 / VOL_H)
++        on = now["decision"].to_numpy() / then["decision"].to_numpy() - 1 > 0
++        full = np.minimum(CAP, TARGET / vol)
++        out[s] = pd.DataFrame({"on": on, "vol": vol, "full": full, "size": np.where(on, full, 0.0)}, index=mon)
++        R[s] = r
++    return out, R
++
++
++def summary(pos, R, one_way_bp, stress_bp):
++    """Turnover, cost, average position and expected volatility. Weights are shares of total capital (SHARE per coin)."""
++    a, b = LD.SYMS
++    w = np.stack([pos[s]["size"].to_numpy() * SHARE for s in (a, b)], 1)
++    f = np.stack([pos[s]["full"].to_numpy() * SHARE for s in (a, b)], 1)
++    n = len(w)
++    years = n * 7 / 365
++    room = w.sum(0) / f.sum(0)                                   # per coin: average L3 position / average always-long one
++    diff = w - f * room
++    cov = np.stack([(R[x] * R[y]).sum(1) * 365 * 24 / VOL_H for x, y in ((a, a), (b, b), (a, b))], 1)
++
++    def vol(x):
++        v = x[:, 0] ** 2 * cov[:, 0] + x[:, 1] ** 2 * cov[:, 1] + 2 * x[:, 0] * x[:, 1] * cov[:, 2]
++        return float(np.sqrt(v.mean()))
++
++    def turn(x):
++        return float(np.abs(np.diff(np.r_[np.zeros((1, 2)), x, np.zeros((1, 2))], axis=0)).sum() / years)
++
++    out = {"weeks": n, "years": round(years, 3), "correlation": round(float((cov[:, 2] / np.sqrt(cov[:, 0] * cov[:, 1])).mean()), 3),
++           "coins": {s: {"weeks_on": int(pos[s]["on"].sum()), "average_vol": round(float(pos[s]["vol"].mean()), 3),
++                         "average_size": round(float(pos[s]["size"].mean()), 4), "weeks_at_cap": int((pos[s]["size"] >= CAP).sum()),
++                         "switches": int(np.abs(np.diff(np.r_[0, pos[s]["on"].astype(int)])).sum()),
++                         "room_factor": round(float(room[i]), 4)} for i, s in enumerate((a, b))}}
++    for name, x in (("L3", w), ("always_long_same_room", f * room)):
++        t = turn(x)
++        out[name] = {"average_invested": round(float(x.sum(1).mean()), 4), "traded_per_year": round(t, 3),
++                     "cost_live_pct_year": round(t * one_way_bp / 100, 3), "cost_stress_pct_year": round(t * stress_bp / 100, 3),
++                     "expected_vol": round(vol(x), 4)}
++    out["timing_difference_vol"] = round(vol(diff), 4)
++    return out
++
++
++def power(vol, years, ratios):
++    """Chance that the 95% interval's lower bound is above 0 (propose) and its upper bound below 0 (stop), by true
++    annual return / volatility after costs, if the noise is as large as the expected volatility says."""
++    se = vol / np.sqrt(years)
++    z = stats.norm.ppf(0.975)
++    return {"standard_error_pct": round(100 * se, 3), "half_width_pct": round(100 * z * se, 3), "table": [
++        {"ratio": q, "annual_pct": round(100 * q * vol, 2), "propose": round(float(stats.norm.cdf(q * np.sqrt(years) - z)), 3),
++         "stop": round(float(stats.norm.cdf(-q * np.sqrt(years) - z)), 3)} for q in ratios]}
++
++
++def main():
++    costs = json.load(open(REP / "L3_COSTS.json"))
++    if not costs["passed"]:
++        sys.exit("cost measurement did not pass")
++    live, stress = costs["h_L_round_trip_bp"] / 2, costs["h_R_round_trip_bp"] / 2
++    with ProcessPoolExecutor(4) as pool:
++        candles = {s: LD.load(s, pool=pool) for s in LD.SYMS}
++    pos, R = positions(candles)
++    res = {"one_way_cost_bp": {"live": live, "stress": stress}, **summary(pos, R, live, stress)}
++    y, ratios = res["years"], (-0.5, 0.0, 0.25, 0.5, 0.75, 1.0, 1.25)
++    res["precision_excess_over_cash"] = power(res["L3"]["expected_vol"], y, ratios)
++    res["precision_timing"] = power(res["timing_difference_vol"], y, ratios)
++    res["code_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
++    (REP / "L3_BOOK.json").write_text(json.dumps(res, indent=1) + "\n")
++
++    L = ["# L3 dry run: first year, positions and costs only", "", "Written by `research/crypto_lab/l3_book.py`. No return is shown "
++         "or was computed. Sizes are shares of each coin's half of the capital; traded and cost are shares of the whole capital,",
++         f"before price drift within the week; cost at {live:.2f} bp one way.", "",
++         "| Monday | BTC on | BTC vol | BTC size | ETH on | ETH vol | ETH size | traded | cost (bp) |", "|---|---|---|---|---|---|---|---|---|"]
++    prev = np.zeros(2)
++    for i, m in enumerate(pos["BTCUSDT"].index[:52]):
++        p = [pos[s].iloc[i] for s in LD.SYMS]
++        w = np.array([x["size"] * SHARE for x in p])
++        tr = np.abs(w - prev).sum()
++        prev = w
++        L.append(f"| {m.date()} | " + " | ".join(f"{'yes' if x['on'] else 'no'} | {x['vol']:.0%} | {x['size']:.1%}" for x in p)
++                 + f" | {tr:.1%} | {tr * live:.1f} |")
++    (REP / "L3_DRY.md").write_text("\n".join(L) + "\n")
++    print(json.dumps(res, indent=1))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/research/crypto_lab/l3_forward.py b/research/crypto_lab/l3_forward.py
+new file mode 100644
+index 00000000..8e7cf061
+--- /dev/null
++++ b/research/crypto_lab/l3_forward.py
+@@ -0,0 +1,370 @@
++"""Crypto lab L3: the forward record, no capital (reports/research/crypto_lab/PREREG_L3_FORWARD.md).
++
++    python3 -I research/crypto_lab/l3_forward.py --record       every Monday, 00:10 - 24:00 UTC; standard library only, no key
++    python3 -I research/crypto_lab/l3_forward.py --status       which Mondays are recorded or missed; shows no return
++    python3 -I -W ignore research/crypto_lab/l3_forward.py --review      once a year from January 2028 (numpy, pandas, scipy)
++
++Each record holds the positions and prices of one Monday, is written once, names the sha256 of the record before it, and is committed
++and pushed before any failure is reported. A Monday not recorded by 24:00 UTC is missed and is never filled in later: the book then
++simply holds its coins until the next record. L3_COMMIT_TRAILER, if set, ends the commit message.
++
++Two places can write (Amendment 1): the Mac runner keeps the records on `research-data`, this repository's research branch keeps a copy.
++    --folder PATH        write there and leave git to the caller (the runner)
++    --also BRANCH:PATH   first copy the records that only the other place has, so that both continue one chain
++"""
++import argparse
++import csv
++import datetime as dt
++import gzip
++import hashlib
++import io
++import json
++import math
++import os
++import subprocess
++import sys
++import time
++import urllib.parse
++import urllib.request
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parent.parent
++REP = ROOT / "reports" / "research" / "crypto_lab"
++DIR, LOCK = REP / "l3_forward", REP / "L3_FORWARD_LOCK.json"
++LOCKED_FILES = ["research/crypto_lab/l3_forward.py", "research/crypto_lab/l3_read.py", "research/crypto_lab/l3_book.py",
++                "reports/research/crypto_lab/L3_COSTS.json", "reports/research/crypto_lab/PREREG_L3_FORWARD.md"]
++API = "https://data.alpaca.markets/v1beta3/crypto/us/"
++FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv"
++PAIRS = {"BTCUSDT": "BTC/USD", "ETHUSDT": "ETH/USD"}                 # the locked book's names -> Alpaca's
++FIRST, FIRST_REVIEW = dt.date(2027, 1, 4), 2028
++VOL_H, LOOKBACK_H, TARGET, CAP, MIN_FRESH, MAX_JUMP, MAX_FILL_MIN = 720, 28 * 24, 0.20, 1.0, 0.9, 0.35, 60
++READY_MIN, QUOTE_S, BILL_MAX_AGE = 10, 120, 7
++UTC, H = dt.timezone.utc, dt.timedelta(hours=1)
++
++
++class InputDefect(Exception):
++    pass
++
++
++def iso(t):
++    return t.strftime("%Y-%m-%dT%H:%M:%SZ")
++
++
++def sha(p):
++    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
++
++
++# ------------------------------------------------------------------------------------------------------------- download
++def fetch(url):
++    """FRED never answers a client named "research-client" (seen 2027-01-02) and accepts Python's own name, so none is set."""
++    for k in range(4):
++        try:
++            with urllib.request.urlopen(url, timeout=20) as r:
++                return r.read().decode()
++        except Exception as e:  # noqa: BLE001  retried, then raised
++            err = e
++            time.sleep(2 ** k)
++    raise InputDefect(f"{url.split('?')[0]}: {err}")
++
++
++def pages(path, key, pair, **q):
++    out = []
++    while True:
++        r = json.loads(fetch(API + path + "?" + urllib.parse.urlencode({**q, "symbols": pair, "limit": 10000, "sort": "asc"})))
++        out += r[key].get(pair, [])
++        if not r.get("next_page_token"):
++            return out
++        q["page_token"] = r["next_page_token"]
++
++
++def download(T):
++    """Everything one record needs, as the sources returned it (bars and quotes cut to the fields used)."""
++    raw = {}
++    for s, pair in PAIRS.items():
++        h = pages("bars", "bars", pair, timeframe="1Hour", start=iso(T - (VOL_H + 1) * H), end=iso(T - H))
++        m = pages("bars", "bars", pair, timeframe="1Min", start=iso(T), end=iso(T + dt.timedelta(minutes=READY_MIN - 2)))
++        raw[s] = {"hour": [[b["t"], b["c"]] for b in h], "minute": [[b["t"], b["c"], b["n"]] for b in m]}
++        try:
++            before = json.loads(fetch(API + "quotes?" + urllib.parse.urlencode(
++                {"symbols": pair, "start": iso(T - H / 2), "end": iso(T - dt.timedelta(seconds=1)), "limit": 1, "sort": "desc"})))
++            q = before["quotes"].get(pair, []) + pages("quotes", "quotes", pair, start=iso(T), end=iso(T + dt.timedelta(seconds=QUOTE_S)))
++            raw[s]["quotes"] = [[x["t"], x["bp"], x["ap"]] for x in q]
++        except (InputDefect, KeyError) as e:
++            raw[s]["quotes"] = f"failed: {e}"
++    try:
++        raw["DTB3"] = fetch(FRED + "?id=DTB3&cosd=" + str((T - dt.timedelta(days=30)).date()))
++    except InputDefect as e:
++        raw["DTB3"] = f"failed: {e}"
++    return raw
++
++
++# ------------------------------------------------------------------------------------------------------------- the rule
++def when(text):
++    return dt.datetime.fromisoformat(text.split(".")[0].rstrip("Z") + "+00:00")
++
++
++def position(hour, T):
++    """Signal, volatility and size of one coin from hourly closes. The price at an hour is the close of the bar that ended then,
++    or the last earlier one if that hour is missing."""
++    close = {}
++    for t, c in hour:
++        e = when(t) + H
++        if when(t).minute or when(t).second or e in close or not (isinstance(c, (int, float)) and c > 0 and math.isfinite(c)):
++            raise InputDefect(f"hourly bar {t}: off the hour, twice or without a price")
++        if e > T:
++            raise InputDefect(f"hourly bar {t} ends after the decision")
++        close[e] = float(c)
++    grid = [T - H * (VOL_H - i) for i in range(VOL_H + 1)]
++    fresh = sum(g in close for g in grid) / len(grid)
++    if fresh < MIN_FRESH:
++        raise InputDefect(f"only {fresh:.1%} of the hours have a price")
++    if T not in close and T - H not in close:
++        raise InputDefect("no price in the last two hours before the decision")
++    then = T - LOOKBACK_H * H
++    if then not in close and then - H not in close:
++        raise InputDefect("no price 28 days before the decision")
++    p, last = [], close.get(grid[0], close[min(close)])
++    for g in grid:
++        last = close.get(g, last)
++        p.append(last)
++    r = [math.log(b / a) for a, b in zip(p, p[1:])]
++    if max(map(abs, r)) > MAX_JUMP:
++        raise InputDefect(f"an hourly move of {max(map(abs, r)):.0%}")
++    vol = math.sqrt(sum(x * x for x in r) * 365 * 24 / VOL_H)
++    if not vol > 0:
++        raise InputDefect("prices do not move")
++    now, old = p[-1], p[-1 - LOOKBACK_H]
++    full = min(CAP, TARGET / vol)
++    return {"decision_price": now, "price_28d_earlier": old, "on": now > old, "vol": vol, "full": full,
++            "size": full if now > old else 0.0, "fresh_hours": round(fresh, 4)}
++
++
++def fill(minute, T):
++    """Close of the first minute bar opened at or after T."""
++    if not minute or not T <= when(minute[0][0]) <= T + dt.timedelta(minutes=MAX_FILL_MIN) or not minute[0][1] > 0:
++        raise InputDefect("no minute bar after the decision")
++    return {"fill_price": float(minute[0][1]), "fill_bar": minute[0][0]}
++
++
++def half_spread(quotes, T):
++    """Time-weighted half-spread in bp of the middle over the first two minutes, or None under 60 s of valid quotes."""
++    if isinstance(quotes, str):
++        return None
++    end = T + dt.timedelta(seconds=QUOTE_S)
++    sec = lambda t: max(0.0, (when(t) - T).total_seconds() + float("0." + (t.rstrip("Z").split(".") + ["0"])[1]))
++    t = [0.0 if when(x[0]) < T else sec(x[0]) for x in quotes] + [(end - T).total_seconds()]
++    tot = dur = 0.0
++    for (_, b, a), t0, t1 in zip(quotes, t, t[1:]):
++        if b > 0 and a >= b and t1 > t0:
++            tot, dur = tot + (a - b) / (a + b) * 1e4 * (t1 - t0), dur + t1 - t0
++    return round(tot / dur, 3) if dur >= QUOTE_S / 2 else None
++
++
++def bill(text, T):
++    """The last DTB3 rate published by now and dated before the Monday: [date, percent], or None."""
++    rows = list(csv.reader(io.StringIO(text)))
++    if not rows or rows[0] != ["observation_date", "DTB3"]:
++        return None
++    ok = [(d, float(v)) for d, v in rows[1:] if v not in ("", ".") and d < str(T.date())]
++    if not ok or (T.date() - dt.date.fromisoformat(ok[-1][0])).days > BILL_MAX_AGE or not -1 < ok[-1][1] < 20:
++        return None
++    return list(ok[-1])
++
++
++def build(raw, T, now, prev):
++    """The record and its problems. A missing price stops here (no record); a missing bill rate or spread does not."""
++    rec = {"monday": str(T.date()), "written_utc": iso(now), "capital": 0, "source": "Alpaca public crypto bars (US), FRED DTB3",
++           "coins": {s: {**position(raw[s]["hour"], T), **fill(raw[s]["minute"], T), "half_spread_bp": half_spread(raw[s]["quotes"], T)}
++                     for s in PAIRS}, "bill": bill(raw["DTB3"], T), "previous_record_sha256": prev}
++    rec["target_share_of_capital"] = {s: c["size"] / 2 for s, c in rec["coins"].items()}
++    bad = [] if rec["bill"] else ["no usable bill rate"]
++    bad += [f"{s}: no usable quotes" for s, c in rec["coins"].items() if c["half_spread_bp"] is None]
++    rec["problems"] = bad
++    return rec
++
++
++# ------------------------------------------------------------------------------------------------------------- the files
++def check_lock(lock=LOCK, root=ROOT):
++    if not lock.exists():
++        raise SystemExit("L3_FORWARD_LOCK.json is missing")
++    d = json.loads(lock.read_text())
++    bad = [f for f in LOCKED_FILES if d["files"].get(f) != sha(root / f)]
++    if bad or not d.get("owner"):
++        raise SystemExit(f"changed since the registration: {bad}. Nothing is recorded; a change needs a dated amendment.")
++    return d
++
++
++def other_place(spec, folder):
++    """Copy into `folder` the records that only the other place has. Two different versions of one file stop the run."""
++    branch, path = spec.split(":")
++    r = subprocess.run(["git", "ls-remote", "--exit-code", "--heads", "origin", f"refs/heads/{branch}"], cwd=ROOT, capture_output=True)
++    if r.returncode == 2:
++        return []                                                        # the branch does not exist
++    if r.returncode:
++        raise SystemExit(f"cannot reach {branch}: nothing is recorded, because it may hold a record already")
++    shallow = ["--depth", "1"] if git("rev-parse", "--is-shallow-repository") == "true" else []
++    git("fetch", "-q", *shallow, "origin", f"+refs/heads/{branch}:refs/l3/other")
++    new = []
++    for f in git("ls-tree", "-r", "--name-only", "refs/l3/other", "--", path + "/").split():
++        data = subprocess.run(["git", "show", f"refs/l3/other:{f}"], cwd=ROOT, check=True, capture_output=True).stdout
++        mine = folder / f[len(path) + 1:]
++        if not mine.exists():
++            mine.parent.mkdir(parents=True, exist_ok=True)
++            mine.write_bytes(data)
++            new.append(mine)
++        elif mine.read_bytes() != data:
++            raise SystemExit(f"{mine.name}: two different versions, here and on {branch}")
++    return new
++
++
++def records(folder=None):
++    """All records in order, with the chain of hashes checked."""
++    out, prev = [], None
++    for f in sorted((folder or DIR).glob("20??-??-??.json")):
++        r = json.loads(f.read_text())
++        if r["monday"] != f.stem or r["previous_record_sha256"] != prev:
++            raise SystemExit(f"{f.name}: the chain of records is broken")
++        if dt.date.fromisoformat(f.stem).weekday() or r["written_utc"][:10] != f.stem:
++            raise SystemExit(f"{f.name}: not written on its own Monday")
++        prev = sha(f)
++        out.append(r)
++    return out, prev
++
++
++def expected(today):
++    return [FIRST + dt.timedelta(days=7 * i) for i in range(max(0, (today - FIRST).days // 7 + 1))]
++
++
++def missed(recs, today):
++    have = {r["monday"] for r in recs}
++    return [str(d) for d in expected(today) if str(d) not in have and d < today]
++
++
++def git(*a):
++    return subprocess.run(["git", *a], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
++
++
++def commit_push(paths, message):
++    trailer = os.environ.get("L3_COMMIT_TRAILER", "")
++    if git("rev-parse", "--abbrev-ref", "HEAD") in ("main", "HEAD"):
++        raise SystemExit("not on a research branch: nothing is committed (use --folder on main)")
++    git("add", *map(str, paths))
++    if git("diff", "--cached", "--name-only", "--", *map(str, paths)):
++        git("commit", "-q", "-m", message + ("\n\n" + trailer if trailer else ""), "--", *map(str, paths))
++    branch = git("rev-parse", "--abbrev-ref", "HEAD")
++    for i in range(4):
++        if subprocess.run(["git", "push", "-q", "-u", "origin", branch], cwd=ROOT).returncode == 0:
++            return
++        time.sleep(2 ** (i + 1))
++    raise SystemExit("push failed after 4 tries: the record is committed locally only")
++
++
++def line(rec):
++    f = lambda s, n: f"{n} {'on' if rec['coins'][s]['on'] else 'off'}, {100 * rec['target_share_of_capital'][s]:.1f}% of capital"
++    return f"{rec['monday']}: {f('BTCUSDT', 'BTC')}; {f('ETHUSDT', 'ETH')}"
++
++
++def record(now=None, folder=None, also=None):
++    now = now or dt.datetime.now(UTC)
++    check_lock()
++    T = now.replace(hour=0, minute=0, second=0, microsecond=0)
++    if T.weekday() or T.date() < FIRST or now < T + dt.timedelta(minutes=READY_MIN):
++        raise SystemExit(f"{iso(now)}: a record is written only on a Monday from 00:{READY_MIN} UTC, first on {FIRST}")
++    home = folder or DIR
++    copied = other_place(also, home) if also else []
++    recs, prev = records(home)
++    out, rawf = home / f"{T.date()}.json", home / "raw" / f"{T.date()}.json.gz"
++    if out.exists():
++        rec = recs[-1]
++        print("already recorded; nothing new is written")
++    else:
++        raw = download(T)
++        rec = build(raw, T, dt.datetime.now(UTC), prev)
++        if rec["written_utc"][:10] != rec["monday"]:
++            raise SystemExit("the Monday ended before the record was ready: missed")
++        rawf.parent.mkdir(parents=True, exist_ok=True)
++        rawf.write_bytes(gzip.compress(json.dumps(raw, separators=(",", ":")).encode(), mtime=0))
++        rec["raw_sha256"] = sha(rawf)
++        out.write_text(json.dumps(rec, indent=1) + "\n")
++    if not folder:
++        commit_push([out, rawf, *copied], f"Crypto lab L3 forward record {T.date()} (no capital)")
++    recs, _ = records(home)
++    gone = missed(recs, T.date())
++    print(line(rec))
++    print(f"records: {len(recs)}; missed Mondays: {gone or 'none'}; problems: {rec['problems'] or 'none'}")
++    sys.exit(1 if rec["problems"] else 0)
++
++
++def status():
++    check_lock()
++    recs, _ = records()
++    for r in recs[-5:]:
++        print(line(r))
++    print(f"records: {len(recs)}; missed Mondays: {missed(recs, dt.datetime.now(UTC).date()) or 'none'}")
++
++
++# ------------------------------------------------------------------------------------------------------------- the review
++def reader():
++    import importlib.util
++    spec = importlib.util.spec_from_file_location("l3_read", HERE / "l3_read.py")
++    R = importlib.util.module_from_spec(spec)
++    sys.modules["l3_read"] = R
++    spec.loader.exec_module(R)
++    return R
++
++
++def review_inputs(recs, R):
++    """One row per record but the last, whose fill only closes the book. A missed Monday makes a longer row: same coins, more cash days."""
++    import numpy as np
++    day = [dt.date.fromisoformat(r["monday"]) for r in recs]
++    gap = np.array([(b - a).days / 7 for a, b in zip(day, day[1:])])
++    g = lambda k: np.array([[r["coins"][s][k] for s in PAIRS] for r in recs], float)
++    w, f, P = g("size")[:-1] / 2, g("full")[:-1] / 2, g("fill_price")
++    a = f * np.divide(w.sum(0), f.sum(0))
++    if any(r["bill"] is None for r in recs[:-1]):
++        raise SystemExit("a record has no bill rate: add it by a dated amendment first")
++    x = np.array([r["bill"][1] for r in recs[:-1]]) / 100
++    rf = 365 * x / (360 - 91 * x) * 7 / 365 * gap
++    R.YEAR = 365 / 7 * len(gap) / gap.sum()                             # rows a year, when some rows are longer than a week
++    return w, a, P, rf, gap
++
++
++def review(now=None):
++    import numpy as np
++    now = now or dt.datetime.now(UTC)
++    check_lock()
++    if now.year < FIRST_REVIEW:
++        raise SystemExit(f"the first review is in January {FIRST_REVIEW}; no return is computed before it")
++    out = REP / f"L3_FORWARD_REVIEW_{now.year}.json"
++    if out.exists():
++        raise SystemExit(f"{out.name} exists: one review a year")
++    recs, last = records()
++    R = reader()
++    c = json.loads((REP / "L3_COSTS.json").read_text())
++    live, stress = c["h_L_round_trip_bp"] / 2e4, c["h_R_round_trip_bp"] / 2e4
++    w, a, P, rf, gap = review_inputs(recs, R)
++    res = R.analyse(w, a, P, rf, live, stress, R.boot_index(len(w), R.DRAWS, R.BLOCK, R.SEED))
++    res.pop("verdict")                                                   # a review describes; it has no verdict
++    gone = missed(recs, now.date())
++    hs = [r["coins"][s]["half_spread_bp"] for r in recs for s in PAIRS if r["coins"][s]["half_spread_bp"] is not None]
++    bad = [n for n, x in (("L3", w), ("always-long", a)) if abs(R.ledger(x, P, rf, live) / np.prod(1 + R.weekly_excess(x, P, rf, live)[0] + rf) - 1) > 1e-9]
++    res.update({"first": recs[0]["monday"], "last": recs[-1]["monday"], "weeks": float(gap.sum()), "records": len(recs),
++                "missed_mondays": gone, "L3": R.describe(R.weekly_excess(w, P, rf, live)[0]), "mean_half_spread_bp": float(np.mean(hs)),
++                "last_record_sha256": last, "gate_failures": [f"{n}: ledger disagrees" for n in bad]
++                + ([f"{len(gone)} missed Mondays, over 5%"] if len(gone) > 0.05 * len(expected(now.date())) else [])})
++    out.write_text(json.dumps(res, indent=1) + "\n")
++    commit_push([out], f"Crypto lab L3 forward review {now.year}")
++    print(json.dumps(res, indent=1))
++    sys.exit(1 if res["gate_failures"] else 0)
++
++
++if __name__ == "__main__":
++    ap = argparse.ArgumentParser()
++    g = ap.add_mutually_exclusive_group(required=True)
++    for k in ("record", "status", "review"):
++        g.add_argument(f"--{k}", action="store_true")
++    ap.add_argument("--folder", type=Path)
++    ap.add_argument("--also", metavar="BRANCH:PATH")
++    o = ap.parse_args()
++    record(folder=o.folder and o.folder.resolve(), also=o.also) if o.record else review() if o.review else status()
+diff --git a/research/crypto_lab/l3_read.py b/research/crypto_lab/l3_read.py
+new file mode 100644
+index 00000000..0958f62d
+--- /dev/null
++++ b/research/crypto_lab/l3_read.py
+@@ -0,0 +1,362 @@
++"""Crypto lab L3: the read (reports/research/crypto_lab/PREREG_L3.md).
++
++    python3 -I -W ignore research/crypto_lab/l3_read.py --dry                  simulated prices only; writes L3_READ_DRY.json
++    python3 -I -W ignore research/crypto_lab/l3_read.py --lock "<sign-off>"    writes LOCK_L3.json (owner's words, dated)
++    python3 -I -W ignore research/crypto_lab/l3_read.py --read                 the one read; needs the lock
++
++(with CRYPTO_DATA=/home/user/crypto_data). --dry uses the real calendar, positions and bill rates, but never the real fill prices:
++real_fills() is called by --read alone, after the lock was checked. --read saves, commits and pushes its record first and exits
++non-zero afterwards if the quality gate failed. It refuses to run twice. L3_COMMIT_TRAILER, if set, ends the commit message.
++"""
++import argparse
++import csv
++import datetime as dt
++import hashlib
++import importlib.util
++import json
++import os
++import subprocess
++import sys
++import time
++from concurrent.futures import ProcessPoolExecutor
++from pathlib import Path
++
++import numpy as np
++import pandas as pd
++
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parent.parent
++REP = ROOT / "reports" / "research" / "crypto_lab"
++_s = importlib.util.spec_from_file_location("l3_book", HERE / "l3_book.py")
++BK = importlib.util.module_from_spec(_s)
++sys.modules["l3_book"] = BK
++_s.loader.exec_module(BK)
++LD = BK.LD
++InputDefect = LD.InputDefect
++
++LOCK, OUT, NOTE = REP / "LOCK_L3.json", REP / "L3_READ.json", REP / "L3_READ.md"
++DTB3 = ROOT / "research" / "multiasset" / "data" / "m1_20261215" / "fred" / "DTB3.csv"
++LOCKED_FILES = ["research/crypto_lab/l3_read.py", "research/crypto_lab/l3_book.py", "research/crypto_lab/lab_data.py",
++                "research/crypto_lab/test_l3_read.py", "research/multiasset/data/m1_20261215/fred/DTB3.csv",
++                "reports/research/crypto_news/BINANCE_MANIFEST.json", "reports/research/crypto_lab/L3_COSTS.json",
++                "reports/research/crypto_lab/L3_BOOK.json", "reports/research/crypto_lab/PREREG_L3.md"]
++WEEKS, YEAR, LAG, BLOCK, DRAWS, SEED, Z = 475, 365 / 7, 8, 8, 10_000, 20261230, 1.959963984540054
++
++
++def sha(p):
++    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
++
++
++# ------------------------------------------------------------------------------------------------------------- inputs
++def bill_weekly(mondays, path=DTB3):
++    """Each week's cash return: the last DTB3 rate dated before the Monday, bond-equivalent, times 7/365."""
++    rows = [(r[0], float(r[1])) for r in list(csv.reader(open(path)))[1:] if r[1] not in ("", ".")]
++    days = pd.to_datetime([r[0] for r in rows], utc=True)
++    if not days.is_monotonic_increasing:
++        raise InputDefect("DTB3 dates out of order")
++    i = days.searchsorted(mondays, side="left") - 1
++    if ((mondays - days[i]) > pd.Timedelta("7D")).any():
++        raise InputDefect("DTB3: a Monday without a rate in the week before")
++    x = np.array([rows[j][1] for j in i]) / 100
++    if (x < -0.01).any() or (x > 0.20).any():
++        raise InputDefect("DTB3: rate out of range")
++    return 365 * x / (360 - 91 * x) * 7 / 365
++
++
++def book_inputs(pos):
++    """Target shares of the whole capital: L3's w, and the always-long comparison a with each coin's average equal to L3's."""
++    w = np.stack([pos[s]["size"].to_numpy() * BK.SHARE for s in LD.SYMS], 1)
++    f = np.stack([pos[s]["full"].to_numpy() * BK.SHARE for s in LD.SYMS], 1)
++    return w, f * (w.sum(0) / f.sum(0))
++
++
++def real_fills(candles, mondays):
++    """Fill prices at every Monday and at the final sale, one row more than mondays. Called by --read only."""
++    ix = mondays.append(pd.DatetimeIndex([mondays[-1] + pd.Timedelta("7D")]))
++    out = []
++    for s in LD.SYMS:
++        d = LD.daily(candles[s], ix[0], ix[-1]).reindex(ix)
++        if not d["tradable"].all():
++            raise InputDefect(f"{s}: a Monday without a usable fill")
++        out.append(d["fill"].to_numpy())
++    return np.stack(out, 1)
++
++
++# --------------------------------------------------------------------------------------------------------- accounting
++def weekly_excess(w, P, rf, cost):
++    """Weekly return above cash. w [T, 2]: target shares at each fill; P [T+1, 2]: fill prices; cost: share of the traded amount.
++    Returns the T excess returns and the amount traded (share of capital) at each fill, the final sale included."""
++    R = P[1:] / P[:-1] - 1
++    T = len(w)
++    x, traded = np.empty(T), np.empty(T + 1)
++    held = np.zeros(w.shape[1])                                   # shares of capital just before the trade
++    for t in range(T):
++        traded[t] = np.abs(w[t] - held).sum()
++        cash = 1 - w[t].sum() - cost * traded[t]
++        end = w[t] * (1 + R[t])
++        total = end.sum() + cash * (1 + rf[t])
++        held = end / total
++        if t == T - 1:
++            traded[T] = held.sum()
++            total *= 1 - cost * traded[T]
++        x[t] = total - 1 - rf[t]
++    return x, traded
++
++
++def ledger(w, P, rf, cost):
++    """The same book kept in dollars and coins, written separately: final value of $1 (used by the gate only)."""
++    cash, coins = 1.0, [0.0] * w.shape[1]
++    for t in range(len(w)):
++        value = cash + sum(q * p for q, p in zip(coins, P[t]))
++        for i, p in enumerate(P[t]):
++            buy = w[t, i] * value - coins[i] * p
++            cash -= buy + cost * abs(buy)
++            coins[i] += buy / p
++        cash *= 1 + rf[t]
++    return cash + sum(q * p * (1 - cost) for q, p in zip(coins, P[-1]))
++
++
++# ---------------------------------------------------------------------------------------------------------- inference
++def boot_index(T, draws, block, seed):
++    """Stationary bootstrap (Politis-Romano) indices, draws x T: a new block starts with probability 1/block."""
++    rng = np.random.default_rng(seed)
++    idx = np.empty((draws, T), dtype=np.int64)
++    idx[:, 0] = rng.integers(T, size=draws)
++    for t in range(1, T):
++        new = rng.random(draws) < 1.0 / block
++        idx[:, t] = np.where(new, rng.integers(T, size=draws), (idx[:, t - 1] + 1) % T)
++    return idx
++
++
++def interval(x, idx):
++    """Annual mean and the outer ends of the Newey-West and bootstrap 95% intervals."""
++    x = np.asarray(x, float)
++    T, m = len(x), x.mean()
++    e = x - m
++    v = e @ e / T
++    for j in range(1, LAG + 1):
++        v += 2 * (1 - j / (LAG + 1)) * (e[j:] @ e[:-j]) / T
++    h = Z * np.sqrt(v / T)
++    b = np.quantile(x[idx].mean(axis=1), [0.025, 0.975])
++    return {"mean": m * YEAR, "low": min(m - h, b[0]) * YEAR, "high": max(m + h, b[1]) * YEAR,
++            "newey_west": [(m - h) * YEAR, (m + h) * YEAR], "bootstrap": [b[0] * YEAR, b[1] * YEAR]}
++
++
++def verdict(excess_live, excess_stress, timing_stress):
++    if excess_live["high"] < 0:
++        return "stop"
++    if excess_stress["low"] > 0 and timing_stress["low"] > 0:
++        return "propose"
++    return "measurement only"
++
++
++def describe(x):
++    c = np.cumprod(1 + x)
++    peak = np.maximum.accumulate(np.r_[1.0, c])[1:]
++    sd = x.std(ddof=1) * np.sqrt(YEAR)
++    return {"weeks": len(x), "annual_excess": x.mean() * YEAR, "volatility": sd,
++            "sharpe": x.mean() * YEAR / sd if sd > 0 else None, "worst_drawdown": float((c / peak - 1).min())}
++
++
++def analyse(w, a, P, rf, live, stress, idx, mondays=None):
++    """Everything the read reports. Costs as fractions per side."""
++    if not (np.isfinite(P).all() and (P > 0).all() and len(P) == len(w) + 1 == len(rf) + 1):
++        raise InputDefect("fill prices missing, not positive or not one more than the weeks")
++    xl, tr = weekly_excess(w, P, rf, live)
++    xs, _ = weekly_excess(w, P, rf, stress)
++    al, tra = weekly_excess(a, P, rf, live)
++    as_, _ = weekly_excess(a, P, rf, stress)
++    main = {"excess_live": interval(xl, idx), "excess_stress": interval(xs, idx),
++            "timing_live": interval(xl - al, idx), "timing_stress": interval(xs - as_, idx)}
++    res = {"verdict": verdict(main["excess_live"], main["excess_stress"], main["timing_stress"]), "main": main,
++           "traded_per_year": {"L3": tr.sum() / len(w) * YEAR, "always_long": tra.sum() / len(w) * YEAR}}
++    if mondays is not None:
++        sec = {"L3": describe(xl), "always_long_same_room": describe(al), "timing_difference_live": describe(xl - al)}
++        for i, s in enumerate(LD.SYMS):
++            only = np.zeros_like(w)
++            only[:, i] = w[:, i]
++            sec[f"L3 {s} alone (share of whole capital)"] = describe(weekly_excess(only, P, rf, live)[0])
++        late = np.asarray(mondays >= pd.Timestamp("2019-01-01", tz="UTC"))
++        sec["from_2019"] = {"L3": describe(xl[late]), "timing_difference_live": describe((xl - al)[late])}
++        yr = np.asarray(mondays.year)
++        sec["by_year"] = {str(y): {"weeks": int((yr == y).sum()), "L3_sum_of_excess": float(xl[yr == y].sum()),
++                                   "always_long_sum_of_excess": float(al[yr == y].sum())} for y in np.unique(yr)}
++        res["secondary_no_decision"] = sec
++        res["weekly"] = {"monday": [str(m.date()) for m in mondays], "L3_excess_live": xl.tolist(),
++                         "always_long_excess_live": al.tolist()}
++    return res
++
++
++# ------------------------------------------------------------------------------------------------- dry run: simulation
++SCENARIOS = {"no drift": (0.0, 0.0), "crypto rises, no timing": (0.6, 0.6), "rises only when on": (1.0, 0.0),
++             "falls when on": (-1.2, 0.0)}
++
++
++def simulated_fills(rng, on, vol, drift, rho=0.83, df=4):
++    """Fill prices from random weekly returns: fat tails, the measured past volatility, drift (a year) by on / off."""
++    T = len(on)
++    z = rng.standard_normal((T, 2)) / np.sqrt(rng.chisquare(df, (T, 1)) / df) * np.sqrt((df - 2) / df)
++    z[:, 1] = rho * z[:, 0] + np.sqrt(1 - rho ** 2) * z[:, 1]
++    r = np.where(on, drift[0], drift[1]) / YEAR + z * vol / np.sqrt(YEAR)
++    return np.r_[np.ones((1, 2)), np.cumprod(1 + np.maximum(r, -0.9), axis=0)]
++
++
++def _sim(job):
++    seed, drift, w, a, on, vol, rf, live, stress = job
++    idx = boot_index(len(w), 1000, BLOCK, SEED)
++    rng = np.random.default_rng(seed)
++    out = []
++    for _ in range(100):
++        r = analyse(w, a, simulated_fills(rng, on, vol, drift), rf, live, stress, idx)
++        out.append((r["verdict"], r["main"]["excess_stress"]["low"] > 0, r["main"]["timing_stress"]["low"] > 0))
++    return out
++
++
++def load():
++    costs = json.load(open(REP / "L3_COSTS.json"))
++    if not costs["passed"]:
++        raise InputDefect("cost measurement did not pass")
++    with ProcessPoolExecutor(4) as pool:
++        candles = {s: LD.load(s, pool=pool) for s in LD.SYMS}
++    pos, R = BK.positions(candles)
++    rec = json.load(open(REP / "L3_BOOK.json"))
++    live, stress = costs["h_L_round_trip_bp"] / 2, costs["h_R_round_trip_bp"] / 2
++    now = json.loads(json.dumps(BK.summary(pos, R, live, stress)))
++    diff = [k for k in now if now[k] != rec[k]]
++    if diff:
++        raise InputDefect(f"positions differ from L3_BOOK.json: {diff}")
++    return candles, pos, live / 1e4, stress / 1e4
++
++
++def dry():
++    t0 = time.time()
++    _, pos, live, stress = load()
++    mon = pos[LD.SYMS[0]].index
++    w, a = book_inputs(pos)
++    rf = bill_weekly(mon)
++    on = np.stack([pos[s]["on"].to_numpy() for s in LD.SYMS], 1)
++    vol = np.stack([pos[s]["vol"].to_numpy() for s in LD.SYMS], 1)
++    res = {"note": "simulated prices only; the real fill prices were not used", "weeks": len(mon), "scenarios": {}}
++    jobs = [(1000 * i + b, d, w, a, on, vol, rf, live, stress) for i, d in enumerate(SCENARIOS.values()) for b in range(10)]
++    with ProcessPoolExecutor(4) as pool:
++        got = list(pool.map(_sim, jobs))
++    for i, name in enumerate(SCENARIOS):
++        r = [x for g in got[10 * i:10 * i + 10] for x in g]
++        res["scenarios"][name] = {"runs": len(r), "drift_on_off": SCENARIOS[name], **{
++            v: round(sum(x[0] == v for x in r) / len(r), 3) for v in ("stop", "propose", "measurement only")},
++            "excess condition met": round(sum(x[1] for x in r) / len(r), 3),
++            "timing condition met": round(sum(x[2] for x in r) / len(r), 3)}
++    P = simulated_fills(np.random.default_rng(7), on, vol, (0.6, 0.6))
++    full = analyse(w, a, P, rf, live, stress, boot_index(len(w), DRAWS, BLOCK, SEED), mon)
++    res["gate_on_one_simulated_run"] = gate(full, w, a, P, rf, live, stress)
++    res["code_sha256"], res["seconds"] = sha(__file__), round(time.time() - t0, 1)
++    (REP / "L3_READ_DRY.json").write_text(json.dumps(res, indent=1) + "\n")
++    print(json.dumps(res, indent=1))
++    sys.exit(1 if res["gate_on_one_simulated_run"] else 0)
++
++
++# ------------------------------------------------------------------------------------------------------ lock and read
++def gate(res, w, a, P, rf, live, stress):
++    """Reasons to distrust the record (empty if none). Rule 9: checked after saving."""
++    bad = []
++    if len(w) != WEEKS:
++        bad.append(f"{len(w)} weeks, expected {WEEKS}")
++    for name, x, c in (("L3", w, live), ("always-long", a, live), ("L3 stress", w, stress)):
++        got = np.prod(1 + weekly_excess(x, P, rf, c)[0] + rf)
++        if abs(ledger(x, P, rf, c) / got - 1) > 1e-9:
++            bad.append(f"{name}: the dollar ledger disagrees with the weekly returns")
++    if np.abs(w.mean(0) - a.mean(0)).max() > 1e-12:
++        bad.append("the comparison does not have L3's average position")
++    m = res["main"]
++    if not all(np.isfinite([v["low"], v["mean"], v["high"]]).all() and v["low"] < v["mean"] < v["high"] for v in m.values()):
++        bad.append("an interval is not finite or does not contain its mean")
++    if not (m["excess_stress"]["mean"] < m["excess_live"]["mean"]):
++        bad.append("stress costs do not lower the result")
++    return bad
++
++
++def check_lock(lock_path=LOCK, root=ROOT):
++    if not lock_path.exists():
++        raise SystemExit(f"{lock_path.name} does not exist: the read runs only after the owner's lock")
++    lock = json.loads(lock_path.read_text())
++    if not str(lock.get("owner_signoff", "")).strip():
++        raise SystemExit("the lock has no owner sign-off")
++    bad = [f for f in LOCKED_FILES if lock.get("files", {}).get(f) != sha(root / f)]
++    if bad:
++        raise SystemExit(f"lock mismatch: {bad} changed since the lock. The read does not run.")
++    return lock
++
++
++def git(*a):
++    return subprocess.run(["git", *a], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
++
++
++def write_lock(signoff):
++    if LOCK.exists():
++        raise SystemExit("LOCK_L3.json exists; a lock is not overwritten")
++    if not signoff.strip():
++        raise SystemExit("the owner's sign-off is required")
++    if git("status", "--porcelain", "--", *LOCKED_FILES):
++        raise SystemExit("a file to lock is not committed")
++    LOCK.write_text(json.dumps({"read": "L3, long-flat weekly momentum on BTC and ETH, 2017-09-18 - 2026-10-26 (PREREG_L3.md)",
++                                "locked_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
++                                "locked_at_commit": git("rev-parse", "HEAD"), "owner_signoff": signoff, "counts_in_N": False,
++                                "N": 97, "files": {f: sha(ROOT / f) for f in LOCKED_FILES}}, indent=1) + "\n")
++    print(LOCK.read_text())
++
++
++def commit_push(paths, message):
++    trailer = os.environ.get("L3_COMMIT_TRAILER", "")
++    git("add", *map(str, paths))
++    git("commit", "-q", "-m", message + ("\n\n" + trailer if trailer else ""))
++    branch = git("rev-parse", "--abbrev-ref", "HEAD")
++    for i in range(4):
++        if subprocess.run(["git", "push", "-q", "-u", "origin", branch], cwd=ROOT).returncode == 0:
++            return
++        time.sleep(2 ** (i + 1))
++    raise SystemExit("push failed after 4 tries: the record is committed locally only")
++
++
++def note(res):
++    pc = lambda v: f"{100 * v:+.1f}%"
++    m = res["main"]
++    L = ["# L3: result of the read", "", f"Verdict by the locked rule: **{res['verdict']}**. Quality gate: "
++         f"{'passed' if not res['gate_failures'] else 'FAILED: ' + '; '.join(res['gate_failures'])}.", "",
++         "| a year | mean | 95% interval |", "|---|---|---|"]
++    for k, lab in (("excess_live", "L3 above cash, live cost"), ("excess_stress", "L3 above cash, stress cost"),
++                   ("timing_live", "L3 minus always-long, live cost"), ("timing_stress", "L3 minus always-long, stress cost")):
++        L.append(f"| {lab} | {pc(m[k]['mean'])} | {pc(m[k]['low'])} to {pc(m[k]['high'])} |")
++    return "\n".join(L + ["", "Written by `l3_read.py --read`; all numbers in `L3_READ.json`."]) + "\n"
++
++
++def read():
++    lock = check_lock()
++    if OUT.exists():
++        raise SystemExit("L3_READ.json exists: the read was already run")
++    if git("status", "--porcelain"):
++        raise SystemExit("the working tree is not clean")
++    candles, pos, live, stress = load()
++    mon = pos[LD.SYMS[0]].index
++    w, a = book_inputs(pos)
++    rf = bill_weekly(mon)
++    P = real_fills(candles, mon)
++    res = analyse(w, a, P, rf, live, stress, boot_index(len(w), DRAWS, BLOCK, SEED), mon)
++    res["gate_failures"] = gate(res, w, a, P, rf, live, stress)
++    res["cost_per_side"] = {"live": live, "stress": stress}
++    res["lock_sha256"], res["locked_at_commit"] = sha(LOCK), lock["locked_at_commit"]
++    res["read_utc"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
++    OUT.write_text(json.dumps(res, indent=1) + "\n")
++    NOTE.write_text(note(res))
++    commit_push([OUT, NOTE], f"Crypto lab L3: locked read, verdict {res['verdict']}")
++    print(note(res))
++    sys.exit(1 if res["gate_failures"] else 0)
++
++
++if __name__ == "__main__":
++    ap = argparse.ArgumentParser()
++    g = ap.add_mutually_exclusive_group(required=True)
++    g.add_argument("--dry", action="store_true")
++    g.add_argument("--read", action="store_true")
++    g.add_argument("--lock", metavar="SIGNOFF")
++    o = ap.parse_args()
++    dry() if o.dry else read() if o.read else write_lock(o.lock)
+diff --git a/research/crypto_lab/lab_data.py b/research/crypto_lab/lab_data.py
+new file mode 100644
+index 00000000..49796796
+--- /dev/null
++++ b/research/crypto_lab/lab_data.py
+@@ -0,0 +1,226 @@
++"""Crypto lab, step 2: content contracts for the BTC/ETH spot candles, and the daily prices the lab will use.
++
++    CRYPTO_DATA=/home/user/crypto_data python3 -I -W ignore research/crypto_lab/lab_data.py     # writes LAB_DATA.json
++
++Inputs: Binance spot 1-minute klines, BTCUSDT and ETHUSDT, 2017-08 .. 2026-10 (111 monthly zips each), read from a
++declared month list and pinned by sha256 in reports/research/crypto_news/BINANCE_MANIFEST.json. The folder is never
++listed: it also holds a later month that is not in that manifest.
++
++Columns are Binance's documented order (open time, open, high, low, close, volume, close time, quote volume, trades,
++taker base, taker quote, ignore). Anything outside the contract raises InputDefect; nothing is repaired or guessed.
++
++Daily prices at a decision time T = 00:00 UTC (no return is computed here):
++  * decision price: close of the last bar that traded and had ended by T (open + 60 s <= T). A bar with no trades
++    repeats an older price, so it is never used. Bars that start off the minute (KNOWN_OFFGRID) follow the same
++    rule: one that is still open at T is not used.
++  * fill price: close of the first bar that traded and opened at or after T, so about a minute after the decision.
++  * a day is tradable only if the decision price is at most MAX_LAG_MIN old and the fill opens within MAX_LAG_MIN.
++"""
++import hashlib
++import io
++import json
++import os
++import sys
++import zipfile
++from concurrent.futures import ProcessPoolExecutor
++from pathlib import Path
++
++import numpy as np
++import pandas as pd
++
++HERE = Path(__file__).resolve().parent
++REPO = HERE.parent.parent
++BASE = Path(os.environ.get("CRYPTO_DATA", os.path.expanduser("~/crypto_data"))) / "binance"
++MANIFEST = REPO / "reports" / "research" / "crypto_news" / "BINANCE_MANIFEST.json"
++YAHOO = HERE / "data" / "yahoo_20261228"
++OUT = REPO / "reports" / "research" / "crypto_lab" / "LAB_DATA.json"
++
++SYMS = ("BTCUSDT", "ETHUSDT")
++FIRST, LAST = "2017-08", "2026-10"
++MIN = 60_000                                    # one minute in milliseconds
++US_FROM = "2025-01"                             # Binance stamps spot files in microseconds from this month
++MAX_ZERO_RUN = 120                              # minutes in a row without a trade (longest on file: 93)
++MAX_LAG_MIN = 60
++
++# Minutes absent from the files, by month, as found on 2026-12-28: exchange outages (and the listing in 2017-08).
++# A different count in any month is a defect.
++KNOWN_MISSING = {"2017-08": 23280, "2017-09": 420, "2017-12": 76, "2018-01": 125, "2018-02": 2059, "2018-06": 705,
++                 "2018-07": 457, "2018-10": 210, "2018-11": 420, "2019-03": 360, "2019-05": 600, "2019-06": 61,
++                 "2019-08": 480, "2019-11": 263, "2020-02": 414, "2020-03": 128, "2020-04": 150, "2020-06": 210,
++                 "2020-11": 60, "2020-12": 290, "2021-02": 79, "2021-03": 90, "2021-04": 434, "2021-08": 270,
++                 "2021-09": 120, "2023-03": 80}
++KNOWN_MISSING_ETH = {"2020-12": 291}            # the only month where the two coins differ
++# Bars that start off the minute (after two outages) and bars cut short by an outage: counts by month, both coins.
++KNOWN_OFFGRID = {"2017-12": 20401, "2018-02": 1201}
++KNOWN_CUT = {"2017-09": 1, "2017-12": 3, "2018-01": 1, "2018-02": 3, "2018-07": 1, "2019-06": 1, "2020-02": 1,
++             "2020-03": 1, "2020-12": 1, "2021-02": 1, "2021-04": 1, "2021-08": 1, "2021-12": 1, "2023-03": 1}
++
++
++class InputDefect(Exception):
++    pass
++
++
++def months(first=FIRST, last=LAST):
++    return [str(p) for p in pd.period_range(first, last, freq="M")]
++
++
++def rel(sym, month):
++    return f"spot/monthly/klines/{sym}/1m/{sym}-1m-{month}.zip"
++
++
++def missing_allowed(sym, month):
++    if sym == "ETHUSDT" and month in KNOWN_MISSING_ETH:
++        return KNOWN_MISSING_ETH[month]
++    return KNOWN_MISSING.get(month, 0)
++
++
++def longest_run(x):
++    e = np.flatnonzero(np.diff(np.r_[0, x.astype(int), 0]))
++    return int((e[1::2] - e[::2]).max()) if len(e) else 0
++
++
++def load_hashes():
++    m = json.load(open(MANIFEST))["files"]
++    return {k: v["sha256"] for k, v in m.items() if k.startswith("spot/")}
++
++
++def read_month(sym, month, base, hashes):
++    """One month of one coin through the contract. Returns {"open_ms", "close", "volume"} as arrays."""
++    path = Path(base) / rel(sym, month)
++
++    def need(ok, what):
++        if not ok:
++            raise InputDefect(f"{sym} {month}: {what}")
++
++    need(rel(sym, month) in hashes, "not in the manifest")
++    need(path.exists(), "file missing")
++    blob = path.read_bytes()
++    need(hashlib.sha256(blob).hexdigest() == hashes[rel(sym, month)], "sha256 differs from the manifest")
++    z = zipfile.ZipFile(io.BytesIO(blob))
++    need(z.namelist() == [f"{sym}-1m-{month}.csv"], f"zip members {z.namelist()}")
++    d = pd.read_csv(io.BytesIO(z.read(z.namelist()[0])), header=None)
++    need(d.shape[1] == 12, f"{d.shape[1]} columns, expected 12")
++    need(all(pd.api.types.is_numeric_dtype(d[c]) for c in d), "non-numeric cells")
++    need(not d.isna().any().any(), "blank cells")
++
++    t, end = d[0].to_numpy("int64"), d[6].to_numpy("int64")
++    p = pd.Period(month, "M")
++    unit = 1000 if month >= US_FROM else 1      # microseconds or milliseconds, by date; the month test checks it
++    lo, hi = (int(x.start_time.timestamp() * 1000) * unit for x in (p, p + 1))
++    m = MIN * unit
++    need(((t >= lo) & (t < hi)).all(), "timestamps outside the month (or in the wrong unit)")
++    need((np.diff(t) > 0).all(), "timestamps repeated or out of order")
++    off = int((t % m != 0).sum())
++    need(off == KNOWN_OFFGRID.get(month, 0), f"{off} bars off the minute, known {KNOWN_OFFGRID.get(month, 0)}")
++    cut = int((end != t + m - 1).sum())
++    need(cut == KNOWN_CUT.get(month, 0), f"{cut} bars without a full minute, known {KNOWN_CUT.get(month, 0)}")
++    # One bar on file (2017-09-06 15:59, before an outage) is stamped to 16:00:00.000, 1 ms past its minute.
++    need((end <= t + m).all() and (end[:-1] < t[1:]).all(), "bars overlap")
++    lost, known = p.days_in_month * 1440 - len(t), missing_allowed(sym, month)
++    need(lost == known, f"{lost} minutes missing, known {known}")
++
++    o, h, lw, c, v, q, n = (d[i].to_numpy(float) for i in (1, 2, 3, 4, 5, 7, 8))
++    need((lw > 0).all(), "a price is zero or negative")
++    need(((lw <= np.minimum(o, c)) & (h >= np.maximum(o, c))).all(), "open or close outside the bar's range")
++    need(((v >= 0) & (q >= 0)).all(), "negative volume")
++    need(((v == 0) == (n == 0)).all(), "volume and trade count disagree")
++    need((h[v == 0] == lw[v == 0]).all(), "price moved in a bar without trades")
++    tr = v > 0
++    vwap = q[tr] / v[tr]
++    need(((vwap >= lw[tr] * (1 - 1e-4)) & (vwap <= h[tr] * (1 + 1e-4))).all(), "average price outside the bar's range")
++    run = longest_run(~tr)
++    need(run <= MAX_ZERO_RUN, f"{run} minutes in a row without a trade")
++    return {"open_ms": t // unit, "close": c, "volume": v}
++
++
++def _job(a):
++    return read_month(*a)
++
++
++def load(sym, first=FIRST, last=LAST, base=None, hashes=None, pool=None):
++    if sym not in SYMS:
++        raise InputDefect(f"{sym}: not one of the lab's coins")
++    base = BASE if base is None else base
++    hashes = load_hashes() if hashes is None else hashes
++    parts = list((pool.map if pool else map)(_job, [(sym, m, base, hashes) for m in months(first, last)]))
++    return {k: np.concatenate([p[k] for p in parts]) for k in ("open_ms", "close", "volume")}
++
++
++def daily(k, first_day, last_day):
++    """Decision and fill prices at each 00:00 UTC from first_day to last_day (see the module text)."""
++    days = pd.date_range(first_day, last_day, freq="D", tz="UTC")
++    T = np.array([int(x.timestamp()) * 1000 for x in days], dtype="int64")
++    tr = k["volume"] > 0
++    t, c = k["open_ms"][tr], k["close"][tr]
++    i = np.searchsorted(t + MIN, T, side="right") - 1        # last traded bar that had ended by T
++    j = np.searchsorted(t, T, side="left")                   # first traded bar opened at or after T
++    if i.min() < 0 or j.max() >= len(t):
++        raise InputDefect(f"daily prices {first_day} .. {last_day}: outside the candles")
++    age, wait = (T - (t[i] + MIN)) / MIN, (t[j] - T) / MIN
++    return pd.DataFrame({"decision": c[i], "fill": c[j], "age_min": age, "wait_min": wait,
++                         "tradable": (age <= MAX_LAG_MIN) & (wait <= MAX_LAG_MIN)}, index=days)
++
++
++def yahoo(sym):
++    """Yahoo's daily close (its date's last price), indexed by the 00:00 UTC that ends the date. Cross-check only."""
++    want = {"BTCUSDT": "BTC-USD", "ETHUSDT": "ETH-USD"}[sym]
++    r = json.load(open(YAHOO / f"{want}.json"))["chart"]["result"][0]
++    m = r["meta"]
++    if (m["symbol"], m["currency"], m["instrumentType"], m["dataGranularity"]) != (want, "USD", "CRYPTOCURRENCY", "1d"):
++        raise InputDefect(f"Yahoo file for {want}: {m['symbol']} {m['currency']} {m['instrumentType']}")
++    ix = pd.to_datetime(r["timestamp"], unit="s", utc=True) + pd.Timedelta("1D")
++    return pd.Series(r["indicators"]["quote"][0]["close"], index=ix, dtype=float).dropna()
++
++
++def cross_check(sym, day, y):
++    """Binance decision prices against Yahoo's closes: another source, in USD rather than USDT."""
++    both = day.index.intersection(y.index)
++    if len(both) < 0.9 * len(day):
++        raise InputDefect(f"{sym}: Yahoo covers only {len(both)} of {len(day)} days")
++    gap = (day.loc[both, "decision"] / y.loc[both] - 1).abs()
++    if gap.median() > 0.005 or (gap > 0.03).mean() > 0.02:
++        raise InputDefect(f"{sym}: prices disagree with Yahoo (median {gap.median():.2%}, "
++                          f"over 3% on {(gap > 0.03).mean():.1%} of days)")
++    return gap
++
++
++def main():
++    res, fails = {"coins": {}}, []
++    hashes = load_hashes()
++    with ProcessPoolExecutor(4) as pool:
++        for sym in SYMS:
++            try:
++                k = load(sym, hashes=hashes, pool=pool)
++                day = daily(k, "2017-08-18", "2026-10-31")
++                gap = cross_check(sym, day, yahoo(sym))
++            except InputDefect as e:
++                fails.append(str(e))
++                continue
++            l1 = day["2022-01-01":"2024-12-31"]
++            mon = day[day.index.dayofweek == 0]
++            big = gap[gap > 0.03]
++            res["coins"][sym] = {
++                "files": len(months()), "bars": len(k["open_ms"]),
++                "minutes_missing": sum(missing_allowed(sym, m) for m in months()),
++                "bars_without_trades": int((k["volume"] == 0).sum()),
++                "days": len(day), "days_not_tradable": [str(x.date()) for x in day.index[~day["tradable"]]],
++                "L1_2022_2024": {"days": len(l1), "not_tradable": int((~l1["tradable"]).sum()),
++                                 "max_age_min": float(l1["age_min"].max()), "max_wait_min": float(l1["wait_min"].max())},
++                "mondays": {"count": len(mon), "first": str(mon.index[0].date()), "last": str(mon.index[-1].date()),
++                            "not_tradable": int((~mon["tradable"]).sum()),
++                            "max_age_min": round(float(mon["age_min"].max()), 2),
++                            "max_wait_min": round(float(mon["wait_min"].max()), 2)},
++                "yahoo": {"days": len(gap), "median_gap": round(float(gap.median()), 5), "days_over_3pct": len(big),
++                          "by_year_over_3pct": {str(a): int(b) for a, b in big.groupby(big.index.year).size().items()},
++                          "largest": {str(a.date()): round(float(b), 4) for a, b in gap.nlargest(5).items()},
++                          "largest_2022_2024": round(float(gap["2022":"2024"].max()), 5)}}
++    res["yahoo_sha256"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(YAHOO.glob("*.json"))}
++    res["code_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
++    res["failures"], res["passed"] = fails, not fails
++    OUT.write_text(json.dumps(res, indent=1) + "\n")
++    print(json.dumps(res, indent=1))
++    sys.exit(1 if fails else 0)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/research/crypto_lab/test_l3_forward.py b/research/crypto_lab/test_l3_forward.py
+new file mode 100644
+index 00000000..d12b9e64
+--- /dev/null
++++ b/research/crypto_lab/test_l3_forward.py
+@@ -0,0 +1,552 @@
++"""Tests for l3_forward.py on made-up prices, with code mutations (CLAUDE.md rule 12). No network, no real return.
++
++    python3 -I -W ignore research/crypto_lab/test_l3_forward.py
++"""
++import copy
++import datetime as dt
++import gzip
++import json
++import math
++import subprocess
++import sys
++import tempfile
++import time
++import types
++from concurrent.futures import ProcessPoolExecutor
++from pathlib import Path
++
++import numpy as np
++import pandas as pd
++
++HERE = Path(__file__).resolve().parent
++SRC = (HERE / "l3_forward.py").read_text()
++T = dt.datetime(2027, 1, 4, tzinfo=dt.timezone.utc)
++H = dt.timedelta(hours=1)
++Z = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ")
++DT = "observation_date,DTB3\n2026-12-29,4.33\n2026-12-30,4.32\n2027-01-01,\n2027-01-04,9.99\n"
++
++
++def module(src):
++    m = types.ModuleType("l3_forward_under_test")
++    m.__file__ = str(HERE / "l3_forward.py")
++    exec(compile(src, "l3_forward", "exec"), m.__dict__)
++    return m
++
++
++def raises(want, f, *a, exc=Exception, **k):
++    try:
++        f(*a, **k)
++    except (exc, SystemExit) as e:
++        assert want in str(e), f"stopped for another reason: {e}"
++        return
++    raise AssertionError(f"did not stop with '{want}'")
++
++
++def hours(seed=0, drift=0.0, T=T):
++    g = np.random.default_rng(seed)
++    p = 50000 * np.exp(np.cumsum(g.normal(drift, .005, 721)))
++    return [[Z(T - H * (721 - i)), float(p[i])] for i in range(721)]
++
++
++def raw(seed=0, T=T, bills=DT):
++    q = [[Z(T - H / 4), 99.0, 101.0], [Z(T + dt.timedelta(seconds=30))[:-1] + ".5Z", 99.5, 100.5]]
++    return {**{s: {"hour": hours(seed + i, (-1) ** (i + seed // 3) * .0005, T), "minute": [[Z(T), 100.0 + seed + i, 0], [Z(T + H / 60), 777.0, 3]],
++                   "quotes": q} for i, s in enumerate(("BTCUSDT", "ETHUSDT"))}, "DTB3": bills}
++
++
++def t_position_by_hand(F):
++    h = hours(3)
++    p = [c for _, c in h]
++    r = F.position(h, T)
++    v = math.sqrt(sum(math.log(b / a) ** 2 for a, b in zip(p, p[1:])) * 365 * 24 / 720)
++    assert abs(r["vol"] - v) < 1e-12 and r["decision_price"] == p[-1] and r["price_28d_earlier"] == p[720 - 672]
++    assert r["on"] == (p[-1] > p[48]) and abs(r["full"] - .2 / v) < 1e-12 and r["size"] == (r["full"] if r["on"] else 0)
++    up, down = F.position(hours(1, .001), T), F.position(hours(1, -.001), T)
++    assert up["on"] and up["size"] == up["full"] > 0 and not down["on"] and down["size"] == 0 < down["full"]
++    flat = [[t, 100 + .01 * (i % 2)] for i, (t, _) in enumerate(h)]
++    assert F.position(flat, T)["full"] == 1.0
++
++
++def t_same_as_locked_book(F):
++    """The locked l3_book on minute candles and this recorder on their hourly closes agree."""
++    import importlib.util
++    s = importlib.util.spec_from_file_location("l3_book", HERE / "l3_book.py")
++    B = importlib.util.module_from_spec(s)
++    s.loader.exec_module(B)
++    n = 50 * 1440
++    t0 = int((T - dt.timedelta(days=49)).timestamp()) * 1000
++    g = np.random.default_rng(6)
++    k = {x: {"open_ms": t0 + 60000 * np.arange(n), "close": 100 * np.exp(np.cumsum(g.normal(0, .0006, n))), "volume": np.ones(n)}
++         for x in B.LD.SYMS}
++    for M in (T - dt.timedelta(days=14), T):
++        pos, _ = B.positions(k, str(M.date()), str(M.date()))
++        for x in B.LD.SYMS:
++            i = (int(M.timestamp()) * 1000 - t0) // 60000
++            bars = [[Z(M - H * (721 - j)), float(k[x]["close"][i - 60 * (720 - j) - 1])] for j in range(721)]
++            a, b = F.position(bars, M), pos[x].iloc[0]
++            assert a["on"] == b["on"] and abs(a["vol"] / b["vol"] - 1) < 1e-12 and abs(a["size"] - b["size"]) < 1e-12
++
++
++def t_bad_hours(F):
++    h = hours(3)
++    raises("after the decision", F.position, h + [[Z(T), 1.0]], T)
++    raises("twice", F.position, h + [h[5]], T)
++    raises("without a price", F.position, [[h[0][0], 0.0]] + h[1:], T)
++    raises("without a price", F.position, [[h[0][0], None]] + h[1:], T)
++    raises("off the hour", F.position, [[h[0][0].replace("00:00Z", "30:00Z"), 5.0]] + h[1:], T)
++    raises("of the hours", F.position, h[:300] + h[380:], T)
++    raises("last two hours", F.position, h[:-2], T)
++    raises("28 days before", F.position, h[:47] + h[49:], T)
++    raises("hourly move", F.position, h[:400] + [[t, c * 2] for t, c in h[400:]], T)
++    r = F.position(h[:400] + h[403:], T)                                   # a small hole carries the last price
++    p = [c for _, c in h]
++    p[400:403] = [p[399]] * 3
++    assert abs(r["vol"] - math.sqrt(sum(math.log(b / a) ** 2 for a, b in zip(p, p[1:])) * 365 * 24 / 720)) < 1e-12 and r["fresh_hours"] < 1
++    assert F.position(h[:-1], T)["decision_price"] == h[-2][1]
++
++
++def t_fill(F):
++    assert F.fill([[Z(T), 5.0, 0], [Z(T + H / 60), 6.0, 1]], T)["fill_price"] == 5.0
++    raises("no minute bar", F.fill, [], T)
++    raises("no minute bar", F.fill, [[Z(T - H / 60), 5.0, 0]], T)
++    raises("no minute bar", F.fill, [[Z(T + 2 * H), 5.0, 0]], T)
++
++
++def t_spread(F):
++    q = raw()["BTCUSDT"]["quotes"]
++    assert abs(F.half_spread(q, T) - round((100 * 30.5 + 50 * 89.5) / 120, 3)) < 1e-9
++    assert F.half_spread(q[1:], T) == 50.0 and F.half_spread([], T) is None and F.half_spread("failed: x", T) is None
++    assert F.half_spread([[Z(T + dt.timedelta(seconds=70)), 99.0, 101.0]], T) is None
++    assert F.half_spread([[Z(T), 101.0, 99.0]], T) is None
++
++
++def t_bill(F):
++    assert F.bill(DT, T) == ["2026-12-30", 4.32]
++    assert F.bill(DT.replace("2026-12-30,4.32", "2026-12-30,."), T) == ["2026-12-29", 4.33]
++    assert F.bill(DT, T + dt.timedelta(days=-3)) == ["2026-12-30", 4.32]
++    old = "observation_date,DTB3\n2026-12-22,4.0\n"
++    assert F.bill(old, T) is None and F.bill("<html>", T) is None and F.bill("failed: x", T) is None
++    assert F.bill(DT.replace("4.32", "432"), T) is None and F.bill(DT.replace("DTB3", "DTB6"), T) is None
++
++
++def t_build(F):
++    r = F.build(raw(), T, T + H, "abc")
++    b, e = r["coins"]["BTCUSDT"], r["coins"]["ETHUSDT"]
++    assert b["on"] and not e["on"] and r["target_share_of_capital"] == {"BTCUSDT": b["size"] / 2, "ETHUSDT": 0.0}
++    assert r["problems"] == [] and r["capital"] == 0 and r["previous_record_sha256"] == "abc" and b["fill_price"] == 100.0
++    q = raw(bills="failed: timeout")
++    q["ETHUSDT"]["quotes"] = []
++    assert F.build(q, T, T + H, None)["problems"] == ["no usable bill rate", "ETHUSDT: no usable quotes"]
++
++
++class Lab:
++    """A temporary folder in place of the repository, with the network, git and lock replaced."""
++
++    def __init__(self, F):
++        self.F, self.t = F, tempfile.TemporaryDirectory()
++        d = Path(self.t.name)
++        self.log, self.keep = [], {k: getattr(F, k) for k in ("DIR", "REP", "download", "commit_push", "check_lock", "records", "dt", "reader")}
++        F.DIR, F.REP = d / "fw", d
++        F.DIR.mkdir()
++        F.records = lambda folder=None: self.keep["records"](folder or F.DIR)
++        F.check_lock = lambda *a: self.log.append("lock")
++        F.commit_push = lambda p, m: self.log.append(("push", [Path(x).exists() for x in p]))
++        self.raw = {}
++
++        def down(T):
++            self.log.append("download")
++            return self.raw.get(T) or raw(T.day, T, bills(T))
++        F.download = down
++
++    def clock(self, now):
++        real = dt.datetime
++
++        class D(real):
++            @classmethod
++            def now(cls, tz=None):
++                return now
++        self.F.dt = types.SimpleNamespace(datetime=D, date=dt.date, timedelta=dt.timedelta, timezone=dt.timezone)
++
++    def run(self, now, want=0):
++        self.clock(now)
++        try:
++            self.F.record(now)
++        except SystemExit as e:
++            assert e.code == want, e.code
++        finally:
++            self.F.dt = dt
++
++    def close(self):
++        for k, v in self.keep.items():
++            setattr(self.F, k, v)
++        self.t.cleanup()
++
++
++def bills(T):
++    return f"observation_date,DTB3\n{(T - 3 * 24 * H).date()},{4 + T.day / 100}\n"
++
++
++def t_record_once(F):
++    L = Lab(F)
++    try:
++        L.run(T + H)
++        f = F.DIR / "2027-01-04.json"
++        first = f.read_bytes()
++        assert L.log == ["lock", "download", ("push", [True, True])]
++        raw_ = json.loads(gzip.decompress((F.DIR / "raw" / "2027-01-04.json.gz").read_bytes()))
++        r = json.loads(first)
++        assert raw_ == raw(4, T, bills(T)) and r["raw_sha256"] == F.sha(F.DIR / "raw" / "2027-01-04.json.gz") and r["previous_record_sha256"] is None
++        L.run(T + 2 * H)                                                    # a second run only pushes again
++        assert f.read_bytes() == first and L.log[3:] == ["lock", ("push", [True, True])]
++        U = T + dt.timedelta(days=7)
++        L.raw[U] = {**raw(5, U), "DTB3": "failed: x"}
++        L.run(U + H, want=1)                                                # a missing rate: saved and pushed, then exit 1
++        assert L.log[-1] == ("push", [True, True]) and json.loads((F.DIR / "2027-01-11.json").read_text())["previous_record_sha256"] == F.sha(f)
++        V = U + dt.timedelta(days=7)
++        L.raw[V] = copy.deepcopy(raw(6, V))
++        L.raw[V]["BTCUSDT"]["hour"] = []
++        L.clock(V + H)
++        raises("", F.record, V + H)                                         # no prices: nothing is written
++        F.dt = dt
++        assert not (F.DIR / "2027-01-18.json").exists()
++    finally:
++        L.close()
++
++
++def t_when_allowed(F):
++    L = Lab(F)
++    try:
++        for now in (T - dt.timedelta(days=7) + H, T + dt.timedelta(minutes=5), T + dt.timedelta(days=1, hours=1), T - H):
++            raises("only on a Monday", F.record, now)
++        assert "download" not in L.log
++        L.clock(T + 25 * H)                                                 # the clock passes midnight during the download
++        raises("missed", F.record, T + 23.9 * H)
++        F.dt = dt
++        assert not list(F.DIR.glob("*.json"))
++    finally:
++        L.close()
++
++
++def t_chain(F):
++    L = Lab(F)
++    try:
++        for i in range(3):
++            L.run(T + dt.timedelta(days=7 * i) + H)
++        recs, _ = F.records()
++        assert [r["monday"] for r in recs] == ["2027-01-04", "2027-01-11", "2027-01-18"]
++        day = T.date() + dt.timedelta(days=28)
++        assert F.missed(recs, day) == ["2027-01-25"] and F.missed(recs, day + dt.timedelta(days=1))[-1] == "2027-02-01"
++        f = F.DIR / "2027-01-11.json"
++        old = f.read_text()
++        f.write_text(old.replace('"capital": 0', '"capital": 1'))
++        raises("chain", F.records)
++        f.write_text(old)
++        f.unlink()
++        raises("chain", F.records)
++        f.write_text(old)
++        g = F.DIR / "2027-01-18.json"
++        g.write_text(g.read_text().replace('"written_utc": "2027-01-18', '"written_utc": "2027-01-20'))
++        raises("own Monday", F.records)
++    finally:
++        L.close()
++
++
++def t_lock(F):
++    with tempfile.TemporaryDirectory() as t:
++        root, lock = Path(t), Path(t) / "L.json"
++        raises("missing", F.check_lock, lock, root)
++        for f in F.LOCKED_FILES:
++            (root / f).parent.mkdir(parents=True, exist_ok=True)
++            (root / f).write_text(f)
++        d = {"owner": "yes", "files": {f: F.sha(root / f) for f in F.LOCKED_FILES}}
++        lock.write_text(json.dumps(d))
++        F.check_lock(lock, root)
++        for f in F.LOCKED_FILES:
++            (root / f).write_text("x")
++            raises("changed since", F.check_lock, lock, root)
++            (root / f).write_text(f)
++        lock.write_text(json.dumps({**d, "owner": ""}))
++        raises("changed since", F.check_lock, lock, root)
++    assert {"l3_forward.py", "l3_read.py", "PREREG_L3_FORWARD.md"} <= {Path(f).name for f in F.LOCKED_FILES}
++
++
++def sh(d, *a):
++    return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", *a], cwd=d, check=True, capture_output=True, text=True).stdout.strip()
++
++
++class Two:
++    """A real bare repository with two homes: branch `work` (folder fw) and branch `rd` (folder r/l3)."""
++
++    def __init__(self, F):
++        self.F, self.t, self.keep = F, tempfile.TemporaryDirectory(), F.ROOT
++        d = Path(self.t.name)
++        self.bare, self.a = d / "o.git", d / "a"
++        sh(d, "init", "-q", "--bare", "-b", "main", str(self.bare))
++        sh(d, "clone", "-q", str(self.bare), str(self.a))
++        sh(self.a, "checkout", "-q", "-b", "main")
++        (self.a / "x").write_text("x")
++        sh(self.a, "add", "x"); sh(self.a, "commit", "-q", "-m", "x"); sh(self.a, "push", "-q", "origin", "main")
++        F.ROOT = self.a
++
++    def put(self, branch, files):
++        sh(self.a, "checkout", "-q", "-B", branch)
++        for f, b in files.items():
++            (self.a / f).parent.mkdir(parents=True, exist_ok=True)
++            (self.a / f).write_bytes(b)
++            sh(self.a, "add", f)
++        sh(self.a, "commit", "-q", "-m", "r"); sh(self.a, "push", "-q", "-f", "origin", branch); sh(self.a, "checkout", "-q", "main")
++
++    def close(self):
++        self.F.ROOT = self.keep
++        self.t.cleanup()
++
++
++def t_other_place(F):
++    W = Two(F)
++    try:
++        home = W.a / "home"
++        assert F.other_place("rd:r/l3", home) == []                         # no such branch yet
++        gz = bytes(range(256))
++        W.put("rd", {"r/l3/2027-01-04.json": b"{}\n\n", "r/l3/raw/2027-01-04.json.gz": gz, "r/l3b/other.json": b"no", "r/spx.json": b"no"})
++        new = F.other_place("rd:r/l3", home)
++        assert sorted(str(f.relative_to(home)) for f in new) == ["2027-01-04.json", "raw/2027-01-04.json.gz"]
++        assert (home / "raw/2027-01-04.json.gz").read_bytes() == gz and (home / "2027-01-04.json").read_bytes() == b"{}\n\n"
++        assert F.other_place("rd:r/l3", home) == []                         # nothing new the second time
++        (home / "2027-01-04.json").write_text("mine")
++        raises("two different versions", F.other_place, "rd:r/l3", home)
++        assert (home / "2027-01-04.json").read_text() == "mine"
++        sh(W.a, "remote", "set-url", "origin", str(W.bare) + "-gone")
++        raises("cannot reach", F.other_place, "rd:r/l3", home)
++    finally:
++        W.close()
++
++
++def t_never_on_main(F):
++    W = Two(F)
++    try:
++        f = W.a / "new.json"
++        f.write_text("{}")
++        before = sh(W.bare, "rev-parse", "main")
++        raises("not on a research branch", F.commit_push, [f], "m")
++        sh(W.a, "checkout", "-q", "--detach")
++        raises("not on a research branch", F.commit_push, [f], "m")
++        assert sh(W.bare, "rev-parse", "main") == before and sh(W.a, "rev-parse", "main") == before
++    finally:
++        W.close()
++
++
++def t_folder_and_handover(F):
++    """Monday 1 by the cloud, 2 by the Mac, 3 by the cloud again: one chain in both places, nothing written twice."""
++    L = Lab(F)
++    try:
++        d = Path(L.t.name)
++        mac, cloud = d / "mac", F.DIR
++        mac.mkdir()
++
++        def other(spec, folder):
++            src, new = {"rd:l3": mac, "work:fw": cloud}[spec], []
++            for f in (x for x in src.rglob("*") if x.is_file()):
++                g = folder / f.relative_to(src)
++                if not g.exists():
++                    g.parent.mkdir(parents=True, exist_ok=True)
++                    g.write_bytes(f.read_bytes())
++                    new.append(g)
++            return new
++        keep, F.other_place = F.other_place, other
++        try:
++            weeks = [T + dt.timedelta(days=7 * i) for i in range(3)]
++            def go(now, **k):
++                L.clock(now)
++                try:
++                    F.record(now, **k)
++                except SystemExit as e:
++                    assert e.code == 0, e.code
++                finally:
++                    F.dt = dt
++            go(weeks[0] + H, also="rd:l3")
++            pushes = [x for x in L.log if x[0] == "push"]
++            go(weeks[1] + H, folder=mac, also="work:fw")                    # the Mac: no git of its own
++            assert [x for x in L.log if x[0] == "push"] == pushes and (mac / "2027-01-04.json").exists()
++            n = L.log.count("download")
++            go(weeks[1] + 5 * H, also="rd:l3")                              # the cloud only mirrors, and pushes the copy
++            assert L.log.count("download") == n and L.log[-1][0] == "push" and len(L.log[-1][1]) == 4 and all(L.log[-1][1])
++            go(weeks[2] + 5 * H, also="rd:l3")
++            go(weeks[2] + 9 * H, folder=mac, also="work:fw")                # the Mac wakes up late
++            assert L.log.count("download") == n + 1
++            a, b = L.keep["records"](mac), L.keep["records"](cloud)
++            assert a == b and len(a[0]) == 3
++        finally:
++            F.other_place = keep
++    finally:
++        L.close()
++
++
++def t_review_booking(F):
++    """With a missed Monday the coins are held: the book equals a dollar ledger that skips that week's trade."""
++    L = Lab(F)
++    try:
++        for i in (0, 1, 3, 4):
++            M = T + dt.timedelta(days=7 * i)
++            L.raw[M] = {**raw(i, M, bills(M))}
++            L.run(M + H)
++        recs, _ = F.records()
++        R = F.reader()
++        w, a, P, rf, gap = F.review_inputs(recs, R)
++        assert gap.tolist() == [1, 2, 1] and len(P) == 4 and abs(R.YEAR - 365 / 7 * 3 / 4) < 1e-12
++        assert np.allclose(P[:, 0], [100, 101, 103, 104]) and np.allclose(w[:, 0], [r["coins"]["BTCUSDT"]["size"] / 2 for r in recs[:3]])
++        assert np.allclose(w.mean(0), a.mean(0)) and a[:, 0].min() > 0
++        x = (4 + 11 / 100) / 100
++        assert abs(rf[1] - 2 * 365 * x / (360 - 91 * x) * 7 / 365) < 1e-15
++        xs, _ = R.weekly_excess(w, P, rf, .003)
++        assert abs(R.ledger(w, P, rf, .003) / np.prod(1 + xs + rf) - 1) < 1e-12
++        recs[1]["bill"] = None
++        raises("no bill rate", F.review_inputs, recs, R)
++    finally:
++        L.close()
++
++
++def t_review_when(F):
++    L = Lab(F)
++    try:
++        F.reader = lambda: L.log.append("reader")
++        raises("first review", F.review, dt.datetime(2027, 12, 31, tzinfo=dt.timezone.utc))
++        (F.REP / "L3_FORWARD_REVIEW_2028.json").write_text("{}")
++        raises("one review a year", F.review, dt.datetime(2028, 1, 5, tzinfo=dt.timezone.utc))
++        assert "reader" not in L.log
++    finally:
++        L.close()
++
++
++def t_review_whole(F):
++    """A full made-up year with one missed Monday: the record is written and pushed, describes, and gives no verdict."""
++    L = Lab(F)
++    try:
++        for i in range(53):
++            M = T + dt.timedelta(days=7 * i)
++            if i != 20:
++                L.raw[M] = raw(i % 9, M, bills(M))
++                L.run(M + H)
++        (F.REP / "L3_COSTS.json").write_text((HERE.parent.parent / "reports/research/crypto_lab/L3_COSTS.json").read_text())
++        try:
++            F.review(dt.datetime(2028, 1, 4, tzinfo=dt.timezone.utc))
++        except SystemExit as e:
++            assert e.code == 0, e.code
++        r = json.loads((F.REP / "L3_FORWARD_REVIEW_2028.json").read_text())
++        assert "verdict" not in r and r["weeks"] == 52 and r["records"] == 52 and r["missed_mondays"] == ["2027-05-24"]
++        assert r["gate_failures"] == [] and L.log[-1] == ("push", [True]) and r["main"]["timing_stress"]["low"] < r["main"]["timing_stress"]["high"]
++    finally:
++        L.close()
++
++
++def t_no_return_shown_weekly(F):
++    """Nothing the weekly run prints or stores compares a price with the week before."""
++    r = F.build(raw(), T, T + H, None)
++    assert set(r) == {"monday", "written_utc", "capital", "source", "coins", "bill", "previous_record_sha256",
++                      "target_share_of_capital", "problems"}
++    assert set(r["coins"]["BTCUSDT"]) == {"decision_price", "price_28d_earlier", "on", "vol", "full", "size", "fresh_hours", "fill_price",
++                                          "fill_bar", "half_spread_bp"}
++    assert F.line(r).count("%") == 2 and "on," in F.line(r) and "off, 0.0%" in F.line(r)
++
++
++TESTS = [v for k, v in list(globals().items()) if k.startswith("t_")]
++MUTATIONS = [
++    ("signal reversed", '"on": now > old', '"on": now < old'),
++    ("size when off", '"size": full if now > old else 0.0', '"size": full'),
++    ("27 days back", "28 * 24, 0.20", "27 * 24, 0.20"),
++    ("29-day volatility", "= 720, ", "= 696, "),
++    ("target 25%", "28 * 24, 0.20", "28 * 24, 0.25"),
++    ("no cap", "min(CAP, TARGET / vol)", "TARGET / vol"),
++    ("252 days a year", "* 365 * 24 / VOL_H", "* 252 * 24 / VOL_H"),
++    ("bar start as its end", "e = when(t) + H", "e = when(t)"),
++    ("look ahead allowed", "if e > T:", "if False:"),
++    ("double bars allowed", "or e in close or", "or"),
++    ("coverage unchecked", "if fresh < MIN_FRESH", "if False"),
++    ("stale decision price", "if T not in close and T - H not in close", "if False"),
++    ("stale 28-day price", "if then not in close and then - H not in close", "if False"),
++    ("jumps allowed", "if max(map(abs, r)) > MAX_JUMP", "if False"),
++    ("second minute bar", '{"fill_price": float(minute[0][1])', '{"fill_price": float(minute[-1][1])'),
++    ("late fill allowed", "T <= when(minute[0][0]) <= T + dt.timedelta(minutes=MAX_FILL_MIN)", "T <= when(minute[0][0])"),
++    ("early fill allowed", "not T <= when(minute[0][0]) <=", "not when(minute[0][0]) <="),
++    ("whole spread", "(a - b) / (a + b) * 1e4", "2 * (a - b) / (a + b) * 1e4"),
++    ("spread not weighted", "(a - b) / (a + b) * 1e4 * (t1 - t0), dur + t1 - t0", "(a - b) / (a + b) * 1e4 * 60, dur + 60"),
++    ("crossed quotes", "if b > 0 and a >= b and t1 > t0", "if b > 0 and t1 > t0"),
++    ("Monday's own rate", "d < str(T.date())]", "d <= str(T.date())]"),
++    ("old rate allowed", "(T.date() - dt.date.fromisoformat(ok[-1][0])).days > BILL_MAX_AGE", "False"),
++    ("rate range unchecked", "or not -1 < ok[-1][1] < 20", ""),
++    ("wrong series accepted", 'if not rows or rows[0] != ["observation_date", "DTB3"]', "if not rows"),
++    ("whole capital per coin", 'c["size"] / 2 for s, c', 'c["size"] for s, c'),
++    ("missing rate not reported", 'bad = [] if rec["bill"] else ["no usable bill rate"]', "bad = []"),
++    ("missing quotes not reported", 'if c["half_spread_bp"] is None]', "if False]"),
++    ("any day", "if T.weekday() or T.date() < FIRST", "if T.date() < FIRST"),
++    ("before the start", "or T.date() < FIRST or", "or"),
++    ("too early", " or now < T + dt.timedelta(minutes=READY_MIN)", ""),
++    ("written after midnight", 'if rec["written_utc"][:10] != rec["monday"]', "if False"),
++    ("overwrites", "if out.exists():\n        rec = recs[-1]", "if False:\n        rec = recs[-1]"),
++    ("no chain", "rec = build(raw, T, dt.datetime.now(UTC), prev)", "rec = build(raw, T, dt.datetime.now(UTC), None)"),
++    ("chain unchecked", 'or r["previous_record_sha256"] != prev', ""),
++    ("date unchecked", 'or r["written_utc"][:10] != f.stem', ""),
++    ("problems exit 0", 'sys.exit(1 if rec["problems"] else 0)', "sys.exit(0)"),
++    ("exit before the push", "        commit_push([out, rawf", '        if rec["problems"]:\n            sys.exit(1)\n        commit_push([out, rawf'),
++    ("lock unchecked", "    check_lock()\n    T = now", "    T = now"),
++    ("changed files accepted", 'if d["files"].get(f) != sha(root / f)]', "if False]"),
++    ("owner not needed", 'or not d.get("owner")', ""),
++    ("missed Mondays hidden", "if str(d) not in have and d < today", "if False"),
++    ("missed week's cash lost", "* 7 / 365 * gap", "* 7 / 365"),
++    ("rows counted as weeks", "365 / 7 * len(gap) / gap.sum()", "365 / 7"),
++    ("comparison not scaled", "a = f * np.divide(w.sum(0), f.sum(0))", "a = f"),
++    ("review of whole coins", 'g("size")[:-1] / 2', 'g("size")[:-1]'),
++    ("missing rate booked", 'if any(r["bill"] is None for r in recs[:-1])', "if False"),
++    ("early review", "if now.year < FIRST_REVIEW", "if False"),
++    ("second review", '    if out.exists():\n        raise SystemExit(f"{out.name}', '    if False:\n        raise SystemExit(f"{out.name}'),
++    ("unreachable taken as empty", "    if r.returncode:\n", "    if False:\n"),
++    ("missing branch stops", "    if r.returncode == 2:", "    if False:"),
++    ("other version overwritten", "if not mine.exists():", "if True:"),
++    ("two versions ignored", "elif mine.read_bytes() != data:", "elif False:"),
++    ("neighbour folder copied", '"--", path + "/").split()', '"--").split()'),
++    ("commits on main", 'in ("main", "HEAD")', 'in ("HEAD",)'),
++    ("commits on a loose head", 'in ("main", "HEAD")', 'in ("main",)'),
++    ("the Mac's recorder uses git", "    if not folder:\n", "    if True:\n"),
++    ("other place not read", "other_place(also, home) if also else []", "[]"),
++    ("copies not pushed", "commit_push([out, rawf, *copied]", "commit_push([out, rawf]"),
++    ("review gives a verdict", 'res.pop("verdict")', "pass"),
++]
++
++
++def run(src, first_only=False):
++    import contextlib
++    import io
++    F, bad = module(src), []
++    for t in TESTS:
++        try:
++            with contextlib.redirect_stdout(io.StringIO()):
++                t(F)
++        except (Exception, SystemExit) as e:  # noqa: BLE001  any failure counts, and is named
++            bad.append(f"{t.__name__}: {type(e).__name__}: {str(e)[:110]}".replace("\n", " "))
++            if first_only:
++                break
++    return bad
++
++
++def mutant(m):
++    name, old, new = m
++    return name, None if SRC.count(old) != 1 else run(SRC.replace(old, new), first_only=True)
++
++
++if __name__ == "__main__":
++    t0 = time.time()
++    bad = run(SRC)
++    for b in bad:
++        print("FAIL", b)
++    print(f"{len(TESTS) - len(bad)} of {len(TESTS)} tests pass ({time.time() - t0:.0f} s)", flush=True)
++    if bad:
++        sys.exit(1)
++    missed = 0
++    with ProcessPoolExecutor(4) as pool:
++        for name, r in pool.map(mutant, MUTATIONS):
++            if not r:
++                missed += 1
++                print("MISSED" if r == [] else "NOT APPLIED", name)
++            else:
++                print(f"caught  {name:30s} {r[0][:90]}")
++    print(f"{len(MUTATIONS) - missed} of {len(MUTATIONS)} mutations caught ({time.time() - t0:.0f} s)")
++    sys.exit(1 if missed else 0)
+-- 
+2.43.0
+

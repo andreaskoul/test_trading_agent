@@ -45,3 +45,16 @@ computed from the recorded positions. A row that spans a missed Monday earns cas
 fails if over 5% of the Mondays are missing or the book does not match a separate dollar ledger.
 
 The owner may stop the record at any time. Trading this rule would need a separate pre-registration and the owner's signature (D4).
+
+## Amendment 1 (2027-01-02, before any record existed)
+
+Owner, in chat: "prepare the Mac runner job for the Monday record". It changes where records are kept and who writes them, not the rule, the
+inputs or the review.
+
+* The Mac runner writes at 00:20 UTC on Mondays and keeps the records on `research-data` (`fund_state/live/research/l3/`). Until its
+  job is merged and installed, the cloud session writes alone.
+* The cloud session still runs at 05:17 UTC. It first copies what the Mac recorded. If the Monday is there, it only mirrors it to
+  this branch; if not, it records it. The Mac in turn copies what only the cloud recorded.
+* If a place cannot be reached, nothing is written, because it may already hold that Monday. Two different versions of one record stop
+  the run; the copy on `research-data` then counts, and the other is kept and named in a dated note.
+* The recorder refuses to commit on `main`.

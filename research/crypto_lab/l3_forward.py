@@ -7,6 +7,10 @@
 Each record holds the positions and prices of one Monday, is written once, names the sha256 of the record before it, and is committed
 and pushed before any failure is reported. A Monday not recorded by 24:00 UTC is missed and is never filled in later: the book then
 simply holds its coins until the next record. L3_COMMIT_TRAILER, if set, ends the commit message.
+
+Two places can write (Amendment 1): the Mac runner keeps the records on `research-data`, this repository's research branch keeps a copy.
+    --folder PATH        write there and leave git to the caller (the runner)
+    --also BRANCH:PATH   first copy the records that only the other place has, so that both continue one chain
 """
 import argparse
 import csv
@@ -191,10 +195,33 @@ def check_lock(lock=LOCK, root=ROOT):
     return d
 
 
-def records(folder=DIR):
+def other_place(spec, folder):
+    """Copy into `folder` the records that only the other place has. Two different versions of one file stop the run."""
+    branch, path = spec.split(":")
+    r = subprocess.run(["git", "ls-remote", "--exit-code", "--heads", "origin", f"refs/heads/{branch}"], cwd=ROOT, capture_output=True)
+    if r.returncode == 2:
+        return []                                                        # the branch does not exist
+    if r.returncode:
+        raise SystemExit(f"cannot reach {branch}: nothing is recorded, because it may hold a record already")
+    shallow = ["--depth", "1"] if git("rev-parse", "--is-shallow-repository") == "true" else []
+    git("fetch", "-q", *shallow, "origin", f"+refs/heads/{branch}:refs/l3/other")
+    new = []
+    for f in git("ls-tree", "-r", "--name-only", "refs/l3/other", "--", path + "/").split():
+        data = subprocess.run(["git", "show", f"refs/l3/other:{f}"], cwd=ROOT, check=True, capture_output=True).stdout
+        mine = folder / f[len(path) + 1:]
+        if not mine.exists():
+            mine.parent.mkdir(parents=True, exist_ok=True)
+            mine.write_bytes(data)
+            new.append(mine)
+        elif mine.read_bytes() != data:
+            raise SystemExit(f"{mine.name}: two different versions, here and on {branch}")
+    return new
+
+
+def records(folder=None):
     """All records in order, with the chain of hashes checked."""
     out, prev = [], None
-    for f in sorted(folder.glob("20??-??-??.json")):
+    for f in sorted((folder or DIR).glob("20??-??-??.json")):
         r = json.loads(f.read_text())
         if r["monday"] != f.stem or r["previous_record_sha256"] != prev:
             raise SystemExit(f"{f.name}: the chain of records is broken")
@@ -220,6 +247,8 @@ def git(*a):
 
 def commit_push(paths, message):
     trailer = os.environ.get("L3_COMMIT_TRAILER", "")
+    if git("rev-parse", "--abbrev-ref", "HEAD") in ("main", "HEAD"):
+        raise SystemExit("not on a research branch: nothing is committed (use --folder on main)")
     git("add", *map(str, paths))
     if git("diff", "--cached", "--name-only", "--", *map(str, paths)):
         git("commit", "-q", "-m", message + ("\n\n" + trailer if trailer else ""), "--", *map(str, paths))
@@ -236,17 +265,19 @@ def line(rec):
     return f"{rec['monday']}: {f('BTCUSDT', 'BTC')}; {f('ETHUSDT', 'ETH')}"
 
 
-def record(now=None):
+def record(now=None, folder=None, also=None):
     now = now or dt.datetime.now(UTC)
     check_lock()
     T = now.replace(hour=0, minute=0, second=0, microsecond=0)
     if T.weekday() or T.date() < FIRST or now < T + dt.timedelta(minutes=READY_MIN):
         raise SystemExit(f"{iso(now)}: a record is written only on a Monday from 00:{READY_MIN} UTC, first on {FIRST}")
-    recs, prev = records()
-    out, rawf = DIR / f"{T.date()}.json", DIR / "raw" / f"{T.date()}.json.gz"
+    home = folder or DIR
+    copied = other_place(also, home) if also else []
+    recs, prev = records(home)
+    out, rawf = home / f"{T.date()}.json", home / "raw" / f"{T.date()}.json.gz"
     if out.exists():
         rec = recs[-1]
-        print("already recorded; only pushing again")
+        print("already recorded; nothing new is written")
     else:
         raw = download(T)
         rec = build(raw, T, dt.datetime.now(UTC), prev)
@@ -256,10 +287,12 @@ def record(now=None):
         rawf.write_bytes(gzip.compress(json.dumps(raw, separators=(",", ":")).encode(), mtime=0))
         rec["raw_sha256"] = sha(rawf)
         out.write_text(json.dumps(rec, indent=1) + "\n")
-    commit_push([out, rawf], f"Crypto lab L3 forward record {T.date()} (no capital)")
-    gone = missed(records()[0], T.date())
+    if not folder:
+        commit_push([out, rawf, *copied], f"Crypto lab L3 forward record {T.date()} (no capital)")
+    recs, _ = records(home)
+    gone = missed(recs, T.date())
     print(line(rec))
-    print(f"records: {len(records()[0])}; missed Mondays: {gone or 'none'}; problems: {rec['problems'] or 'none'}")
+    print(f"records: {len(recs)}; missed Mondays: {gone or 'none'}; problems: {rec['problems'] or 'none'}")
     sys.exit(1 if rec["problems"] else 0)
 
 
@@ -331,5 +364,7 @@ if __name__ == "__main__":
     g = ap.add_mutually_exclusive_group(required=True)
     for k in ("record", "status", "review"):
         g.add_argument(f"--{k}", action="store_true")
+    ap.add_argument("--folder", type=Path)
+    ap.add_argument("--also", metavar="BRANCH:PATH")
     o = ap.parse_args()
-    record() if o.record else review() if o.review else status()
+    record(folder=o.folder and o.folder.resolve(), also=o.also) if o.record else review() if o.review else status()

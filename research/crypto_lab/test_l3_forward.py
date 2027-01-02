@@ -7,6 +7,7 @@ import datetime as dt
 import gzip
 import json
 import math
+import subprocess
 import sys
 import tempfile
 import time
@@ -147,7 +148,7 @@ class Lab:
         self.log, self.keep = [], {k: getattr(F, k) for k in ("DIR", "REP", "download", "commit_push", "check_lock", "records", "dt", "reader")}
         F.DIR, F.REP = d / "fw", d
         F.DIR.mkdir()
-        F.records = lambda folder=None: self.keep["records"](F.DIR)
+        F.records = lambda folder=None: self.keep["records"](folder or F.DIR)
         F.check_lock = lambda *a: self.log.append("lock")
         F.commit_push = lambda p, m: self.log.append(("push", [Path(x).exists() for x in p]))
         self.raw = {}
@@ -269,6 +270,117 @@ def t_lock(F):
     assert {"l3_forward.py", "l3_read.py", "PREREG_L3_FORWARD.md"} <= {Path(f).name for f in F.LOCKED_FILES}
 
 
+def sh(d, *a):
+    return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", *a], cwd=d, check=True, capture_output=True, text=True).stdout.strip()
+
+
+class Two:
+    """A real bare repository with two homes: branch `work` (folder fw) and branch `rd` (folder r/l3)."""
+
+    def __init__(self, F):
+        self.F, self.t, self.keep = F, tempfile.TemporaryDirectory(), F.ROOT
+        d = Path(self.t.name)
+        self.bare, self.a = d / "o.git", d / "a"
+        sh(d, "init", "-q", "--bare", "-b", "main", str(self.bare))
+        sh(d, "clone", "-q", str(self.bare), str(self.a))
+        sh(self.a, "checkout", "-q", "-b", "main")
+        (self.a / "x").write_text("x")
+        sh(self.a, "add", "x"); sh(self.a, "commit", "-q", "-m", "x"); sh(self.a, "push", "-q", "origin", "main")
+        F.ROOT = self.a
+
+    def put(self, branch, files):
+        sh(self.a, "checkout", "-q", "-B", branch)
+        for f, b in files.items():
+            (self.a / f).parent.mkdir(parents=True, exist_ok=True)
+            (self.a / f).write_bytes(b)
+            sh(self.a, "add", f)
+        sh(self.a, "commit", "-q", "-m", "r"); sh(self.a, "push", "-q", "-f", "origin", branch); sh(self.a, "checkout", "-q", "main")
+
+    def close(self):
+        self.F.ROOT = self.keep
+        self.t.cleanup()
+
+
+def t_other_place(F):
+    W = Two(F)
+    try:
+        home = W.a / "home"
+        assert F.other_place("rd:r/l3", home) == []                         # no such branch yet
+        gz = bytes(range(256))
+        W.put("rd", {"r/l3/2027-01-04.json": b"{}\n\n", "r/l3/raw/2027-01-04.json.gz": gz, "r/l3b/other.json": b"no", "r/spx.json": b"no"})
+        new = F.other_place("rd:r/l3", home)
+        assert sorted(str(f.relative_to(home)) for f in new) == ["2027-01-04.json", "raw/2027-01-04.json.gz"]
+        assert (home / "raw/2027-01-04.json.gz").read_bytes() == gz and (home / "2027-01-04.json").read_bytes() == b"{}\n\n"
+        assert F.other_place("rd:r/l3", home) == []                         # nothing new the second time
+        (home / "2027-01-04.json").write_text("mine")
+        raises("two different versions", F.other_place, "rd:r/l3", home)
+        assert (home / "2027-01-04.json").read_text() == "mine"
+        sh(W.a, "remote", "set-url", "origin", str(W.bare) + "-gone")
+        raises("cannot reach", F.other_place, "rd:r/l3", home)
+    finally:
+        W.close()
+
+
+def t_never_on_main(F):
+    W = Two(F)
+    try:
+        f = W.a / "new.json"
+        f.write_text("{}")
+        before = sh(W.bare, "rev-parse", "main")
+        raises("not on a research branch", F.commit_push, [f], "m")
+        sh(W.a, "checkout", "-q", "--detach")
+        raises("not on a research branch", F.commit_push, [f], "m")
+        assert sh(W.bare, "rev-parse", "main") == before and sh(W.a, "rev-parse", "main") == before
+    finally:
+        W.close()
+
+
+def t_folder_and_handover(F):
+    """Monday 1 by the cloud, 2 by the Mac, 3 by the cloud again: one chain in both places, nothing written twice."""
+    L = Lab(F)
+    try:
+        d = Path(L.t.name)
+        mac, cloud = d / "mac", F.DIR
+        mac.mkdir()
+
+        def other(spec, folder):
+            src, new = {"rd:l3": mac, "work:fw": cloud}[spec], []
+            for f in (x for x in src.rglob("*") if x.is_file()):
+                g = folder / f.relative_to(src)
+                if not g.exists():
+                    g.parent.mkdir(parents=True, exist_ok=True)
+                    g.write_bytes(f.read_bytes())
+                    new.append(g)
+            return new
+        keep, F.other_place = F.other_place, other
+        try:
+            weeks = [T + dt.timedelta(days=7 * i) for i in range(3)]
+            def go(now, **k):
+                L.clock(now)
+                try:
+                    F.record(now, **k)
+                except SystemExit as e:
+                    assert e.code == 0, e.code
+                finally:
+                    F.dt = dt
+            go(weeks[0] + H, also="rd:l3")
+            pushes = [x for x in L.log if x[0] == "push"]
+            go(weeks[1] + H, folder=mac, also="work:fw")                    # the Mac: no git of its own
+            assert [x for x in L.log if x[0] == "push"] == pushes and (mac / "2027-01-04.json").exists()
+            n = L.log.count("download")
+            go(weeks[1] + 5 * H, also="rd:l3")                              # the cloud only mirrors, and pushes the copy
+            assert L.log.count("download") == n and L.log[-1][0] == "push" and len(L.log[-1][1]) == 4 and all(L.log[-1][1])
+            go(weeks[2] + 5 * H, also="rd:l3")
+            go(weeks[2] + 9 * H, folder=mac, also="work:fw")                # the Mac wakes up late
+            assert L.log.count("download") == n + 1
+            a, b = L.keep["records"](mac), L.keep["records"](cloud)
+            assert a == b and len(a[0]) == 3
+        finally:
+            F.other_place = keep
+    finally:
+        L.close()
+
+
 def t_review_booking(F):
     """With a missed Monday the coins are held: the book equals a dollar ledger that skips that week's trade."""
     L = Lab(F)
@@ -374,7 +486,7 @@ MUTATIONS = [
     ("chain unchecked", 'or r["previous_record_sha256"] != prev', ""),
     ("date unchecked", 'or r["written_utc"][:10] != f.stem', ""),
     ("problems exit 0", 'sys.exit(1 if rec["problems"] else 0)', "sys.exit(0)"),
-    ("exit before the push", "    commit_push([out, rawf]", '    if rec["problems"]:\n        sys.exit(1)\n    commit_push([out, rawf]'),
+    ("exit before the push", "        commit_push([out, rawf", '        if rec["problems"]:\n            sys.exit(1)\n        commit_push([out, rawf'),
     ("lock unchecked", "    check_lock()\n    T = now", "    T = now"),
     ("changed files accepted", 'if d["files"].get(f) != sha(root / f)]', "if False]"),
     ("owner not needed", 'or not d.get("owner")', ""),
@@ -386,6 +498,16 @@ MUTATIONS = [
     ("missing rate booked", 'if any(r["bill"] is None for r in recs[:-1])', "if False"),
     ("early review", "if now.year < FIRST_REVIEW", "if False"),
     ("second review", '    if out.exists():\n        raise SystemExit(f"{out.name}', '    if False:\n        raise SystemExit(f"{out.name}'),
+    ("unreachable taken as empty", "    if r.returncode:\n", "    if False:\n"),
+    ("missing branch stops", "    if r.returncode == 2:", "    if False:"),
+    ("other version overwritten", "if not mine.exists():", "if True:"),
+    ("two versions ignored", "elif mine.read_bytes() != data:", "elif False:"),
+    ("neighbour folder copied", '"--", path + "/").split()', '"--").split()'),
+    ("commits on main", 'in ("main", "HEAD")', 'in ("HEAD",)'),
+    ("commits on a loose head", 'in ("main", "HEAD")', 'in ("main",)'),
+    ("the Mac's recorder uses git", "    if not folder:\n", "    if True:\n"),
+    ("other place not read", "other_place(also, home) if also else []", "[]"),
+    ("copies not pushed", "commit_push([out, rawf, *copied]", "commit_push([out, rawf]"),
     ("review gives a verdict", 'res.pop("verdict")', "pass"),
 ]
 
