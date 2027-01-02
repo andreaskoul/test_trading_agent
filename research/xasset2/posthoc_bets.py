@@ -25,7 +25,8 @@ BTC (Binance spot): benchmark ridge M of the cn-1 read, 15 min, 1 h and 4 h, win
 
 Checks that must pass or nothing is written: the xa-2 book of D-P at 4 h and 24 h recomputed here equals DEV2.json and
 READ2_test.json; BTC rows equal the read's; a planted score (the outcome itself) wins 100%; a shuffled score wins 50%.
-Run: python3 -W ignore research/xasset2/posthoc_bets.py extract | btc | run
+Run: python3 -W ignore research/xasset2/posthoc_bets.py extract | btc | run  (extract needs XA2_LOCK=reports/research/xasset2/LOCK.json, the
+committed lock under which the TEST span was read; btc needs CRYPTO_READ_LOCK=reports/research/crypto_news/LOCK.json)
 """
 import json
 import os
@@ -263,5 +264,73 @@ def run():
     print("written")
 
 
+def extra():
+    """Added AFTER the results of run() were seen (2027-01-02), to explain them; descriptive only. TEST bets of R1: average
+    win and loss, share of long bets, and the years of data at which the same net edge would reach t = 2."""
+    out = {}
+    def line(b, cost, years):
+        a = score(b, cost)
+        net, t = a["net"], a["net_t"]
+        return {"avg_win": float(b.g[b.g > 0].mean()), "avg_loss": float(-b.g[b.g < 0].mean()), "long_share": float((b.side > 0).mean()),
+                "bets_per_week": len(b) / (years * 365.25 / 7), "years_to_t2": float(years * (2 / t) ** 2) if net > 0 else None}
+    for H in HZ:
+        fi, te = (prepare(pd.read_parquet(os.path.join(CACHE, f"{s}_{H}.parquet"))) for s in ("find", "test"))
+        out[f"coins {H}h"] = line(te[te["abs"] >= fi["abs"].quantile(.9)], COST, 699 / 365.25)
+    for H in ("15m", "1h", "4h"):
+        d = pd.read_parquet(os.path.join(CACHE, f"btc_{H}.parquet"))
+        d["side"] = np.sign(d.F)
+        d["g"], y = d.side * d.r, d.t.dt.year
+        out[f"BTC {H}"] = line(d[(y > 2022) & (d.F.abs() >= d.F.abs()[y == 2022].quantile(.9))], COST_BTC, 2.0)
+    json.dump(out, open(os.path.join(REP, "POSTHOC_bets_extra.json"), "w"), indent=1)
+    for k, v in out.items():
+        print(k, {a: round(b, 2) if b is not None else None for a, b in v.items()})
+
+
+def note():
+    o = json.load(open(os.path.join(REP, "POSTHOC_bets.json")))
+    x = json.load(open(os.path.join(REP, "POSTHOC_bets_extra.json")))
+    names = {"R0": "every bet", "R1": "top 10% by confidence", "R2": "top 1% by confidence", "R3": "top 10%, all 3 models agree",
+             "R4": "10 coins with the best past win rate", "R5": "learned chooser, top 10%", "R6": "learned chooser, top 1%"}
+    L = ["# Frequent bets out of sample: can the better coinflips be found in advance? (EXPLORATORY)", "",
+         "Written by `research/xasset2/posthoc_bets.py note` from `POSTHOC_bets.json` and `POSTHOC_bets_extra.json`. Not registered, no "
+         "verdict, admits nothing; N unchanged at 97. The rules were committed in b90146bc before any figure was computed; the "
+         "`extra` figures were added after. Owner's request, 2027-01-02.", "",
+         "Coins: 30 most traded, each bet one coin against the basket; chosen on 2022-24, scored on 2025-01 to 2026-11. BTC alone: "
+         "thresholds from 2022, scored on 2023-24. Costs 14 bp a bet (coins), 10 bp (BTC). Funding is not modelled. The test span was "
+         "already read by xa-2, so it is out of sample but not unseen. t of net: the mean against its Newey-West error; 2 is the usual "
+         "minimum for one test, and this note makes about 30.", "",
+         "| bet | rule | bets | win rate: found | win rate: later | gross bp | net bp | t of net | pays below (bp per side) |",
+         "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for lab, blk in [(f"coins {h} h", o["coins"][h]["rules"]) for h in o["coins"]] + [(f"BTC {h}", o["btc"][h]) for h in o["btc"]]:
+        for r, v in blk["test"].items():
+            f = blk["find"][r]
+            fw = f"{f['win']:.1%}" if "win" in f else "too few"
+            L.append(f"| {lab} | {names[r]} | {v['bets']:,} | {fw} | " + (
+                f"{v['win']:.1%} | {v['gross']:+.1f} | {v['net']:+.1f} | {v['net_t']:+.1f} | {v['break_even_side']:.1f} |" if "win" in v
+                else "too few | | | | |"))
+    L += ["", "## Win rate by confidence (coins, later span; tenths cut on 2022-24)", "",
+          "| tenth | 1 h | 4 h | 24 h |", "|---:|---:|---:|---:|"]
+    L += [f"| {i + 1} | " + " | ".join(f"{o['coins'][h]['deciles']['test'][i]['win']:.1%} ({o['coins'][h]['deciles']['test'][i]['gross_bet']:+.1f} bp)"
+                                       for h in ("1", "4", "24")) + " |" for i in range(10)]
+    L += ["", "## Leverage (24 h books, gross 1 before leverage, 7 bp per side on changes)", "",
+          "| book | Sharpe found | Sharpe later | half-Kelly leverage from 2022-24 | 1 becomes, unlevered | 1 becomes, at that leverage | "
+          "worst fall at that leverage |", "|---|---:|---:|---:|---:|---:|---:|"]
+    for k, b in o["coins"]["24"]["books"].items():
+        h = b["test_at_half_kelly"]
+        L.append(f"| {names.get(k, k)} | {b['find']['sharpe']:.2f} | {b['test']['sharpe']:.2f} | {b['half_kelly_from_find']:.2f} | "
+                 f"{b['test']['end_of_1']:.2f} | {h['end_of_1']:.2f} | {h['max_dd']:.0%} |")
+    L += ["", "Every 1 h and 4 h book lost money after costs in 2022-24, so the rule gave each of them leverage 0.", "",
+          "## Why the win rate misleads (top 10% by confidence, later span)", "",
+          "| bet | average win bp | average loss bp | long bets | bets a week | years of data for t = 2 at the same net |",
+          "|---|---:|---:|---:|---:|---:|"]
+    for k, v in x.items():
+        L.append(f"| {k} | {v['avg_win']:.1f} | {v['avg_loss']:.1f} | {v['long_share']:.0%} | {v['bets_per_week']:.1f} | "
+                 + (f"{v['years_to_t2']:.0f} |" if v["years_to_t2"] else "never: net below 0 |"))
+    L += ["", "## Checks", "", "The xa-2 books recomputed here equal DEV2.json and READ2_test.json; the BTC rows and hit rates equal "
+          "POSTHOC_direction.json; a planted score won every bet and a shuffled one " +
+          ", ".join(f"{o['coins'][h]['controls']['shuffled']['win']:.1%}" for h in ("1", "4", "24")) + " (1, 4, 24 h)."]
+    open(os.path.join(REP, "POSTHOC_bets.md"), "w").write("\n".join(L) + "\n")
+
+
 if __name__ == "__main__":
-    {"extract": extract, "btc": btc, "run": run}[sys.argv[1]]()
+    {"extract": extract, "btc": btc, "run": run, "extra": extra, "note": note}[sys.argv[1]]()
