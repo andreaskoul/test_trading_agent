@@ -30,6 +30,7 @@ CACHE = os.environ.get("SPX_CACHE", os.path.expanduser("~/.fund-runner/cache/spx
 BARS = os.path.join(CACHE, "bars30_regular.parquet")
 DRY = os.path.join(CACHE, "beta_forward_dry")
 MIN_COVERAGE = 0.90                       # share of members with a 63-session intraday beta, else a problem
+MIN_BOOK_COVERAGE = 0.95                  # Amendment 5b: gross weight with all three betas, else the book is not scored
 
 
 # ------------------------------------------------------------------------------------------------- definitions
@@ -287,11 +288,27 @@ def weekly(asof=None, dry=False):
 
 
 # ------------------------------------------------------------------------------------------------------- ledger
+def book_score(w, real, b0, b1v):
+    """Amendment 5b: score the book {name: weight} over the names with a finite realised beta, B0 and B1 (dicts), the
+    same names in all three sums, weights not rescaled. Below MIN_BOOK_COVERAGE of gross weight the realised beta and
+    the residuals are None. The coverage, the names left out and the covered book betas are always returned."""
+    cov = [n for n in w if all(np.isfinite(b.get(n, np.nan)) for b in (real, b0, b1v))]
+    gross = sum(abs(x) for x in w.values())
+    share = float(sum(abs(w[n]) for n in cov) / gross) if gross > 0 else 0.0
+    br, h0, h1 = (float(sum(w[n] * b[n] for n in cov)) for b in (real, b0, b1v))
+    ok = share >= MIN_BOOK_COVERAGE
+    return {"ens_realised_beta": br if ok else None, "ens_residual_B0": br - h0 if ok else None,
+            "ens_residual_B1": br - h1 if ok else None, "ens_coverage": share, "ens_names": len(cov),
+            "ens_missing": sorted(set(w) - set(cov)), "ens_book_beta_B0": h0, "ens_book_beta_B1": h1}
+
+
 def ledger(dry=False):
     """Score each record whose 21 following sessions are in the price data: realised beta from 30-minute returns over
-    t+1..t+21, squared errors of B0 and B1, and the ensemble book's realised residual beta under each hedge.
-    Rows are frozen at first computation."""
+    t+1..t+21, squared errors of B0 and B1, and the ensemble book's realised residual beta under each hedge
+    (book_score, Amendment 5b). Rows are frozen at first computation. A book below MIN_BOOK_COVERAGE exits non-zero,
+    after the ledger and the page are saved."""
     import spx_live as L
+    problems = []
     path = DRY if dry else REC
     recs = sorted(f for f in os.listdir(path) if f.startswith("beta_20")) if os.path.isdir(path) else []
     lp = os.path.join(path, "ledger.json")
@@ -321,11 +338,10 @@ def ledger(dry=False):
             spx = json.load(open(os.path.join(os.path.dirname(path), "spx", f"spx_{rec['asof']}.json"))) if not dry else None
             if spx:
                 w = spx["books"]["fw_ensemble"]["weights"]
-                rb = dict(zip(mem, real))
-                br = sum(x * rb.get(n, np.nan) for n, x in w.items())
-                row["ens_realised_beta"] = None if not np.isfinite(br) else float(br)
-                row["ens_residual_B0"] = None if not np.isfinite(br) else float(br - rec["ens"]["book_beta_B0"])
-                row["ens_residual_B1"] = None if not np.isfinite(br) else float(br - rec["ens"]["book_beta_B1"])
+                row.update(book_score(w, *(dict(zip(mem, x)) for x in (real, b0, b1v))))
+                if row["ens_realised_beta"] is None:
+                    problems.append(f"{rec['asof']}: ensemble book not scored, betas for {row['ens_coverage']:.1%} of its "
+                                    f"gross weight (< {MIN_BOOK_COVERAGE:.0%}); left out: {', '.join(row['ens_missing'])}")
         led["rows"].append(row)
     led["rows"].sort(key=lambda r: r["asof"])
     os.makedirs(path, exist_ok=True)
@@ -342,6 +358,8 @@ def ledger(dry=False):
                           "ens": last.get("ens")}
     json.dump(page, open(os.path.join(path, "page.json"), "w"), indent=1, allow_nan=False)
     print(json.dumps({k: page[k] for k in ("records", "scored", "mse_B0", "mse_B1")}))
+    if problems:                                                        # fail loudly, after saving (CLAUDE.md 9)
+        sys.exit("; ".join(problems))
     return page
 
 

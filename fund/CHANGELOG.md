@@ -11,6 +11,15 @@ decision restarts the clock under a new protocol number (PROTOCOL_fund.md).
     chain of records.
   * *Could this change a decision?* No. No desk reads these records, and the job shares only the research-data lock.
   * Contract tests: `fund/tests/test_runner_status.py::test_l3_job_scheduled_and_saves_loudly`, `research/crypto_lab/test_l3_forward.py`.
+
+- 2027-01-02: **Beta records (never traded): the ensemble book is scored when a few held names have no realised beta**
+  (owner). One such name blanked the book in both weeks scored so far (AES and TECH stopped trading). The book is now
+  scored over the names with all three betas, if they hold at least 95% of its gross weight; below that the figures stay
+  blank and the job fails after saving. The two scored weeks are not recomputed. Details: Amendment 5b in
+  `research/riskfield/PREREG.md`.
+  * *Could this change a decision?* No. `fund/screen.py` uses the bar and beta functions of the same file; only the
+    research ledger changes.
+  * Contract tests: `research/riskfield/test_forward.py`.
 - 2026-12-27: **S&P 500 forecast (never traded): ridge refit only at a retrain, and a staged January retrain** (owner).
   Ridge was refit weekly, against its registration; from the first 2027 model set its data stop at the training date.
   `research/quant_trials/spx_retrain.py` trains and checks a set apart before the Friday job can see it. Details: second

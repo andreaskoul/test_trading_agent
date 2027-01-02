@@ -154,6 +154,109 @@ def test_requests_never_ask_for_sip_bars_newer_than_15_minutes():
         FWD._now, FWD._get = real_now, real_get
 
 
+# --------------------------------------------------- Amendment 5b: scoring the ensemble book in the ledger
+def _ledger_case(weights, names, no_bars=(), no_b1=(), old_rows=(), seed=6):
+    """Run ledger() on one synthetic record of 21 later sessions, in a temporary folder. `no_bars`: names whose bars
+    stop before the window; `no_b1`: names recorded without a B1. -> (row, rows on disk, exit message or None,
+    realised betas, the record)."""
+    import contextlib
+    import io
+    import json
+    import tempfile
+    import types
+    rng = np.random.default_rng(seed)
+    S = pd.bdate_range("2026-12-03", periods=22)                         # the record's Thursday, then 21 sessions
+    bars = _bars(S, [n for n in names if n not in no_bars] + ["SPY"], rng)
+    betas = {n: {"B0": round(0.8 + 0.1 * i, 5), "B1": None if n in no_b1 else round(0.9 + 0.1 * i, 5)}
+             for i, n in enumerate(names)}
+    ens = {f"book_beta_{k}": sum(x * (betas.get(n, {}).get(k) or 0.0) for n, x in weights.items()) for k in ("B0", "B1")}
+    rec = {"asof": "2026-12-03", "betas": betas, "members": len(names), "coverage_hf63": 1.0, "ens": ens}
+    syms = list(names) + ["SPY"]
+    real = dict(zip(names, FWD.hf_beta(FWD.day_returns(bars[bars.date > S[0]], S[1:], syms), len(syms) - 1, 17)[:-1]))
+    with tempfile.TemporaryDirectory() as d:
+        beta, spx = os.path.join(d, "beta"), os.path.join(d, "spx")
+        os.makedirs(beta), os.makedirs(spx)
+        json.dump(rec, open(os.path.join(beta, "beta_2026-12-03.json"), "w"))
+        json.dump({"books": {"fw_ensemble": {"weights": weights}}}, open(os.path.join(spx, "spx_2026-12-03.json"), "w"))
+        if old_rows:
+            json.dump({"rows": list(old_rows)}, open(os.path.join(beta, "ledger.json"), "w"))
+        keep = FWD.REC, FWD.bars_for, sys.modules.get("spx_live")
+        FWD.REC = beta
+        FWD.bars_for = lambda symbols, sessions, all_sessions: bars[bars.ticker.isin(symbols) & bars.date.isin(sessions)]
+        sys.modules["spx_live"] = types.SimpleNamespace(build=lambda: {"S": S})
+        msg = None
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                FWD.ledger()
+        except SystemExit as e:
+            msg = e.code
+        finally:
+            FWD.REC, FWD.bars_for = keep[:2]
+            if keep[2] is None:
+                del sys.modules["spx_live"]
+            else:
+                sys.modules["spx_live"] = keep[2]
+        rows = json.load(open(os.path.join(beta, "ledger.json")))["rows"]
+        assert json.load(open(os.path.join(beta, "page.json")))["rows"] == rows      # both files saved, also before an exit
+    return next(r for r in rows if r["asof"] == "2026-12-03"), rows, msg, real, rec
+
+
+NAMES = ["AAA", "BBB", "CCC", "DDD"]
+FIGURES = ("ens_realised_beta", "ens_residual_B0", "ens_residual_B1")
+
+
+def _expect(row, w, covered, real, rec):
+    br = sum(w[n] * real[n] for n in covered)
+    b0, b1 = (sum(w[n] * rec["betas"][n][k] for n in covered) for k in ("B0", "B1"))
+    want = (br, br - b0, br - b1)
+    assert np.allclose([row[k] for k in FIGURES], want, atol=1e-12), (row, want)
+    assert np.allclose([row["ens_book_beta_B0"], row["ens_book_beta_B1"]], (b0, b1), atol=1e-12)
+
+
+def test_book_is_scored_without_a_name_that_has_no_bars():
+    """2026-11-12 and 2026-11-19: AES and TECH stopped trading inside the window and blanked the whole book."""
+    w = {"AAA": 0.5, "BBB": -0.3, "CCC": 0.18, "DDD": -0.02}
+    row, _, msg, real, rec = _ledger_case(w, NAMES, no_bars=("DDD",))
+    assert np.isnan(real["DDD"]) and msg is None
+    assert row["ens_missing"] == ["DDD"] and row["ens_names"] == 3 and abs(row["ens_coverage"] - 0.98) < 1e-12
+    _expect(row, w, ["AAA", "BBB", "CCC"], real, rec)
+
+
+def test_a_name_without_b1_leaves_all_three_sums():
+    """2026-12-31: ERIE had a B0 but no B1; the record counts it as zero in the B1 sum only."""
+    w = {"AAA": 0.5, "BBB": -0.3, "CCC": 0.17, "DDD": 0.03}
+    row, _, msg, real, rec = _ledger_case(w, NAMES, no_b1=("DDD",))
+    assert np.isfinite(real["DDD"]) and msg is None
+    assert row["ens_missing"] == ["DDD"]
+    _expect(row, w, ["AAA", "BBB", "CCC"], real, rec)
+
+
+def test_low_coverage_blanks_the_book_saves_then_exits():
+    w = {"AAA": 0.5, "BBB": -0.3, "CCC": 0.14, "DDD": 0.06}                  # 94% covered
+    row, _, msg, real, rec = _ledger_case(w, NAMES, no_bars=("DDD",))
+    assert msg and "2026-12-03" in msg and "DDD" in msg
+    assert all(row[k] is None for k in FIGURES)
+    assert abs(row["ens_coverage"] - 0.94) < 1e-12 and row["ens_names"] == 3 and row["ens_missing"] == ["DDD"]
+    assert np.isfinite([row["ens_book_beta_B0"], row["ens_book_beta_B1"], row["mse_B0"], row["mse_B1"]]).all()
+
+
+def test_full_coverage_gives_the_figures_of_the_earlier_code():
+    """With every held name valid, the figures equal realised - the record's stored book betas (the code before 5b)."""
+    w = {"AAA": 0.5, "BBB": -0.3, "CCC": 0.15, "DDD": -0.05}
+    row, _, msg, real, rec = _ledger_case(w, NAMES)
+    br = sum(x * real[n] for n, x in w.items())
+    want = (br, br - rec["ens"]["book_beta_B0"], br - rec["ens"]["book_beta_B1"])
+    assert msg is None and np.allclose([row[k] for k in FIGURES], want, atol=1e-12)
+    assert row["ens_coverage"] == 1.0 and row["ens_missing"] == []
+
+
+def test_rows_already_in_the_ledger_do_not_change():
+    old = [{"asof": a, "from": "x", "to": "y", "names": 498, "mse_B0": 0.1, "mse_B1": 0.05, "computed_with_data_to": "z",
+            "ens_realised_beta": None, "ens_residual_B0": None, "ens_residual_B1": None} for a in ("2026-11-12", "2026-11-19")]
+    _, rows, msg, _, _ = _ledger_case({"AAA": 1.0}, NAMES, old_rows=old)
+    assert msg is None and rows[:2] == old and len(rows) == 3
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):
