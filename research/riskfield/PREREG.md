@@ -386,3 +386,52 @@ fixed effects and a DK t (5 lags).
 The records cover the members in the forward S&P books' panel, which uses the refreshed S&P 500 list for sessions from
 2026-12-28 (`reports/research/PREREG_quant_transformers.md`, note of 2026-12-27). The first record on it is 2026-12-31.
 Earlier records keep the old list. The frozen coefficients do not change, and no forward error was examined for this note.
+
+### Amendment 5b (2027-01-02, approved by the owner; in force once merged): scoring the ensemble book when a name has no realised beta
+
+**Why.** The ledger scores the ensemble book's residual beta only if every held name has a realised beta. One name
+without it blanks the book. This happened in both weeks scored so far:
+
+| Record | Names without a realised beta | Share of the book's gross weight |
+|---|---|---|
+| 2026-11-12 | AES, TECH (bars stop on 2026-12-01) | 1.7% |
+| 2026-11-19 | AES | 0.8% |
+
+A missing B1 has a second effect: the record counts it as zero in the book's B1 beta (ERIE, 2026-12-31).
+
+**Rule.** For a record with book weights w:
+1. **Covered names C:** the held names with a finite realised beta, B0 and B1. The validity rules are unchanged: 13
+   bars a day, and at least 17 complete sessions of 21.
+2. **Coverage:** Σ_C |w| ÷ Σ |w| over the whole book.
+3. **Coverage ≥ 95%:** the realised book beta, the B0 beta and the B1 beta are each Σ_C w × beta, **all three over the
+   same names C**. The residual under each hedge is the realised beta minus that hedge's beta. Weights are not
+   rescaled.
+4. **Coverage < 95%:** the realised book beta and the two residuals stay blank. The ledger is saved first; the job then exits non-zero.
+5. **Always stored in the row:** the coverage, the number of covered names, the list of names left out, and the two
+   covered book betas.
+
+**From when.** The rule applies to every ledger row first computed by code containing this amendment. Rows already
+computed stay as they are, so 2026-11-12 and 2026-11-19 stay blank. The next row is the record of 2026-12-03, whose
+21 sessions end on 2027-01-05; the Friday job of 2027-01-08 computes it.
+
+**What does not change:**
+* the weekly records and their stored book betas;
+* B0, B1 and the frozen coefficients;
+* the comparison of the two betas across names (`mse_B0`, `mse_B1`);
+* the 26-week minimum before any verdict;
+* the fund. It uses this file's bar and beta functions, and the amendment changes only the ledger.
+
+**Limit.** The score describes the covered part of the book. A name that stops trading during the 21 sessions is left
+out for the whole window, including the days it traded. It is listed, never given an assumed beta.
+
+**What was seen before writing.** The names without a realised beta, their weights and their session counts for the two
+scored records. The check that found them computed the names' realised betas in memory but printed only which were
+missing; no realised beta, of a name or of the book, was displayed or looked at. The 95% threshold is a round number set with the two coverages above known (98.3% and 99.2%); both would pass it.
+The errors across names (`mse_B0`, `mse_B1`) of those two records were already published on the research page.
+
+**Tests required before the merge** (`test_forward.py`):
+* one name without bars: the book is scored on the rest, and the name is listed;
+* a name with a realised beta but no B1 leaves all three sums;
+* coverage below 95%: blank figures, the ledger saved, then a non-zero exit;
+* full coverage: the same figures as the present code;
+* existing rows are not changed by a new run.
