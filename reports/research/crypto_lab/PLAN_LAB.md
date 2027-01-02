@@ -136,4 +136,5 @@ These fix the design for the lock. The lock itself still needs the steps in sect
 3. ~~L3's costs, turnover and precision table.~~ Done 2026-12-30 (`PREREG_L3.md`, section 6; `L3_COSTS.json`, `L3_BOOK.json`).
 4. ~~Dry run on the first year, positions and costs only.~~ Done 2026-12-30 (`L3_DRY.md`).
 5. ~~The read script with tests on synthetic returns.~~ Done 2026-12-30 (`l3_read.py`; `PREREG_L3.md`, section 8).
-6. The lock with the owner's sign-off on `PREREG_L3.md`, then the read.
+6. ~~The lock with the owner's sign-off, then the read.~~ Done 2027-01-02: verdict "propose" (`RESULTS_L3.md`).
+7. The owner decides what follows L3.
